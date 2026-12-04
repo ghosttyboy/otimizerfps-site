@@ -1,0 +1,892 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>OtimizerFPS — Mais FPS, menos input lag no seu PC</title>
+    <meta name="description" content="OtimizerFPS: 23 otimizações do Windows para jogos, presets por jogo (CS2, Valorant, Fortnite, FiveM), score do PC e reversão em 1 clique. Mensal R$ 10 ou Vitalício R$ 30." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      :root{
+        --bg:#f4f6f1; --bg2:#e9ede3; --surface:#ffffff; --surface2:#eef1e8;
+        --ink:#161a13; --ink2:#4a5244; --line:#d8ddcf;
+        --lime:#2563eb; --lime-strong:#1d4ed8; --lime-soft:#dbeafe;
+        --dark:#0f172a; --dark2:#172554;
+        --on-dark:#f2f5ec; --on-dark2:#b9c2ab;
+        --radius:14px;
+        --shadow:0 18px 40px rgba(22,26,19,.14);
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#0f172a; --bg2:#020617; --surface:#0f172a; --surface2:#1e293b;
+          --ink:#f0f4e8; --ink2:#aeb9a0; --line:#334155;
+          --lime:#38bdf8; --lime-strong:#93c5fd; --lime-soft:#1e3a8a;
+          --dark:#020617; --dark2:#0f172a;
+          --shadow:0 18px 40px rgba(0,0,0,.5);
+        }
+      }
+      body{ margin:0; font-family:"Rubik",system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--bg); color:var(--ink); line-height:1.55; }
+      h1,h2,h3,.display{ font-family:"Chakra Petch","Rubik",sans-serif; line-height:1.12; margin:0; letter-spacing:.01em; }
+      p{ margin:0; }
+      a{ color:inherit; }
+      .wrap{ max-width:1120px; margin:0 auto; padding:0 20px; }
+      section{ padding:72px 0; }
+      .kicker{ display:inline-flex; align-items:center; gap:8px; font-family:"Chakra Petch",sans-serif; font-weight:600; font-size:.82rem; letter-spacing:.14em; text-transform:uppercase; color:var(--lime-strong); }
+      .kicker::before{ content:""; width:26px; height:2px; background:var(--lime); border-radius:2px; }
+      .sec-head{ max-width:640px; margin-bottom:36px; }
+      .sec-head h2{ font-size:clamp(1.7rem,4vw,2.4rem); font-weight:700; margin:10px 0 10px; }
+      .sec-head p{ color:var(--ink2); font-size:1.02rem; }
+
+      /* ---------- Nav ---------- */
+      .nav{ position:sticky; top:0; z-index:40; background:color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); }
+      .nav-in{ display:flex; align-items:center; gap:18px; padding:10px 0; }
+      .brand{ display:flex; align-items:center; gap:10px; font-family:"Chakra Petch",sans-serif; font-weight:700; font-size:1.15rem; text-decoration:none; }
+      .brand .pad{ width:38px; height:38px; border-radius:10px; background:var(--dark); display:grid; place-items:center; flex:none; }
+      .brand em{ font-style:normal; color:var(--lime-strong); }
+      .nav-links{ margin-left:auto; display:flex; align-items:center; gap:4px; }
+      .nav-links a{ text-decoration:none; font-weight:500; font-size:.95rem; padding:9px 12px; border-radius:9px; color:var(--ink2); }
+      .nav-links a:hover{ color:var(--ink); background:var(--surface2); }
+      .btn{ display:inline-flex; align-items:center; justify-content:center; gap:8px; font-family:"Chakra Petch",sans-serif; font-weight:600; font-size:1rem; text-decoration:none; border:0; cursor:pointer; border-radius:11px; padding:12px 22px; min-height:48px; transition:transform .15s ease, background .15s ease; }
+      .btn:active{ transform:scale(.98); }
+      .btn-lime{ background:var(--lime); color:#ffffff; }
+      .btn-lime:hover{ background:var(--lime-strong); color:#fff; }
+      @media (prefers-color-scheme: dark){ .btn-lime:hover{ color:#ffffff; } }
+      .btn-ghost{ background:transparent; color:var(--ink); border:1.5px solid var(--line); }
+      .btn-ghost:hover{ border-color:var(--lime); }
+      .btn-sm{ padding:8px 16px; min-height:40px; font-size:.92rem; }
+      @media (max-width:640px){ .nav-links a:not(.btn){ display:none; } }
+
+      /* ---------- Hero ---------- */
+      .hero{ padding:64px 0 76px; background:
+        radial-gradient(560px 320px at 85% -60px, color-mix(in srgb, var(--lime) 20%, transparent), transparent 70%),
+        linear-gradient(var(--bg), var(--bg2)); border-bottom:1px solid var(--line); }
+      .hero-grid{ display:grid; grid-template-columns:1.05fr .95fr; gap:48px; align-items:center; }
+      @media (max-width:900px){ .hero-grid{ grid-template-columns:1fr; } }
+      .hero h1{ font-size:clamp(2.3rem,5.4vw,3.6rem); font-weight:700; margin:14px 0 16px; }
+      .hero h1 .hl{ color:var(--lime-strong); }
+      .hero .sub{ font-size:1.13rem; color:var(--ink2); max-width:34rem; }
+      .hero-ctas{ display:flex; flex-wrap:wrap; gap:12px; margin:28px 0 22px; }
+      .hero-points{ display:flex; flex-wrap:wrap; gap:8px 18px; color:var(--ink2); font-size:.93rem; font-weight:500; }
+      .hero-points span{ display:inline-flex; align-items:center; gap:7px; }
+      .tick{ width:18px; height:18px; border-radius:50%; background:var(--lime-soft); display:inline-grid; place-items:center; flex:none; }
+      .tick svg{ width:11px; height:11px; stroke:var(--lime-strong); }
+
+      /* App mock */
+      .mock{ background:var(--dark); color:var(--on-dark); border-radius:18px; box-shadow:var(--shadow); overflow:hidden; border:1px solid #1e293b; }
+      .mock-bar{ display:flex; align-items:center; gap:8px; padding:12px 16px; background:var(--dark2); border-bottom:1px solid #1e293b; }
+      .dot{ width:11px; height:11px; border-radius:50%; }
+      .mock-bar .t{ margin-left:8px; font-family:"Chakra Petch",sans-serif; font-weight:600; font-size:.9rem; color:var(--on-dark2); }
+      .mock-body{ padding:20px; display:grid; gap:16px; }
+      .mock-score{ display:flex; align-items:center; gap:18px; }
+      .ring{ position:relative; width:104px; height:104px; flex:none; }
+      .ring svg{ transform:rotate(-90deg); }
+      .ring .num{ position:absolute; inset:0; display:grid; place-content:center; text-align:center; }
+      .ring .num b{ font-family:"Chakra Petch",sans-serif; font-size:1.7rem; line-height:1; }
+      .ring .num small{ color:var(--on-dark2); font-size:.68rem; letter-spacing:.08em; }
+      .mock-score h3{ font-size:1.05rem; margin-bottom:4px; }
+      .mock-score p{ color:var(--on-dark2); font-size:.88rem; }
+      .mock-list{ display:grid; gap:8px; }
+      .mock-item{ display:flex; align-items:center; gap:10px; background:#172554; border:1px solid #1e293b; border-radius:10px; padding:9px 12px; font-size:.88rem; }
+      .mock-item .st{ margin-left:auto; font-family:"Chakra Petch",sans-serif; font-size:.72rem; font-weight:600; letter-spacing:.06em; color:#38bdf8; background:#1e3a8a; padding:3px 8px; border-radius:20px; white-space:nowrap; }
+      .mock-fps{ display:flex; align-items:baseline; gap:10px; background:#172554; border:1px solid #1e293b; border-radius:10px; padding:12px 14px; }
+      .mock-fps b{ font-family:"Chakra Petch",sans-serif; font-size:1.9rem; color:#38bdf8; line-height:1; font-variant-numeric:tabular-nums; white-space:nowrap; flex:none; }
+      .mock-fps span{ color:var(--on-dark2); font-size:.85rem; }
+
+      /* ---------- Features ---------- */
+      .feat-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+      @media (max-width:900px){ .feat-grid{ grid-template-columns:repeat(2,1fr); } }
+      @media (max-width:560px){ .feat-grid{ grid-template-columns:1fr; } }
+      .feat{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:22px; }
+      .feat .ic{ width:44px; height:44px; border-radius:11px; background:var(--lime-soft); display:grid; place-items:center; margin-bottom:14px; }
+      .feat .ic svg{ width:23px; height:23px; stroke:var(--lime-strong); fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+      .feat h3{ font-size:1.06rem; margin-bottom:6px; }
+      .feat p{ color:var(--ink2); font-size:.94rem; }
+
+      /* ---------- Games ---------- */
+      .games{ background:var(--dark); color:var(--on-dark); }
+      .games .sec-head p{ color:var(--on-dark2); }
+      .games .kicker{ color:#38bdf8; }
+      .game-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+      @media (max-width:980px){ .game-grid{ grid-template-columns:repeat(2,1fr); } }
+      @media (max-width:520px){ .game-grid{ grid-template-columns:1fr; } }
+      .game{ background:var(--dark2); border:1px solid #1e293b; border-radius:var(--radius); padding:22px; display:flex; flex-direction:column; gap:10px; }
+      .game .tag{ align-self:flex-start; font-family:"Chakra Petch",sans-serif; font-size:.7rem; font-weight:600; letter-spacing:.1em; color:#38bdf8; background:#1e3a8a; border-radius:20px; padding:4px 10px; }
+      .game h3{ font-size:1.25rem; }
+      .game p{ color:var(--on-dark2); font-size:.92rem; flex:1; }
+      .game ul{ margin:0; padding:0; list-style:none; display:grid; gap:6px; font-size:.86rem; color:var(--on-dark2); }
+      .game ul li{ display:flex; gap:8px; }
+      .game ul li::before{ content:"▸"; color:#38bdf8; font-weight:700; }
+      .game code{ font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.78rem; background:#0f172a; border:1px solid #1e293b; border-radius:7px; padding:6px 9px; color:#bfdbfe; word-break:break-all; }
+
+      /* ---------- Steps ---------- */
+      .steps{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; counter-reset:step; }
+      @media (max-width:820px){ .steps{ grid-template-columns:1fr; } }
+      .step{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:24px; }
+      .step .n{ font-family:"Chakra Petch",sans-serif; font-weight:700; font-size:2rem; color:var(--lime); line-height:1; margin-bottom:12px; }
+      .step h3{ font-size:1.08rem; margin-bottom:6px; }
+      .step p{ color:var(--ink2); font-size:.94rem; }
+
+      /* ---------- Pricing ---------- */
+      .pricing{ background:linear-gradient(var(--bg2), var(--bg)); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+      .price-grid{ display:grid; grid-template-columns:1fr 1fr; gap:20px; max-width:820px; margin:0 auto; align-items:stretch; }
+      @media (max-width:700px){ .price-grid{ grid-template-columns:1fr; } }
+      .plan{ background:var(--surface); border:1.5px solid var(--line); border-radius:18px; padding:30px 28px; display:flex; flex-direction:column; position:relative; }
+      .plan.hot{ border-color:var(--lime); box-shadow:var(--shadow); }
+      .plan .badge{ position:absolute; top:-14px; left:50%; transform:translateX(-50%); background:var(--lime); color:#ffffff; font-family:"Chakra Petch",sans-serif; font-weight:700; font-size:.78rem; letter-spacing:.06em; padding:6px 14px; border-radius:20px; white-space:nowrap; }
+      .plan h3{ font-size:1.2rem; }
+      .plan .desc{ color:var(--ink2); font-size:.93rem; margin:6px 0 18px; }
+      .price{ display:flex; align-items:baseline; gap:6px; }
+      .price .cur{ font-family:"Chakra Petch",sans-serif; font-weight:600; font-size:1.2rem; color:var(--ink2); }
+      .price .val{ font-family:"Chakra Petch",sans-serif; font-weight:700; font-size:3.2rem; line-height:1; }
+      .price .per{ color:var(--ink2); font-weight:500; }
+      .plan .once{ color:var(--ink2); font-size:.88rem; margin-top:6px; }
+      .plan ul{ list-style:none; margin:22px 0 26px; padding:0; display:grid; gap:10px; font-size:.95rem; flex:1; }
+      .plan ul li{ display:flex; gap:10px; align-items:flex-start; }
+      .plan ul .tick{ margin-top:2px; }
+      .plan .btn{ width:100%; }
+      .price-note{ text-align:center; color:var(--ink2); font-size:.9rem; margin-top:22px; }
+      .license-note{ max-width:820px; margin:18px auto 0; background:var(--lime-soft); border:1px solid var(--lime); border-radius:12px; padding:14px 18px; font-size:.94rem; line-height:1.55; text-align:left; }
+      .license-note strong{ font-family:"Chakra Petch",sans-serif; }
+      .license-note.support-note{ margin:0 auto 8px; }
+      .compare-line{ max-width:820px; margin:26px auto 0; background:var(--surface); border:1px dashed var(--line); border-radius:12px; padding:14px 18px; text-align:center; font-size:.95rem; color:var(--ink2); }
+      .compare-line b{ color:var(--ink); }
+
+      /* ---------- Suporte ---------- */
+      .support-grid{ display:grid; grid-template-columns:1fr 1fr; gap:16px; max-width:820px; margin:0 auto 28px; }
+      @media (max-width:640px){ .support-grid{ grid-template-columns:1fr; } }
+      .support-card{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:22px; text-align:left; }
+      .support-card h3{ font-size:1.08rem; margin-bottom:8px; }
+      .support-card p{ color:var(--ink2); font-size:.94rem; margin-bottom:16px; }
+      .support-card .btn{ width:100%; }
+      .faq-title{ text-align:center; font-size:1.25rem; margin:34px 0 16px; }
+
+      /* ---------- Chat de suporte ---------- */
+      .chat-fab{ position:fixed; right:18px; bottom:18px; z-index:70; display:inline-flex; align-items:center; gap:10px; background:var(--lime); color:#ffffff; border:0; border-radius:999px; padding:13px 18px 13px 14px; font-family:"Chakra Petch",sans-serif; font-weight:700; font-size:.98rem; cursor:pointer; box-shadow:0 14px 32px rgba(0,0,0,.28); min-height:54px; }
+      .chat-fab:hover{ background:var(--lime-strong); color:#fff; }
+      @media (prefers-color-scheme: dark){ .chat-fab:hover{ color:#ffffff; } }
+      .chat-fab svg{ width:24px; height:24px; flex:none; }
+      .chat-fab .dot-live{ width:9px; height:9px; border-radius:50%; background:#1d4ed8; box-shadow:0 0 0 4px rgba(255,255,255,.35); }
+      .chat-panel{ position:fixed; right:18px; bottom:84px; z-index:75; width:min(392px, calc(100vw - 24px)); max-height:min(640px, calc(100dvh - 110px)); background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:18px; box-shadow:var(--shadow); display:none; flex-direction:column; overflow:hidden; }
+      .chat-panel.open{ display:flex; }
+      @media (max-width:480px){ .chat-panel{ right:12px; left:12px; width:auto; bottom:80px; } .chat-fab{ right:12px; bottom:12px; } }
+      .chat-head{ background:var(--dark); color:var(--on-dark); padding:16px 16px 14px; display:flex; gap:12px; align-items:flex-start; }
+      .chat-head h3{ font-size:1.08rem; }
+      .chat-head p{ color:var(--on-dark2); font-size:.84rem; margin-top:3px; line-height:1.4; }
+      .chat-close{ margin-left:auto; background:#172554; color:var(--on-dark); border:1px solid #1e293b; width:36px; height:36px; border-radius:10px; cursor:pointer; font-size:1.1rem; flex:none; }
+      .chat-body{ padding:16px; overflow:auto; display:grid; gap:14px; }
+      .chat-intro{ background:var(--lime-soft); border-radius:12px; padding:12px 14px; font-size:.9rem; line-height:1.45; }
+      .field{ display:grid; gap:6px; }
+      .field label{ font-weight:600; font-size:.9rem; }
+      .field input,.field textarea{ width:100%; border:1.5px solid var(--line); border-radius:10px; padding:11px 12px; font:inherit; font-size:.95rem; background:var(--surface); color:var(--ink); }
+      .field textarea{ min-height:86px; resize:vertical; }
+      .field input:focus,.field textarea:focus{ outline:2px solid var(--lime); outline-offset:1px; border-color:var(--lime); }
+      .field-error{ color:#b91c1c; font-size:.84rem; min-height:1em; }
+      @media (prefers-color-scheme: dark){ .field-error{ color:#fca5a5; } }
+      .chat-form{ display:grid; gap:12px; }
+      .quick{ display:flex; flex-wrap:wrap; gap:7px; }
+      .quick button{ border:1px solid var(--line); background:var(--surface2); color:var(--ink); border-radius:999px; padding:7px 11px; font-size:.82rem; cursor:pointer; min-height:36px; }
+      .quick button:hover{ border-color:var(--lime); }
+      .chat-conv{ display:none; flex-direction:column; min-height:0; flex:1; }
+      .chat-conv.show{ display:flex; }
+      .chat-meta{ padding:10px 16px; background:var(--surface2); border-bottom:1px solid var(--line); font-size:.83rem; color:var(--ink2); display:flex; justify-content:space-between; gap:10px; align-items:center; }
+      .chat-meta button{ background:none; border:0; color:var(--lime-strong); font-weight:600; cursor:pointer; padding:6px; }
+      .messages{ padding:16px; overflow:auto; display:grid; gap:10px; flex:1; min-height:220px; }
+      .bubble{ max-width:88%; padding:11px 13px; border-radius:14px; font-size:.92rem; line-height:1.5; white-space:pre-wrap; word-break:break-word; }
+      .bubble.bot{ background:var(--surface2); border:1px solid var(--line); border-bottom-left-radius:4px; justify-self:start; }
+      .bubble.user{ background:var(--lime); color:#ffffff; border-bottom-right-radius:4px; justify-self:end; font-weight:500; }
+      .bubble.typing{ color:var(--ink2); font-style:italic; }
+      .chat-compose{ border-top:1px solid var(--line); padding:12px; display:grid; gap:10px; background:var(--surface); }
+      .chat-compose-row{ display:flex; gap:8px; }
+      .chat-compose-row textarea{ flex:1; border:1.5px solid var(--line); border-radius:10px; padding:10px 12px; font:inherit; font-size:.94rem; resize:none; min-height:44px; max-height:96px; background:var(--surface); color:var(--ink); }
+      .chat-compose-row .btn{ flex:none; padding:10px 16px; min-height:44px; }
+      .chat-actions{ display:flex; gap:8px; flex-wrap:wrap; }
+      .chat-actions button{ flex:1; border:1px solid var(--line); background:var(--surface); border-radius:9px; padding:9px 10px; font-size:.84rem; font-weight:600; cursor:pointer; color:var(--ink); min-height:40px; }
+      .chat-note{ font-size:.78rem; color:var(--ink2); line-height:1.45; padding:0 2px; }
+
+      /* ---------- FAQ ---------- */
+      .faq-list{ max-width:760px; margin:0 auto; display:grid; gap:10px; }
+      details.faq{ background:var(--surface); border:1px solid var(--line); border-radius:12px; }
+      details.faq summary{ cursor:pointer; font-family:"Chakra Petch",sans-serif; font-weight:600; font-size:1rem; padding:16px 20px; list-style:none; display:flex; align-items:center; gap:10px; min-height:52px; }
+      details.faq summary::-webkit-details-marker{ display:none; }
+      details.faq summary::after{ content:"+"; margin-left:auto; font-size:1.4rem; color:var(--lime-strong); line-height:1; }
+      details.faq[open ] summary::after{ content:"–"; }
+      details.faq .a{ padding:0 20px 18px; color:var(--ink2); font-size:.95rem; }
+
+      /* ---------- Final CTA / footer ---------- */
+      .final{ background:var(--dark); color:var(--on-dark); text-align:center; }
+      .final h2{ font-size:clamp(1.8rem,4.4vw,2.6rem); margin-bottom:12px; }
+      .final p{ color:var(--on-dark2); max-width:32rem; margin:0 auto 26px; }
+      footer{ padding:26px 0 34px; color:var(--ink2); font-size:.88rem; }
+      .foot-in{ display:flex; flex-wrap:wrap; gap:10px 22px; align-items:center; justify-content:space-between; border-top:1px solid var(--line); padding-top:22px; }
+
+      /* ---------- Modal ---------- */
+      .overlay{ position:fixed; inset:0; background:rgba(8,10,6,.66); display:none; align-items:flex-end; justify-content:center; z-index:80; padding:0; }
+      .overlay.open{ display:flex; }
+      @media (min-width:640px){ .overlay{ align-items:center; padding:20px; } }
+      .modal{ background:var(--surface); color:var(--ink); width:100%; max-width:440px; border-radius:18px 18px 0 0; padding:26px 24px 28px; max-height:92vh; overflow:auto; }
+      @media (min-width:640px){ .modal{ border-radius:18px; } }
+      .modal h3{ font-size:1.3rem; margin-bottom:4px; }
+      .modal .m-sub{ color:var(--ink2); font-size:.93rem; margin-bottom:18px; }
+      .sum{ background:var(--surface2); border:1px solid var(--line); border-radius:12px; padding:14px 16px; display:grid; gap:6px; margin-bottom:18px; font-size:.95rem; }
+      .sum .row{ display:flex; justify-content:space-between; gap:14px; }
+      .sum .row.total{ border-top:1px dashed var(--line); padding-top:8px; font-family:"Chakra Petch",sans-serif; font-weight:700; font-size:1.08rem; }
+      .flow{ list-style:none; margin:0 0 18px; padding:0; display:grid; gap:10px; font-size:.94rem; }
+      .flow li{ display:flex; gap:12px; align-items:flex-start; }
+      .flow .fn{ font-family:"Chakra Petch",sans-serif; font-weight:700; font-size:.8rem; color:#ffffff; background:var(--lime); width:24px; height:24px; border-radius:50%; display:grid; place-items:center; flex:none; margin-top:1px; }
+      .flow small{ display:block; color:var(--ink2); font-size:.85rem; }
+      .notice{ display:none; background:var(--lime-soft); border:1px solid var(--lime); border-radius:12px; padding:12px 14px; font-size:.9rem; margin-top:14px; }
+      .notice.show{ display:block; }
+      .modal .actions{ display:grid; gap:10px; margin-top:18px; }
+      .modal .close-x{ float:right; background:var(--surface2); border:1px solid var(--line); width:38px; height:38px; border-radius:10px; font-size:1.15rem; cursor:pointer; color:var(--ink); }
+      .toast{ position:fixed; left:50%; bottom:22px; transform:translate(-50%,80px); background:var(--dark); color:var(--on-dark); font-weight:500; font-size:.93rem; padding:12px 20px; border-radius:30px; z-index:90; transition:transform .3s ease; box-shadow:var(--shadow); max-width:calc(100vw - 32px); text-align:center; }
+      .toast.show{ transform:translate(-50%,0); }
+
+      .reveal{ opacity:0; transform:translateY(14px); transition:opacity .5s ease, transform .5s ease; }
+      .reveal.in{ opacity:1; transform:none; }
+      @media (prefers-reduced-motion: reduce){
+        html{ scroll-behavior:auto; }
+        .reveal{ opacity:1; transform:none; transition:none; }
+        .btn{ transition:none; }
+      }
+    </style>
+  </head>
+  <body>
+
+    <header class="nav">
+      <div class="wrap nav-in">
+        <a class="brand" href="#topo" aria-label="OtimizerFPS — início">
+          <span class="pad" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 8h11a5 5 0 0 1 4.9 6.1l-.5 2.3a3 3 0 0 1-5.2 1.4L15.4 16H8.6l-1.3 1.8a3 3 0 0 1-5.2-1.4l-.5-2.3A5 5 0 0 1 6.5 8Z"/><path d="M7.5 11v4M5.5 13h4"/><circle cx="16" cy="11.6" r=".4" fill="#38bdf8"/><circle cx="18" cy="14" r=".4" fill="#38bdf8"/></svg>
+          </span>
+          Otimizer<em>FPS</em>
+        </a>
+        <nav class="nav-links" aria-label="Seções da página">
+          <a href="#beneficios">Benefícios</a>
+          <a href="#jogos">Presets por jogo</a>
+          <a href="#como-funciona">Como funciona</a>
+          <a href="#suporte">Suporte</a>
+          <a href="#faq">Dúvidas</a>
+          <a class="btn btn-lime btn-sm" href="#planos">Ver planos</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="topo">
+      <!-- HERO -->
+      <section class="hero">
+        <div class="wrap hero-grid">
+          <div>
+            <span class="kicker">Otimizador de PC gamer · Windows 10 e 11</span>
+            <h1>Mais FPS, menos input lag. <span class="hl">Sem trocar de PC.</span></h1>
+            <p class="sub">O OtimizerFPS reúne 23 otimizações do Windows — energia, GPU, rede e sistema — com presets prontos para o seu jogo. Os ajustes de sistema são reversíveis (só as limpezas de temporários e de Prefetch apagam arquivos de vez) e o app cria um ponto de restauração antes de aplicar.</p>
+            <div class="hero-ctas">
+              <a class="btn btn-lime" href="#planos">Quero otimizar meu PC</a>
+              <a class="btn btn-ghost" href="#jogos">Ver presets por jogo</a>
+            </div>
+            <div class="hero-points">
+              <span><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>23 otimizações no catálogo</span>
+              <span><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Reversível — exceto as limpezas</span>
+              <span><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Score e gargalo do seu PC</span>
+            </div>
+          </div>
+
+          <div class="mock" role="img" aria-label="Prévia do aplicativo OtimizerFPS mostrando score 87 de 100 e otimizações aplicadas">
+            <div class="mock-bar"><span class="dot" style="background:#f87171"></span><span class="dot" style="background:#fbbf24"></span><span class="dot" style="background:#38bdf8"></span><span class="t">OtimizerFPS — Meu PC</span></div>
+            <div class="mock-body">
+              <div class="mock-score">
+                <div class="ring">
+                  <svg width="104" height="104" viewBox="0 0 104 104"><circle cx="52" cy="52" r="45" fill="none" stroke="#1e293b" stroke-width="9"/><circle id="ringArc" cx="52" cy="52" r="45" fill="none" stroke="#38bdf8" stroke-width="9" stroke-linecap="round" stroke-dasharray="283" stroke-dashoffset="283"/></svg>
+                  <div class="num"><b id="scoreNum">0</b><small>DE 100</small></div>
+                </div>
+                <div>
+                  <h3>PC forte para jogos</h3>
+                  <p>Score do hardware: 79 · Bônus das otimizações: +8</p>
+                  <p style="margin-top:6px">Gargalo: placa de vídeo é a peça mais fraca do setup.</p>
+                </div>
+              </div>
+              <div class="mock-list">
+                <div class="mock-item">Plano de energia Alto desempenho <span class="st">APLICADO</span></div>
+                <div class="mock-item">Game DVR e gravação em segundo plano off <span class="st">APLICADO</span></div>
+                <div class="mock-item">Algoritmo de Nagle desativado (ping) <span class="st">APLICADO</span></div>
+              </div>
+              <div class="mock-fps"><b><span id="fpsNum">62</span> FPS</b><span>contador ilustrativo no preset CS2 — exemplo do ganho com as otimizações aplicadas</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BENEFÍCIOS -->
+      <section id="beneficios">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <span class="kicker">Benefícios</span>
+            <h2>O que o OtimizerFPS faz por você</h2>
+            <p>Só recursos nativos do Windows: plano de energia, registro e serviços. Nada de mexer em arquivo de jogo, memória de processo ou BIOS.</p>
+          </div>
+          <div class="feat-grid">
+            <article class="feat reveal">
+              <div class="ic"><svg viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2Z"/></svg></div>
+              <h3>Energia sem economia</h3>
+              <p>Plano Alto Desempenho e USB sem suspensão seletiva: CPU e GPU entregam tudo durante a partida, sem micro-atraso em mouse, teclado e dongle wireless.</p>
+            </article>
+            <article class="feat reveal">
+              <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M9 21h6M12 17v4"/></svg></div>
+              <h3>GPU focada no jogo</h3>
+              <p>HAGS (agendamento de GPU por hardware), preferência de GPU em alto desempenho e prioridade alta para jogos no MMCSS — a fila de quadros anda mais rápido.</p>
+            </article>
+            <article class="feat reveal">
+              <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></div>
+              <h3>Menos input lag e ping</h3>
+              <p>Game DVR desligado, algoritmo de Nagle desativado e cache DNS limpo: menos atraso entre o seu clique e a resposta na tela, e pacotes de rede sem espera.</p>
+            </article>
+            <article class="feat reveal">
+              <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></div>
+              <h3>RAM e sistema livres</h3>
+              <p>Apps em segundo plano bloqueados, telemetria reduzida, SysMain ajustado e limpeza de temporários e Prefetch: mais memória e CPU sobrando para o jogo.</p>
+            </article>
+            <article class="feat reveal">
+              <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M21 3v6h-6"/></svg></div>
+              <h3>Reversível em 1 clique</h3>
+              <p>Antes de aplicar, o app cria ponto de restauração e faz backup das chaves de registro. Não gostou? O botão Reverter desfaz os ajustes e restaura até o seu plano de energia original. Só as limpezas não voltam atrás — elas apagam arquivos temporários de vez.</p>
+            </article>
+            <article class="feat reveal">
+              <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 15c3-2 5 1 8-1s5 1 8-1v9c-3 2-5-1-8 1s-5-1-8 1"/></svg></div>
+              <h3>Score e gargalo do PC</h3>
+              <p>Informe suas peças e veja um score de 0 a 100, qual componente está segurando o seu FPS e o que realmente vale a pena melhorar primeiro.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- JOGOS -->
+      <section class="games" id="jogos">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <span class="kicker">Presets por jogo</span>
+            <h2>Um preset para cada jogo. Aplicar e jogar.</h2>
+            <p>Escolha o jogo, o OtimizerFPS marca as otimizações certas para ele — e você entra na partida já otimizado.</p>
+          </div>
+          <div class="game-grid">
+            <article class="game reveal">
+              <span class="tag">FPS COMPETITIVO</span>
+              <h3>CS2</h3>
+              <p>Tela cheia, sem gravação em segundo plano e HAGS ligado — foco total em taxa de quadros estável.</p>
+              <ul><li>Alto desempenho + Modo de Jogo</li><li>Game DVR off</li><li>Nagle off para o ping</li></ul>
+              <code>-novid -high +fps_max 0</code>
+            </article>
+            <article class="game reveal">
+              <span class="tag">LATÊNCIA MÍNIMA</span>
+              <h3>Valorant</h3>
+              <p>Latência baixa e tela cheia exclusiva, com o Windows íntegro para o Vanguard funcionar sem problema.</p>
+              <ul><li>Alto desempenho + Modo de Jogo</li><li>HAGS ligado</li><li>Apps em segundo plano off</li></ul>
+              <code>Tela cheia exclusiva no jogo</code>
+            </article>
+            <article class="game reveal">
+              <span class="tag">MODO DESEMPENHO</span>
+              <h3>Fortnite</h3>
+              <p>Combina o modo Desempenho do jogo com otimizações de GPU e energia do OtimizerFPS.</p>
+              <ul><li>Alto desempenho + Modo de Jogo</li><li>HAGS + GPU alto desempenho</li><li>Efeitos visuais enxutos</li></ul>
+              <code>Renderização = Desempenho</code>
+            </article>
+            <article class="game reveal">
+              <span class="tag">CPU E DISCO</span>
+              <h3>FiveM · GTA RP</h3>
+              <p>FiveM pesa na CPU e no carregamento: preset com CPU no máximo, disco limpo e nada gravando por trás.</p>
+              <ul><li>Alto desempenho + Modo de Jogo</li><li>Game DVR off</li><li>Limpeza de temporários</li></ul>
+              <code>Sem gravação em segundo plano</code>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- COMO FUNCIONA -->
+      <section id="como-funciona">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <span class="kicker">Como funciona</span>
+            <h2>Em menos de 2 minutos</h2>
+          </div>
+          <div class="steps">
+            <div class="step reveal"><div class="n">01</div><h3>Escolha o plano e pague no Mercado Pago</h3><p>Mensal ou Vitalício, com Pix ou cartão no checkout do Mercado Pago. É o pagamento que libera o seu acesso.</p></div>
+            <div class="step reveal"><div class="n">02</div><h3>Baixe após a confirmação</h3><p>Pagamento confirmado, o download do .exe e a sua chave de ativação são liberados. Arquivo único para Windows 10 e 11 (64 bits) — abra como administrador.</p></div>
+            <div class="step reveal"><div class="n">03</div><h3>Escolha o preset, aplique e jogue</h3><p>CS2, Valorant, Fortnite, FiveM ou os presets Competitivo e Equilibrado. O app cria o ponto de restauração, aplica e atualiza o seu score.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PLANOS -->
+      <section class="pricing" id="planos">
+        <div class="wrap">
+          <div class="sec-head reveal" style="margin-left:auto;margin-right:auto;text-align:center">
+            <span class="kicker" style="justify-content:center">Planos</span>
+            <h2>Escolha como quer jogar</h2>
+            <p>Os dois planos liberam o OtimizerFPS completo: as 23 otimizações, todos os presets por jogo, score e reversão. Sem diferença de recursos — só de prazo.</p>
+          </div>
+
+          <div class="price-grid">
+            <article class="plan reveal">
+              <h3>Mensal</h3>
+              <p class="desc">Para testar no seu jogo principal e sentir a diferença partida após partida.</p>
+              <div class="price"><span class="cur">R$</span><span class="val">10</span><span class="per">/mês</span></div>
+              <p class="once">Renova todo mês. Cancele quando quiser.</p>
+              <ul>
+                <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>OtimizerFPS completo, sem limitações</li>
+                <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>23 otimizações + presets por jogo</li>
+                <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Score, gargalo e reversão em 1 clique</li>
+                <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Atualizações enquanto a assinatura estiver ativa</li>
+              </ul>
+              <button class="btn btn-ghost" type="button" data-buy="mensal">Assinar o Mensal</button>
+            </article>
+
+            <article class="plan hot reveal">
+              <span class="badge">MELHOR CUSTO-BENEFÍCIO</span>
+              <h3>Vitalício</h3>
+              <p class="desc">Pagamento único e o app é seu para sempre. Em 3 meses ele já se pagou em relação ao mensal.</p>
+              <div class="price"><span class="cur">R$</span><span class="val">30</span><span class="per">pagamento único</span></div>
+              <p class="once">Sem mensalidade, sem renovação, sem surpresa.</p>
+              <ul>
+                <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>OtimizerFPS completo, para sempre</li>
+                <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>23 otimizações + presets por jogo</li>
+                <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Score, gargalo e reversão em 1 clique</li>
+                <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Todas as atualizações futuras incluídas</li>
+              </ul>
+              <button class="btn btn-lime" type="button" data-buy="vitalicio">Quero o Vitalício</button>
+            </article>
+          </div>
+
+          <div class="compare-line reveal">Pagando o Mensal por 3 meses você gasta os mesmos <b>R$ 30 do Vitalício</b> — e o Vitalício continua seu depois disso.</div>
+          <p class="price-note">Pagamento no checkout do Mercado Pago, com Pix ou cartão. O download do .exe e a chave de ativação só são liberados após a confirmação do pagamento.</p>
+          <div class="license-note reveal" role="note"><strong>Aviso sobre a ativação:</strong> a primeira validação da licença pode demorar um tempinho. Se isso acontecer, aguarde sem fechar o app — as validações seguintes são rápidas.</div>
+        </div>
+      </section>
+
+      <!-- SUPORTE + FAQ -->
+      <section id="suporte">
+        <div class="wrap">
+          <div class="sec-head reveal" style="margin-left:auto;margin-right:auto;text-align:center">
+            <span class="kicker" style="justify-content:center">Suporte</span>
+            <h2>Precisa de ajuda? Fale aqui no site</h2>
+            <p>Use o chat de suporte para escrever seu nome, e-mail e sua dúvida e receber a resposta na própria conversa, na hora. Ou confira abaixo as dúvidas frequentes.</p>
+          </div>
+
+          <div class="support-grid">
+            <article class="support-card reveal">
+              <h3>Chat de suporte no site</h3>
+              <p>Toque no botão, preencha nome, e-mail e sua dúvida. A resposta aparece no próprio chat, sem precisar sair da página — e você pode continuar a conversa com novas perguntas.</p>
+              <button class="btn btn-lime" type="button" data-open-chat>Abrir o chat de suporte</button>
+            </article>
+            <article class="support-card reveal">
+              <h3>Resposta rápida nas dúvidas frequentes</h3>
+              <p>Compra, download, chave de ativação, compatibilidade e segurança: as perguntas mais comuns já estão respondidas logo abaixo, sem espera.</p>
+              <a class="btn btn-ghost" href="#faq">Ver dúvidas frequentes</a>
+            </article>
+          </div>
+
+          <div class="license-note support-note reveal" role="note"><strong>Aviso sobre a ativação:</strong> a primeira validação da licença pode demorar um tempinho. Não feche o app durante essa espera — as validações seguintes são rápidas. Se demorar demais, fale no chat de suporte aqui da página.</div>
+
+          <h3 class="faq-title" id="faq">Dúvidas frequentes</h3>
+          <div class="faq-list">
+            <details class="faq reveal"><summary>Por que a primeira validação da licença demora?</summary><div class="a">A primeira validação da licença pode demorar um tempinho. Aguarde sem fechar o app: depois dessa primeira vez, as validações seguintes são rápidas.</div></details>
+            <details class="faq reveal"><summary>Roda no meu Windows?</summary><div class="a">Sim. O OtimizerFPS roda no Windows 10 e 11, 64 bits, e já traz tudo embutido — você não precisa instalar nenhum programa extra. Basta abrir como administrador, porque as otimizações mexem no registro e no plano de energia.</div></details>
+            <details class="faq reveal"><summary>É seguro? Posso desfazer?</summary><div class="a">Sim. O app só usa recursos nativos do Windows e, antes de aplicar, cria um ponto de restauração e salva backup das chaves de registro alteradas. Os ajustes têm o comando exato de reversão, e o botão Reverter restaura tudo — inclusive o seu plano de energia original. A única exceção são as limpezas: arquivos temporários e Prefetch apagados não voltam.</div></details>
+            <details class="faq reveal"><summary>Funciona com o meu jogo?</summary><div class="a">O app tem presets prontos para CS2, Valorant, Fortnite e FiveM (GTA RP), além dos presets Competitivo e Equilibrado que servem para qualquer jogo. As otimizações são do Windows, então o ganho vale para a sua biblioteca inteira.</div></details>
+            <details class="faq reveal"><summary>Qual a diferença entre o Mensal e o Vitalício?</summary><div class="a">Nenhuma nos recursos: os dois liberam o app completo. O Mensal custa R$ 10 por mês e pode ser cancelado quando quiser. O Vitalício é um pagamento único de R$ 30 e o app fica seu para sempre, com as atualizações futuras incluídas.</div></details>
+            <details class="faq reveal"><summary>Como recebo o app depois de pagar?</summary><div class="a">O pagamento é feito no checkout do Mercado Pago, com Pix ou cartão. Assim que o pagamento é confirmado, o download do OtimizerFPS (.exe) e a sua chave de ativação são liberados — não há download antes do pagamento. Aí é só baixar, abrir como administrador, escolher o preset do jogo e aplicar.</div></details>
+            <details class="faq reveal"><summary>O score é um benchmark?</summary><div class="a">Não — é uma estimativa transparente, calculada a partir dos níveis de CPU, GPU, RAM e armazenamento que você informa, mais um bônus pelas otimizações aplicadas. Ele serve para enxergar o gargalo do PC e decidir o próximo upgrade.</div></details>
+          </div>
+        </div>
+      </section>
+
+      <!-- FINAL -->
+      <section class="final">
+        <div class="wrap reveal">
+          <h2>Seu PC já tem esse FPS guardado.<br />Destrave ele hoje.</h2>
+          <p>Mensal por R$ 10, ou Vitalício por R$ 30 em pagamento único — seu para sempre, sem mensalidade.</p>
+          <a class="btn btn-lime" href="#planos" style="font-size:1.08rem;padding:15px 30px">Ver os planos</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap foot-in">
+        <span><strong>OtimizerFPS</strong> — otimizador de PC gamer para Windows 10 e 11.</span>
+        <span>Mensal R$ 10 · Vitalício R$ 30 · Pagamento via Mercado Pago</span>
+        <span id="visitCounter" style="font-variant-numeric:tabular-nums">Visitas: …</span>
+      </div>
+    </footer>
+
+    <!-- MODAL DE COMPRA -->
+    <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal">
+        <button class="close-x" type="button" id="closeModal" aria-label="Fechar">×</button>
+        <h3 id="modalTitle">Finalizar compra</h3>
+        <p class="m-sub">O pagamento acontece no checkout do Mercado Pago. O download só é liberado depois da confirmação.</p>
+        <div class="sum">
+          <div class="row"><span>Produto</span><strong>OtimizerFPS — Windows 10/11</strong></div>
+          <div class="row"><span>Plano</span><strong id="sumPlan">Vitalício</strong></div>
+          <div class="row total"><span>Total</span><span id="sumTotal">R$ 30,00</span></div>
+        </div>
+        <ol class="flow">
+          <li><span class="fn">1</span><span>Você paga no Mercado Pago<small>Pix ou cartão, no ambiente seguro do Mercado Pago.</small></span></li>
+          <li><span class="fn">2</span><span>O pagamento é confirmado<small>A confirmação do Pix costuma ser em segundos; no cartão, segue o prazo do Mercado Pago.</small></span></li>
+          <li><span class="fn">3</span><span>Download e chave liberados<small>Só depois da confirmação você recebe o download do .exe e a sua chave de ativação.</small></span></li>
+        </ol>
+        <div class="actions">
+          <a class="btn btn-lime" href="#" id="payBtn" rel="noopener">Pagar com Mercado Pago</a>
+          <button class="btn btn-ghost" type="button" id="cancelModal">Voltar aos planos</button>
+        </div>
+        <p class="notice" id="payNotice">O checkout deste plano está sendo conectado ao Mercado Pago. Assim que o link de pagamento for ativado, este botão leva direto para a tela de pagamento — e o download é liberado após a confirmação.</p>
+      </div>
+    </div>
+
+    <!-- CHAT DE SUPORTE -->
+    <button class="chat-fab" type="button" id="chatFab" aria-haspopup="dialog" aria-controls="chatPanel" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.4 0-2.8-.34-4-1L3 20l1.1-4.1A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8 10h8M8 13.5h5"/></svg>
+      <span>Suporte</span><span class="dot-live" aria-hidden="true"></span>
+    </button>
+
+    <div class="chat-panel" id="chatPanel" role="dialog" aria-modal="false" aria-labelledby="chatTitle">
+      <div class="chat-head">
+        <div>
+          <h3 id="chatTitle">Suporte OtimizerFPS</h3>
+          <p>Resposta na hora, aqui no site. Preencha seus dados e sua dúvida para começar.</p>
+        </div>
+        <button class="chat-close" type="button" id="chatClose" aria-label="Fechar chat de suporte">×</button>
+      </div>
+
+      <!-- Etapa 1: identificação + primeira dúvida -->
+      <div class="chat-body" id="chatStart">
+        <div class="chat-intro">Oi! Me conta quem você é e qual é a sua dúvida. Eu respondo <strong>na própria conversa</strong>, logo abaixo da sua mensagem.</div>
+        <form class="chat-form" id="chatForm" novalidate>
+          <div class="field">
+            <label for="chatName">Seu nome</label>
+            <input id="chatName" name="name" type="text" autocomplete="name" placeholder="Ex.: Bernardo Silva" />
+          </div>
+          <div class="field">
+            <label for="chatEmail">Seu e-mail</label>
+            <input id="chatEmail" name="email" type="email" autocomplete="email" placeholder="voce@exemplo.com" />
+          </div>
+          <div class="field">
+            <label for="chatQuestion">Sua dúvida</label>
+            <textarea id="chatQuestion" name="question" placeholder="Ex.: Paguei pelo Mercado Pago, como recebo o download e a chave?"></textarea>
+          </div>
+          <p class="field-error" id="chatError" role="alert"></p>
+          <div>
+            <p style="font-size:.85rem;font-weight:600;margin-bottom:8px">Dúvidas comuns — toque para preencher:</p>
+            <div class="quick" id="quickStart">
+              <button type="button" data-q="Como recebo o download depois de pagar?">Como recebo o download?</button>
+              <button type="button" data-q="É seguro? Posso desfazer as otimizações?">É seguro? Posso desfazer?</button>
+              <button type="button" data-q="Qual a diferença entre o Mensal e o Vitalício?">Mensal ou Vitalício?</button>
+              <button type="button" data-q="Roda no meu Windows?">Roda no meu Windows?</button>
+            </div>
+          </div>
+          <button class="btn btn-lime" type="submit" style="width:100%">Enviar e ver a resposta</button>
+          <p class="chat-note">Suas respostas são geradas na hora a partir das dúvidas frequentes do OtimizerFPS. Os dados que você digita ficam só nesta conversa, nesta aba — não são salvos no aparelho.</p>
+        </form>
+      </div>
+
+      <!-- Etapa 2: conversa -->
+      <div class="chat-conv" id="chatConv">
+        <div class="chat-meta"><span id="chatMetaText">Conversa de suporte</span><button type="button" id="chatRestart">Nova conversa</button></div>
+        <div class="messages" id="chatMessages" aria-live="polite"></div>
+        <div class="chat-compose">
+          <div class="quick" id="quickFollow">
+            <button type="button" data-q="Como recebo o download depois de pagar?">Download e chave</button>
+            <button type="button" data-q="Funciona com o meu jogo?">Funciona com meu jogo?</button>
+            <button type="button" data-q="O app não abriu, o que faço?">O app não abriu</button>
+          </div>
+          <div class="chat-compose-row">
+            <textarea id="chatFollowInput" rows="1" placeholder="Escreva outra dúvida..." aria-label="Escreva outra dúvida"></textarea>
+            <button class="btn btn-lime" type="button" id="chatSendFollow">Enviar</button>
+          </div>
+          <div class="chat-actions">
+            <button type="button" id="chatCopy">Copiar conversa</button>
+            <button type="button" id="chatEmailBtn">Enviar cópia por e-mail</button>
+          </div>
+          <p class="chat-note">Se a resposta automática não resolver, copie a conversa ou envie a cópia por e-mail a partir do seu próprio aplicativo de e-mail, informando o e-mail usado na compra.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+      (function(){
+        var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        /* Contador de visitas — conta 1 visita por sessão no servidor de licenças */
+        (function(){
+          var el = document.getElementById("visitCounter");
+          if (!el) return;
+          var url = "https://otimizerfps-licencas.onrender.com/visitas";
+          function show(n){ el.textContent = "Visitas: " + Number(n).toLocaleString("pt-BR"); }
+          function fail(){ el.textContent = ""; }
+          try {
+            if (sessionStorage.getItem("ofps-visita")) {
+              fetch(url).then(function(r){ return r.json(); }).then(function(j){ if (j && j.total != null) show(j.total); }).catch(fail);
+            } else {
+              fetch(url, { method: "POST" }).then(function(r){ return r.json(); }).then(function(j){ if (j && j.total != null) { show(j.total); sessionStorage.setItem("ofps-visita", "1"); } }).catch(fail);
+            }
+          } catch (e) { fail(); }
+        })();
+
+        /* Reveal on scroll */
+        var items = document.querySelectorAll(".reveal");
+        if ("IntersectionObserver" in window && !reduce) {
+          var io = new IntersectionObserver(function(entries){
+            entries.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+          }, { threshold: 0.12 });
+          items.forEach(function(el){ io.observe(el); });
+        } else { items.forEach(function(el){ el.classList.add("in"); }); }
+
+        /* Animated score ring + FPS counter in the app mock */
+        var scoreNum = document.getElementById("scoreNum");
+        var ring = document.getElementById("ringArc");
+        var fpsNum = document.getElementById("fpsNum");
+        var targetScore = 87, targetFps = 214, circ = 283;
+        function animate(){
+          if (reduce) { scoreNum.textContent = targetScore; ring.style.strokeDashoffset = circ * (1 - targetScore/100); fpsNum.textContent = targetFps; return; }
+          var start = null, dur = 1400;
+          function frame(ts){
+            if (!start) start = ts;
+            var p = Math.min((ts - start) / dur, 1);
+            var ease = 1 - Math.pow(1 - p, 3);
+            scoreNum.textContent = Math.round(targetScore * ease);
+            ring.style.strokeDashoffset = circ * (1 - (targetScore * ease) / 100);
+            fpsNum.textContent = Math.round(62 + (targetFps - 62) * ease);
+            if (p < 1) requestAnimationFrame(frame);
+          }
+          requestAnimationFrame(frame);
+        }
+        var hero = document.querySelector(".mock");
+        if ("IntersectionObserver" in window) {
+          var io2 = new IntersectionObserver(function(entries){
+            entries.forEach(function(e){ if (e.isIntersecting) { animate(); io2.disconnect(); } });
+          }, { threshold: 0.3 });
+          io2.observe(hero);
+        } else { animate(); }
+
+        /* Checkout — Mercado Pago.
+           Para ativar as vendas, cole os links reais de checkout do Mercado Pago
+           de cada plano entre as aspas abaixo. Enquanto um link estiver vazio,
+           o botão de pagamento mostra o aviso de checkout em conexão e não
+           leva a nenhum endereço. */
+        var PAYMENT_LINKS = {
+          mensal: "https://mpago.la/19oU9pR",
+          vitalicio: "https://mpago.la/2gfFYFj"
+        };
+        var plans = {
+          mensal:    { name: "Mensal — R$ 10/mês",          total: "R$ 10,00" },
+          vitalicio: { name: "Vitalício — pagamento único", total: "R$ 30,00" }
+        };
+        var overlay = document.getElementById("overlay");
+        var sumPlan = document.getElementById("sumPlan");
+        var sumTotal = document.getElementById("sumTotal");
+        var payBtn = document.getElementById("payBtn");
+        var payNotice = document.getElementById("payNotice");
+        var currentPlan = null;
+        var lastFocus = null;
+
+        function openModal(key){
+          var p = plans[key]; if (!p) return;
+          currentPlan = key;
+          sumPlan.textContent = p.name;
+          sumTotal.textContent = p.total;
+          var link = PAYMENT_LINKS[key] || "";
+          if (link) {
+            payBtn.setAttribute("href", link);
+            payBtn.setAttribute("target", "_blank");
+            payNotice.classList.remove("show");
+          } else {
+            payBtn.setAttribute("href", "#");
+            payBtn.removeAttribute("target");
+            payNotice.classList.add("show");
+          }
+          lastFocus = document.activeElement;
+          overlay.classList.add("open");
+          document.body.style.overflow = "hidden";
+          document.getElementById("closeModal").focus();
+        }
+        function closeModal(){
+          overlay.classList.remove("open");
+          document.body.style.overflow = "";
+          if (lastFocus) lastFocus.focus();
+        }
+        document.querySelectorAll("[data-buy]").forEach(function(btn){
+          btn.addEventListener("click", function(){ openModal(btn.getAttribute("data-buy")); });
+        });
+        document.getElementById("closeModal").addEventListener("click", closeModal);
+        document.getElementById("cancelModal").addEventListener("click", closeModal);
+        overlay.addEventListener("click", function(e){ if (e.target === overlay) closeModal(); });
+        document.addEventListener("keydown", function(e){ if (e.key === "Escape" && overlay.classList.contains("open")) closeModal(); });
+
+        /* Toast */
+        var toast = document.getElementById("toast"), toastTimer = null;
+        function showToast(msg){
+          toast.textContent = msg;
+          toast.classList.add("show");
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 3400);
+        }
+
+        payBtn.addEventListener("click", function(e){
+          var link = currentPlan ? (PAYMENT_LINKS[currentPlan] || "") : "";
+          if (!link) {
+            e.preventDefault();
+            payNotice.classList.add("show");
+            showToast("Checkout em conexão: o link de pagamento do Mercado Pago deste plano ainda não foi ativado.");
+          }
+          /* Com o link configurado, o botão abre o checkout do Mercado Pago
+             em nova aba; o download do .exe é liberado após a confirmação. */
+        });
+
+        /* ---------- Chat de suporte (resposta no próprio site) ---------- */
+        var chatFab = document.getElementById("chatFab");
+        var chatPanel = document.getElementById("chatPanel");
+        var chatClose = document.getElementById("chatClose");
+        var chatForm = document.getElementById("chatForm");
+        var chatStart = document.getElementById("chatStart");
+        var chatConv = document.getElementById("chatConv");
+        var chatMessages = document.getElementById("chatMessages");
+        var chatError = document.getElementById("chatError");
+        var chatMetaText = document.getElementById("chatMetaText");
+        var followInput = document.getElementById("chatFollowInput");
+        var visitor = { name: "", email: "" };
+        var transcript = [];
+
+        function openChat(){
+          chatPanel.classList.add("open");
+          chatFab.setAttribute("aria-expanded", "true");
+          var first = chatConv.classList.contains("show") ? followInput : document.getElementById("chatName");
+          if (first) first.focus();
+        }
+        function closeChat(){
+          chatPanel.classList.remove("open");
+          chatFab.setAttribute("aria-expanded", "false");
+          chatFab.focus();
+        }
+        chatFab.addEventListener("click", function(){
+          if (chatPanel.classList.contains("open")) closeChat(); else openChat();
+        });
+        chatClose.addEventListener("click", closeChat);
+        document.querySelectorAll("[data-open-chat]").forEach(function(b){ b.addEventListener("click", openChat); });
+        document.addEventListener("keydown", function(e){ if (e.key === "Escape" && chatPanel.classList.contains("open")) closeChat(); });
+
+        function norm(s){ return (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
+        function has(q, words){ return words.some(function(w){ return q.indexOf(w) !== -1; }); }
+
+        function answerFor(raw){
+          var q = norm(raw);
+          var first = visitor.name ? visitor.name.split(" ")[0] : "";
+          var hi = first ? first + ", " : "";
+          if (has(q, ["validacao","validar","demora","demorando","espera"]))
+            return hi + "isso é esperado na primeira vez: a primeira validação da licença pode demorar um tempinho. Aguarde sem fechar o app — as validações seguintes são rápidas. Se demorar demais, feche e abra o app de novo e tente validar mais uma vez.";
+          if (has(q, ["download","baixar","chave","ativacao","licenca","recebo o app","depois de pagar","comprei","paguei"]))
+            return hi + "depois que o pagamento é confirmado no Mercado Pago (Pix ou cartão), o download do OtimizerFPS (.exe) e a sua chave de ativação são liberados. Aí é só baixar, abrir como administrador, ativar com a chave, escolher o preset do jogo e aplicar.\n\nAviso: a primeira validação da licença pode demorar um tempinho — aguarde sem fechar o app, as seguintes são rápidas.\n\nSe você já pagou e não localizou, confira o e-mail usado na compra e a caixa de spam. Se continuar sem encontrar, copie esta conversa e envie por e-mail pelo botão abaixo informando o e-mail da compra.";
+          if (has(q, ["seguro","desfazer","reverter","revers","restauracao","virus","risco","perigoso"]))
+            return hi + "é seguro no sentido de ser reversível: o app só usa recursos nativos do Windows, cria um ponto de restauração antes de aplicar e faz backup das chaves de registro. Com o botão Reverter, os ajustes voltam — inclusive seu plano de energia original. A única exceção são as limpezas de temporários e Prefetch, que apagam arquivos de vez.";
+          if (has(q, ["mensal","vitalicio","diferenca","plano","preco","valor","custa","assinatura","cancelar","renova"]))
+            return hi + "os dois planos liberam o app completo, sem diferença de recursos. O Mensal é R$ 10/mês e pode ser cancelado quando quiser. O Vitalício é pagamento único de R$ 30 e fica seu para sempre, com atualizações futuras incluídas. Em 3 meses, o Mensal já soma os mesmos R$ 30 do Vitalício. Você escolhe na seção Planos aqui da página.";
+          if (has(q, ["windows","roda no","compativel","requisito","64 bits","notebook","pc fraco"]))
+            return hi + "o OtimizerFPS roda no Windows 10 e 11, 64 bits, e já traz tudo embutido — não precisa instalar nada extra. Abra como administrador, porque as otimizações mexem no registro e no plano de energia do Windows.";
+          if (has(q, ["jogo","cs2","valorant","fortnite","fivem","gta","preset"]))
+            return hi + "tem presets prontos para CS2, Valorant, Fortnite e FiveM (GTA RP), além dos presets Competitivo e Equilibrado, que servem para qualquer jogo. Como as otimizações são do Windows, o ganho vale para a biblioteca inteira.";
+          if (has(q, ["score","benchmark","gargalo","pontuacao"]))
+            return hi + "o score não é um benchmark: é uma estimativa de 0 a 100 calculada pelos níveis de CPU, GPU, RAM e armazenamento que você informa, mais um bônus pelas otimizações aplicadas. Ele serve para enxergar qual peça é o gargalo e o que vale melhorar primeiro.";
+          if (has(q, ["nao abre","nao abriu","erro","problema","travando","falha","antivirus","administrador"]))
+            return hi + "vamos por partes: 1) clique com o botão direito no .exe e escolha “Executar como administrador”; 2) confira se o Windows ou o antivírus não bloqueou o arquivo; 3) feche outros programas e tente de novo. Se já aplicou otimizações e algo piorou, use o botão Reverter do app para voltar ao ponto de restauração. Me conte em qual passo travou que eu te oriento daqui.";
+          if (has(q, ["fps","ganho","melhora","quanto","input lag","ping","lag"]))
+            return hi + "o foco é reduzir input lag e liberar FPS que o Windows segura: plano de energia em alto desempenho, Game DVR desligado, HAGS, Nagle desativado para o ping e menos apps em segundo plano. O ganho varia por PC e por jogo — por isso o app mostra score e gargalo para você ver onde está o limite do seu setup.";
+          if (has(q, ["ola","oi ","bom dia","boa tarde","boa noite"]) && q.length < 30)
+            return "Olá, " + hi.replace(", ","") + "! Pode me escrever sua dúvida sobre planos, pagamento, download, chave, compatibilidade ou sobre um jogo específico — respondo aqui mesmo.";
+          if (has(q, ["pagamento","pagar","pix","cartao","mercado pago","boleto","cobranca"]))
+            return hi + "o pagamento é no checkout do Mercado Pago, com Pix ou cartão, na seção Planos aqui do site. Mensal R$ 10 ou Vitalício R$ 30 (pagamento único). O download e a chave só são liberados depois que o pagamento é confirmado.";
+          return hi + "obrigado pela pergunta! Pelo que você escreveu, a resposta mais próxima está nas dúvidas frequentes aqui da página — sobre pagamento e download, segurança e reversão, compatibilidade com Windows 10/11 e presets por jogo.\n\nPode detalhar um pouco mais? Por exemplo: é sobre a compra, a chave de ativação, o app não abrir, ou um jogo específico (CS2, Valorant, Fortnite, FiveM)? Assim respondo direto aqui no chat.";
+        }
+
+        function addBubble(text, who){
+          var div = document.createElement("div");
+          div.className = "bubble " + who;
+          div.textContent = text;
+          chatMessages.appendChild(div);
+          chatMessages.scrollTop = chatMessages.scrollHeight;
+          transcript.push((who === "user" ? visitor.name + ": " : "Suporte: ") + text);
+          return div;
+        }
+        function botReply(question){
+          var typing = addBubble("Digitando a resposta...", "bot typing");
+          transcript.pop();
+          var delay = reduce ? 60 : 650;
+          setTimeout(function(){
+            typing.remove();
+            addBubble(answerFor(question), "bot");
+          }, delay);
+        }
+
+        document.querySelectorAll("#quickStart button").forEach(function(b){
+          b.addEventListener("click", function(){ document.getElementById("chatQuestion").value = b.getAttribute("data-q"); document.getElementById("chatQuestion").focus(); });
+        });
+        document.querySelectorAll("#quickFollow button").forEach(function(b){
+          b.addEventListener("click", function(){ followInput.value = b.getAttribute("data-q"); sendFollow(); });
+        });
+
+        chatForm.addEventListener("submit", function(e){
+          e.preventDefault();
+          var name = document.getElementById("chatName").value.trim();
+          var email = document.getElementById("chatEmail").value.trim();
+          var question = document.getElementById("chatQuestion").value.trim();
+          if (name.length < 2) { chatError.textContent = "Escreva seu nome para começar a conversa."; return; }
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { chatError.textContent = "Confira seu e-mail — ele precisa estar no formato nome@exemplo.com."; return; }
+          if (question.length < 4) { chatError.textContent = "Escreva sua dúvida para eu responder aqui no chat."; return; }
+          chatError.textContent = "";
+          visitor.name = name; visitor.email = email;
+          chatMetaText.textContent = name.split(" ")[0] + " · " + email;
+          chatStart.style.display = "none";
+          chatConv.classList.add("show");
+          addBubble("Oi! Sou o suporte do OtimizerFPS. Vou responder sua dúvida aqui mesmo.", "bot");
+          addBubble(question, "user");
+          botReply(question);
+          setTimeout(function(){ followInput.focus(); }, 80);
+        });
+
+        function sendFollow(){
+          var text = followInput.value.trim();
+          if (!text) return;
+          followInput.value = "";
+          addBubble(text, "user");
+          botReply(text);
+        }
+        document.getElementById("chatSendFollow").addEventListener("click", sendFollow);
+        followInput.addEventListener("keydown", function(e){ if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendFollow(); } });
+
+        document.getElementById("chatRestart").addEventListener("click", function(){
+          chatMessages.innerHTML = ""; transcript = [];
+          chatConv.classList.remove("show");
+          chatStart.style.display = "";
+          document.getElementById("chatQuestion").value = "";
+          document.getElementById("chatName").focus();
+        });
+
+        document.getElementById("chatCopy").addEventListener("click", function(){
+          var text = "Suporte OtimizerFPS\nNome: " + visitor.name + "\nE-mail: " + visitor.email + "\n\n" + transcript.join("\n\n");
+          function done(){ showToast("Conversa copiada. Cole onde quiser enviar."); }
+          if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(done).catch(function(){ showToast("Não consegui copiar automaticamente neste navegador."); }); }
+          else { showToast("Cópia automática não disponível neste navegador."); }
+        });
+        document.getElementById("chatEmailBtn").addEventListener("click", function(){
+          var body = "Nome: " + visitor.name + "\nE-mail: " + visitor.email + "\n\n" + transcript.join("\n\n");
+          var a = document.createElement("a");
+          a.href = "mailto:?subject=" + encodeURIComponent("Suporte OtimizerFPS — " + visitor.name) + "&body=" + encodeURIComponent(body);
+          document.body.appendChild(a); a.click(); a.remove();
+        });
+      })();
+    </script>
+  </body>
+</html>
