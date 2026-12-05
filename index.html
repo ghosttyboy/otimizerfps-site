@@ -1689,6 +1689,16 @@
 
         function norm(s){ return (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
         function has(q, words){ return words.some(function(w){ return q.indexOf(w) !== -1; }); }
+        function looksSensitive(t){
+          var digits = t.replace(/\D/g, "");
+          if (/ofps[-\s]?[a-z0-9]{3,}/i.test(t)) return true;
+          if (/\d{3}\.?\d{3}\.?\d{3}-?\d{2}/.test(t)) return true;
+          if (digits.length >= 13) return true;
+          if (/(minha|meu)\s+(senha|cpf|cartao|cartão)/i.test(t)) return true;
+          if (/senha\s*[:=]/i.test(t)) return true;
+          if (/\bsenha\s+\S/i.test(t)) return true;
+          return false;
+        }
 
         function answerFor(raw){
           var q = norm(raw);
@@ -1752,6 +1762,7 @@
           var name = document.getElementById("chatName").value.trim();
           var email = document.getElementById("chatEmail").value.trim();
           var question = document.getElementById("chatQuestion").value.trim();
+          if (looksSensitive(question)) { chatError.textContent = "Por segurança, não envie senha, CPF, dados de cartão ou a sua chave de licença aqui — o OtimizerFPS nunca pede esses dados."; return; }
           if (name.length < 2) { chatError.textContent = "Escreva seu nome para começar a conversa."; return; }
           if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { chatError.textContent = "Confira seu e-mail — ele precisa estar no formato nome@exemplo.com."; return; }
           if (question.length < 4) { chatError.textContent = "Escreva sua dúvida para eu responder aqui no chat."; return; }
@@ -1769,6 +1780,7 @@
         function sendFollow(){
           var text = followInput.value.trim();
           if (!text) return;
+          if (looksSensitive(text)) { addBubble("Por segurança, não envie senha, CPF, dados de cartão ou a sua chave de licença aqui — o OtimizerFPS nunca pede esses dados.", "bot"); return; }
           followInput.value = "";
           addBubble(text, "user");
           botReply(text);
@@ -2162,6 +2174,7 @@
           if (digits.length >= 13) return true;
           if (/(minha|meu)\s+(senha|cpf|cartao|cartão)/i.test(t)) return true;
           if (/senha\s*[:=]/i.test(t)) return true;
+          if (/\bsenha\s+\S/i.test(t)) return true;
           return false;
         }
 
