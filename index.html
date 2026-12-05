@@ -19,18 +19,19 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="OtimizerFPS — Mais FPS, menos input lag no seu PC" />
     <meta name="twitter:description" content="26 otimizações do Windows para jogos, presets para CS2, Valorant, Fortnite e FiveM. Mensal R$ 10 ou Vitalício R$ 30." />
+
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "SoftwareApplication",
       "name": "OtimizerFPS",
-      "applicationCategory": "GameApplication",
       "operatingSystem": "Windows 10, Windows 11",
-      "url": "https://otimizerfps.com.br/",
-      "description": "Otimizador de PC gamer com 26 otimizações do Windows, presets por jogo (CS2, Valorant, Fortnite, FiveM), score do PC e reversão em 1 clique.",
+      "applicationCategory": "UtilitiesApplication",
       "offers": [
-        { "@type": "Offer", "name": "Mensal", "price": "10", "priceCurrency": "BRL" },
-        { "@type": "Offer", "name": "Vitalício", "price": "30", "priceCurrency": "BRL" }
+        { "@type": "Offer", "name": "Mensal Base", "price": "10", "priceCurrency": "BRL" },
+        { "@type": "Offer", "name": "Mensal Completo", "price": "15", "priceCurrency": "BRL" },
+        { "@type": "Offer", "name": "Vitalício Base", "price": "30", "priceCurrency": "BRL" },
+        { "@type": "Offer", "name": "Vitalício Completo", "price": "45", "priceCurrency": "BRL" }
       ]
     }
     </script>
@@ -180,7 +181,7 @@
 
       /* ---------- Pricing ---------- */
       .pricing{ background:linear-gradient(var(--bg2), var(--bg)); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
-      .price-grid{ display:grid; grid-template-columns:1fr 1fr; gap:20px; max-width:820px; margin:0 auto; align-items:stretch; }
+      .price-grid{ display:grid; grid-template-columns:1fr 1fr; gap:20px; max-width:1000px; margin:0 auto; align-items:stretch; }
       @media (max-width:700px){ .price-grid{ grid-template-columns:1fr; } }
       .plan{ background:var(--surface); border:1.5px solid var(--line); border-radius:18px; padding:30px 28px; display:flex; flex-direction:column; position:relative; }
       .plan.hot{ border-color:var(--lime); box-shadow:var(--shadow); }
@@ -196,10 +197,13 @@
       .plan ul li{ display:flex; gap:10px; align-items:flex-start; }
       .plan ul .tick{ margin-top:2px; }
       .plan .btn{ width:100%; }
+      .plan .btn[disabled]{ background:var(--surface2); color:var(--ink2); border:1.5px solid var(--line); cursor:not-allowed; opacity:.85; }
+      .plan .soon-note{ text-align:center; font-size:.85rem; color:var(--ink2); margin-top:10px; }
+      .plan li.muted{ color:var(--ink2); }
       .price-note{ text-align:center; color:var(--ink2); font-size:.9rem; margin-top:22px; }
       .license-note{ max-width:820px; margin:18px auto 0; background:var(--lime-soft); border:1px solid var(--lime); border-radius:12px; padding:14px 18px; font-size:.94rem; line-height:1.55; text-align:left; }
       .license-note strong{ font-family:"Chakra Petch",sans-serif; }
-      .compare-line{ max-width:820px; margin:26px auto 0; background:var(--surface); border:1px dashed var(--line); border-radius:12px; padding:14px 18px; text-align:center; font-size:.95rem; color:var(--ink2); }
+      .compare-line{ max-width:1000px; margin:26px auto 0; background:var(--surface); border:1px dashed var(--line); border-radius:12px; padding:14px 18px; text-align:center; font-size:.95rem; color:var(--ink2); }
       .compare-line b{ color:var(--ink); }
 
       /* ---------- Catálogo de otimizações ---------- */
@@ -408,7 +412,7 @@
           <div>
             <span class="kicker">Otimizador de PC gamer · Windows&nbsp;10&nbsp;e&nbsp;11</span>
             <h1>Mais FPS, menos input lag. <span class="hl">Sem trocar de PC.</span></h1>
-            <p class="sub">O OtimizerFPS reúne 26 otimizações do Windows — energia, GPU, rede e sistema — com presets prontos para o seu jogo. Os ajustes são reversíveis (só as limpezas de temporários e de Prefetch apagam arquivos de vez), o app cria um ponto de restauração antes de aplicar e não toca em nenhum arquivo de jogo.</p>
+            <p class="sub">O OtimizerFPS reúne 26 otimizações do Windows — energia, GPU, rede e sistema — com presets prontos para o seu jogo. Os ajustes são reversíveis (só as limpezas de temporários e de Prefetch apagam arquivos de vez), o app cria um ponto de restauração antes de aplicar e não toca em nenhum arquivo de jogo. Nos planos, você escolhe: <strong>Base</strong>, só o app, ou <strong>Completo</strong>, com o app + o Monitor de FPS e hardware + o verificador de drivers.</p>
             <div class="hero-ctas">
               <a class="btn btn-lime" href="#planos">Quero otimizar meu PC</a>
               <a class="btn btn-ghost" href="#jogos">Ver presets por jogo</a>
@@ -417,6 +421,7 @@
               <span><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>26 otimizações no catálogo</span>
               <span><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Reversível — exceto as limpezas</span>
               <span><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Score e gargalo do seu PC</span>
+              <span><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Monitor + Drivers nos planos Completo</span>
             </div>
           </div>
 
@@ -661,7 +666,7 @@
       <section id="monitor">
         <div class="wrap mon-grid">
           <div class="reveal">
-            <span class="mon-badge">Download opcional · Incluso na compra</span>
+            <span class="mon-badge">Parte dos planos Completo</span>
             <h2>OtimizerFPS Monitor — a janelinha que acompanha o seu jogo</h2>
             <p class="lead">Um app separado que fica numa janelinha flutuante por cima do jogo e mostra, em tempo real, como o seu PC está se comportando durante a partida — sem você precisar sair do jogo para conferir.</p>
             <ul class="mon-list">
@@ -670,7 +675,7 @@
               <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span><span><strong>FPS medido pelos eventos do próprio Windows</strong> — o mesmo princípio do PresentMon — sem hook em processo nenhum.</span></li>
               <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span><span><strong>Só leitura, sem overclock:</strong> o Monitor apenas lê os sensores do PC — não altera clock, voltagem nem nenhuma configuração. Precisa rodar como administrador para acessar os sensores.</span></li>
             </ul>
-            <div class="mon-note"><strong>Opcional e incluso:</strong> o OtimizerFPS Monitor está incluído na compra do OtimizerFPS — mesma chave de ativação, sem custo extra. O download dele é liberado junto com o .exe do OtimizerFPS, após a confirmação do pagamento. Baixe só se quiser: o OtimizerFPS funciona completo sem ele.</div>
+            <div class="mon-note"><strong>Parte dos planos Completo:</strong> o OtimizerFPS Monitor faz parte dos planos Completo (Mensal Completo, R$ 15/mês, e Vitalício Completo, R$ 45), junto com o OtimizerFPS Drivers. O download dos dois é liberado após a confirmação do pagamento, com a mesma chave de ativação. Nos planos Base, só o app OtimizerFPS está incluído — e ele funciona completo sem o Monitor.</div>
           </div>
 
           <div class="mon-stage reveal" role="img" aria-label="Ilustração da janelinha flutuante do OtimizerFPS Monitor sobre um jogo, mostrando 214 FPS, CPU a 62 graus e 47 por cento de uso, GPU a 71 graus e 89 por cento de uso, clock da GPU de 2610 MHz, RAM de 11,2 de 16 GB e ventoinhas a 1450 RPM">
@@ -699,8 +704,8 @@
             <h2>Em menos de 2 minutos</h2>
           </div>
           <div class="steps">
-            <div class="step reveal"><div class="n">01</div><h3>Escolha o plano e pague no Mercado Pago</h3><p>Mensal ou Vitalício, com Pix ou cartão no checkout do Mercado Pago. É o pagamento que libera o seu acesso.</p></div>
-            <div class="step reveal"><div class="n">02</div><h3>Baixe após a confirmação</h3><p>Pagamento confirmado, o download do .exe e a sua chave de ativação são liberados. Arquivo único para Windows 10 e 11 (64 bits) — abra como administrador.</p></div>
+            <div class="step reveal"><div class="n">01</div><h3>Escolha o plano e pague no Mercado Pago</h3><p>Base (só o app) ou Completo (app + Monitor + Drivers), mensal ou vitalício, com Pix ou cartão no checkout do Mercado Pago. É o pagamento que libera o seu acesso.</p></div>
+            <div class="step reveal"><div class="n">02</div><h3>Baixe após a confirmação</h3><p>Pagamento confirmado, o download do .exe — e o do Monitor e do Drivers, nos planos Completo — e a sua chave de ativação são liberados. Arquivos para Windows 10 e 11 (64 bits) — abra como administrador.</p></div>
             <div class="step reveal"><div class="n">03</div><h3>Escolha o preset, aplique e jogue</h3><p>CS2, Valorant, Fortnite, FiveM ou os presets Competitivo e Equilibrado. O app cria o ponto de restauração, aplica e atualiza o seu score.</p></div>
           </div>
           <div class="license-note reveal" role="note"><strong>Aviso sobre a ativação:</strong> a primeira validação da licença pode demorar um tempinho. Se isso acontecer, aguarde sem fechar o app — as validações seguintes são rápidas.</div>
@@ -713,42 +718,74 @@
           <div class="sec-head reveal" style="margin-left:auto;margin-right:auto;text-align:center">
             <span class="kicker" style="justify-content:center">Planos</span>
             <h2>Escolha como quer jogar</h2>
-            <p>Os dois planos liberam o OtimizerFPS completo: as 26 otimizações, todos os presets por jogo, score e reversão. Sem diferença de recursos — só de prazo.</p>
+            <p>Quatro planos: <strong>Base</strong> (só o app OtimizerFPS) ou <strong>Completo</strong> (app + OtimizerFPS Monitor + OtimizerFPS Drivers), cada um em versão Mensal ou Vitalícia. Os links de pagamento dos planos Completo chegam em breve.</p>
           </div>
 
           <div class="price-grid">
             <article class="plan reveal">
-              <h3>Mensal</h3>
-              <p class="desc">Para testar no seu jogo principal e sentir a diferença partida após partida.</p>
+              <h3>Mensal Base</h3>
+              <p class="desc">Só o app OtimizerFPS, para testar no seu jogo principal e sentir a diferença partida após partida.</p>
               <div class="price"><span class="cur">R$</span><span class="val">10</span><span class="per">/mês</span></div>
               <p class="once">Renova todo mês. Cancele quando quiser.</p>
               <ul>
                 <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>OtimizerFPS completo, sem limitações</li>
                 <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>26 otimizações + presets por jogo</li>
-                <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Score, gargalo e reversão em 1 clique</li>
-                <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Atualizações enquanto a assinatura estiver ativa</li>
+                <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Benchmark, score do PC e Modo Turbo</li>
+                <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Reversão em 1 clique</li>
+                <li class="muted"><span aria-hidden="true" style="flex:none">—</span>Monitor e Drivers não incluídos: estão nos planos Completo</li>
               </ul>
-              <button class="btn btn-ghost" type="button" data-buy="mensal">Assinar o Mensal</button>
+              <button class="btn btn-ghost" type="button" data-buy="mensal-base">Assinar o Mensal Base</button>
             </article>
 
             <article class="plan hot reveal">
-              <span class="badge">MELHOR CUSTO-BENEFÍCIO</span>
-              <h3>Vitalício</h3>
-              <p class="desc">Pagamento único e o app é seu para sempre — ele se paga em 3 meses comparado ao Mensal.</p>
+              <span class="badge">MAIS POPULAR</span>
+              <h3>Mensal Completo</h3>
+              <p class="desc">O pacote completo: o app de otimização, o monitoramento ao vivo e os drivers em dia.</p>
+              <div class="price"><span class="cur">R$</span><span class="val">15</span><span class="per">/mês</span></div>
+              <p class="once">Renova todo mês. Cancele quando quiser.</p>
+              <ul>
+                <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Tudo do Mensal Base</li>
+                <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>OtimizerFPS Monitor — FPS e hardware em tempo real</li>
+                <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>OtimizerFPS Drivers — verificador de drivers</li>
+                <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Atualizações enquanto a assinatura estiver ativa</li>
+              </ul>
+              <button class="btn" type="button" disabled>Em breve</button>
+              <p class="soon-note">Link de pagamento em breve — este plano ainda não está à venda.</p>
+            </article>
+
+            <article class="plan reveal">
+              <h3>Vitalício Base</h3>
+              <p class="desc">Só o app, para sempre: pagamento único que se paga em 3 meses comparado ao Mensal Base.</p>
               <div class="price"><span class="cur">R$</span><span class="val">30</span><span class="per">pagamento único</span></div>
               <p class="once">Sem mensalidade, sem renovação, sem surpresa.</p>
               <ul>
                 <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>OtimizerFPS completo, para sempre</li>
                 <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>26 otimizações + presets por jogo</li>
-                <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Score, gargalo e reversão em 1 clique</li>
-                <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Todas as atualizações futuras incluídas</li>
+                <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Benchmark, score do PC e Modo Turbo</li>
+                <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Todas as atualizações futuras do app incluídas</li>
+                <li class="muted"><span aria-hidden="true" style="flex:none">—</span>Monitor e Drivers não incluídos: estão nos planos Completo</li>
               </ul>
-              <button class="btn btn-lime" type="button" data-buy="vitalicio">Quero o Vitalício</button>
+              <button class="btn btn-lime" type="button" data-buy="vitalicio-base">Quero o Vitalício Base</button>
+            </article>
+
+            <article class="plan reveal">
+              <h3>Vitalício Completo</h3>
+              <p class="desc">Tudo para sempre: app + Monitor + Drivers em um pagamento único, sem mensalidade.</p>
+              <div class="price"><span class="cur">R$</span><span class="val">45</span><span class="per">pagamento único</span></div>
+              <p class="once">Sem mensalidade, sem renovação, sem surpresa.</p>
+              <ul>
+                <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Tudo do Vitalício Base</li>
+                <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>OtimizerFPS Monitor — FPS e hardware em tempo real</li>
+                <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>OtimizerFPS Drivers — verificador de drivers</li>
+                <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Atualizações futuras de todos os apps incluídas</li>
+              </ul>
+              <button class="btn" type="button" disabled>Em breve</button>
+              <p class="soon-note">Link de pagamento em breve — este plano ainda não está à venda.</p>
             </article>
           </div>
 
-          <div class="compare-line reveal">Pagando o Mensal por 3 meses você gasta os mesmos <b>R$ 30 do Vitalício</b> — e o Vitalício continua seu depois disso.</div>
-          <p class="price-note">Pagamento no checkout do Mercado Pago, com Pix ou cartão. O download do .exe e a chave de ativação só são liberados após a confirmação do pagamento.</p>
+          <div class="compare-line reveal">O <b>Vitalício Base (R$ 30)</b> se paga em <b>3 meses</b> do Mensal Base (R$ 10/mês) — e continua seu depois disso. Quer o Monitor e o Drivers junto? São os planos <b>Completo</b>.</div>
+          <p class="price-note">Pagamento no checkout do Mercado Pago, com Pix ou cartão, nos planos Base; os planos Completo estão com o link de pagamento em breve. O download do .exe — e o dos apps extras, nos planos Completo — e a chave de ativação só são liberados após a confirmação do pagamento.</p>
         </div>
       </section>
 
@@ -782,8 +819,9 @@
             <details class="faq reveal"><summary>Roda no meu Windows?</summary><div class="a">Sim. O OtimizerFPS roda no Windows 10 e 11, 64 bits, e já traz tudo embutido — você não precisa instalar nenhum programa extra. Basta abrir como administrador, porque as otimizações mexem no registro e no plano de energia.</div></details>
             <details class="faq reveal"><summary>É seguro? Posso desfazer?</summary><div class="a">Sim. O app só usa recursos nativos do Windows e, antes de aplicar, cria um ponto de restauração e salva backup das chaves de registro alteradas. Os ajustes têm o comando exato de reversão, e o botão Reverter restaura tudo — inclusive o seu plano de energia original. A única exceção são as limpezas: arquivos temporários e Prefetch apagados não voltam.</div></details>
             <details class="faq reveal"><summary>Funciona com o meu jogo?</summary><div class="a">O app tem presets prontos para CS2, Valorant, Fortnite e FiveM (GTA RP), além dos presets Competitivo e Equilibrado que servem para qualquer jogo. As otimizações são do Windows, então o ganho vale para a sua biblioteca inteira.</div></details>
-            <details class="faq reveal"><summary>Qual a diferença entre o Mensal e o Vitalício?</summary><div class="a">Nenhuma nos recursos: os dois liberam o app completo. O Mensal custa R$ 10 por mês e pode ser cancelado quando quiser. O Vitalício é um pagamento único de R$ 30 e o app fica seu para sempre, com as atualizações futuras incluídas.</div></details>
-            <details class="faq reveal"><summary>Como recebo o app depois de pagar?</summary><div class="a">O pagamento é feito no checkout do Mercado Pago, com Pix ou cartão. Assim que o pagamento é confirmado, o download do OtimizerFPS (.exe) e a sua chave de ativação são liberados — não há download antes do pagamento. Aí é só baixar, abrir como administrador, escolher o preset do jogo e aplicar.</div></details>
+            <details class="faq reveal"><summary>Qual a diferença entre os planos Base e Completo? E entre Mensal e Vitalício?</summary><div class="a">Base é só o app OtimizerFPS (26 otimizações, presets por jogo, benchmark e Modo Turbo). Completo é o app + o OtimizerFPS Monitor (FPS e hardware em tempo real) + o OtimizerFPS Drivers (verificador de drivers). Cada um tem versão Mensal e Vitalícia: Mensal Base R$ 10/mês, Mensal Completo R$ 15/mês, Vitalício Base R$ 30 (pagamento único) e Vitalício Completo R$ 45 (pagamento único). O Vitalício Base se paga em 3 meses do Mensal Base. Os links de pagamento dos planos Completo chegam em breve.</div></details>
+            <details class="faq reveal"><summary>O que são o OtimizerFPS Monitor e o OtimizerFPS Drivers?</summary><div class="a">São os apps extras dos planos Completo. O Monitor é uma janelinha flutuante que mostra FPS, temperatura e uso de CPU e GPU em tempo real, sem injetar nada no jogo. O Drivers escaneia os drivers do PC, mostra a versão e a data de cada um, marca os desatualizados e abre a página oficial do fabricante para baixar o driver certo. Os dois são liberados junto com o .exe após a confirmação do pagamento de um plano Completo.</div></details>
+            <details class="faq reveal"><summary>Como recebo o app depois de pagar?</summary><div class="a">O pagamento é feito no checkout do Mercado Pago, com Pix ou cartão. Assim que o pagamento é confirmado, o download do OtimizerFPS (.exe) e a sua chave de ativação são liberados — não há download antes do pagamento. Nos planos Completo, o Monitor e o Drivers são liberados junto, com a mesma chave. Aí é só baixar, abrir como administrador, escolher o preset do jogo e aplicar.</div></details>
             <details class="faq reveal"><summary>O score é um benchmark?</summary><div class="a">Não — é uma estimativa transparente, calculada a partir dos níveis de CPU, GPU, RAM e armazenamento que você informa, mais um bônus pelas otimizações aplicadas. Ele serve para enxergar o gargalo do PC e decidir o próximo upgrade.</div></details>
           </div>
         </div>
@@ -793,9 +831,9 @@
       <section class="final">
         <div class="wrap reveal">
           <h2>Destrave o FPS que o seu PC já tem.</h2>
-          <p>Vitalício por R$ 30, pagamento único — ou Mensal por R$ 10. Pagou, confirmou, baixou: o .exe é liberado logo após a confirmação do pagamento.</p>
+          <p>Quatro planos a partir de R$ 10: Base (só o app) ou Completo (app + Monitor + Drivers), mensal ou vitalício. Pagou, confirmou, baixou: os downloads são liberados logo após a confirmação do pagamento.</p>
           <div class="final-ctas">
-            <button class="btn btn-lime" type="button" data-buy="vitalicio" style="font-size:1.08rem;padding:15px 30px">Quero o Vitalício — R$ 30</button>
+            <button class="btn btn-lime" type="button" data-buy="vitalicio-base" style="font-size:1.08rem;padding:15px 30px">Quero o Vitalício Base — R$ 30</button>
             <a class="btn btn-ghost" href="#planos" style="font-size:1.08rem;padding:15px 30px">Comparar os planos</a>
           </div>
         </div>
@@ -805,7 +843,7 @@
     <footer>
       <div class="wrap foot-in">
         <span><strong>OtimizerFPS</strong> — otimizador de PC gamer para Windows 10 e 11.</span>
-        <span>Mensal R$ 10 · Vitalício R$ 30 · Pagamento via Mercado Pago</span>
+        <span>Mensal Base R$ 10 · Mensal Completo R$ 15 · Vitalício Base R$ 30 · Vitalício Completo R$ 45</span>
       </div>
     </footer>
 
@@ -817,7 +855,7 @@
         <p class="m-sub">O pagamento acontece no checkout do Mercado Pago. O download só é liberado depois da confirmação.</p>
         <div class="sum">
           <div class="row"><span>Produto</span><strong>OtimizerFPS — Windows 10/11</strong></div>
-          <div class="row"><span>Plano</span><strong id="sumPlan">Vitalício</strong></div>
+          <div class="row"><span>Plano</span><strong id="sumPlan">Vitalício Base</strong></div>
           <div class="row total"><span>Total</span><span id="sumTotal">R$ 30,00</span></div>
         </div>
         <ol class="flow">
@@ -870,7 +908,7 @@
             <div class="quick" id="quickStart">
               <button type="button" data-q="Como recebo o download depois de pagar?">Como recebo o download?</button>
               <button type="button" data-q="É seguro? Posso desfazer as otimizações?">É seguro? Posso desfazer?</button>
-              <button type="button" data-q="Qual a diferença entre o Mensal e o Vitalício?">Mensal ou Vitalício?</button>
+              <button type="button" data-q="Quais são os planos e o que cada um inclui?">Quais são os planos?</button>
               <button type="button" data-q="Roda no meu Windows?">Roda no meu Windows?</button>
             </div>
           </div>
@@ -968,12 +1006,12 @@
            do pagamento. Se um link ficar vazio, o modal mostra um aviso
            pedindo para tentar novamente, sem levar a nenhum endereço. */
         var PAYMENT_LINKS = {
-          mensal: "https://mpago.la/19oU9pR",
-          vitalicio: "https://mpago.la/2gfFYFj"
+          "mensal-base": "https://mpago.la/19oU9pR",
+          "vitalicio-base": "https://mpago.la/2gfFYFj"
         };
         var plans = {
-          mensal:    { name: "Mensal — R$ 10/mês",          total: "R$ 10,00" },
-          vitalicio: { name: "Vitalício — pagamento único", total: "R$ 30,00" }
+          "mensal-base":    { name: "Mensal Base — R$ 10/mês",          total: "R$ 10,00" },
+          "vitalicio-base": { name: "Vitalício Base — pagamento único", total: "R$ 30,00" }
         };
         var overlay = document.getElementById("overlay");
         var sumPlan = document.getElementById("sumPlan");
@@ -1080,11 +1118,11 @@
           if (has(q, ["anticheat","anti-cheat","anti cheat","vanguard","smartscreen","smart screen","assinatura digital"]))
             return hi + "pode ficar tranquilo: o OtimizerFPS só usa recursos nativos do Windows (registro, energia, serviços e rede) — ele não altera arquivos de jogo nem a memória dos processos, por isso é compatível com anti-cheats como o Vanguard (Valorant) e o do CS2. No preset de Valorant, o app nunca desativa o VBS, justamente por causa do Vanguard.\n\nSobre o aviso na primeira execução: o .exe ainda não tem assinatura digital, então o SmartScreen pode pedir uma confirmação. Clique em “Mais informações” e depois em “Executar assim mesmo” — e baixe sempre pelo link oficial, liberado após o pagamento.";
           if (has(q, ["download","baixar","chave","ativacao","licenca","recebo o app","depois de pagar","comprei","paguei"]))
-            return hi + "depois que o pagamento é confirmado no Mercado Pago (Pix ou cartão), o download do OtimizerFPS (.exe) e a sua chave de ativação são liberados. Aí é só baixar, abrir como administrador, ativar com a chave, escolher o preset do jogo e aplicar.\n\nSe você já pagou e não localizou, confira o e-mail usado na compra e a caixa de spam. Se continuar sem encontrar, copie esta conversa e envie por e-mail pelo botão abaixo informando o e-mail da compra.";
+            return hi + "depois que o pagamento é confirmado no Mercado Pago (Pix ou cartão), o download do OtimizerFPS (.exe) e a sua chave de ativação são liberados — nos planos Completo, o Monitor e o Drivers são liberados junto, com a mesma chave. Aí é só baixar, abrir como administrador, ativar com a chave, escolher o preset do jogo e aplicar.\n\nSe você já pagou e não localizou, confira o e-mail usado na compra e a caixa de spam. Se continuar sem encontrar, copie esta conversa e envie por e-mail pelo botão abaixo informando o e-mail da compra.";
           if (has(q, ["seguro","desfazer","reverter","revers","restauracao","virus","risco","perigoso"]))
             return hi + "é seguro no sentido de ser reversível: o app só usa recursos nativos do Windows, cria um ponto de restauração antes de aplicar e faz backup das chaves de registro. Com o botão Reverter, os ajustes voltam — inclusive seu plano de energia original. A única exceção são as limpezas de temporários e Prefetch, que apagam arquivos de vez.";
           if (has(q, ["mensal","vitalicio","diferenca","plano","preco","valor","custa","assinatura","cancelar","renova"]))
-            return hi + "os dois planos liberam o app completo, sem diferença de recursos. O Mensal é R$ 10/mês e pode ser cancelado quando quiser. O Vitalício é pagamento único de R$ 30 e fica seu para sempre, com atualizações futuras incluídas. Em 3 meses, o Mensal já soma os mesmos R$ 30 do Vitalício. Você escolhe na seção Planos aqui da página.";
+            return hi + "são 4 planos. Base é só o app OtimizerFPS: Mensal Base R$ 10/mês ou Vitalício Base R$ 30 (pagamento único, que se paga em 3 meses do mensal). Completo é o app + o OtimizerFPS Monitor (FPS e hardware em tempo real) + o OtimizerFPS Drivers (verificador de drivers): Mensal Completo R$ 15/mês ou Vitalício Completo R$ 45. Os planos Base já estão à venda na seção Planos; os Completo estão com o link de pagamento em breve.";
           if (has(q, ["windows","roda no","compativel","requisito","64 bits","notebook","pc fraco"]))
             return hi + "o OtimizerFPS roda no Windows 10 e 11, 64 bits, e já traz tudo embutido — não precisa instalar nada extra. Abra como administrador, porque as otimizações mexem no registro e no plano de energia do Windows.";
           if (has(q, ["jogo","cs2","valorant","fortnite","fivem","gta","preset"]))
@@ -1098,7 +1136,7 @@
           if (has(q, ["ola","oi ","bom dia","boa tarde","boa noite"]) && q.length < 30)
             return "Olá, " + hi.replace(", ","") + "! Pode me escrever sua dúvida sobre planos, pagamento, download, chave, compatibilidade ou sobre um jogo específico — respondo aqui mesmo.";
           if (has(q, ["pagamento","pagar","pix","cartao","mercado pago","boleto","cobranca"]))
-            return hi + "o pagamento é no checkout do Mercado Pago, com Pix ou cartão, na seção Planos aqui do site. Mensal R$ 10 ou Vitalício R$ 30 (pagamento único). O download e a chave só são liberados depois que o pagamento é confirmado.";
+            return hi + "o pagamento é no checkout do Mercado Pago, com Pix ou cartão, na seção Planos aqui do site. Mensal Base R$ 10/mês e Vitalício Base R$ 30 (pagamento único) já estão à venda; os planos Completo (R$ 15 e R$ 45) estão com o link de pagamento em breve. O download e a chave só são liberados depois que o pagamento é confirmado.";
           return hi + "obrigado pela pergunta! Pelo que você escreveu, a resposta mais próxima está nas dúvidas frequentes aqui da página — sobre pagamento e download, segurança e reversão, compatibilidade com Windows 10/11 e presets por jogo.\n\nPode detalhar um pouco mais? Por exemplo: é sobre a compra, a chave de ativação, o app não abrir, ou um jogo específico (CS2, Valorant, Fortnite, FiveM)? Assim respondo direto aqui no chat.";
         }
 
