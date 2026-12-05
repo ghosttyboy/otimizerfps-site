@@ -88,7 +88,7 @@
       .wrap{ max-width:1120px; margin:0 auto; padding:0 20px; }
       section{ padding:92px 0; }
       @media (max-width:640px){ section{ padding:64px 0; } }
-      main section[id]{ scroll-margin-top:78px; }
+      main section[id]{ scroll-margin-top:96px; }
       .kicker{ display:inline-flex; align-items:center; gap:10px; font-family:"Archivo",sans-serif; font-weight:600; font-size:.8rem; letter-spacing:.16em; text-transform:uppercase; color:var(--lime-strong); }
       .kicker::before{ content:""; width:26px; height:3px; background:linear-gradient(90deg,var(--lime),var(--violet),var(--pink)); border-radius:2px; flex:none; }
       .sec-head{ max-width:640px; margin-bottom:40px; }
@@ -100,8 +100,8 @@
       #jogos .kicker{ color:var(--pink-strong); }
       #planos .kicker{ color:var(--pink-strong); }
       #monitor .kicker{ color:var(--cyan-strong); }
-      .nav{ position:sticky; top:0; z-index:40; background:rgba(16,11,48,.85); backdrop-filter:blur(12px); border-bottom:1px solid var(--line); }
-      .nav-in{ display:flex; align-items:center; gap:18px; padding:10px 0; }
+      .nav{ position:sticky; top:0; z-index:40; background:transparent; padding:12px 0 6px; }
+      .nav-in{ display:flex; align-items:center; gap:18px; padding:8px 10px 8px 20px; background:rgba(16,11,48,.88); backdrop-filter:blur(14px); border:1px solid var(--line); border-radius:999px; box-shadow:0 16px 36px rgba(3,0,24,.45); }
       .brand{ display:flex; align-items:center; gap:10px; font-family:"Archivo",sans-serif; font-weight:700; font-size:1.15rem; text-decoration:none; letter-spacing:-.01em; }
       .brand .pad{ width:38px; height:38px; border-radius:10px; background:linear-gradient(140deg, rgba(56,189,248,.28), rgba(139,92,246,.28)); border:1px solid rgba(125,211,252,.45); display:grid; place-items:center; flex:none; }
       .brand em{ font-style:normal; background:linear-gradient(92deg,var(--lime-strong),var(--violet-strong)); -webkit-background-clip:text; background-clip:text; color:transparent; }
@@ -124,7 +124,8 @@
       .nav-toggle.open span:nth-child(1){ transform:translateY(7px) rotate(45deg); }
       .nav-toggle.open span:nth-child(2){ opacity:0; }
       .nav-toggle.open span:nth-child(3){ transform:translateY(-7px) rotate(-45deg); }
-      .nav-panel{ display:none; border-top:1px solid var(--line); padding:8px 20px 14px; gap:2px; }
+      .nav-panel{ display:none; max-width:1120px; margin:8px auto 0; background:rgba(16,11,48,.96); border:1px solid var(--line); border-radius:18px; padding:10px 14px 14px; gap:2px; box-shadow:0 16px 36px rgba(3,0,24,.45); }
+      @media (max-width:1160px){ .nav-panel{ margin-left:20px; margin-right:20px; } }
       .nav-panel a{ text-decoration:none; font-weight:500; font-size:.98rem; color:var(--ink2); padding:12px 10px; border-radius:9px; display:flex; align-items:center; min-height:44px; }
       .nav-panel a:hover{ color:var(--ink); background:rgba(255,255,255,.05); }
       @media (max-width:1100px){ .nav-links a{ padding:9px 8px; font-size:.9rem; } }
@@ -242,6 +243,34 @@
       .marquee-track i{ font-style:normal; color:var(--magenta); align-self:center; font-size:.9rem; }
       @keyframes mq{ from{ transform:translateX(0); } to{ transform:translateX(-50%); } }
       @media (prefers-reduced-motion: reduce){ .marquee-track{ animation:none; } }
+      .marquee.band{ border-bottom:1px solid var(--line); }
+
+      /* Faixa de selos de confiança (abaixo do herói) */
+      .trust-strip{ padding:30px 0 34px; border-bottom:1px solid var(--line);
+        background:
+          radial-gradient(700px 260px at 50% -120px, rgba(139,92,246,.22), transparent 66%),
+          linear-gradient(180deg, #120b34, #0e0a2e); }
+      .trust-strip .hero-seals{ max-width:920px; margin:0 auto; }
+
+      /* Barra de pagamento (abaixo dos planos) */
+      .pay-bar{ max-width:1000px; margin:30px auto 0; background:linear-gradient(165deg, rgba(56,189,248,.1), rgba(139,92,246,.1) 55%, rgba(255,255,255,.02)); border:1px solid rgba(56,189,248,.4); border-radius:16px; padding:22px 26px; text-align:center; }
+      .pay-bar-head{ display:flex; align-items:center; justify-content:center; gap:10px; font-family:"Archivo",sans-serif; font-weight:700; font-size:1.05rem; margin-bottom:12px; }
+      .pay-bar-head svg{ width:22px; height:22px; stroke:var(--lime-strong); fill:none; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; flex:none; }
+      .pay-bar-items{ display:flex; flex-wrap:wrap; justify-content:center; gap:8px 26px; color:var(--ink2); font-size:.93rem; }
+      .pay-bar-items span{ display:inline-flex; align-items:center; gap:8px; }
+      .pay-bar-items .tick{ width:16px; height:16px; }
+      .pay-bar-items .tick svg{ width:10px; height:10px; }
+
+      /* Suporte + FAQ em duas colunas */
+      .sup-layout{ display:grid; grid-template-columns:.82fr 1.18fr; gap:52px; align-items:start; }
+      @media (max-width:900px){ .sup-layout{ grid-template-columns:1fr; gap:36px; } }
+      @media (min-width:901px) and (min-height:1150px){ .sup-side{ position:sticky; top:104px; } }
+      .sup-side .sec-head{ margin-bottom:26px; }
+      .sup-side .support-grid{ grid-template-columns:1fr; max-width:none; margin:0; }
+      .sup-faq .faq-title{ text-align:left; margin:4px 0 18px; }
+      .sup-faq .faq-cat{ max-width:none; margin:28px 0 12px; }
+      .sup-faq .faq-cat:first-of-type{ margin-top:0; }
+      .sup-faq .faq-list{ max-width:none; margin:0; }
       .tick{ width:18px; height:18px; border-radius:50%; background:linear-gradient(135deg,var(--lime),var(--violet)); display:inline-grid; place-items:center; flex:none; }
       .tick svg{ width:11px; height:11px; stroke:#ffffff; }
 
@@ -553,7 +582,7 @@
       .support-card h3{ font-size:1.08rem; margin-bottom:8px; }
       .support-card p{ color:var(--ink2); font-size:.94rem; margin-bottom:16px; }
       .support-card .btn{ width:100%; }
-      .faq-title{ text-align:center; font-size:1.35rem; margin:40px 0 18px; }
+      .faq-title{ text-align:center; font-size:1.35rem; margin:40px 0 18px; scroll-margin-top:96px; }
 
       /* ---------- Chat de suporte ---------- */
       .chat-fab{ position:fixed; right:18px; bottom:18px; z-index:70; display:inline-flex; align-items:center; gap:10px; background:linear-gradient(120deg,#2563eb,#7c3aed 70%,#db2777); color:#ffffff; border:1px solid rgba(196,181,253,.55); border-radius:999px; padding:13px 18px 13px 14px; font-family:"Archivo",sans-serif; font-weight:700; font-size:.98rem; cursor:pointer; box-shadow:0 14px 32px rgba(76,29,149,.5); min-height:54px; transition:transform .18s ease, filter .18s ease; }
@@ -628,7 +657,18 @@
       footer{ padding:26px 0 calc(34px + env(safe-area-inset-bottom, 0px)); color:var(--ink2); font-size:.88rem; }
       @media (max-width:640px){ footer{ padding-bottom:calc(96px + env(safe-area-inset-bottom, 0px)); } }
       .foot-in{ display:flex; flex-wrap:wrap; gap:10px 22px; align-items:center; justify-content:space-between; border-top:1px solid var(--line); padding-top:22px; }
-      .foot-social{ flex-basis:100%; display:flex; flex-wrap:wrap; gap:4px 20px; }
+      .foot-grid{ display:grid; grid-template-columns:1.5fr 1fr 1fr 1fr; gap:28px 36px; border-top:1px solid var(--line); padding-top:30px; }
+      @media (max-width:820px){ .foot-grid{ grid-template-columns:1fr 1fr; } }
+      @media (max-width:480px){ .foot-grid{ grid-template-columns:1fr; } }
+      .foot-brand-line{ display:block; font-size:.95rem; color:var(--ink2); line-height:1.55; max-width:300px; }
+      .foot-brand-line strong{ color:var(--ink); font-family:"Archivo",sans-serif; font-size:1.05rem; }
+      .foot-prices{ display:block; margin-top:10px; font-size:.86rem; }
+      .foot-col h4{ font-family:"Archivo",sans-serif; font-size:.78rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--ink2); margin:0 0 14px; }
+      .foot-col nav{ display:grid; gap:9px; }
+      .foot-col a{ color:var(--ink2); text-decoration:none; font-size:.92rem; }
+      .foot-col a:hover{ color:var(--lime-strong); }
+      .foot-word{ font-family:"Archivo",sans-serif; font-weight:800; text-align:center; line-height:.92; letter-spacing:.005em; font-size:clamp(2.6rem,11.6vw,10.4rem); color:transparent; -webkit-text-stroke:1.5px rgba(167,139,250,.3); margin-top:40px; user-select:none; white-space:nowrap; }
+      .foot-social{ display:flex; flex-wrap:wrap; gap:4px 20px; margin-top:16px; }
       .foot-social a{ color:var(--ink2); text-decoration:none; font-weight:500; padding:4px 0; }
       .foot-social a:hover{ color:var(--lime-strong); text-decoration:underline; }
 
@@ -737,12 +777,6 @@
               <a class="btn btn-lime" href="#planos">Quero otimizar meu PC</a>
               <a class="btn btn-ghost" href="#jogos">Ver presets por jogo</a>
             </div>
-            <div class="hero-seals" aria-label="O que o OtimizerFPS garante">
-              <span class="seal"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.6-3 7.7-7 9.2C8 18.7 5 15.6 5 11V6l7-3Z"/><path d="M9 11.8l2.2 2.2 4-4.4"/></svg>Não mexe na BIOS</span>
-              <span class="seal"><svg viewBox="0 0 24 24"><path d="M4 9a8 8 0 0 1 14.5-3M20 15a8 8 0 0 1-14.5 3"/><path d="M18.5 2v4h-4M5.5 22v-4h4"/></svg>Tudo reversível em 1 clique</span>
-              <span class="seal"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.2l2.4 2.4 4.6-5"/></svg>Sem risco de ban — não toca no jogo</span>
-              <span class="seal"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.6-3 7.7-7 9.2C8 18.7 5 15.6 5 11V6l7-3Z"/><path d="M9 11.8l2.2 2.2 4-4.4"/></svg>VirusTotal: 0 de 68 detecções</span>
-            </div>
             <div class="hero-points">
               <span><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Cada ajuste marcado: reversível, definitivo ou só informativo</span>
               <span><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Não gostou? Volta tudo em 1 clique</span>
@@ -783,13 +817,27 @@
             <a class="hgame" href="#jogos"><span class="hg-mark" aria-hidden="true">AAA</span><span class="hg-name">Jogos AAA</span><span class="hg-tag">Preset Equilibrado</span></a>
           </div>
         </div>
-        <div class="marquee" aria-hidden="true">
-          <div class="marquee-track">
-            <span>CS2</span><i>✦</i><span class="alt">Valorant</span><i>✦</i><span>Fortnite</span><i>✦</i><span class="alt">FiveM · GTA RP</span><i>✦</i><span>Jogos AAA</span><i>✦</i><span class="alt">26 otimizações</span><i>✦</i><span>Preset pronto</span><i>✦</i><span class="alt">Reversível em 1 clique</span><i>✦</i>
-            <span>CS2</span><i>✦</i><span class="alt">Valorant</span><i>✦</i><span>Fortnite</span><i>✦</i><span class="alt">FiveM · GTA RP</span><i>✦</i><span>Jogos AAA</span><i>✦</i><span class="alt">26 otimizações</span><i>✦</i><span>Preset pronto</span><i>✦</i><span class="alt">Reversível em 1 clique</span><i>✦</i>
+      </section>
+
+      <!-- SELOS DE CONFIANÇA -->
+      <div class="trust-strip">
+        <div class="wrap">
+          <div class="hero-seals" aria-label="O que o OtimizerFPS garante">
+            <span class="seal"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.6-3 7.7-7 9.2C8 18.7 5 15.6 5 11V6l7-3Z"/><path d="M9 11.8l2.2 2.2 4-4.4"/></svg>Não mexe na BIOS</span>
+            <span class="seal"><svg viewBox="0 0 24 24"><path d="M4 9a8 8 0 0 1 14.5-3M20 15a8 8 0 0 1-14.5 3"/><path d="M18.5 2v4h-4M5.5 22v-4h4"/></svg>Tudo reversível em 1 clique</span>
+            <span class="seal"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.2l2.4 2.4 4.6-5"/></svg>Sem risco de ban — não toca no jogo</span>
+            <span class="seal"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.6-3 7.7-7 9.2C8 18.7 5 15.6 5 11V6l7-3Z"/><path d="M9 11.8l2.2 2.2 4-4.4"/></svg>VirusTotal: 0 de 68 detecções</span>
           </div>
         </div>
-      </section>
+      </div>
+
+      <!-- LETREIRO -->
+      <div class="marquee band" aria-hidden="true">
+        <div class="marquee-track">
+          <span>CS2</span><i>✦</i><span class="alt">Valorant</span><i>✦</i><span>Fortnite</span><i>✦</i><span class="alt">FiveM · GTA RP</span><i>✦</i><span>Jogos AAA</span><i>✦</i><span class="alt">26 otimizações</span><i>✦</i><span>Preset pronto</span><i>✦</i><span class="alt">Reversível em 1 clique</span><i>✦</i>
+          <span>CS2</span><i>✦</i><span class="alt">Valorant</span><i>✦</i><span>Fortnite</span><i>✦</i><span class="alt">FiveM · GTA RP</span><i>✦</i><span>Jogos AAA</span><i>✦</i><span class="alt">26 otimizações</span><i>✦</i><span>Preset pronto</span><i>✦</i><span class="alt">Reversível em 1 clique</span><i>✦</i>
+        </div>
+      </div>
 
       <!-- IA OTIMIZERFPS -->
       <section class="ia-sec" id="ia">
@@ -1390,27 +1438,11 @@
         </div>
       </section>
 
-      <!-- COMO FUNCIONA -->
-      <section id="como-funciona">
-        <div class="wrap">
-          <div class="sec-head reveal">
-            <span class="kicker">08 · Como funciona</span>
-            <h2>Em menos de 2 minutos</h2>
-          </div>
-          <div class="steps">
-            <div class="step reveal"><div class="n">01</div><h3>Escolha o plano</h3><p>Grátis pra testar, ou um dos planos pagos: Base (só o app) ou Completo (app + Monitor + Drivers), mensal ou vitalício. Sem criar conta.</p></div>
-            <div class="step reveal"><div class="n">02</div><h3>Pague com Pix ou cartão</h3><p>No checkout seguro do Mercado Pago — é o único lugar onde o pagamento acontece. Nada de pagar por mensagem ou rede social.</p></div>
-            <div class="step reveal"><div class="n">03</div><h3>Liberado na hora</h3><p>Pagamento confirmado, o download do .exe e a sua chave são liberados. Baixa, ativa, escolhe o preset do jogo (CS2, Valorant, Fortnite, FiveM ou Equilibrado) e joga. Windows 10 e 11 (64 bits), como administrador.</p></div>
-          </div>
-          <div class="license-note reveal" role="note"><strong>Aviso sobre a ativação:</strong> a primeira validação da licença pode demorar um pouquinho. Se isso acontecer, aguarde sem fechar o app — as validações seguintes são rápidas.</div>
-        </div>
-      </section>
-
       <!-- PLANOS -->
       <section class="pricing" id="planos">
         <div class="wrap">
           <div class="sec-head reveal" style="margin-left:auto;margin-right:auto;text-align:center">
-            <span class="kicker" style="justify-content:center">09 · Planos</span>
+            <span class="kicker" style="justify-content:center">08 · Planos</span>
             <h2>Preço na mesa, sem letra miúda</h2>
             <p>Sem pegadinha: o Grátis é R$ 0 de verdade, e os pagos são esses quatro. Base é só o app; Completo vem com Monitor e Drivers. Mensal ou vitalício, você escolhe.</p>
           </div>
@@ -1499,18 +1531,45 @@
             </article>
           </div>
 
+          <div class="pay-bar reveal">
+            <div class="pay-bar-head"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg>Pix ou cartão, no checkout do Mercado Pago</div>
+            <div class="pay-bar-items">
+              <span><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Download e chave liberados após a confirmação</span>
+              <span><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Mensal vale 30 dias, sem renovação automática</span>
+              <span><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Reembolso total em até 7 dias</span>
+            </div>
+          </div>
+
           <div class="compare-line reveal">Fazendo as contas: o Vitalício Base (R$ 30) se paga em 3 meses de Mensal Base (R$ 10/mês). Depois disso, é teu pra sempre. Quer Monitor e Drivers junto? Vai de Completo.</div>
           <p class="price-note">Pagamento no checkout do Mercado Pago, com Pix ou cartão, em qualquer plano pago. Pagamento confirmado, o download do .exe — e dos apps extras nos planos Completo — e a chave são liberados. Reembolso total em até 7 dias depois da compra, pelos canais oficiais (e-mail ou WhatsApp). O Grátis baixa direto pelo botão do card, sem pagar nada.</p>
+        </div>
+      </section>
+
+      <!-- COMO FUNCIONA -->
+      <section id="como-funciona">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <span class="kicker">09 · Como funciona</span>
+            <h2>Em menos de 2 minutos</h2>
+          </div>
+          <div class="steps">
+            <div class="step reveal"><div class="n">01</div><h3>Escolha o plano</h3><p>Grátis pra testar, ou um dos planos pagos: Base (só o app) ou Completo (app + Monitor + Drivers), mensal ou vitalício. Sem criar conta.</p></div>
+            <div class="step reveal"><div class="n">02</div><h3>Pague com Pix ou cartão</h3><p>No checkout seguro do Mercado Pago — é o único lugar onde o pagamento acontece. Nada de pagar por mensagem ou rede social.</p></div>
+            <div class="step reveal"><div class="n">03</div><h3>Liberado na hora</h3><p>Pagamento confirmado, o download do .exe e a sua chave são liberados. Baixa, ativa, escolhe o preset do jogo (CS2, Valorant, Fortnite, FiveM ou Equilibrado) e joga. Windows 10 e 11 (64 bits), como administrador.</p></div>
+          </div>
+          <div class="license-note reveal" role="note"><strong>Aviso sobre a ativação:</strong> a primeira validação da licença pode demorar um pouquinho. Se isso acontecer, aguarde sem fechar o app — as validações seguintes são rápidas.</div>
         </div>
       </section>
 
       <!-- SUPORTE + FAQ -->
       <section id="suporte">
         <div class="wrap">
-          <div class="sec-head reveal" style="margin-left:auto;margin-right:auto;text-align:center">
-            <span class="kicker" style="justify-content:center">10 · Suporte</span>
+          <div class="sup-layout">
+          <div class="sup-side">
+          <div class="sec-head reveal">
+            <span class="kicker">10 · Suporte</span>
             <h2>Deu ruim? Fala comigo</h2>
-            <p>O chat aqui do site responde na hora as dúvidas mais comuns. Se precisar de uma pessoa, sou eu mesmo: e-mail ou WhatsApp. Ou dá uma olhada nas dúvidas frequentes aqui embaixo.</p>
+            <p>O chat aqui do site responde na hora as dúvidas mais comuns. Se precisar de uma pessoa, sou eu mesmo: e-mail ou WhatsApp. Ou dá uma olhada nas dúvidas frequentes ao lado.</p>
           </div>
 
           <div class="support-grid">
@@ -1536,6 +1595,8 @@
             </article>
           </div>
 
+          </div>
+          <div class="sup-faq">
           <h3 class="faq-title" id="faq">Dúvidas frequentes</h3>
           <h4 class="faq-cat">CPU &amp; Energia</h4>
           <div class="faq-list">
@@ -1570,6 +1631,8 @@
             <details class="faq reveal"><summary>Como falo com o suporte humano?</summary><div class="a">O chat do site é automático e responde na hora. Pra falar com uma pessoa, usa o e-mail ghosttyboyy229@gmail.com ou o WhatsApp +55 41 98712-3976 — quem responde sou eu.</div></details>
             <details class="faq reveal"><summary>E se eu quiser reembolso?</summary><div class="a">Reembolso total em até 7 dias depois da compra, sem perguntas: pede por qualquer um dos três canais — chat do site, e-mail ou WhatsApp. Depois de 7 dias, cada caso é avaliado separado. Quando o reembolso é aprovado, a chave é revogada e o acesso é bloqueado.</div></details>
           </div>
+          </div>
+          </div>
         </div>
       </section>
 
@@ -1587,16 +1650,47 @@
     </main>
 
     <footer>
-      <div class="wrap foot-in">
-        <span><strong>OtimizerFPS</strong> — otimizador de PC gamer para Windows 10 e 11.</span>
-        <span>Mensal Base R$ 10 · Mensal Completo R$ 15 · Vitalício Base R$ 30 · Vitalício Completo R$ 45</span>
-        <nav class="foot-social" aria-label="Redes sociais">
-          <a href="https://www.instagram.com/otimizerfps.oficial/" target="_blank" rel="noopener">Instagram</a>
-          <a href="https://www.tiktok.com/@otimizer.fps" target="_blank" rel="noopener">TikTok</a>
-          <a href="https://www.facebook.com/profile.php?id=61597293747463" target="_blank" rel="noopener">Facebook</a>
-          <a href="https://www.youtube.com/@OtimizerFPS" target="_blank" rel="noopener">YouTube</a>
-          <a href="privacidade.html">Privacidade e Termos</a>
-        </nav>
+      <div class="wrap">
+        <div class="foot-grid">
+          <div>
+            <span class="foot-brand-line"><strong>OtimizerFPS</strong> — otimizador de PC gamer para Windows 10 e 11. Mede, otimiza e desfaz tudo quando você quiser.</span>
+            <span class="foot-prices">Mensal Base R$ 10 · Mensal Completo R$ 15 · Vitalício Base R$ 30 · Vitalício Completo R$ 45</span>
+            <nav class="foot-social" aria-label="Redes sociais">
+              <a href="https://www.instagram.com/otimizerfps.oficial/" target="_blank" rel="noopener">Instagram</a>
+              <a href="https://www.tiktok.com/@otimizer.fps" target="_blank" rel="noopener">TikTok</a>
+              <a href="https://www.facebook.com/profile.php?id=61597293747463" target="_blank" rel="noopener">Facebook</a>
+              <a href="https://www.youtube.com/@OtimizerFPS" target="_blank" rel="noopener">YouTube</a>
+            </nav>
+          </div>
+          <div class="foot-col">
+            <h4>Produto</h4>
+            <nav aria-label="Produto">
+              <a href="#ia">Assistente IA e Monte seu PC</a>
+              <a href="#otimizacoes">Otimizações</a>
+              <a href="#jogos">Presets por jogo</a>
+              <a href="#monitor">Monitor</a>
+              <a href="#seguranca">Segurança</a>
+            </nav>
+          </div>
+          <div class="foot-col">
+            <h4>Comprar</h4>
+            <nav aria-label="Comprar">
+              <a href="#planos">Planos e preços</a>
+              <a href="#como-funciona">Como funciona</a>
+              <a href="#planos">Grátis, Mensal e Vitalício</a>
+            </nav>
+          </div>
+          <div class="foot-col">
+            <h4>Ajuda</h4>
+            <nav aria-label="Ajuda">
+              <a href="#suporte">Suporte</a>
+              <a href="#faq">Dúvidas frequentes</a>
+              <a href="mailto:ghosttyboyy229@gmail.com">E-mail</a>
+              <a href="privacidade.html">Privacidade e Termos</a>
+            </nav>
+          </div>
+        </div>
+        <div class="foot-word" aria-hidden="true">OTIMIZERFPS</div>
       </div>
     </footer>
 
