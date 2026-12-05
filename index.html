@@ -323,6 +323,34 @@
       .ia-row b{ font-variant-numeric:tabular-nums; text-align:right; font-weight:600; }
       .ia-bneck{ background:var(--lime-soft); border:1px solid var(--lime); border-radius:12px; padding:14px 16px; font-size:.94rem; line-height:1.55; }
       .ia-bneck strong{ font-family:"Chakra Petch",sans-serif; }
+      .bn-box{ background:var(--surface2); border:1px solid var(--line); border-radius:12px; padding:16px 18px; margin-top:14px; }
+      .bn-head{ display:flex; align-items:center; gap:18px; margin-bottom:14px; }
+      .bn-pct{ font-family:"Chakra Petch",sans-serif; font-weight:700; font-size:2.2rem; line-height:1; color:var(--lime-strong); font-variant-numeric:tabular-nums; flex:none; }
+      .bn-cap{ font-size:.85rem; color:var(--ink2); }
+      .bn-cap b{ display:block; color:var(--ink); font-size:1rem; font-family:"Chakra Petch",sans-serif; margin-bottom:2px; }
+      .bn-cap .verdict{ font-weight:600; }
+      .bn-cap .verdict.ok{ color:var(--lime-strong); }
+      .bn-cap .verdict.warn{ color:var(--warn-ink); }
+      .bn-bars{ display:grid; gap:8px; }
+      .bn-bar-row{ display:grid; grid-template-columns:38px 1fr 86px; align-items:center; gap:10px; font-size:.88rem; }
+      .bn-bar-row span{ color:var(--ink2); font-weight:600; }
+      .bn-bar-row b{ text-align:right; font-variant-numeric:tabular-nums; font-weight:600; }
+      .bn-track{ height:10px; background:var(--bg2); border:1px solid var(--line); border-radius:20px; overflow:hidden; }
+      .bn-track i{ display:block; height:100%; width:0; background:var(--lime); border-radius:20px; transition:width .3s ease; }
+      .bn-note{ font-size:.86rem; color:var(--ink2); line-height:1.55; margin-top:12px; }
+      .fps-box{ margin-top:18px; }
+      .fps-box h4{ font-family:"Chakra Petch",sans-serif; font-size:1.04rem; margin:0 0 10px; }
+      .fps-table{ width:100%; border-collapse:collapse; font-size:.93rem; }
+      .fps-table th, .fps-table td{ padding:9px 10px; text-align:left; border-bottom:1px dashed var(--line); }
+      .fps-table th{ font-family:"Chakra Petch",sans-serif; font-size:.82rem; letter-spacing:.04em; color:var(--ink2); }
+      .fps-table th:last-child{ text-align:right; }
+      .fps-table td.fps{ text-align:right; font-variant-numeric:tabular-nums; font-weight:700; color:var(--lime-strong); white-space:nowrap; }
+      .fps-note{ font-size:.85rem; color:var(--ink2); line-height:1.55; margin-top:10px; }
+      .ia-why{ margin-top:18px; }
+      .ia-why h4{ font-family:"Chakra Petch",sans-serif; font-size:1.04rem; margin:0 0 10px; }
+      .ia-why ul{ list-style:none; margin:0; padding:0; display:grid; gap:9px; font-size:.93rem; line-height:1.55; }
+      .ia-why ul li{ display:flex; gap:10px; align-items:flex-start; }
+      .ia-why ul .tick{ margin-top:2px; flex:none; }
       .ia-privacy{ font-size:.86rem; color:var(--ink2); margin-top:14px; line-height:1.5; }
       .ia-privacy strong{ color:var(--ink); }
       .ia-recs{ margin-top:20px; border-top:1px dashed var(--line); padding-top:18px; }
@@ -815,6 +843,14 @@
                   </select>
                 </div>
                 </div>
+                <div class="ia-field">
+                  <label for="pcRes">Resolução do monitor</label>
+                  <select id="pcRes" required>
+                    <option value="1080" selected>1080p (Full HD)</option>
+                    <option value="1440">1440p (Quad HD)</option>
+                    <option value="2160">4K (Ultra HD)</option>
+                  </select>
+                </div>
                 <button class="btn btn-lime" type="submit" id="iaRun" style="width:100%">Calcular Score estimado</button>
                 <p class="ia-status" id="iaStatus" role="status" aria-live="polite"></p>
                 <p class="ia-weights">Como o Score é calculado: cada peça recebe um nível de 0 a 100 e o Score final pondera GPU (35%), CPU (30%), RAM (20%) e armazenamento (15%) — pesos parecidos com os do app. O gargalo é a peça com o menor nível.</p>
@@ -828,6 +864,30 @@
                 <div class="ia-warn" id="iaUnknownWarn" role="note"></div>
                 <div class="ia-rows" id="iaRows"></div>
                 <div class="ia-bneck" id="iaBneck"></div>
+                <div class="bn-box" id="iaBnBox">
+                  <div class="bn-head">
+                    <div class="bn-pct" id="iaBnPct">–</div>
+                    <div class="bn-cap"><b>Gargalo estimado CPU × GPU</b><span class="verdict" id="iaBnVerdict"></span></div>
+                  </div>
+                  <div class="bn-bars">
+                    <div class="bn-bar-row"><span>CPU</span><div class="bn-track"><i id="iaBnCpuBar"></i></div><b id="iaBnCpuVal"></b></div>
+                    <div class="bn-bar-row"><span>GPU</span><div class="bn-track"><i id="iaBnGpuBar"></i></div><b id="iaBnGpuVal"></b></div>
+                  </div>
+                  <p class="bn-note" id="iaBnNote"></p>
+                </div>
+                <div class="fps-box">
+                  <h4>FPS estimado por jogo — <span id="iaFpsRes"></span></h4>
+                  <div class="ia-estimate" style="margin-bottom:12px"><strong>Estimativa, não promessa:</strong> os FPS abaixo são <strong>calculados</strong> a partir dos níveis das peças e da resolução que você informou — não são medição do seu PC. O FPS real varia conforme as configurações gráficas de cada jogo, os drivers, a temperatura e o resto do PC.</div>
+                  <table class="fps-table">
+                    <thead><tr><th scope="col">Jogo</th><th scope="col">FPS estimado</th></tr></thead>
+                    <tbody id="iaFpsBody"></tbody>
+                  </table>
+                  <p class="fps-note">Referência: configurações gráficas competitivas/médias, pensadas para taxa de quadros — não para qualidade máxima. Em qualidade alta/ultra, o FPS real tende a ser menor.</p>
+                </div>
+                <div class="ia-why">
+                  <h4>Por que esse resultado?</h4>
+                  <ul id="iaWhy"></ul>
+                </div>
               </div>
 
               <p class="ia-privacy"><strong>Privacidade:</strong> tudo roda no seu navegador — as peças que você informa não são enviadas para lugar nenhum. Se você marcar “Outro / não sei” numa peça, o cálculo usa um nível conservador para ela e avisa que o Score pode estar impreciso naquela parte.</p>
@@ -1756,6 +1816,16 @@
         var scoreLabel = document.getElementById("iaScoreLabel");
         var rowsEl = document.getElementById("iaRows");
         var bneckEl = document.getElementById("iaBneck");
+        var bnPctEl = document.getElementById("iaBnPct");
+        var bnVerdictEl = document.getElementById("iaBnVerdict");
+        var bnCpuBar = document.getElementById("iaBnCpuBar");
+        var bnGpuBar = document.getElementById("iaBnGpuBar");
+        var bnCpuVal = document.getElementById("iaBnCpuVal");
+        var bnGpuVal = document.getElementById("iaBnGpuVal");
+        var bnNoteEl = document.getElementById("iaBnNote");
+        var fpsResEl = document.getElementById("iaFpsRes");
+        var fpsBodyEl = document.getElementById("iaFpsBody");
+        var whyEl = document.getElementById("iaWhy");
         var unknownWarn = document.getElementById("iaUnknownWarn");
         var gameSel = document.getElementById("iaGame");
         var recsBody = document.getElementById("iaRecsBody");
@@ -1877,6 +1947,83 @@
             bneckEl.innerHTML = "<strong>Nenhum gargalo grave nas peças informadas:</strong> a peça mais fraca é " + PART_LABEL[weakestKey] + " (" + parts[weakestKey].tier + "/100) e o conjunto está equilibrado. Nesse caso, o ganho vem de tirar peso do Windows — gravação em segundo plano, apps abertos e economia de energia — para os quadros ficarem mais estáveis.";
           }
 
+          /* ===== Verificador de gargalo CPU × GPU (com ajuste pela resolução) =====
+             Em 1440p e 4K a GPU trabalha mais pesado por quadro, então o nível
+             efetivo dela na comparação cai — e o gargalo de CPU pesa menos. */
+          var RES_CFG = {
+            "1080": { label: "1080p", gpuLoad: 1.00, fpsLoad: 1.00 },
+            "1440": { label: "1440p", gpuLoad: 1.28, fpsLoad: 1.45 },
+            "2160": { label: "4K", gpuLoad: 1.60, fpsLoad: 2.40 }
+          };
+          var resSelEl = document.getElementById("pcRes");
+          var resCfg = RES_CFG[resSelEl ? resSelEl.value : "1080"] || RES_CFG["1080"];
+          var gpuEff = parts.gpu.tier / resCfg.gpuLoad;
+          var gapCG = parts.cpu.tier - gpuEff; /* > 0: GPU limita · < 0: CPU limita */
+          var bnPct = clamp(Math.abs(gapCG) * 0.9, 0, 60);
+          var bnDir = bnPct < 10 ? "ok" : (gapCG < 0 ? "cpu" : "gpu");
+
+          bnPctEl.textContent = bnPct.toFixed(1).replace(".", ",") + "%";
+          bnVerdictEl.className = "verdict " + (bnDir === "ok" ? "ok" : "warn");
+          bnVerdictEl.textContent =
+            bnDir === "ok"  ? "Equilibrado — CPU e GPU trabalham em ritmo parecido em " + resCfg.label + "." :
+            bnDir === "cpu" ? "Atenção: processador limitando — a CPU não acompanha a GPU em " + resCfg.label + "." :
+                              "Atenção: placa de vídeo limitando — a GPU não acompanha a CPU em " + resCfg.label + ".";
+          bnCpuBar.style.width = clamp(parts.cpu.tier, 0, 100) + "%";
+          bnGpuBar.style.width = clamp(gpuEff, 0, 100) + "%";
+          bnCpuVal.textContent = parts.cpu.tier + "/100";
+          bnGpuVal.textContent = parts.gpu.tier + "/100" + (resCfg.gpuLoad > 1 ? " (≈" + Math.round(gpuEff) + " efetivo)" : "");
+          bnNoteEl.textContent = resCfg.gpuLoad > 1
+            ? "Como o cálculo funciona: a porcentagem sai da diferença entre o nível da CPU e o nível efetivo da GPU. Em " + resCfg.label + ", cada quadro exige mais da placa de vídeo, então o nível efetivo dela cai de " + parts.gpu.tier + " para ≈" + Math.round(gpuEff) + " na comparação — por isso um gargalo de processador pesa menos em resoluções maiores. É uma estimativa a partir das peças informadas, não uma medição."
+            : "Como o cálculo funciona: a porcentagem sai da diferença entre o nível da CPU (" + parts.cpu.tier + "/100) e o nível da GPU (" + parts.gpu.tier + "/100) em 1080p. Quanto maior a diferença, mais a peça mais forte fica esperando a mais fraca. É uma estimativa a partir das peças informadas, não uma medição.";
+
+          /* ===== FPS estimado por jogo (estimativa, sem promessa) ===== */
+          var GAMES_FPS = [
+            { name: "CS2", ref: 480, cw: 0.55, gw: 0.45 },
+            { name: "Valorant", ref: 540, cw: 0.60, gw: 0.40 },
+            { name: "Fortnite", ref: 320, cw: 0.50, gw: 0.50 },
+            { name: "GTA V", ref: 190, cw: 0.45, gw: 0.55 },
+            { name: "Cyberpunk 2077", ref: 130, cw: 0.35, gw: 0.65 },
+            { name: "FiveM (GTA RP)", ref: 240, cw: 0.60, gw: 0.40 }
+          ];
+          var gpuFpsTier = parts.gpu.tier / resCfg.fpsLoad;
+          var ramFactor = parts.ram.tier >= 72 ? 1 : (0.82 + 0.18 * (parts.ram.tier / 72));
+          fpsResEl.textContent = resCfg.label;
+          fpsBodyEl.innerHTML = "";
+          GAMES_FPS.forEach(function(g){
+            var perf = (g.cw * parts.cpu.tier + g.gw * gpuFpsTier) / 100;
+            var fps = Math.max(10, Math.round(g.ref * perf * ramFactor / 5) * 5);
+            var tr = document.createElement("tr");
+            var tdName = document.createElement("td"); tdName.textContent = g.name;
+            var tdFps = document.createElement("td"); tdFps.className = "fps"; tdFps.textContent = "≈ " + fmt(fps) + " FPS";
+            tr.appendChild(tdName); tr.appendChild(tdFps);
+            fpsBodyEl.appendChild(tr);
+          });
+
+          /* ===== Explicação em 3 pontos ===== */
+          var why1, why2, why3;
+          if (bnDir === "cpu") {
+            why1 = "<strong>Por que a CPU limita:</strong> em " + resCfg.label + ", sua placa de vídeo (" + parts.gpu.label + ", nível " + parts.gpu.tier + ") consegue montar quadros mais rápido do que o processador (" + parts.cpu.label + ", nível " + parts.cpu.tier + ") consegue preparar cada um deles — física, inteligência artificial e comandos de desenho passam pela CPU. Resultado: a GPU fica esperando, o FPS trava no teto do processador e o frametime fica irregular, com travadinhas mesmo com a placa de vídeo sobrando.";
+            why2 = "<strong>O que valeria trocar:</strong> o processador. Um upgrade de CPU para a faixa de nível " + Math.round(gpuEff) + " ou acima destrava o que a sua GPU já é capaz de entregar hoje. Trocar a placa de vídeo agora traria pouco resultado, porque ela já está esperando a CPU — e subir a resolução do monitor também alivia um pouco esse gargalo, pois joga mais trabalho para a GPU.";
+            why3 = "<strong>O que o OtimizerFPS melhora no seu PC atual:</strong> ele não substitui o upgrade, mas tira peso de cima da CPU — desliga o Core Parking, aplica o plano de energia Alto Desempenho, desativa o SysMain e mostra o que inicia com o Windows disputando processamento. Isso pode deixar os quadros mais estáveis (frametime e 1% low) nos jogos que pesam no processador, sem promessa de número fixo de FPS.";
+          } else if (bnDir === "gpu") {
+            why1 = "<strong>Por que a GPU limita:</strong> em " + resCfg.label + ", seu processador (" + parts.cpu.label + ", nível " + parts.cpu.tier + ") prepara os quadros mais rápido do que a placa de vídeo (" + parts.gpu.label + ", nível " + parts.gpu.tier + ") consegue desenhá-los. Resultado: a CPU fica esperando a GPU, e a taxa de quadros e a qualidade gráfica batem no teto da placa de vídeo — efeito que aumenta em resoluções maiores, onde cada quadro custa mais para a GPU.";
+            why2 = "<strong>O que valeria trocar:</strong> a placa de vídeo. Uma GPU na faixa de nível " + parts.cpu.tier + " casaria com o processador que você já tem, sem precisar trocar o resto do PC por causa desse gargalo. Trocar a CPU agora traria pouco: ela já está sobrando. Antes de comprar, confirme se a sua fonte aguenta a placa nova e se ela cabe no gabinete.";
+            why3 = "<strong>O que o OtimizerFPS melhora no seu PC atual:</strong> ele não substitui o upgrade, mas ajuda a GPU a render o que consegue — ativa o HAGS, desliga a gravação em segundo plano (Game DVR), coloca a preferência de GPU em alto desempenho e prioriza o jogo na fila do Windows. Isso pode melhorar a estabilidade dos quadros e reduzir travamentos, sem promessa de número fixo de FPS.";
+          } else {
+            why1 = "<strong>Por que está equilibrado:</strong> em " + resCfg.label + ", processador (nível " + parts.cpu.tier + ") e placa de vídeo (nível " + parts.gpu.tier + ") têm força parecida — nenhuma das duas espera muito pela outra, então o FPS é limitado pelo conjunto, não por uma peça só. É a situação ideal: cada real investido nas duas peças rende junto.";
+            why2 = "<strong>O que valeria trocar:</strong> nada com urgência por causa de gargalo — o conjunto está casado. Se um dia for fazer upgrade, suba CPU e GPU juntas para manter o equilíbrio; e, se trocar o monitor por um de resolução maior, priorize a placa de vídeo, porque é ela quem sente o peso dos pixels a mais.";
+            why3 = "<strong>O que o OtimizerFPS melhora no seu PC atual:</strong> com o hardware equilibrado, o ganho vem de tirar peso do Windows — gravação em segundo plano desligada, Modo de Jogo, HAGS, plano Alto Desempenho e menos apps disputando CPU, GPU e RAM. O foco é estabilidade de quadros (frametime e 1% low) e menos input lag, sem promessa de número fixo de FPS.";
+          }
+          whyEl.innerHTML = "";
+          [why1, why2, why3].forEach(function(w){
+            var li = document.createElement("li");
+            li.innerHTML = TICK + "<span>" + w + "</span>";
+            whyEl.appendChild(li);
+          });
+          analysis.resLabel = resCfg.label;
+          analysis.bnDir = bnDir;
+          analysis.bnPct = bnPct;
+
           resultsEl.classList.add("show");
           renderRecs();
         }
@@ -1976,7 +2123,7 @@
         refreshTabsDone();
 
         if (monteForm) monteForm.addEventListener("submit", calculate);
-        ["pcCpu","pcGpu","pcRam","pcRamFreq","pcStorage"].forEach(function(id){
+        ["pcCpu","pcGpu","pcRam","pcRamFreq","pcStorage","pcRes"].forEach(function(id){
           var el = document.getElementById(id);
           if (el) el.addEventListener("change", function(){ refreshTabsDone(); if (analysis) calculate(); });
         });
