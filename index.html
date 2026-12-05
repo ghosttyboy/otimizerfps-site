@@ -249,6 +249,13 @@
       .final .btn-ghost:hover{ border-color:var(--lime); color:#fff; }
       .final-ctas{ display:flex; flex-wrap:wrap; gap:12px; justify-content:center; }
 
+      /* ---------- Transparência técnica ---------- */
+      .tech{ margin-top:40px; }
+      .tech h3{ font-size:1.3rem; margin-bottom:8px; }
+      .tech > p{ color:var(--ink2); max-width:640px; margin-bottom:20px; font-size:.98rem; }
+      .tech-grid{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+      @media (max-width:700px){ .tech-grid{ grid-template-columns:1fr; } }
+
       /* ---------- Monitor ---------- */
       .mon-grid{ display:grid; grid-template-columns:1.02fr .98fr; gap:48px; align-items:center; }
       @media (max-width:900px){ .mon-grid{ grid-template-columns:1fr; } }
@@ -382,6 +389,8 @@
       .chat-note{ font-size:.78rem; color:var(--ink2); line-height:1.45; padding:0 2px; }
 
       /* ---------- FAQ ---------- */
+      .faq-cat{ max-width:760px; margin:28px auto 12px; font-family:"Chakra Petch",sans-serif; font-weight:700; font-size:1.08rem; color:var(--ink); display:flex; align-items:center; gap:10px; }
+      .faq-cat::before{ content:""; width:24px; height:2px; background:var(--lime); border-radius:2px; flex:none; }
       .faq-list{ max-width:760px; margin:0 auto; display:grid; gap:10px; }
       details.faq{ background:var(--surface); border:1px solid var(--line); border-radius:12px; }
       details.faq summary{ cursor:pointer; font-family:"Chakra Petch",sans-serif; font-weight:600; font-size:1rem; padding:16px 20px; list-style:none; display:flex; align-items:center; gap:10px; min-height:52px; }
@@ -472,8 +481,8 @@
         <div class="wrap hero-grid">
           <div>
             <span class="kicker">Otimizador de PC gamer · Windows&nbsp;10&nbsp;e&nbsp;11</span>
-            <h1>Mais FPS, menos input lag. <span class="hl">Sem trocar de PC.</span></h1>
-            <p class="sub">O OtimizerFPS reúne 26 otimizações do Windows — energia, GPU, rede e sistema — com presets prontos para o seu jogo. Os ajustes são reversíveis (só as limpezas de temporários e de Prefetch apagam arquivos de vez), o app cria um ponto de restauração antes de aplicar e não toca em nenhum arquivo de jogo. Nos planos, você escolhe: <strong>Base</strong>, só o app, ou <strong>Completo</strong>, com o app + o Monitor de FPS e hardware + o verificador de drivers.</p>
+            <h1>Frametime estável, menos input lag. <span class="hl">Sem trocar de PC.</span></h1>
+            <p class="sub">O OtimizerFPS reúne 26 otimizações do Windows — energia, GPU, rede e sistema — com presets prontos para o seu jogo, focadas no que você sente na partida: quadros estáveis (1% low e frametime consistentes), menos engasgos (stuttering) e menor tempo entre o seu clique e a resposta na tela. Sem promessa de ganho fixo de FPS — o resultado varia com o seu PC. Os ajustes são reversíveis (só as limpezas de temporários e de Prefetch apagam arquivos de vez), o app cria um ponto de restauração antes de aplicar e não toca em nenhum arquivo de jogo. Nos planos, você escolhe: <strong>Base</strong>, só o app, ou <strong>Completo</strong>, com o app + o Monitor de FPS e hardware + o verificador de drivers.</p>
             <div class="hero-ctas">
               <a class="btn btn-lime" href="#planos">Quero otimizar meu PC</a>
               <a class="btn btn-ghost" href="#jogos">Ver presets por jogo</a>
@@ -587,7 +596,7 @@
           <div class="sec-head reveal">
             <span class="kicker">Benefícios</span>
             <h2>O que o OtimizerFPS faz por você</h2>
-            <p>Só recursos nativos do Windows: plano de energia, registro e serviços. Nada de mexer em arquivo de jogo, memória de processo ou BIOS.</p>
+            <p>O foco não é um número mágico de FPS: é frametime estável (1% low consistente), menos engasgos (stuttering) e menor tempo entre o seu clique e a resposta na tela. Tudo com recursos nativos do Windows — plano de energia, registro e serviços — sem mexer em arquivo de jogo, memória de processo ou BIOS.</p>
           </div>
           <div class="feat-grid">
             <article class="feat reveal">
@@ -598,12 +607,12 @@
             <article class="feat reveal">
               <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M9 21h6M12 17v4"/></svg></div>
               <h3>GPU focada no jogo</h3>
-              <p>HAGS (agendamento de GPU por hardware), preferência de GPU em alto desempenho e prioridade alta para jogos no MMCSS — a fila de quadros anda mais rápido.</p>
+              <p>HAGS (agendamento de GPU por hardware), preferência de GPU em alto desempenho e prioridade alta para jogos no MMCSS — frametime mais consistente e menos engasgos justamente na hora da troca de tiro.</p>
             </article>
             <article class="feat reveal">
               <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></div>
               <h3>Menos input lag e ping</h3>
-              <p>Game DVR desligado, algoritmo de Nagle desativado e cache DNS limpo: menos atraso entre o seu clique e a resposta na tela, e pacotes de rede sem espera.</p>
+              <p>Game DVR desligado, algoritmo de Nagle desativado e cache DNS limpo: menor tempo entre o seu clique e a resposta na tela, e pacotes de rede sem espera.</p>
             </article>
             <article class="feat reveal">
               <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></div>
@@ -775,7 +784,7 @@
             <article class="feat reveal">
               <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.2l2.4 2.4 4.6-5"/></svg></div>
               <h3>Compatível com anti-cheats</h3>
-              <p>Justamente por não tocar no jogo, ele funciona junto do Vanguard (Valorant) e do anti-cheat do CS2. E atenção: no preset de Valorant, a desativação do VBS / Integridade de memória <strong>nunca</strong> é aplicada — o Vanguard exige essa proteção ativa.</p>
+              <p>Justamente por não tocar no jogo — sem injetar DLL e sem ler ou escrever na memória dos processos — ele é compatível com anti-cheats como o Vanguard (Valorant), o VAC (CS2), o EAC e o BattlEye. E atenção: no preset de Valorant, a desativação do VBS / Integridade de memória <strong>nunca</strong> é aplicada — o Vanguard exige essa proteção ativa.</p>
             </article>
           </div>
 
@@ -789,6 +798,33 @@
               <li><span class="fn">2</span><span>Depois clique em <strong>“Executar assim mesmo”</strong>.<small>O app abre normalmente — esse passo é só na primeira vez.</small></span></li>
               <li><span class="fn">3</span><span>Abra como administrador e ative com a sua chave.<small>Se o antivírus pedir uma decisão, permita apenas o arquivo baixado pelo link oficial.</small></span></li>
             </ol>
+          </div>
+
+          <div class="tech reveal">
+            <h3>Transparência técnica</h3>
+            <p>Sem letra miúda: é assim que o app protege o seu Windows antes, durante e depois de aplicar os ajustes.</p>
+            <div class="tech-grid">
+              <article class="feat">
+                <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M21 3v6h-6"/><path d="M12 8v4l3 2"/></svg></div>
+                <h3>Ponto de restauração automático</h3>
+                <p>Antes de aplicar qualquer ajuste, o app cria automaticamente um Ponto de Restauração do Windows — a opção já vem ativada por padrão no app. Se algo não sair como esperado, dá para voltar o sistema ao estado anterior.</p>
+              </article>
+              <article class="feat">
+                <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.6-3 7.7-7 9.2C8 18.7 5 15.6 5 11V6l7-3Z"/><path d="M9 11.8l2.2 2.2 4-4.4"/></svg></div>
+                <h3>Backup do registro antes de mexer</h3>
+                <p>Antes de aplicar, o app salva um backup das chaves de registro que serão alteradas — GameBar, GameConfigStore, GameDVR, GraphicsDrivers e MMCSS — numa pasta de backup, para nada ficar sem cópia.</p>
+              </article>
+              <article class="feat">
+                <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 9a8 8 0 0 1 14.5-3M20 15a8 8 0 0 1-14.5 3"/><path d="M18.5 2v4h-4M5.5 22v-4h4"/></svg></div>
+                <h3>Reverter desfaz em 1 clique</h3>
+                <p>O botão Reverter desfaz os ajustes e restaura até o seu plano de energia original. A exceção são as duas limpezas definitivas — Limpar arquivos temporários e Limpar Prefetch antigo — que apagam arquivos de vez e não têm como desfazer.</p>
+              </article>
+              <article class="feat">
+                <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.2l2.4 2.4 4.6-5"/></svg></div>
+                <h3>Serviços essenciais intactos</h3>
+                <p>O app <strong>não</strong> desliga áudio, Bluetooth, Windows Update nem a Microsoft Store. Os únicos serviços que ele ajusta são o SysMain, a Busca do Windows e os serviços do Xbox — e todos são reversíveis pelo botão Reverter.</p>
+              </article>
+            </div>
           </div>
         </div>
       </section>
@@ -856,13 +892,12 @@
             <article class="plan free reveal">
               <span class="badge-free">TESTE SEM CARTÃO</span>
               <h3>Grátis</h3>
-              <p class="desc">Baixe, veja o Score do seu PC e teste 4 otimizações com reversão — sem pagar nada e sem cartão.</p>
+              <p class="desc">Baixe, veja o Score do seu PC e teste os 5 itens grátis com reversão — sem pagar nada e sem cartão.</p>
               <div class="price"><span class="cur">R$</span><span class="val">0</span><span class="per">para testar</span></div>
               <p class="once">Download imediato, sem pagamento.</p>
               <ul>
                 <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Score do PC (0–100) e análise de gargalo</li>
-                <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Lista do que inicia com o Windows (informativo)</li>
-                <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>4 otimizações gratuitas: Modo de Jogo, Game DVR off, Limpar cache DNS e Limpar arquivos temporários</li>
+                <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>5 itens grátis: 4 otimizações (Modo de Jogo, Game DVR off, Limpar cache DNS e Limpar arquivos temporários) + a lista de inicialização (informativa)</li>
                 <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Ponto de restauração + botão Reverter</li>
                 <li class="locked"><span class="xmark" aria-hidden="true">✕</span>Presets por jogo (CS2, Valorant, Fortnite, FiveM) — indisponível no Grátis</li>
                 <li class="locked"><span class="xmark" aria-hidden="true">✕</span>Demais otimizações + Modo Turbo — indisponível no Grátis</li>
@@ -960,17 +995,35 @@
           </div>
 
           <h3 class="faq-title" id="faq">Dúvidas frequentes</h3>
+          <h4 class="faq-cat">CPU &amp; Energia</h4>
           <div class="faq-list">
-            <details class="faq reveal"><summary>Funciona com anti-cheat? E com o Vanguard do Valorant?</summary><div class="a">Sim. O OtimizerFPS só usa recursos nativos do Windows (registro, energia, serviços e rede): ele não altera arquivos de jogo nem mexe na memória dos processos, por isso é compatível com anti-cheats como o Vanguard (Valorant) e o do CS2. E no preset de Valorant, a desativação do VBS / Integridade de memória nunca é aplicada, porque o Vanguard exige essa proteção ativa. Veja a seção Segurança aqui da página.</div></details>
-            <details class="faq reveal"><summary>O Windows mostrou um aviso do SmartScreen. É vírus?</summary><div class="a">Não. O .exe ainda não tem assinatura digital, então na primeira execução o SmartScreen (e às vezes o antivírus) mostra um alerta de precaução para programas novos. É só clicar em “Mais informações” e depois em “Executar assim mesmo”. Baixe só pelos canais oficiais: o botão de download deste site ou a release oficial no GitHub (github.com/ghosttyboy/otimizerfps-site/releases) — a versão paga é liberada após a confirmação do pagamento.</div></details>
-            <details class="faq reveal"><summary>Quantos FPS eu vou ganhar?</summary><div class="a">Não existe ganho garantido — e desconfie de quem promete um número fixo. O resultado varia com o seu hardware, o jogo e até a temperatura do PC. O que o OtimizerFPS entrega é o cenário para o jogo render melhor: quadros mais estáveis (1% low e frametime mais consistentes), menos input lag e resposta mais previsível, partida após partida.</div></details>
             <details class="faq reveal"><summary>Roda no meu Windows?</summary><div class="a">Sim. O OtimizerFPS roda no Windows 10 e 11, 64 bits, e já traz tudo embutido — você não precisa instalar nenhum programa extra. Basta abrir como administrador, porque as otimizações mexem no registro e no plano de energia.</div></details>
-            <details class="faq reveal"><summary>É seguro? Posso desfazer?</summary><div class="a">Sim. O app só usa recursos nativos do Windows e, antes de aplicar, cria um ponto de restauração e salva backup das chaves de registro alteradas. Os ajustes têm o comando exato de reversão, e o botão Reverter restaura tudo — inclusive o seu plano de energia original. A única exceção são as limpezas: arquivos temporários e Prefetch apagados não voltam.</div></details>
+            <details class="faq reveal"><summary>O score é um benchmark?</summary><div class="a">Depende de qual score. O Score que aparece aqui no site é uma estimativa, calculada a partir dos níveis de CPU, GPU, RAM e armazenamento que você informa. Já o app OtimizerFPS tem um benchmark real: ele mede CPU, RAM, disco e renderização no seu PC e calcula o Score a partir do resultado medido.</div></details>
+          </div>
+
+          <h4 class="faq-cat">Latência &amp; Input Lag</h4>
+          <div class="faq-list">
+            <details class="faq reveal"><summary>Quantos FPS eu vou ganhar?</summary><div class="a">Não existe ganho garantido — e desconfie de quem promete um número fixo. O resultado varia com o seu hardware, o jogo e até a temperatura do PC. O que o OtimizerFPS entrega é o cenário para o jogo render melhor: quadros mais estáveis (1% low e frametime mais consistentes), menos input lag e resposta mais previsível, partida após partida.</div></details>
             <details class="faq reveal"><summary>Funciona com o meu jogo?</summary><div class="a">O app tem presets prontos para CS2, Valorant, Fortnite, FiveM (GTA RP) e Jogos AAA (preset Equilibrado), além do preset Competitivo, que serve para qualquer jogo. As otimizações são do Windows, então o ganho vale para a sua biblioteca inteira.</div></details>
+          </div>
+
+          <h4 class="faq-cat">Rede &amp; Registro</h4>
+          <div class="faq-list">
+            <details class="faq reveal"><summary>É seguro? Posso desfazer?</summary><div class="a">Sim. O app só usa recursos nativos do Windows e, antes de aplicar, cria um ponto de restauração e salva backup das chaves de registro alteradas. Os ajustes têm o comando exato de reversão, e o botão Reverter restaura tudo — inclusive o seu plano de energia original. A única exceção são as limpezas: arquivos temporários e Prefetch apagados não voltam.</div></details>
+            <details class="faq reveal"><summary>Funciona com anti-cheat? E com o Vanguard do Valorant?</summary><div class="a">Sim. O OtimizerFPS não injeta DLL, não altera arquivos de jogos e não lê nem escreve na memória dos processos — ele só usa recursos nativos do Windows (registro, energia, serviços e rede). É por isso que ele é compatível com anti-cheats como o Vanguard (Valorant), o VAC (CS2), o EAC e o BattlEye. E no preset de Valorant, a desativação do VBS / Integridade de memória nunca é aplicada, porque o Vanguard exige essa proteção ativa. Veja a seção Segurança aqui da página.</div></details>
+            <details class="faq reveal"><summary>O Windows mostrou um aviso do SmartScreen. É vírus?</summary><div class="a">Não. O .exe ainda não tem assinatura digital, então na primeira execução o SmartScreen (e às vezes o antivírus) mostra um alerta de precaução para programas novos. É só clicar em “Mais informações” e depois em “Executar assim mesmo”. Baixe só pelos canais oficiais: o botão de download deste site ou a release oficial no GitHub (github.com/ghosttyboy/otimizerfps-site/releases) — a versão paga é liberada após a confirmação do pagamento.</div></details>
+          </div>
+
+          <h4 class="faq-cat">Limpeza</h4>
+          <div class="faq-list">
+            <details class="faq reveal"><summary>O que o app limpa no meu PC?</summary><div class="a">São três itens de limpeza no catálogo: arquivos temporários, Prefetch antigo e cache DNS. As limpezas apagam arquivos de vez — por isso elas aparecem marcadas como “Definitiva” no catálogo e são o único ponto do OtimizerFPS que não tem como desfazer pelo botão Reverter.</div></details>
+          </div>
+
+          <h4 class="faq-cat">Planos e compra</h4>
+          <div class="faq-list">
             <details class="faq reveal"><summary>Qual a diferença entre os planos Base e Completo? E entre Mensal e Vitalício?</summary><div class="a">Base é só o app OtimizerFPS (26 otimizações, presets por jogo, benchmark e Modo Turbo). Completo é o app + o OtimizerFPS Monitor (FPS e hardware em tempo real) + o OtimizerFPS Drivers (verificador de drivers). Cada um tem versão Mensal e Vitalícia: Mensal Base R$ 10/mês, Mensal Completo R$ 15/mês, Vitalício Base R$ 30 (pagamento único) e Vitalício Completo R$ 45 (pagamento único). O Vitalício Base se paga em 3 meses do Mensal Base.</div></details>
             <details class="faq reveal"><summary>O que são o OtimizerFPS Monitor e o OtimizerFPS Drivers?</summary><div class="a">São os apps extras dos planos Completo. O Monitor é uma janelinha flutuante que mostra FPS, temperatura e uso de CPU e GPU em tempo real, sem injetar nada no jogo. O Drivers escaneia os drivers do PC, mostra a versão e a data de cada um, marca os desatualizados e abre a página oficial do fabricante para baixar o driver certo. Os dois são liberados junto com o .exe após a confirmação do pagamento de um plano Completo.</div></details>
-            <details class="faq reveal"><summary>Como recebo o app depois de pagar?</summary><div class="a">O pagamento é feito no checkout do Mercado Pago, com Pix ou cartão. Assim que o pagamento é confirmado, o download do OtimizerFPS (.exe) e a sua chave de ativação são liberados. Isso vale para os planos pagos — a versão Grátis é baixada direto pelo botão do card Grátis, sem pagamento. Nos planos Completo, o Monitor e o Drivers são liberados junto, com a mesma chave. Aí é só baixar, abrir como administrador, escolher o preset do jogo e aplicar.</div></details>
-            <details class="faq reveal"><summary>O score é um benchmark?</summary><div class="a">Depende de qual score. O Score que aparece aqui no site é uma estimativa, calculada a partir dos níveis de CPU, GPU, RAM e armazenamento que você informa. Já o app OtimizerFPS tem um benchmark real: ele mede CPU, RAM, disco e renderização no seu PC e calcula o Score a partir do resultado medido.</div></details>
+            <details class="faq reveal"><summary>Como recebo o app depois de pagar?</summary><div class="a">O pagamento é feito no checkout do Mercado Pago, com Pix ou cartão. Assim que o pagamento é confirmado, a sua chave de ativação OFPS chega por e-mail e o download do OtimizerFPS (.exe) é liberado — nos planos Completo, o Monitor e o Drivers são liberados junto, com a mesma chave. Aí é só baixar, abrir como administrador, ativar com a chave e escolher o preset do jogo. Na primeira abertura, a validação da licença pode demorar um pouquinho — aguarde sem fechar o app; as validações seguintes são rápidas. Isso vale para os planos pagos — a versão Grátis é baixada direto pelo botão do card Grátis, sem pagamento.</div></details>
             <details class="faq reveal"><summary>Como evito golpes com o nome do OtimizerFPS?</summary><div class="a">O OtimizerFPS nunca pede senha, CPF ou dados do cartão por WhatsApp, e-mail ou redes sociais. O pagamento é só pelos botões deste site, no checkout do Mercado Pago, e o download só aqui ou na release oficial do GitHub (github.com/ghosttyboy/otimizerfps-site/releases). Se alguém pedir esses dados em outro lugar, não envie — é golpe.</div></details>
           </div>
         </div>
@@ -1275,7 +1328,7 @@
           if (has(q, ["seguro","desfazer","reverter","revers","restauracao","virus","risco","perigoso"]))
             return hi + "é seguro no sentido de ser reversível: o app só usa recursos nativos do Windows, cria um ponto de restauração antes de aplicar e faz backup das chaves de registro. Com o botão Reverter, os ajustes voltam — inclusive seu plano de energia original. A única exceção são as limpezas de temporários e Prefetch, que apagam arquivos de vez.";
           if (has(q, ["mensal","vitalicio","diferenca","plano","preco","valor","custa","assinatura","cancelar","renova"]))
-            return hi + "são 5 opções: Grátis (R$ 0, com Score do PC, análise de gargalo, lista de inicialização e 4 otimizações gratuitas) e 4 planos pagos. Base é só o app OtimizerFPS: Mensal Base R$ 10/mês ou Vitalício Base R$ 30 (pagamento único, que se paga em 3 meses do mensal). Completo é o app + o OtimizerFPS Monitor (FPS e hardware em tempo real) + o OtimizerFPS Drivers (verificador de drivers): Mensal Completo R$ 15/mês ou Vitalício Completo R$ 45. A versão grátis é baixada direto na seção Planos; os planos pagos já estão à venda lá também.";
+            return hi + "são 5 opções: Grátis (R$ 0, com Score do PC, análise de gargalo e 5 itens grátis — 4 otimizações: Modo de Jogo, Game DVR off, Limpar cache DNS e Limpar arquivos temporários, mais a lista de inicialização, que é informativa) e 4 planos pagos. Base é só o app OtimizerFPS: Mensal Base R$ 10/mês ou Vitalício Base R$ 30 (pagamento único, que se paga em 3 meses do mensal). Completo é o app + o OtimizerFPS Monitor (FPS e hardware em tempo real) + o OtimizerFPS Drivers (verificador de drivers): Mensal Completo R$ 15/mês ou Vitalício Completo R$ 45. A versão grátis é baixada direto na seção Planos; os planos pagos já estão à venda lá também.";
           if (has(q, ["windows","roda no","compativel","requisito","64 bits","notebook","pc fraco"]))
             return hi + "o OtimizerFPS roda no Windows 10 e 11, 64 bits, e já traz tudo embutido — não precisa instalar nada extra. Abra como administrador, porque as otimizações mexem no registro e no plano de energia do Windows.";
           if (has(q, ["jogo","cs2","valorant","fortnite","fivem","gta","preset"]))
@@ -1620,7 +1673,7 @@
           if (has(q, ["ativar", "ativacao", "ativei", "chave", "licenca", "codigo"]))
             return { text: "A ativação é assim: 1) você paga aqui no site; 2) recebe a sua chave OFPS por e-mail; 3) abre o OtimizerFPS como administrador; 4) vai na aba Ativação, cola a chave e clica em Ativar. A primeira validação pode demorar um pouquinho — aguarde sem fechar o app. Nunca digite a sua chave em chats ou para terceiros: ela é só sua." };
           if (has(q, ["gratis", "gratuito", "de graca", "sem pagar", "testar", "teste"]))
-            return { text: "O plano Grátis custa R$ 0 e não pede cartão: vem com o Score do PC (0–100), a análise de gargalo, 5 itens gratuitos para aplicar e o botão Reverter. Os presets por jogo e as demais otimizações ficam nos planos pagos.", link: { href: FREE_URL, label: "Baixar a versão grátis (.exe)" } };
+            return { text: "O plano Grátis custa R$ 0 e não pede cartão: vem com o Score do PC (0–100), a análise de gargalo, 5 itens grátis — 4 otimizações (Modo de Jogo, Game DVR off, Limpar cache DNS e Limpar arquivos temporários) + a lista de inicialização (informativa) — e o botão Reverter. Os presets por jogo e as demais otimizações ficam nos planos pagos.", link: { href: FREE_URL, label: "Baixar a versão grátis (.exe)" } };
           if (has(q, ["baixar", "download", "instalar", "instalacao", "recebo o app", "depois de pagar", "comprei", "paguei"]))
             return { text: "Nos planos pagos, assim que o pagamento é confirmado, você recebe por e-mail a chave OFPS e o acesso ao download do app — nos planos Completo, o Monitor e o Drivers vêm junto, com a mesma chave. A versão Grátis é baixada direto, sem pagamento:", link: { href: FREE_URL, label: "Baixar a versão grátis (.exe)" } };
           if (has(q, ["monitor", "drivers", "driver"]))
