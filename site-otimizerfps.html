@@ -1,0 +1,1724 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.googleapis.com https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; base-uri 'self'; form-action 'self'" />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="icon" href="data:," />
+    <title>OtimizerFPS — Mais FPS, menos input lag no seu PC</title>
+    <meta name="description" content="OtimizerFPS: 26 otimizações do Windows para jogos, presets por jogo (CS2, Valorant, Fortnite, FiveM), compatível com anti-cheats como o Vanguard, score do PC e reversão em 1 clique. Grátis R$ 0, Mensal a partir de R$ 10 ou Vitalício a partir de R$ 30." />
+    <meta name="google-site-verification" content="T46QO6yQ88ni1Z176yC30Hn7dP-kFeYqbNh_V1AJqcE" />
+    <link rel="canonical" href="https://otimizerfps.com.br/" />
+    <meta name="robots" content="index, follow" />
+    <meta name="keywords" content="otimizador de pc, fps, otimizerfps, cs2, valorant, fortnite, fivem, otimizar pc gamer" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://otimizerfps.com.br/" />
+    <meta property="og:title" content="OtimizerFPS — Mais FPS, menos input lag no seu PC" />
+    <meta property="og:description" content="OtimizerFPS: 26 otimizações do Windows para jogos, presets por jogo (CS2, Valorant, Fortnite, FiveM), compatível com anti-cheats como o Vanguard, score do PC e reversão em 1 clique. Grátis R$ 0, Mensal a partir de R$ 10 ou Vitalício a partir de R$ 30." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="OtimizerFPS — Mais FPS, menos input lag no seu PC" />
+    <meta name="twitter:description" content="OtimizerFPS: 26 otimizações do Windows para jogos, presets por jogo (CS2, Valorant, Fortnite, FiveM), compatível com anti-cheats como o Vanguard, score do PC e reversão em 1 clique. Grátis R$ 0, Mensal a partir de R$ 10 ou Vitalício a partir de R$ 30." />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "OtimizerFPS",
+      "operatingSystem": "Windows 10, Windows 11",
+      "applicationCategory": "UtilitiesApplication",
+      "offers": [
+        { "@type": "Offer", "name": "Grátis", "price": "0", "priceCurrency": "BRL" },
+        { "@type": "Offer", "name": "Mensal Base", "price": "10", "priceCurrency": "BRL" },
+        { "@type": "Offer", "name": "Mensal Completo", "price": "15", "priceCurrency": "BRL" },
+        { "@type": "Offer", "name": "Vitalício Base", "price": "30", "priceCurrency": "BRL" },
+        { "@type": "Offer", "name": "Vitalício Completo", "price": "45", "priceCurrency": "BRL" }
+      ]
+    }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      :root{
+        --bg:#f8fafc; --bg2:#e2e8f0; --surface:#ffffff; --surface2:#eff6ff;
+        --ink:#0f172a; --ink2:#475569; --line:#cbd5e1;
+        --lime:#2563eb; --lime-strong:#1d4ed8; --lime-soft:#dbeafe;
+        --warn-bg:#fef3c7; --warn-ink:#92400e;
+        --dark:#0f172a; --dark2:#1e293b;
+        --on-dark:#f1f5f9; --on-dark2:#cbd5e1;
+        --radius:14px;
+        --shadow:0 18px 40px rgba(15,23,42,.14);
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#0f172a; --bg2:#020617; --surface:#1e293b; --surface2:#172554;
+          --ink:#f1f5f9; --ink2:#94a3b8; --line:#334155;
+          --lime:#38bdf8; --lime-strong:#7dd3fc; --lime-soft:#172554;
+          --warn-bg:#451a03; --warn-ink:#fcd34d;
+          --dark:#020617; --dark2:#0f172a;
+          --shadow:0 18px 40px rgba(0,0,0,.5);
+        }
+      }
+      body{ margin:0; font-family:"Rubik",system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--bg); color:var(--ink); line-height:1.55; }
+      h1,h2,h3,.display{ font-family:"Chakra Petch","Rubik",sans-serif; line-height:1.12; margin:0; letter-spacing:.01em; }
+      p{ margin:0; }
+      a{ color:inherit; }
+      .wrap{ max-width:1120px; margin:0 auto; padding:0 20px; }
+      section{ padding:72px 0; }
+      .kicker{ display:inline-flex; align-items:center; gap:8px; font-family:"Chakra Petch",sans-serif; font-weight:600; font-size:.82rem; letter-spacing:.14em; text-transform:uppercase; color:var(--lime-strong); }
+      .kicker::before{ content:""; width:26px; height:2px; background:var(--lime); border-radius:2px; }
+      .sec-head{ max-width:640px; margin-bottom:36px; }
+      .sec-head h2{ font-size:clamp(1.7rem,4vw,2.4rem); font-weight:700; margin:10px 0 10px; }
+      .sec-head p{ color:var(--ink2); font-size:1.02rem; }
+
+      /* ---------- Nav ---------- */
+      .nav{ position:sticky; top:0; z-index:40; background:color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); }
+      .nav-in{ display:flex; align-items:center; gap:18px; padding:10px 0; }
+      .brand{ display:flex; align-items:center; gap:10px; font-family:"Chakra Petch",sans-serif; font-weight:700; font-size:1.15rem; text-decoration:none; }
+      .brand .pad{ width:38px; height:38px; border-radius:10px; background:var(--dark); display:grid; place-items:center; flex:none; }
+      .brand em{ font-style:normal; color:var(--lime-strong); }
+      .nav-links{ margin-left:auto; display:flex; align-items:center; gap:4px; }
+      .nav-links a{ text-decoration:none; font-weight:500; font-size:.95rem; padding:9px 12px; border-radius:9px; color:var(--ink2); }
+      .nav-links a:hover{ color:var(--ink); background:var(--surface2); }
+      .btn{ display:inline-flex; align-items:center; justify-content:center; gap:8px; font-family:"Chakra Petch",sans-serif; font-weight:600; font-size:1rem; text-decoration:none; border:0; cursor:pointer; border-radius:11px; padding:12px 22px; min-height:48px; transition:transform .15s ease, background .15s ease; }
+      .btn:active{ transform:scale(.98); }
+      .btn-lime{ background:var(--lime); color:#ffffff; }
+      .btn-lime:hover{ background:var(--lime-strong); color:#fff; }
+      .nav-links a.btn-lime{ color:#ffffff; }
+      .nav-links a.btn-lime:hover{ color:#ffffff; }
+      .btn-ghost{ background:transparent; color:var(--ink); border:1.5px solid var(--line); }
+      .btn-ghost:hover{ border-color:var(--lime); }
+      .btn-sm{ padding:10px 16px; min-height:44px; font-size:.92rem; }
+      .nav-toggle{ display:none; width:44px; height:44px; min-height:44px; border:1px solid var(--line); background:var(--surface); border-radius:10px; cursor:pointer; padding:0; flex-direction:column; align-items:center; justify-content:center; gap:5px; flex:none; }
+      .nav-toggle span{ display:block; width:20px; height:2px; background:var(--ink); border-radius:2px; transition:transform .2s ease, opacity .2s ease; }
+      .nav-toggle.open span:nth-child(1){ transform:translateY(7px) rotate(45deg); }
+      .nav-toggle.open span:nth-child(2){ opacity:0; }
+      .nav-toggle.open span:nth-child(3){ transform:translateY(-7px) rotate(-45deg); }
+      .nav-panel{ display:none; border-top:1px solid var(--line); padding:8px 20px 14px; gap:2px; }
+      .nav-panel a{ text-decoration:none; font-weight:500; font-size:.98rem; color:var(--ink2); padding:12px 10px; border-radius:9px; display:flex; align-items:center; min-height:44px; }
+      .nav-panel a:hover{ color:var(--ink); background:var(--surface2); }
+      @media (max-width:640px){
+        .nav-links a:not(.btn){ display:none; }
+        .nav-in{ gap:10px; }
+        .brand{ font-size:1.05rem; }
+        .nav-toggle{ display:flex; }
+        .nav-panel.open{ display:grid; }
+        .kicker{ font-size:.76rem; letter-spacing:.1em; }
+      }
+
+      /* ---------- Hero ---------- */
+      .hero{ padding:64px 0 76px; background:
+        radial-gradient(560px 320px at 85% -60px, color-mix(in srgb, var(--lime) 20%, transparent), transparent 70%),
+        linear-gradient(var(--bg), var(--bg2)); border-bottom:1px solid var(--line); }
+      .hero-grid{ display:grid; grid-template-columns:1.05fr .95fr; gap:48px; align-items:center; }
+      @media (max-width:900px){ .hero-grid{ grid-template-columns:1fr; } }
+      .hero h1{ font-size:clamp(2.3rem,5.4vw,3.6rem); font-weight:700; margin:14px 0 16px; }
+      .hero h1 .hl{ color:var(--lime-strong); }
+      .hero .sub{ font-size:1.13rem; color:var(--ink2); max-width:34rem; }
+      .hero-ctas{ display:flex; flex-wrap:wrap; gap:12px; margin:28px 0 22px; }
+      .hero-points{ display:flex; flex-wrap:wrap; gap:8px 18px; color:var(--ink2); font-size:.93rem; font-weight:500; }
+      .hero-points span{ display:inline-flex; align-items:center; gap:7px; }
+      .tick{ width:18px; height:18px; border-radius:50%; background:var(--lime-soft); display:inline-grid; place-items:center; flex:none; }
+      .tick svg{ width:11px; height:11px; stroke:var(--lime-strong); }
+
+      /* App mock */
+      .mock{ background:var(--dark); color:var(--on-dark); border-radius:18px; box-shadow:var(--shadow); overflow:hidden; border:1px solid #334155; }
+      .mock-bar{ display:flex; align-items:center; gap:8px; padding:12px 16px; background:var(--dark2); border-bottom:1px solid #334155; }
+      .dot{ width:11px; height:11px; border-radius:50%; }
+      .mock-bar .t{ margin-left:8px; font-family:"Chakra Petch",sans-serif; font-weight:600; font-size:.9rem; color:var(--on-dark2); }
+      .mock-body{ padding:20px; display:grid; gap:16px; }
+      .mock-score{ display:flex; align-items:center; gap:18px; }
+      .ring{ position:relative; width:104px; height:104px; flex:none; }
+      .ring svg{ transform:rotate(-90deg); }
+      .ring .num{ position:absolute; inset:0; display:grid; place-content:center; text-align:center; }
+      .ring .num b{ font-family:"Chakra Petch",sans-serif; font-size:1.7rem; line-height:1; }
+      .ring .num small{ color:var(--on-dark2); font-size:.68rem; letter-spacing:.08em; }
+      .mock-score h3{ font-size:1.05rem; margin-bottom:4px; }
+      .mock-score p{ color:var(--on-dark2); font-size:.88rem; }
+      .mock-list{ display:grid; gap:8px; }
+      .mock-item{ display:flex; align-items:center; gap:10px; background:#1e293b; border:1px solid #334155; border-radius:10px; padding:9px 12px; font-size:.88rem; }
+      .mock-item .st{ margin-left:auto; font-family:"Chakra Petch",sans-serif; font-size:.72rem; font-weight:600; letter-spacing:.06em; color:#38bdf8; background:#172554; padding:3px 8px; border-radius:20px; white-space:nowrap; }
+      .mock-fps{ display:flex; align-items:baseline; gap:10px; background:#1e293b; border:1px solid #334155; border-radius:10px; padding:12px 14px; }
+      .mock-fps b{ font-family:"Chakra Petch",sans-serif; font-size:1.9rem; color:#38bdf8; line-height:1; font-variant-numeric:tabular-nums; white-space:nowrap; flex:none; }
+      .mock-fps span{ color:var(--on-dark2); font-size:.85rem; }
+
+      /* ---------- Features ---------- */
+      .feat-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+      @media (max-width:900px){ .feat-grid{ grid-template-columns:repeat(2,1fr); } }
+      @media (max-width:560px){ .feat-grid{ grid-template-columns:1fr; } }
+      .feat{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:22px; }
+      .feat .ic{ width:44px; height:44px; border-radius:11px; background:var(--lime-soft); display:grid; place-items:center; margin-bottom:14px; }
+      .feat .ic svg{ width:23px; height:23px; stroke:var(--lime-strong); fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+      .feat h3{ font-size:1.06rem; margin-bottom:6px; }
+      .feat p{ color:var(--ink2); font-size:.94rem; }
+
+      /* ---------- Games ---------- */
+      .games{ background:var(--dark); color:var(--on-dark); }
+      .games .sec-head p{ color:var(--on-dark2); }
+      .games .kicker{ color:#38bdf8; }
+      .game-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+      @media (max-width:980px){ .game-grid{ grid-template-columns:repeat(2,1fr); } }
+      @media (max-width:520px){ .game-grid{ grid-template-columns:1fr; } }
+      .game{ background:var(--dark2); border:1px solid #334155; border-radius:var(--radius); padding:22px; display:flex; flex-direction:column; gap:10px; }
+      .game .tag{ align-self:flex-start; font-family:"Chakra Petch",sans-serif; font-size:.7rem; font-weight:600; letter-spacing:.1em; color:#38bdf8; background:#172554; border-radius:20px; padding:4px 10px; }
+      .game h3{ font-size:1.25rem; }
+      .game p{ color:var(--on-dark2); font-size:.92rem; flex:1; }
+      .game ul{ margin:0; padding:0; list-style:none; display:grid; gap:6px; font-size:.86rem; color:var(--on-dark2); }
+      .game ul li{ display:flex; gap:8px; }
+      .game ul li::before{ content:"▸"; color:#38bdf8; font-weight:700; }
+      .game code{ font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.78rem; background:#020617; border:1px solid #334155; border-radius:7px; padding:6px 9px; color:#bfdbfe; word-break:break-all; }
+
+      /* ---------- Steps ---------- */
+      .steps{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; counter-reset:step; }
+      @media (max-width:820px){ .steps{ grid-template-columns:1fr; } }
+      .step{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:24px; }
+      .step .n{ font-family:"Chakra Petch",sans-serif; font-weight:700; font-size:2rem; color:var(--lime); line-height:1; margin-bottom:12px; }
+      .step h3{ font-size:1.08rem; margin-bottom:6px; }
+      .step p{ color:var(--ink2); font-size:.94rem; }
+
+      /* ---------- Pricing ---------- */
+      .pricing{ background:linear-gradient(var(--bg2), var(--bg)); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+      .price-grid{ display:grid; grid-template-columns:1fr 1fr; gap:20px; max-width:1000px; margin:0 auto; align-items:stretch; }
+      @media (max-width:700px){ .price-grid{ grid-template-columns:1fr; } }
+      .plan{ background:var(--surface); border:1.5px solid var(--line); border-radius:18px; padding:30px 28px; display:flex; flex-direction:column; position:relative; }
+      .plan.hot{ border-color:var(--lime); box-shadow:var(--shadow); }
+      .plan .badge{ position:absolute; top:-14px; left:50%; transform:translateX(-50%); background:var(--lime); color:#ffffff; font-family:"Chakra Petch",sans-serif; font-weight:700; font-size:.78rem; letter-spacing:.06em; padding:6px 14px; border-radius:20px; white-space:nowrap; }
+      .plan h3{ font-size:1.2rem; }
+      .plan .desc{ color:var(--ink2); font-size:.93rem; margin:6px 0 18px; }
+      .price{ display:flex; align-items:baseline; gap:6px; }
+      .price .cur{ font-family:"Chakra Petch",sans-serif; font-weight:600; font-size:1.2rem; color:var(--ink2); }
+      .price .val{ font-family:"Chakra Petch",sans-serif; font-weight:700; font-size:3.2rem; line-height:1; }
+      .price .per{ color:var(--ink2); font-weight:500; }
+      .plan .once{ color:var(--ink2); font-size:.88rem; margin-top:6px; }
+      .plan ul{ list-style:none; margin:22px 0 26px; padding:0; display:grid; gap:10px; font-size:.95rem; flex:1; }
+      .plan ul li{ display:flex; gap:10px; align-items:flex-start; }
+      .plan ul .tick{ margin-top:2px; }
+      .plan .btn{ width:100%; }
+      .plan .btn[disabled]{ background:var(--surface2); color:var(--ink2); border:1.5px solid var(--line); cursor:not-allowed; opacity:.85; }
+      .plan .soon-note{ text-align:center; font-size:.85rem; color:var(--ink2); margin-top:10px; }
+      .plan li.muted{ color:var(--ink2); }
+      .plan.free{ border-color:var(--lime); background:linear-gradient(180deg, var(--lime-soft), var(--surface) 58%); }
+      .plan .badge-free{ position:absolute; top:-14px; left:50%; transform:translateX(-50%); background:var(--dark); color:var(--on-dark); font-family:"Chakra Petch",sans-serif; font-weight:700; font-size:.78rem; letter-spacing:.06em; padding:6px 14px; border-radius:20px; white-space:nowrap; }
+      .plan li.locked{ color:var(--ink2); }
+      .plan li.locked .xmark{ width:18px; height:18px; border-radius:50%; background:var(--surface2); border:1px solid var(--line); display:inline-grid; place-items:center; flex:none; margin-top:2px; font-size:.72rem; font-weight:700; line-height:1; color:var(--ink2); }
+      .plan .dl-note{ font-size:.85rem; color:var(--ink2); margin-top:12px; line-height:1.55; }
+      .plan .dl-note strong{ color:var(--ink); }
+      .price-note{ text-align:center; color:var(--ink2); font-size:.9rem; margin-top:22px; }
+      .license-note{ max-width:820px; margin:18px auto 0; background:var(--lime-soft); border:1px solid var(--lime); border-radius:12px; padding:14px 18px; font-size:.94rem; line-height:1.55; text-align:left; }
+      .license-note strong{ font-family:"Chakra Petch",sans-serif; }
+      .compare-line{ max-width:1000px; margin:26px auto 0; background:var(--surface); border:1px dashed var(--line); border-radius:12px; padding:14px 18px; text-align:center; font-size:.95rem; color:var(--ink2); }
+      .compare-line b{ color:var(--ink); }
+
+      /* ---------- Catálogo de otimizações ---------- */
+      @media (max-width:1100px){ .nav-links a{ padding:9px 8px; font-size:.9rem; } }
+      .cat-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; align-items:start; }
+      @media (max-width:900px){ .cat-grid{ grid-template-columns:repeat(2,1fr); } }
+      @media (max-width:560px){ .cat-grid{ grid-template-columns:1fr; } }
+      .cat{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:20px; }
+      .cat-head{ display:flex; align-items:center; gap:10px; margin-bottom:12px; }
+      .cat-head h3{ font-size:1.02rem; flex:1; }
+      .cat-count{ font-family:"Chakra Petch",sans-serif; font-size:.72rem; font-weight:700; color:var(--lime-strong); background:var(--lime-soft); border-radius:20px; padding:3px 9px; white-space:nowrap; }
+      .cat ul{ list-style:none; margin:0; padding:0; display:grid; gap:8px; }
+      .cat li{ display:flex; align-items:flex-start; justify-content:space-between; gap:8px; font-size:.9rem; }
+      .cat li > span:first-child{ flex:1; }
+      .cat .note{ margin-top:12px; font-size:.85rem; color:var(--ink2); border-top:1px dashed var(--line); padding-top:10px; }
+      .tagx{ font-family:"Chakra Petch",sans-serif; font-size:.62rem; font-weight:700; letter-spacing:.05em; text-transform:uppercase; padding:3px 7px; border-radius:20px; white-space:nowrap; margin-top:2px; flex:none; }
+      .tag-rev{ background:var(--lime-soft); color:var(--lime-strong); }
+      .tag-def{ background:var(--warn-bg); color:var(--warn-ink); }
+      .tag-info{ background:var(--surface2); color:var(--ink2); border:1px solid var(--line); }
+      .legend{ display:flex; flex-wrap:wrap; gap:8px 20px; margin:-14px 0 24px; font-size:.9rem; color:var(--ink2); }
+      .legend span{ display:inline-flex; align-items:center; gap:7px; }
+      .legend .tagx{ margin-top:0; }
+
+      /* ---------- Segurança ---------- */
+      .band{ background:var(--surface2); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+      .smart{ margin-top:16px; background:var(--surface); border:1.5px solid var(--lime); border-radius:var(--radius); padding:26px; display:grid; grid-template-columns:1fr 1.15fr; gap:26px; align-items:start; }
+      @media (max-width:820px){ .smart{ grid-template-columns:1fr; } }
+      .smart h3{ font-size:1.14rem; margin-bottom:8px; }
+      .smart p{ color:var(--ink2); font-size:.95rem; }
+      .smart ol{ margin:0; padding:0; list-style:none; display:grid; gap:12px; }
+      .smart ol li{ display:flex; gap:12px; align-items:flex-start; font-size:.95rem; }
+      .smart ol .fn{ font-family:"Chakra Petch",sans-serif; font-weight:700; font-size:.8rem; color:#ffffff; background:var(--lime); width:24px; height:24px; border-radius:50%; display:grid; place-items:center; flex:none; margin-top:1px; }
+      .smart ol small{ display:block; color:var(--ink2); font-size:.85rem; }
+      .final .btn-ghost{ color:var(--on-dark); border-color:#475569; }
+      .final .btn-ghost:hover{ border-color:var(--lime); color:#fff; }
+      .final-ctas{ display:flex; flex-wrap:wrap; gap:12px; justify-content:center; }
+
+      /* ---------- Transparência técnica ---------- */
+      .tech{ margin-top:40px; }
+      .tech h3{ font-size:1.3rem; margin-bottom:8px; }
+      .tech > p{ color:var(--ink2); max-width:640px; margin-bottom:20px; font-size:.98rem; }
+      .tech-grid{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+      @media (max-width:700px){ .tech-grid{ grid-template-columns:1fr; } }
+
+      /* ---------- Monitor ---------- */
+      .mon-grid{ display:grid; grid-template-columns:1.02fr .98fr; gap:48px; align-items:center; }
+      @media (max-width:900px){ .mon-grid{ grid-template-columns:1fr; } }
+      .mon-badge{ display:inline-flex; align-items:center; gap:8px; font-family:"Chakra Petch",sans-serif; font-weight:700; font-size:.8rem; letter-spacing:.06em; text-transform:uppercase; color:var(--lime-strong); background:var(--lime-soft); border:1px solid var(--lime); border-radius:20px; padding:6px 14px; margin-bottom:14px; }
+      .mon-grid h2{ font-size:clamp(1.7rem,4vw,2.4rem); font-weight:700; margin-bottom:12px; }
+      .mon-grid .lead{ color:var(--ink2); font-size:1.02rem; max-width:34rem; }
+      .mon-list{ list-style:none; margin:22px 0 0; padding:0; display:grid; gap:12px; font-size:.97rem; }
+      .mon-list li{ display:flex; gap:10px; align-items:flex-start; }
+      .mon-list .tick{ margin-top:2px; }
+      .mon-note{ margin-top:22px; background:var(--lime-soft); border:1px solid var(--lime); border-radius:12px; padding:14px 18px; font-size:.94rem; line-height:1.55; }
+      .mon-note strong{ font-family:"Chakra Petch",sans-serif; }
+      .mon-stage{ position:relative; background:
+        radial-gradient(420px 220px at 80% 0%, rgba(56,189,248,.16), transparent 70%),
+        repeating-linear-gradient(0deg, transparent 0 34px, rgba(148,163,184,.09) 34px 35px),
+        repeating-linear-gradient(90deg, transparent 0 34px, rgba(148,163,184,.09) 34px 35px),
+        var(--dark);
+        border-radius:18px; box-shadow:var(--shadow); border:1px solid #334155; min-height:330px; padding:20px; color:var(--on-dark); }
+      .mon-stage .stage-tag{ position:absolute; left:20px; bottom:16px; font-family:"Chakra Petch",sans-serif; font-size:.74rem; font-weight:600; letter-spacing:.1em; color:var(--on-dark2); text-transform:uppercase; }
+      .mon-win{ position:relative; margin-left:auto; max-width:308px; background:rgba(2,6,23,.94); border:1px solid #38bdf8; border-radius:12px; padding:14px 16px 12px; box-shadow:0 16px 34px rgba(0,0,0,.45); }
+      .mon-win-bar{ display:flex; align-items:center; gap:8px; padding-bottom:10px; margin-bottom:12px; border-bottom:1px solid #334155; }
+      .mon-win-bar .live{ width:8px; height:8px; border-radius:50%; background:#38bdf8; box-shadow:0 0 0 4px rgba(56,189,248,.25); flex:none; }
+      .mon-win-bar b{ font-family:"Chakra Petch",sans-serif; font-size:.86rem; letter-spacing:.04em; }
+      .mon-win-bar span{ margin-left:auto; font-size:.72rem; color:var(--on-dark2); }
+      .mon-fps{ display:flex; align-items:baseline; gap:8px; margin-bottom:12px; }
+      .mon-fps b{ font-family:"Chakra Petch",sans-serif; font-size:2.1rem; line-height:1; color:#38bdf8; font-variant-numeric:tabular-nums; }
+      .mon-fps span{ color:var(--on-dark2); font-size:.82rem; }
+      .mon-stats{ display:grid; grid-template-columns:1fr 1fr; gap:10px 18px; }
+      .mon-stat small{ display:block; color:var(--on-dark2); font-size:.7rem; letter-spacing:.08em; text-transform:uppercase; margin-bottom:2px; }
+      .mon-stat b{ font-family:"Chakra Petch",sans-serif; font-size:1rem; font-weight:600; font-variant-numeric:tabular-nums; white-space:nowrap; }
+
+      /* ---------- IA OtimizerFPS ---------- */
+      .ia-sec{ background:linear-gradient(var(--bg2), var(--bg)); border-bottom:1px solid var(--line); }
+      .ia-grid{ display:grid; grid-template-columns:1fr 1fr; gap:20px; align-items:start; }
+      @media (max-width:900px){ .ia-grid{ grid-template-columns:1fr; } }
+      .ia-card{ background:var(--surface); border:1.5px solid var(--line); border-radius:18px; padding:26px; }
+      .ia-card.hl{ border-color:var(--lime); box-shadow:var(--shadow); }
+      .ia-card h3{ font-size:1.22rem; margin-bottom:8px; }
+      .ia-card .lead{ color:var(--ink2); font-size:.95rem; margin-bottom:18px; }
+      .ia-status{ font-size:.92rem; color:var(--ink2); min-height:1.4em; margin-top:12px; }
+      .ia-progress{ height:8px; background:var(--surface2); border:1px solid var(--line); border-radius:20px; overflow:hidden; margin-top:10px; display:none; }
+      .ia-progress.show{ display:block; }
+      .ia-progress i{ display:block; height:100%; width:0; background:var(--lime); transition:width .2s ease; }
+      .ia-results{ display:none; margin-top:18px; }
+      .ia-results.show{ display:block; }
+      .ia-score{ display:flex; align-items:center; gap:18px; background:var(--surface2); border:1px solid var(--line); border-radius:12px; padding:16px 18px; margin-bottom:14px; }
+      .ia-score .big{ font-family:"Chakra Petch",sans-serif; font-weight:700; font-size:2.6rem; line-height:1; color:var(--lime-strong); font-variant-numeric:tabular-nums; flex:none; }
+      .ia-score .cap{ font-size:.85rem; color:var(--ink2); }
+      .ia-score .cap b{ display:block; color:var(--ink); font-size:1rem; font-family:"Chakra Petch",sans-serif; margin-bottom:2px; }
+      .ia-rows{ display:grid; gap:8px; margin-bottom:14px; }
+      .ia-row{ display:flex; justify-content:space-between; gap:14px; font-size:.93rem; border-bottom:1px dashed var(--line); padding-bottom:7px; }
+      .ia-row span:first-child{ color:var(--ink2); flex:none; }
+      .ia-row b{ font-variant-numeric:tabular-nums; text-align:right; font-weight:600; }
+      .ia-bneck{ background:var(--lime-soft); border:1px solid var(--lime); border-radius:12px; padding:14px 16px; font-size:.94rem; line-height:1.55; }
+      .ia-bneck strong{ font-family:"Chakra Petch",sans-serif; }
+      .ia-privacy{ font-size:.86rem; color:var(--ink2); margin-top:14px; line-height:1.5; }
+      .ia-privacy strong{ color:var(--ink); }
+      .ia-recs{ margin-top:20px; border-top:1px dashed var(--line); padding-top:18px; }
+      .ia-recs h4{ font-family:"Chakra Petch",sans-serif; font-size:1.04rem; margin:0 0 10px; }
+      .ia-recs ul{ list-style:none; margin:0 0 12px; padding:0; display:grid; gap:9px; font-size:.93rem; }
+      .ia-recs ul li{ display:flex; gap:10px; align-items:flex-start; }
+      .ia-recs ul .tick{ margin-top:2px; }
+      .ia-recs ul small{ display:block; color:var(--ink2); font-size:.85rem; }
+      .ia-field{ display:grid; gap:6px; margin-bottom:14px; }
+      .ia-field label{ font-weight:600; font-size:.9rem; }
+      .ia-field select{ width:100%; border:1.5px solid var(--line); border-radius:10px; padding:11px 12px; font:inherit; font-size:.95rem; background:var(--surface); color:var(--ink); min-height:48px; }
+      .ia-field select:focus{ outline:2px solid var(--lime); outline-offset:1px; border-color:var(--lime); }
+      .ia-preset{ background:var(--surface2); border:1px solid var(--line); border-radius:12px; padding:13px 16px; font-size:.93rem; line-height:1.55; margin-bottom:12px; }
+      .ia-preset strong{ font-family:"Chakra Petch",sans-serif; }
+      .ia-recs .ia-honest{ font-size:.86rem; color:var(--ink2); line-height:1.55; margin-bottom:14px; }
+      .ia-chat-log{ display:grid; gap:10px; max-height:340px; overflow:auto; margin:14px 0 12px; padding-right:2px; }
+      .ia-bubble{ max-width:88%; padding:11px 13px; border-radius:14px; font-size:.92rem; line-height:1.5; white-space:pre-wrap; word-break:break-word; }
+      .ia-bubble.bot{ background:var(--surface2); border:1px solid var(--line); border-bottom-left-radius:4px; justify-self:start; }
+      .ia-bubble.user{ background:var(--lime); color:#ffffff; border-bottom-right-radius:4px; justify-self:end; font-weight:500; }
+      .ia-bubble.warn{ background:var(--warn-bg); color:var(--warn-ink); border:1px solid var(--warn-ink); border-bottom-left-radius:4px; justify-self:start; font-weight:500; }
+      .ia-bubble a{ color:var(--lime-strong); font-weight:600; }
+      .ia-compose{ display:flex; gap:8px; }
+      .ia-compose input{ flex:1; border:1.5px solid var(--line); border-radius:10px; padding:10px 12px; font:inherit; font-size:.94rem; background:var(--surface); color:var(--ink); min-height:48px; min-width:0; }
+      .ia-compose input:focus{ outline:2px solid var(--lime); outline-offset:1px; border-color:var(--lime); }
+      .ia-compose .btn{ flex:none; }
+      .ia-note{ font-size:.8rem; color:var(--ink2); margin-top:12px; line-height:1.5; }
+
+      /* ---------- Suporte ---------- */
+      .support-grid{ display:grid; grid-template-columns:1fr 1fr; gap:16px; max-width:820px; margin:0 auto 28px; }
+      @media (max-width:640px){ .support-grid{ grid-template-columns:1fr; } }
+      .support-card{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:22px; text-align:left; }
+      .support-card h3{ font-size:1.08rem; margin-bottom:8px; }
+      .support-card p{ color:var(--ink2); font-size:.94rem; margin-bottom:16px; }
+      .support-card .btn{ width:100%; }
+      .faq-title{ text-align:center; font-size:1.25rem; margin:34px 0 16px; }
+
+      /* ---------- Chat de suporte ---------- */
+      .chat-fab{ position:fixed; right:18px; bottom:18px; z-index:70; display:inline-flex; align-items:center; gap:10px; background:var(--lime); color:#ffffff; border:0; border-radius:999px; padding:13px 18px 13px 14px; font-family:"Chakra Petch",sans-serif; font-weight:700; font-size:.98rem; cursor:pointer; box-shadow:0 14px 32px rgba(0,0,0,.28); min-height:54px; }
+      .chat-fab:hover{ background:var(--lime-strong); color:#fff; }
+      .chat-fab svg{ width:24px; height:24px; flex:none; }
+      .chat-fab .dot-live{ width:9px; height:9px; border-radius:50%; background:#ffffff; box-shadow:0 0 0 4px rgba(255,255,255,.35); }
+      .chat-panel{ position:fixed; right:18px; bottom:84px; z-index:75; width:min(392px, calc(100vw - 24px)); max-height:min(640px, calc(100dvh - 110px)); background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:18px; box-shadow:var(--shadow); display:none; flex-direction:column; overflow:hidden; }
+      .chat-panel.open{ display:flex; }
+      @media (max-width:480px){ .chat-panel{ right:12px; left:12px; width:auto; bottom:80px; } .chat-fab{ right:12px; bottom:12px; } }
+      .chat-head{ background:var(--dark); color:var(--on-dark); padding:16px 16px 14px; display:flex; gap:12px; align-items:flex-start; }
+      .chat-head h3{ font-size:1.08rem; }
+      .chat-head p{ color:var(--on-dark2); font-size:.84rem; margin-top:3px; line-height:1.4; }
+      .chat-close{ margin-left:auto; background:#1e293b; color:var(--on-dark); border:1px solid #334155; width:44px; height:44px; min-height:44px; border-radius:10px; cursor:pointer; font-size:1.15rem; flex:none; }
+      .chat-body{ padding:16px; overflow:auto; display:grid; gap:14px; }
+      .chat-intro{ background:var(--lime-soft); border-radius:12px; padding:12px 14px; font-size:.9rem; line-height:1.45; }
+      .field{ display:grid; gap:6px; }
+      .field label{ font-weight:600; font-size:.9rem; }
+      .field input,.field textarea{ width:100%; border:1.5px solid var(--line); border-radius:10px; padding:11px 12px; font:inherit; font-size:.95rem; background:var(--surface); color:var(--ink); }
+      .field textarea{ min-height:86px; resize:vertical; }
+      .field input:focus,.field textarea:focus{ outline:2px solid var(--lime); outline-offset:1px; border-color:var(--lime); }
+      .field-error{ color:#b91c1c; font-size:.84rem; min-height:1em; }
+      @media (prefers-color-scheme: dark){ .field-error{ color:#fca5a5; } }
+      .chat-form{ display:grid; gap:12px; }
+      .quick{ display:flex; flex-wrap:wrap; gap:7px; }
+      .quick button{ border:1px solid var(--line); background:var(--surface2); color:var(--ink); border-radius:999px; padding:10px 14px; font-size:.84rem; cursor:pointer; min-height:44px; }
+      .quick button:hover{ border-color:var(--lime); }
+      .chat-conv{ display:none; flex-direction:column; min-height:0; flex:1; }
+      .chat-conv.show{ display:flex; }
+      .chat-meta{ padding:10px 16px; background:var(--surface2); border-bottom:1px solid var(--line); font-size:.83rem; color:var(--ink2); display:flex; justify-content:space-between; gap:10px; align-items:center; }
+      .chat-meta button{ background:none; border:0; color:var(--lime-strong); font-weight:600; cursor:pointer; padding:10px 8px; min-height:44px; }
+      .messages{ padding:16px; overflow:auto; display:grid; gap:10px; flex:1; min-height:220px; }
+      .bubble{ max-width:88%; padding:11px 13px; border-radius:14px; font-size:.92rem; line-height:1.5; white-space:pre-wrap; word-break:break-word; }
+      .bubble.bot{ background:var(--surface2); border:1px solid var(--line); border-bottom-left-radius:4px; justify-self:start; }
+      .bubble.user{ background:var(--lime); color:#ffffff; border-bottom-right-radius:4px; justify-self:end; font-weight:500; }
+      .bubble.typing{ color:var(--ink2); font-style:italic; }
+      .chat-compose{ border-top:1px solid var(--line); padding:12px; display:grid; gap:10px; background:var(--surface); }
+      .chat-compose-row{ display:flex; gap:8px; }
+      .chat-compose-row textarea{ flex:1; border:1.5px solid var(--line); border-radius:10px; padding:10px 12px; font:inherit; font-size:.94rem; resize:none; min-height:44px; max-height:96px; background:var(--surface); color:var(--ink); }
+      .chat-compose-row .btn{ flex:none; padding:10px 16px; min-height:44px; }
+      .chat-actions{ display:flex; gap:8px; flex-wrap:wrap; }
+      .chat-actions button{ flex:1; border:1px solid var(--line); background:var(--surface); border-radius:9px; padding:10px; font-size:.84rem; font-weight:600; cursor:pointer; color:var(--ink); min-height:44px; }
+      .chat-note{ font-size:.78rem; color:var(--ink2); line-height:1.45; padding:0 2px; }
+
+      /* ---------- FAQ ---------- */
+      .faq-cat{ max-width:760px; margin:28px auto 12px; font-family:"Chakra Petch",sans-serif; font-weight:700; font-size:1.08rem; color:var(--ink); display:flex; align-items:center; gap:10px; }
+      .faq-cat::before{ content:""; width:24px; height:2px; background:var(--lime); border-radius:2px; flex:none; }
+      .faq-list{ max-width:760px; margin:0 auto; display:grid; gap:10px; }
+      details.faq{ background:var(--surface); border:1px solid var(--line); border-radius:12px; }
+      details.faq summary{ cursor:pointer; font-family:"Chakra Petch",sans-serif; font-weight:600; font-size:1rem; padding:16px 20px; list-style:none; display:flex; align-items:center; gap:10px; min-height:52px; }
+      details.faq summary::-webkit-details-marker{ display:none; }
+      details.faq summary::after{ content:"+"; margin-left:auto; font-size:1.4rem; color:var(--lime-strong); line-height:1; }
+      details.faq[open ] summary::after{ content:"–"; }
+      details.faq .a{ padding:0 20px 18px; color:var(--ink2); font-size:.95rem; }
+
+      /* ---------- Final CTA / footer ---------- */
+      .final{ background:var(--dark); color:var(--on-dark); text-align:center; }
+      .final h2{ font-size:clamp(1.8rem,4.4vw,2.6rem); margin-bottom:12px; }
+      .final p{ color:var(--on-dark2); max-width:32rem; margin:0 auto 26px; }
+      footer{ padding:26px 0 calc(34px + env(safe-area-inset-bottom, 0px)); color:var(--ink2); font-size:.88rem; }
+      @media (max-width:640px){ footer{ padding-bottom:calc(96px + env(safe-area-inset-bottom, 0px)); } }
+      .foot-in{ display:flex; flex-wrap:wrap; gap:10px 22px; align-items:center; justify-content:space-between; border-top:1px solid var(--line); padding-top:22px; }
+
+      /* ---------- Modal ---------- */
+      .overlay{ position:fixed; inset:0; background:rgba(2,6,23,.66); display:none; align-items:flex-end; justify-content:center; z-index:80; padding:0; }
+      .overlay.open{ display:flex; }
+      @media (min-width:640px){ .overlay{ align-items:center; padding:20px; } }
+      .modal{ background:var(--surface); color:var(--ink); width:100%; max-width:440px; border-radius:18px 18px 0 0; padding:26px 24px 28px; max-height:92vh; overflow:auto; }
+      @media (min-width:640px){ .modal{ border-radius:18px; } }
+      .modal h3{ font-size:1.3rem; margin-bottom:4px; }
+      .modal .m-sub{ color:var(--ink2); font-size:.93rem; margin-bottom:18px; }
+      .sum{ background:var(--surface2); border:1px solid var(--line); border-radius:12px; padding:14px 16px; display:grid; gap:6px; margin-bottom:18px; font-size:.95rem; }
+      .sum .row{ display:flex; justify-content:space-between; gap:14px; }
+      .sum .row.total{ border-top:1px dashed var(--line); padding-top:8px; font-family:"Chakra Petch",sans-serif; font-weight:700; font-size:1.08rem; }
+      .flow{ list-style:none; margin:0 0 18px; padding:0; display:grid; gap:10px; font-size:.94rem; }
+      .flow li{ display:flex; gap:12px; align-items:flex-start; }
+      .flow .fn{ font-family:"Chakra Petch",sans-serif; font-weight:700; font-size:.8rem; color:#ffffff; background:var(--lime); width:24px; height:24px; border-radius:50%; display:grid; place-items:center; flex:none; margin-top:1px; }
+      .flow small{ display:block; color:var(--ink2); font-size:.85rem; }
+      .notice{ display:none; background:var(--lime-soft); border:1px solid var(--lime); border-radius:12px; padding:12px 14px; font-size:.9rem; margin-top:14px; }
+      .notice.show{ display:block; }
+      .modal .actions{ display:grid; gap:10px; margin-top:18px; }
+      .modal .close-x{ float:right; background:var(--surface2); border:1px solid var(--line); width:44px; height:44px; min-height:44px; border-radius:10px; font-size:1.2rem; cursor:pointer; color:var(--ink); }
+      .toast{ position:fixed; left:50%; bottom:22px; transform:translate(-50%,80px); background:var(--dark); color:var(--on-dark); font-weight:500; font-size:.93rem; padding:12px 20px; border-radius:30px; z-index:90; transition:transform .3s ease; box-shadow:var(--shadow); max-width:calc(100vw - 32px); text-align:center; }
+      .toast.show{ transform:translate(-50%,0); }
+
+      .reveal{ opacity:0; transform:translateY(14px); transition:opacity .5s ease, transform .5s ease; }
+      .reveal.in{ opacity:1; transform:none; }
+      @media (prefers-reduced-motion: reduce){
+        html{ scroll-behavior:auto; }
+        .reveal{ opacity:1; transform:none; transition:none; }
+        .btn{ transition:none; }
+      }
+    </style>
+  </head>
+  <body>
+
+    <header class="nav">
+      <div class="wrap nav-in">
+        <a class="brand" href="#topo" aria-label="OtimizerFPS — início">
+          <span class="pad" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 8h11a5 5 0 0 1 4.9 6.1l-.5 2.3a3 3 0 0 1-5.2 1.4L15.4 16H8.6l-1.3 1.8a3 3 0 0 1-5.2-1.4l-.5-2.3A5 5 0 0 1 6.5 8Z"/><path d="M7.5 11v4M5.5 13h4"/><circle cx="16" cy="11.6" r=".4" fill="#38bdf8"/><circle cx="18" cy="14" r=".4" fill="#38bdf8"/></svg>
+          </span>
+          Otimizer<em>FPS</em>
+        </a>
+        <nav class="nav-links" aria-label="Seções da página">
+          <a href="#ia">Assistente IA</a>
+          <a href="#beneficios">Benefícios</a>
+          <a href="#otimizacoes">Otimizações</a>
+          <a href="#jogos">Presets por jogo</a>
+          <a href="#seguranca">Segurança</a>
+          <a href="#como-funciona">Como funciona</a>
+          <a href="#suporte">Suporte</a>
+          <a href="#faq">Dúvidas</a>
+          <a class="btn btn-lime btn-sm" href="#planos">Ver planos</a>
+        </nav>
+        <button class="nav-toggle" type="button" id="navToggle" aria-label="Abrir ou fechar o menu" aria-expanded="false" aria-controls="navPanel">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+      <nav class="nav-panel" id="navPanel" aria-label="Menu da página">
+        <a href="#ia">Assistente IA</a>
+        <a href="#beneficios">Benefícios</a>
+        <a href="#otimizacoes">Otimizações</a>
+        <a href="#jogos">Presets por jogo</a>
+        <a href="#seguranca">Segurança</a>
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#suporte">Suporte</a>
+        <a href="#faq">Dúvidas</a>
+      </nav>
+    </header>
+
+    <main id="topo">
+      <!-- HERO -->
+      <section class="hero">
+        <div class="wrap hero-grid">
+          <div>
+            <span class="kicker">Otimizador de PC gamer · Windows&nbsp;10&nbsp;e&nbsp;11</span>
+            <h1>Frametime estável, menos input lag. <span class="hl">Sem trocar de PC.</span></h1>
+            <p class="sub">O OtimizerFPS reúne 26 otimizações do Windows — energia, GPU, rede e sistema — com presets prontos para o seu jogo, focadas no que você sente na partida: quadros estáveis (1% low e frametime consistentes), menos engasgos (stuttering) e menor tempo entre o seu clique e a resposta na tela. Sem promessa de ganho fixo de FPS — o resultado varia com o seu PC. Os ajustes são reversíveis (só as limpezas de temporários e de Prefetch apagam arquivos de vez), o app cria um ponto de restauração antes de aplicar e não toca em nenhum arquivo de jogo. Nos planos, você escolhe: <strong>Base</strong>, só o app, ou <strong>Completo</strong>, com o app + o Monitor de FPS e hardware + o verificador de drivers.</p>
+            <div class="hero-ctas">
+              <a class="btn btn-lime" href="#planos">Quero otimizar meu PC</a>
+              <a class="btn btn-ghost" href="#jogos">Ver presets por jogo</a>
+            </div>
+            <div class="hero-points">
+              <span><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>26 otimizações no catálogo</span>
+              <span><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Reversível — exceto as limpezas</span>
+              <span><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Score e gargalo do seu PC</span>
+              <span><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Monitor + Drivers nos planos Completo</span>
+            </div>
+          </div>
+
+          <div class="mock" role="img" aria-label="Prévia do aplicativo OtimizerFPS mostrando score 87 de 100 e otimizações aplicadas">
+            <div class="mock-bar"><span class="dot" style="background:#f87171"></span><span class="dot" style="background:#fbbf24"></span><span class="dot" style="background:#38bdf8"></span><span class="t">OtimizerFPS — Meu PC</span></div>
+            <div class="mock-body">
+              <div class="mock-score">
+                <div class="ring">
+                  <svg width="104" height="104" viewBox="0 0 104 104"><circle cx="52" cy="52" r="45" fill="none" stroke="#334155" stroke-width="9"/><circle id="ringArc" cx="52" cy="52" r="45" fill="none" stroke="#38bdf8" stroke-width="9" stroke-linecap="round" stroke-dasharray="283" stroke-dashoffset="283"/></svg>
+                  <div class="num"><b id="scoreNum">0</b><small>DE 100</small></div>
+                </div>
+                <div>
+                  <h3>PC forte para jogos</h3>
+                  <p>Score do hardware: 79 · Bônus das otimizações: +8</p>
+                  <p style="margin-top:6px">Gargalo: placa de vídeo é a peça mais fraca do setup.</p>
+                </div>
+              </div>
+              <div class="mock-list">
+                <div class="mock-item">Plano de energia Alto desempenho <span class="st">APLICADO</span></div>
+                <div class="mock-item">Game DVR e gravação em segundo plano off <span class="st">APLICADO</span></div>
+                <div class="mock-item">Algoritmo de Nagle desativado (ping) <span class="st">APLICADO</span></div>
+              </div>
+              <div class="mock-fps"><b><span id="fpsNum">62</span> FPS</b><span><strong>Número apenas ilustrativo</strong> — sem promessa de ganho fixo: o resultado real varia com o seu hardware, o jogo e a temperatura. O foco é estabilidade de quadros (1% low / frametime), menos input lag e resposta mais consistente.</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- IA OTIMIZERFPS -->
+      <section class="ia-sec" id="ia">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <span class="kicker">Assistente inteligente</span>
+            <h2>IA OtimizerFPS</h2>
+            <p>Analise o seu PC aqui mesmo, receba as otimizações certas para o seu gargalo e tire dúvidas sobre planos, download e ativação — tudo direto no navegador, sem instalar nada.</p>
+          </div>
+          <div class="ia-grid">
+
+            <div class="ia-card hl">
+              <h3>Analisar meu PC</h3>
+              <p class="lead">Um teste rápido de CPU (cerca de 3 segundos) junto com os dados que o seu navegador consegue enxergar: núcleos do processador, memória e armazenamento estimado. O resultado vira um Score de 0 a 100 e aponta o gargalo principal do seu PC.</p>
+              <button class="btn btn-lime" type="button" id="iaRun">Analisar meu PC</button>
+              <p class="ia-status" id="iaStatus" role="status" aria-live="polite"></p>
+              <div class="ia-progress" id="iaProgress" aria-hidden="true"><i id="iaProgressBar"></i></div>
+
+              <div class="ia-results" id="iaResults">
+                <div class="ia-score">
+                  <div class="big" id="iaScoreNum">–</div>
+                  <div class="cap"><b>Score do seu PC</b><span id="iaScoreLabel">Calculado só com o que o navegador conseguiu medir.</span></div>
+                </div>
+                <div class="ia-rows" id="iaRows"></div>
+                <div class="ia-bneck" id="iaBneck"></div>
+              </div>
+
+              <p class="ia-privacy"><strong>Privacidade:</strong> análise feita no seu navegador, nada é enviado para lugar nenhum. O que o navegador não expõe (como o modelo exato da placa de vídeo), a análise não inventa — ela avisa que o dado não está disponível.</p>
+
+              <div class="ia-recs" id="iaRecs">
+                <h4>Recomendações para o seu PC</h4>
+                <div class="ia-field">
+                  <label for="iaGame">Seu jogo principal</label>
+                  <select id="iaGame">
+                    <option value="geral" selected>Geral — qualquer jogo</option>
+                    <option value="cs2">CS2</option>
+                    <option value="valorant">Valorant</option>
+                    <option value="fortnite">Fortnite</option>
+                    <option value="fivem">FiveM (GTA RP)</option>
+                    <option value="aaa">Jogos AAA</option>
+                  </select>
+                </div>
+                <div id="iaRecsBody">
+                  <p style="color:var(--ink2);font-size:.94rem;margin-bottom:14px">As recomendações saem do gargalo encontrado na análise. Rode a análise primeiro para eu indicar as otimizações certas do catálogo para o seu PC.</p>
+                  <button class="btn btn-ghost btn-sm" type="button" id="iaRecsRun">Rodar a análise primeiro</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="ia-card">
+              <h3>Pergunte à IA</h3>
+              <p class="lead">Dúvidas de quem vai comprar ou já comprou: planos e preços, o que cada plano inclui, como baixar, como ativar a chave, requisitos e o que são o Monitor e o Drivers. Respostas na hora, só com as informações oficiais do OtimizerFPS.</p>
+              <div class="quick" id="iaQuick">
+                <button type="button" data-q="Quais são os planos e os preços?">Planos e preços</button>
+                <button type="button" data-q="Como baixo a versão grátis?">Baixar o grátis</button>
+                <button type="button" data-q="Como ativo a minha chave?">Como ativo a chave?</button>
+                <button type="button" data-q="O que são o Monitor e o Drivers?">Monitor e Drivers</button>
+                <button type="button" data-q="A primeira validação está demorando, é normal?">Validação demorando</button>
+              </div>
+              <div class="ia-chat-log" id="iaLog" aria-live="polite"></div>
+              <form class="ia-compose" id="iaForm">
+                <input id="iaInput" type="text" placeholder="Ex.: quanto custa o Vitalício Completo?" aria-label="Pergunte à IA sobre o OtimizerFPS" autocomplete="off" />
+                <button class="btn btn-lime" type="submit">Enviar</button>
+              </form>
+              <p class="ia-note">Nunca envie senha, CPF, dados de cartão ou a sua chave de licença neste chat — o OtimizerFPS nunca pede esses dados. Para suporte técnico específico ou problemas de pagamento, use o chat de suporte do site (botão “Suporte”, no canto da página).</p>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- BENEFÍCIOS -->
+      <section id="beneficios">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <span class="kicker">Benefícios</span>
+            <h2>O que o OtimizerFPS faz por você</h2>
+            <p>O foco não é um número mágico de FPS: é frametime estável (1% low consistente), menos engasgos (stuttering) e menor tempo entre o seu clique e a resposta na tela. Tudo com recursos nativos do Windows — plano de energia, registro e serviços — sem mexer em arquivo de jogo, memória de processo ou BIOS.</p>
+          </div>
+          <div class="feat-grid">
+            <article class="feat reveal">
+              <div class="ic"><svg viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2Z"/></svg></div>
+              <h3>Energia sem economia</h3>
+              <p>Plano Alto Desempenho e USB sem suspensão seletiva: CPU e GPU entregam tudo durante a partida, sem micro-atraso em mouse, teclado e dongle wireless.</p>
+            </article>
+            <article class="feat reveal">
+              <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M9 21h6M12 17v4"/></svg></div>
+              <h3>GPU focada no jogo</h3>
+              <p>HAGS (agendamento de GPU por hardware), preferência de GPU em alto desempenho e prioridade alta para jogos no MMCSS — frametime mais consistente e menos engasgos justamente na hora da troca de tiro.</p>
+            </article>
+            <article class="feat reveal">
+              <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></div>
+              <h3>Menos input lag e ping</h3>
+              <p>Game DVR desligado, algoritmo de Nagle desativado e cache DNS limpo: menor tempo entre o seu clique e a resposta na tela, e pacotes de rede sem espera.</p>
+            </article>
+            <article class="feat reveal">
+              <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></div>
+              <h3>RAM e sistema livres</h3>
+              <p>Apps em segundo plano bloqueados, telemetria reduzida, SysMain ajustado e limpeza de temporários e Prefetch: mais memória e CPU sobrando para o jogo.</p>
+            </article>
+            <article class="feat reveal">
+              <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M21 3v6h-6"/></svg></div>
+              <h3>Reversível em 1 clique</h3>
+              <p>Antes de aplicar, o app cria ponto de restauração e faz backup das chaves de registro. Não gostou? O botão Reverter desfaz os ajustes e restaura até o seu plano de energia original. Só as limpezas não voltam atrás — elas apagam arquivos temporários de vez.</p>
+            </article>
+            <article class="feat reveal">
+              <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 15c3-2 5 1 8-1s5 1 8-1v9c-3 2-5-1-8 1s-5-1-8 1"/></svg></div>
+              <h3>Score e gargalo do PC</h3>
+              <p>Informe suas peças e veja um score de 0 a 100, qual componente está segurando o seu FPS e o que realmente vale a pena melhorar primeiro.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- OTIMIZAÇÕES -->
+      <section id="otimizacoes">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <span class="kicker">Catálogo completo</span>
+            <h2>As 26 otimizações, sem mistério</h2>
+            <p>Tudo que o OtimizerFPS aplica, organizado por área e com o tipo de cada ajuste marcado. Você sabe exatamente o que muda no seu Windows antes de aplicar.</p>
+          </div>
+          <div class="legend reveal">
+            <span><span class="tagx tag-rev">Reversível</span> desfaz em 1 clique no botão Reverter</span>
+            <span><span class="tagx tag-def">Definitiva</span> limpeza que apaga arquivos de vez</span>
+            <span><span class="tagx tag-info">Informativo</span> só mostra — não altera nada</span>
+          </div>
+          <div class="cat-grid">
+            <article class="cat reveal">
+              <div class="cat-head"><h3>FPS e GPU</h3><span class="cat-count">7 itens</span></div>
+              <ul>
+                <li><span>Modo de Jogo do Windows</span><span class="tagx tag-rev">Reversível</span></li>
+                <li><span>Desativar gravação em segundo plano (Game DVR)</span><span class="tagx tag-rev">Reversível</span></li>
+                <li><span>Prioridade alta de CPU e GPU para jogos (MMCSS)</span><span class="tagx tag-rev">Reversível</span></li>
+                <li><span>Agendamento de GPU acelerado por hardware (HAGS)</span><span class="tagx tag-rev">Reversível</span></li>
+                <li><span>Desativar Barra de Jogos Xbox</span><span class="tagx tag-rev">Reversível</span></li>
+                <li><span>Preferência de GPU: Alto desempenho</span><span class="tagx tag-rev">Reversível</span></li>
+                <li><span>Desativar VBS / Integridade de memória</span><span class="tagx tag-rev">Reversível</span></li>
+              </ul>
+              <p class="note">O item do VBS é <strong>agressivo</strong> e <strong>nunca</strong> entra no preset de Valorant — o Vanguard exige essa proteção ativa (detalhes na seção Segurança).</p>
+            </article>
+            <article class="cat reveal">
+              <div class="cat-head"><h3>Input Lag</h3><span class="cat-count">3 itens</span></div>
+              <ul>
+                <li><span>Plano de energia Alto Desempenho</span><span class="tagx tag-rev">Reversível</span></li>
+                <li><span>Desativar suspensão seletiva USB (mouse, teclado e headset)</span><span class="tagx tag-rev">Reversível</span></li>
+                <li><span>Reduzir latência de pacotes TCP (desativar Algoritmo de Nagle)</span><span class="tagx tag-rev">Reversível</span></li>
+              </ul>
+            </article>
+            <article class="cat reveal">
+              <div class="cat-head"><h3>Memória RAM</h3><span class="cat-count">2 itens</span></div>
+              <ul>
+                <li><span>Bloquear apps UWP em segundo plano</span><span class="tagx tag-rev">Reversível</span></li>
+                <li><span>Liberar Working Set de processos ociosos</span><span class="tagx tag-rev">Reversível</span></li>
+              </ul>
+            </article>
+            <article class="cat reveal">
+              <div class="cat-head"><h3>Modo Turbo</h3><span class="cat-count">3 itens</span></div>
+              <ul>
+                <li><span>Desligar Core Parking (todos os núcleos ativos)</span><span class="tagx tag-rev">Reversível</span></li>
+                <li><span>CPU sem economia em idle</span><span class="tagx tag-rev">Reversível</span></li>
+                <li><span>Desligar economia de energia do PCI Express</span><span class="tagx tag-rev">Reversível</span></li>
+              </ul>
+              <p class="note">O Modo Turbo <strong>não aumenta clock nem voltagem</strong> — não é overclock de hardware. Ele só impede o Windows de economizar energia no meio da partida.</p>
+            </article>
+            <article class="cat reveal">
+              <div class="cat-head"><h3>Sistema</h3><span class="cat-count">6 itens</span></div>
+              <ul>
+                <li><span>Ajustar efeitos visuais para desempenho</span><span class="tagx tag-rev">Reversível</span></li>
+                <li><span>Desativar animações do Windows</span><span class="tagx tag-rev">Reversível</span></li>
+                <li><span>Reduzir telemetria do Windows</span><span class="tagx tag-rev">Reversível</span></li>
+                <li><span>Desativar SysMain (Superfetch)</span><span class="tagx tag-rev">Reversível</span></li>
+                <li><span>Deixar o Windows Search manual</span><span class="tagx tag-rev">Reversível</span></li>
+                <li><span>Desativar serviços Xbox em segundo plano</span><span class="tagx tag-rev">Reversível</span></li>
+              </ul>
+            </article>
+            <article class="cat reveal">
+              <div class="cat-head"><h3>Disco e SSD</h3><span class="cat-count">3 itens</span></div>
+              <ul>
+                <li><span>Desativar hibernação (libera espaço em disco)</span><span class="tagx tag-rev">Reversível</span></li>
+                <li><span>Limpar arquivos temporários</span><span class="tagx tag-def">Definitiva</span></li>
+                <li><span>Limpar Prefetch antigo</span><span class="tagx tag-def">Definitiva</span></li>
+              </ul>
+              <p class="note">As duas limpezas apagam arquivos de vez — é o único ponto do catálogo que não tem como desfazer.</p>
+            </article>
+            <article class="cat reveal">
+              <div class="cat-head"><h3>Rede</h3><span class="cat-count">1 item</span></div>
+              <ul>
+                <li><span>Limpar cache DNS</span><span class="tagx tag-rev">Reversível</span></li>
+              </ul>
+            </article>
+            <article class="cat reveal">
+              <div class="cat-head"><h3>Inicialização</h3><span class="cat-count">1 item</span></div>
+              <ul>
+                <li><span>Mostrar o que inicia com o Windows</span><span class="tagx tag-info">Informativo</span></li>
+              </ul>
+              <p class="note">Você enxerga o que está pesando na inicialização e decide o que fazer — o app não desativa nada sozinho aqui.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- JOGOS -->
+      <section class="games" id="jogos">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <span class="kicker">Presets por jogo</span>
+            <h2>Um preset para cada jogo. Aplicar e jogar.</h2>
+            <p>Escolha o jogo, o OtimizerFPS marca as otimizações certas para ele — e você entra na partida já otimizado.</p>
+          </div>
+          <div class="game-grid">
+            <article class="game reveal">
+              <span class="tag">FPS COMPETITIVO</span>
+              <h3>CS2</h3>
+              <p>Tela cheia, sem gravação em segundo plano e HAGS ligado — foco total em taxa de quadros estável.</p>
+              <ul><li>Alto desempenho + Modo de Jogo</li><li>Game DVR off</li><li>Nagle off para o ping</li></ul>
+              <code>-novid -high +fps_max 0</code>
+            </article>
+            <article class="game reveal">
+              <span class="tag">LATÊNCIA MÍNIMA</span>
+              <h3>Valorant</h3>
+              <p>Latência baixa e tela cheia exclusiva, com o Windows íntegro para o Vanguard funcionar sem problema.</p>
+              <ul><li>Alto desempenho + Modo de Jogo</li><li>HAGS ligado</li><li>Apps em segundo plano off</li><li>VBS nunca desativado — exigência do Vanguard</li></ul>
+              <code>Tela cheia exclusiva no jogo</code>
+            </article>
+            <article class="game reveal">
+              <span class="tag">MODO DESEMPENHO</span>
+              <h3>Fortnite</h3>
+              <p>Combina o modo Desempenho do jogo com otimizações de GPU e energia do OtimizerFPS.</p>
+              <ul><li>Alto desempenho + Modo de Jogo</li><li>HAGS + GPU alto desempenho</li><li>Efeitos visuais enxutos</li></ul>
+              <code>Renderização = Desempenho</code>
+            </article>
+            <article class="game reveal">
+              <span class="tag">CPU E DISCO</span>
+              <h3>FiveM · GTA RP</h3>
+              <p>FiveM pesa na CPU e no carregamento: preset com CPU no máximo, disco limpo e nada gravando por trás.</p>
+              <ul><li>Alto desempenho + Modo de Jogo</li><li>Game DVR off</li><li>Limpeza de temporários</li></ul>
+              <code>Sem gravação em segundo plano</code>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEGURANÇA -->
+      <section class="band" id="seguranca">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <span class="kicker">Segurança e anti-cheat</span>
+            <h2>Otimiza o Windows. Não toca no seu jogo.</h2>
+            <p>O OtimizerFPS é um programa .exe para Windows 10 e 11 (64 bits), executado como administrador. Ele trabalha só com o que o próprio Windows oferece — sem injetar nada em jogo nenhum.</p>
+          </div>
+          <div class="feat-grid">
+            <article class="feat reveal">
+              <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.6-3 7.7-7 9.2C8 18.7 5 15.6 5 11V6l7-3Z"/><path d="M9 11.8l2.2 2.2 4-4.4"/></svg></div>
+              <h3>Só recursos nativos do Windows</h3>
+              <p>Registro, planos de energia, serviços e rede. São os mesmos ajustes que um usuário avançado faria à mão nas configurações do Windows — o app só automatiza, organiza e deixa tudo reversível.</p>
+            </article>
+            <article class="feat reveal">
+              <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg></div>
+              <h3>Não altera arquivos nem memória</h3>
+              <p>Nenhum arquivo de jogo é modificado e o app não lê nem escreve na memória dos processos. Para o jogo — e para o anti-cheat — é como se o OtimizerFPS nem existisse.</p>
+            </article>
+            <article class="feat reveal">
+              <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.2l2.4 2.4 4.6-5"/></svg></div>
+              <h3>Compatível com anti-cheats</h3>
+              <p>Justamente por não tocar no jogo — sem injetar DLL e sem ler ou escrever na memória dos processos — ele é compatível com anti-cheats como o Vanguard (Valorant), o VAC (CS2), o EAC e o BattlEye. E atenção: no preset de Valorant, a desativação do VBS / Integridade de memória <strong>nunca</strong> é aplicada — o Vanguard exige essa proteção ativa.</p>
+            </article>
+          </div>
+
+          <div class="smart reveal">
+            <div>
+              <h3>Na primeira abertura, o Windows pode mostrar um aviso</h3>
+              <p>O .exe do OtimizerFPS ainda não tem assinatura digital. Por isso, na primeira execução, o Windows SmartScreen — e, em alguns PCs, o antivírus — pode exibir um alerta de precaução para programas novos. Não é uma detecção de vírus: é o Windows avisando que o programa é novo e sem assinatura. Baixe sempre pelo link oficial deste site: a versão Grátis sai direto pelo botão do card Grátis, e a versão paga é liberada após a confirmação do pagamento.</p>
+            </div>
+            <ol>
+              <li><span class="fn">1</span><span>Na tela azul do SmartScreen, clique em <strong>“Mais informações”</strong>.<small>O Windows mostra então os detalhes do arquivo.</small></span></li>
+              <li><span class="fn">2</span><span>Depois clique em <strong>“Executar assim mesmo”</strong>.<small>O app abre normalmente — esse passo é só na primeira vez.</small></span></li>
+              <li><span class="fn">3</span><span>Abra como administrador e ative com a sua chave.<small>Se o antivírus pedir uma decisão, permita apenas o arquivo baixado pelo link oficial.</small></span></li>
+            </ol>
+          </div>
+
+          <div class="tech reveal">
+            <h3>Transparência técnica</h3>
+            <p>Sem letra miúda: é assim que o app protege o seu Windows antes, durante e depois de aplicar os ajustes.</p>
+            <div class="tech-grid">
+              <article class="feat">
+                <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M21 3v6h-6"/><path d="M12 8v4l3 2"/></svg></div>
+                <h3>Ponto de restauração automático</h3>
+                <p>Antes de aplicar qualquer ajuste, o app cria automaticamente um Ponto de Restauração do Windows — a opção já vem ativada por padrão no app. Se algo não sair como esperado, dá para voltar o sistema ao estado anterior.</p>
+              </article>
+              <article class="feat">
+                <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.6-3 7.7-7 9.2C8 18.7 5 15.6 5 11V6l7-3Z"/><path d="M9 11.8l2.2 2.2 4-4.4"/></svg></div>
+                <h3>Backup do registro antes de mexer</h3>
+                <p>Antes de aplicar, o app salva um backup das chaves de registro que serão alteradas — GameBar, GameConfigStore, GameDVR, GraphicsDrivers e MMCSS — numa pasta de backup, para nada ficar sem cópia.</p>
+              </article>
+              <article class="feat">
+                <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 9a8 8 0 0 1 14.5-3M20 15a8 8 0 0 1-14.5 3"/><path d="M18.5 2v4h-4M5.5 22v-4h4"/></svg></div>
+                <h3>Reverter desfaz em 1 clique</h3>
+                <p>O botão Reverter desfaz os ajustes e restaura até o seu plano de energia original. A exceção são as duas limpezas definitivas — Limpar arquivos temporários e Limpar Prefetch antigo — que apagam arquivos de vez e não têm como desfazer.</p>
+              </article>
+              <article class="feat">
+                <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.2l2.4 2.4 4.6-5"/></svg></div>
+                <h3>Serviços essenciais intactos</h3>
+                <p>O app <strong>não</strong> desliga áudio, Bluetooth, Windows Update nem a Microsoft Store. Os únicos serviços que ele ajusta são o SysMain, a Busca do Windows e os serviços do Xbox — e todos são reversíveis pelo botão Reverter.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MONITOR -->
+      <section id="monitor">
+        <div class="wrap mon-grid">
+          <div class="reveal">
+            <span class="mon-badge">Parte dos planos Completo</span>
+            <h2>OtimizerFPS Monitor — a janelinha que acompanha o seu jogo</h2>
+            <p class="lead">Um app separado que fica numa janelinha flutuante por cima do jogo e mostra, em tempo real, como o seu PC está se comportando durante a partida — sem você precisar sair do jogo para conferir.</p>
+            <ul class="mon-list">
+              <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span><span><strong>FPS do jogo, temperatura e uso da CPU e da GPU</strong>, clock da GPU, uso da RAM e velocidade das ventoinhas — tudo ao vivo, na mesma janelinha.</span></li>
+              <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span><span><strong>Não injeta nada e não desenha dentro do jogo:</strong> a janelinha fica por cima, como um widget. Por isso é seguro para anti-cheats como o Vanguard e o EAC.</span></li>
+              <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span><span><strong>FPS medido pelos eventos do próprio Windows</strong> — o mesmo princípio do PresentMon — sem hook em processo nenhum.</span></li>
+              <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span><span><strong>Só leitura, sem overclock:</strong> o Monitor apenas lê os sensores do PC — não altera clock, voltagem nem nenhuma configuração. Precisa rodar como administrador para acessar os sensores.</span></li>
+            </ul>
+            <div class="mon-note"><strong>Parte dos planos Completo:</strong> o OtimizerFPS Monitor faz parte dos planos Completo (Mensal Completo, R$ 15/mês, e Vitalício Completo, R$ 45), junto com o OtimizerFPS Drivers. O download dos dois é liberado após a confirmação do pagamento, com a mesma chave de ativação. Nos planos Base, só o app OtimizerFPS está incluído — e ele funciona completo sem o Monitor.</div>
+          </div>
+
+          <div class="mon-stage reveal" role="img" aria-label="Ilustração da janelinha flutuante do OtimizerFPS Monitor sobre um jogo, mostrando 214 FPS, CPU a 62 graus e 47 por cento de uso, GPU a 71 graus e 89 por cento de uso, clock da GPU de 2610 MHz, RAM de 11,2 de 16 GB e ventoinhas a 1450 RPM">
+            <div class="mon-win" aria-hidden="true">
+              <div class="mon-win-bar"><span class="live"></span><b>OtimizerFPS Monitor</b><span>por cima do jogo</span></div>
+              <div class="mon-fps"><b>214</b><span>FPS do jogo · ao vivo</span></div>
+              <div class="mon-stats">
+                <div class="mon-stat"><small>CPU</small><b>62°C · 47%</b></div>
+                <div class="mon-stat"><small>GPU</small><b>71°C · 89%</b></div>
+                <div class="mon-stat"><small>Clock GPU</small><b>2.610 MHz</b></div>
+                <div class="mon-stat"><small>RAM</small><b>11,2 / 16 GB</b></div>
+                <div class="mon-stat"><small>Ventoinhas</small><b>1.450 RPM</b></div>
+                <div class="mon-stat"><small>Frametime</small><b>4,7 ms</b></div>
+              </div>
+            </div>
+            <span class="stage-tag">Seu jogo rodando por baixo</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- COMO FUNCIONA -->
+      <section id="como-funciona">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <span class="kicker">Como funciona</span>
+            <h2>Em menos de 2 minutos</h2>
+          </div>
+          <div class="steps">
+            <div class="step reveal"><div class="n">01</div><h3>Escolha o plano e pague no Mercado Pago</h3><p>Base (só o app) ou Completo (app + Monitor + Drivers), mensal ou vitalício, com Pix ou cartão no checkout do Mercado Pago. É o pagamento que libera o seu acesso.</p></div>
+            <div class="step reveal"><div class="n">02</div><h3>Baixe após a confirmação</h3><p>Pagamento confirmado, o download do .exe — e o do Monitor e do Drivers, nos planos Completo — e a sua chave de ativação são liberados. Arquivos para Windows 10 e 11 (64 bits) — abra como administrador.</p></div>
+            <div class="step reveal"><div class="n">03</div><h3>Escolha o preset, aplique e jogue</h3><p>CS2, Valorant, Fortnite, FiveM ou os presets Competitivo e Equilibrado. O app cria o ponto de restauração, aplica e atualiza o seu score.</p></div>
+          </div>
+          <div class="license-note reveal" role="note"><strong>Aviso sobre a ativação:</strong> a primeira validação da licença pode demorar um pouquinho. Se isso acontecer, aguarde sem fechar o app — as validações seguintes são rápidas.</div>
+        </div>
+      </section>
+
+      <!-- PLANOS -->
+      <section class="pricing" id="planos">
+        <div class="wrap">
+          <div class="sec-head reveal" style="margin-left:auto;margin-right:auto;text-align:center">
+            <span class="kicker" style="justify-content:center">Planos</span>
+            <h2>Escolha como quer jogar</h2>
+            <p>Cinco opções: comece no <strong>Grátis — R$ 0</strong> ou escolha um dos 4 planos pagos — <strong>Base</strong> (só o app OtimizerFPS) ou <strong>Completo</strong> (app + OtimizerFPS Monitor + OtimizerFPS Drivers), cada um em versão Mensal ou Vitalícia.</p>
+          </div>
+
+          <div class="price-grid">
+            <article class="plan free reveal">
+              <span class="badge-free">TESTE SEM CARTÃO</span>
+              <h3>Grátis</h3>
+              <p class="desc">Baixe, veja o Score do seu PC e teste os 5 itens grátis com reversão — sem pagar nada e sem cartão.</p>
+              <div class="price"><span class="cur">R$</span><span class="val">0</span><span class="per">para testar</span></div>
+              <p class="once">Download imediato, sem pagamento.</p>
+              <ul>
+                <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Score do PC (0–100) e análise de gargalo</li>
+                <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>5 itens grátis: 4 otimizações (Modo de Jogo, Game DVR off, Limpar cache DNS e Limpar arquivos temporários) + a lista de inicialização (informativa)</li>
+                <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Ponto de restauração + botão Reverter</li>
+                <li class="locked"><span class="xmark" aria-hidden="true">✕</span>Presets por jogo (CS2, Valorant, Fortnite, FiveM) — indisponível no Grátis</li>
+                <li class="locked"><span class="xmark" aria-hidden="true">✕</span>Demais otimizações + Modo Turbo — indisponível no Grátis</li>
+                <li class="locked"><span class="xmark" aria-hidden="true">✕</span>OtimizerFPS Monitor e OtimizerFPS Drivers — indisponível no Grátis</li>
+              </ul>
+              <a class="btn btn-lime" href="https://github.com/ghosttyboy/otimizerfps-site/releases/download/v1.0-gratis/OtimizerFPS.exe" rel="noopener">Baixar versão grátis (.exe)</a>
+              <p class="dl-note">Mesmo instalador dos planos pagos — ative com sua chave depois se quiser liberar tudo. Requer <strong>.NET 8 Desktop Runtime</strong> (grátis, da Microsoft) e executar como administrador.</p>
+            </article>
+
+            <article class="plan reveal">
+              <h3>Mensal Base</h3>
+              <p class="desc">Só o app OtimizerFPS, para testar no seu jogo principal e sentir a diferença partida após partida.</p>
+              <div class="price"><span class="cur">R$</span><span class="val">10</span><span class="per">/mês</span></div>
+              <p class="once">Renova todo mês. Cancele quando quiser.</p>
+              <ul>
+                <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>OtimizerFPS completo, sem limitações</li>
+                <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>26 otimizações + presets por jogo</li>
+                <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Benchmark, score do PC e Modo Turbo</li>
+                <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Reversão em 1 clique</li>
+                <li class="muted"><span aria-hidden="true" style="flex:none">—</span>Monitor e Drivers não incluídos: estão nos planos Completo</li>
+              </ul>
+              <button class="btn btn-ghost" type="button" data-buy="mensal-base">Assinar o Mensal Base</button>
+            </article>
+
+            <article class="plan hot reveal">
+              <span class="badge">MAIS POPULAR</span>
+              <h3>Mensal Completo</h3>
+              <p class="desc">O pacote completo: o app de otimização, o monitoramento ao vivo e os drivers em dia.</p>
+              <div class="price"><span class="cur">R$</span><span class="val">15</span><span class="per">/mês</span></div>
+              <p class="once">Renova todo mês. Cancele quando quiser.</p>
+              <ul>
+                <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Tudo do Mensal Base</li>
+                <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>OtimizerFPS Monitor — FPS e hardware em tempo real</li>
+                <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>OtimizerFPS Drivers — verificador de drivers</li>
+                <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Atualizações enquanto a assinatura estiver ativa</li>
+              </ul>
+              <button class="btn btn-lime" type="button" data-buy="mensal-completo">Assinar o Mensal Completo</button>
+            </article>
+
+            <article class="plan reveal">
+              <h3>Vitalício Base</h3>
+              <p class="desc">Só o app, para sempre: pagamento único que se paga em 3 meses comparado ao Mensal Base.</p>
+              <div class="price"><span class="cur">R$</span><span class="val">30</span><span class="per">pagamento único</span></div>
+              <p class="once">Sem mensalidade, sem renovação, sem surpresa.</p>
+              <ul>
+                <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>OtimizerFPS completo, para sempre</li>
+                <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>26 otimizações + presets por jogo</li>
+                <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Benchmark, score do PC e Modo Turbo</li>
+                <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Todas as atualizações futuras do app incluídas</li>
+                <li class="muted"><span aria-hidden="true" style="flex:none">—</span>Monitor e Drivers não incluídos: estão nos planos Completo</li>
+              </ul>
+              <button class="btn btn-lime" type="button" data-buy="vitalicio-base">Quero o Vitalício Base</button>
+            </article>
+
+            <article class="plan reveal">
+              <h3>Vitalício Completo</h3>
+              <p class="desc">Tudo para sempre: app + Monitor + Drivers em um pagamento único, sem mensalidade.</p>
+              <div class="price"><span class="cur">R$</span><span class="val">45</span><span class="per">pagamento único</span></div>
+              <p class="once">Sem mensalidade, sem renovação, sem surpresa.</p>
+              <ul>
+                <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Tudo do Vitalício Base</li>
+                <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>OtimizerFPS Monitor — FPS e hardware em tempo real</li>
+                <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>OtimizerFPS Drivers — verificador de drivers</li>
+                <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Atualizações futuras de todos os apps incluídas</li>
+              </ul>
+              <button class="btn btn-lime" type="button" data-buy="vitalicio-completo">Quero o Vitalício Completo</button>
+            </article>
+          </div>
+
+          <div class="compare-line reveal">O <b>Vitalício Base (R$ 30)</b> se paga em <b>3 meses</b> do Mensal Base (R$ 10/mês) — e continua seu depois disso. Quer o Monitor e o Drivers junto? São os planos <b>Completo</b>.</div>
+          <p class="price-note">Pagamento no checkout do Mercado Pago, com Pix ou cartão, em qualquer plano pago. Nos planos pagos, o download do .exe — e o dos apps extras, nos planos Completo — e a chave de ativação só são liberados após a confirmação do pagamento. A versão Grátis é baixada direto pelo botão do card Grátis, sem pagamento.</p>
+        </div>
+      </section>
+
+      <!-- SUPORTE + FAQ -->
+      <section id="suporte">
+        <div class="wrap">
+          <div class="sec-head reveal" style="margin-left:auto;margin-right:auto;text-align:center">
+            <span class="kicker" style="justify-content:center">Suporte</span>
+            <h2>Precisa de ajuda? Fale aqui no site</h2>
+            <p>Use o chat de suporte para escrever seu nome, e-mail e sua dúvida e receber a resposta na própria conversa, na hora. Ou confira abaixo as dúvidas frequentes.</p>
+          </div>
+
+          <div class="support-grid">
+            <article class="support-card reveal">
+              <h3>Chat de suporte no site</h3>
+              <p>Toque no botão, preencha nome, e-mail e sua dúvida. A resposta aparece no próprio chat, sem precisar sair da página — e você pode continuar a conversa com novas perguntas.</p>
+              <button class="btn btn-lime" type="button" data-open-chat>Abrir o chat de suporte</button>
+            </article>
+            <article class="support-card reveal">
+              <h3>Resposta rápida nas dúvidas frequentes</h3>
+              <p>Compra, download, chave de ativação, compatibilidade e segurança: as perguntas mais comuns já estão respondidas logo abaixo, sem espera.</p>
+              <a class="btn btn-ghost" href="#faq">Ver dúvidas frequentes</a>
+            </article>
+          </div>
+
+          <h3 class="faq-title" id="faq">Dúvidas frequentes</h3>
+          <h4 class="faq-cat">CPU &amp; Energia</h4>
+          <div class="faq-list">
+            <details class="faq reveal"><summary>Roda no meu Windows?</summary><div class="a">Sim. O OtimizerFPS roda no Windows 10 e 11, 64 bits, e já traz tudo embutido — você não precisa instalar nenhum programa extra. Basta abrir como administrador, porque as otimizações mexem no registro e no plano de energia.</div></details>
+            <details class="faq reveal"><summary>O score é um benchmark?</summary><div class="a">Depende de qual score. O Score que aparece aqui no site é uma estimativa, calculada a partir dos níveis de CPU, GPU, RAM e armazenamento que você informa. Já o app OtimizerFPS tem um benchmark real: ele mede CPU, RAM, disco e renderização no seu PC e calcula o Score a partir do resultado medido.</div></details>
+          </div>
+
+          <h4 class="faq-cat">Latência &amp; Input Lag</h4>
+          <div class="faq-list">
+            <details class="faq reveal"><summary>Quantos FPS eu vou ganhar?</summary><div class="a">Não existe ganho garantido — e desconfie de quem promete um número fixo. O resultado varia com o seu hardware, o jogo e até a temperatura do PC. O que o OtimizerFPS entrega é o cenário para o jogo render melhor: quadros mais estáveis (1% low e frametime mais consistentes), menos input lag e resposta mais previsível, partida após partida.</div></details>
+            <details class="faq reveal"><summary>Funciona com o meu jogo?</summary><div class="a">O app tem presets prontos para CS2, Valorant, Fortnite, FiveM (GTA RP) e Jogos AAA (preset Equilibrado), além do preset Competitivo, que serve para qualquer jogo. As otimizações são do Windows, então o ganho vale para a sua biblioteca inteira.</div></details>
+          </div>
+
+          <h4 class="faq-cat">Rede &amp; Registro</h4>
+          <div class="faq-list">
+            <details class="faq reveal"><summary>É seguro? Posso desfazer?</summary><div class="a">Sim. O app só usa recursos nativos do Windows e, antes de aplicar, cria um ponto de restauração e salva backup das chaves de registro alteradas. Os ajustes têm o comando exato de reversão, e o botão Reverter restaura tudo — inclusive o seu plano de energia original. A única exceção são as limpezas: arquivos temporários e Prefetch apagados não voltam.</div></details>
+            <details class="faq reveal"><summary>Funciona com anti-cheat? E com o Vanguard do Valorant?</summary><div class="a">Sim. O OtimizerFPS não injeta DLL, não altera arquivos de jogos e não lê nem escreve na memória dos processos — ele só usa recursos nativos do Windows (registro, energia, serviços e rede). É por isso que ele é compatível com anti-cheats como o Vanguard (Valorant), o VAC (CS2), o EAC e o BattlEye. E no preset de Valorant, a desativação do VBS / Integridade de memória nunca é aplicada, porque o Vanguard exige essa proteção ativa. Veja a seção Segurança aqui da página.</div></details>
+            <details class="faq reveal"><summary>O Windows mostrou um aviso do SmartScreen. É vírus?</summary><div class="a">Não. O .exe ainda não tem assinatura digital, então na primeira execução o SmartScreen (e às vezes o antivírus) mostra um alerta de precaução para programas novos. É só clicar em “Mais informações” e depois em “Executar assim mesmo”. Baixe só pelos canais oficiais: o botão de download deste site ou a release oficial no GitHub (github.com/ghosttyboy/otimizerfps-site/releases) — a versão paga é liberada após a confirmação do pagamento.</div></details>
+          </div>
+
+          <h4 class="faq-cat">Limpeza</h4>
+          <div class="faq-list">
+            <details class="faq reveal"><summary>O que o app limpa no meu PC?</summary><div class="a">São três itens de limpeza no catálogo: arquivos temporários, Prefetch antigo e cache DNS. As limpezas apagam arquivos de vez — por isso elas aparecem marcadas como “Definitiva” no catálogo e são o único ponto do OtimizerFPS que não tem como desfazer pelo botão Reverter.</div></details>
+          </div>
+
+          <h4 class="faq-cat">Planos e compra</h4>
+          <div class="faq-list">
+            <details class="faq reveal"><summary>Qual a diferença entre os planos Base e Completo? E entre Mensal e Vitalício?</summary><div class="a">Base é só o app OtimizerFPS (26 otimizações, presets por jogo, benchmark e Modo Turbo). Completo é o app + o OtimizerFPS Monitor (FPS e hardware em tempo real) + o OtimizerFPS Drivers (verificador de drivers). Cada um tem versão Mensal e Vitalícia: Mensal Base R$ 10/mês, Mensal Completo R$ 15/mês, Vitalício Base R$ 30 (pagamento único) e Vitalício Completo R$ 45 (pagamento único). O Vitalício Base se paga em 3 meses do Mensal Base.</div></details>
+            <details class="faq reveal"><summary>O que são o OtimizerFPS Monitor e o OtimizerFPS Drivers?</summary><div class="a">São os apps extras dos planos Completo. O Monitor é uma janelinha flutuante que mostra FPS, temperatura e uso de CPU e GPU em tempo real, sem injetar nada no jogo. O Drivers escaneia os drivers do PC, mostra a versão e a data de cada um, marca os desatualizados e abre a página oficial do fabricante para baixar o driver certo. Os dois são liberados junto com o .exe após a confirmação do pagamento de um plano Completo.</div></details>
+            <details class="faq reveal"><summary>Como recebo o app depois de pagar?</summary><div class="a">O pagamento é feito no checkout do Mercado Pago, com Pix ou cartão. Assim que o pagamento é confirmado, a sua chave de ativação OFPS chega por e-mail e o download do OtimizerFPS (.exe) é liberado — nos planos Completo, o Monitor e o Drivers são liberados junto, com a mesma chave. Aí é só baixar, abrir como administrador, ativar com a chave e escolher o preset do jogo. Na primeira abertura, a validação da licença pode demorar um pouquinho — aguarde sem fechar o app; as validações seguintes são rápidas. Isso vale para os planos pagos — a versão Grátis é baixada direto pelo botão do card Grátis, sem pagamento.</div></details>
+            <details class="faq reveal"><summary>Como evito golpes com o nome do OtimizerFPS?</summary><div class="a">O OtimizerFPS nunca pede senha, CPF ou dados do cartão por WhatsApp, e-mail ou redes sociais. O pagamento é só pelos botões deste site, no checkout do Mercado Pago, e o download só aqui ou na release oficial do GitHub (github.com/ghosttyboy/otimizerfps-site/releases). Se alguém pedir esses dados em outro lugar, não envie — é golpe.</div></details>
+            <details class="faq reveal"><summary>E se eu quiser reembolso?</summary><div class="a">Você tem reembolso total em até 7 dias após a compra, sem perguntas: é só pedir pelo chat de suporte do site, por e-mail ou pelas redes sociais. Depois de 7 dias, cada caso é avaliado individualmente. Quando o reembolso é aprovado, a chave de licença é revogada.</div></details>
+          </div>
+        </div>
+      </section>
+
+      <!-- FINAL -->
+      <section class="final">
+        <div class="wrap reveal">
+          <h2>Destrave o FPS que o seu PC já tem.</h2>
+          <p>Comece grátis (R$ 0) ou escolha um dos 4 planos pagos a partir de R$ 10: Base (só o app) ou Completo (app + Monitor + Drivers), mensal ou vitalício. Nos planos pagos, pagou, confirmou, baixou: os downloads são liberados logo após a confirmação do pagamento.</p>
+          <div class="final-ctas">
+            <button class="btn btn-lime" type="button" data-buy="vitalicio-base" style="font-size:1.08rem;padding:15px 30px">Quero o Vitalício Base — R$ 30</button>
+            <a class="btn btn-ghost" href="#planos" style="font-size:1.08rem;padding:15px 30px">Comparar os planos</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap foot-in">
+        <span><strong>OtimizerFPS</strong> — otimizador de PC gamer para Windows 10 e 11.</span>
+        <span>Mensal Base R$ 10 · Mensal Completo R$ 15 · Vitalício Base R$ 30 · Vitalício Completo R$ 45</span>
+      </div>
+    </footer>
+
+    <!-- MODAL DE COMPRA -->
+    <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal">
+        <button class="close-x" type="button" id="closeModal" aria-label="Fechar">×</button>
+        <h3 id="modalTitle">Finalizar compra</h3>
+        <p class="m-sub">O pagamento acontece no checkout do Mercado Pago. O download só é liberado depois da confirmação.</p>
+        <div class="sum">
+          <div class="row"><span>Produto</span><strong>OtimizerFPS — Windows 10/11</strong></div>
+          <div class="row"><span>Plano</span><strong id="sumPlan">Vitalício Base</strong></div>
+          <div class="row total"><span>Total</span><span id="sumTotal">R$ 30,00</span></div>
+        </div>
+        <ol class="flow">
+          <li><span class="fn">1</span><span>Você paga no Mercado Pago<small>Pix ou cartão, no ambiente seguro do Mercado Pago.</small></span></li>
+          <li><span class="fn">2</span><span>O pagamento é confirmado<small>A confirmação do Pix costuma ser em segundos; no cartão, segue o prazo do Mercado Pago.</small></span></li>
+          <li><span class="fn">3</span><span>Download e chave liberados<small>Só depois da confirmação você recebe o download do .exe e a sua chave de ativação.</small></span></li>
+        </ol>
+        <div class="actions">
+          <a class="btn btn-lime" href="#" id="payBtn" rel="noopener">Pagar com Mercado Pago</a>
+          <button class="btn btn-ghost" type="button" id="cancelModal">Voltar aos planos</button>
+        </div>
+        <p class="notice" id="payNotice">Se a página de pagamento não abrir, tente novamente em instantes. O pagamento é feito no ambiente seguro do Mercado Pago — e o download do .exe e a sua chave são liberados logo após a confirmação.</p>
+      </div>
+    </div>
+
+    <!-- CHAT DE SUPORTE -->
+    <button class="chat-fab" type="button" id="chatFab" aria-haspopup="dialog" aria-controls="chatPanel" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.4 0-2.8-.34-4-1L3 20l1.1-4.1A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8 10h8M8 13.5h5"/></svg>
+      <span>Suporte</span><span class="dot-live" aria-hidden="true"></span>
+    </button>
+
+    <div class="chat-panel" id="chatPanel" role="dialog" aria-modal="false" aria-labelledby="chatTitle">
+      <div class="chat-head">
+        <div>
+          <h3 id="chatTitle">Suporte OtimizerFPS</h3>
+          <p>Resposta na hora, aqui no site. Preencha seus dados e sua dúvida para começar.</p>
+        </div>
+        <button class="chat-close" type="button" id="chatClose" aria-label="Fechar chat de suporte">×</button>
+      </div>
+
+      <!-- Etapa 1: identificação + primeira dúvida -->
+      <div class="chat-body" id="chatStart">
+        <div class="chat-intro">Oi! Me conta quem você é e qual é a sua dúvida. Eu respondo <strong>na própria conversa</strong>, logo abaixo da sua mensagem.</div>
+        <form class="chat-form" id="chatForm" novalidate>
+          <div class="field">
+            <label for="chatName">Seu nome</label>
+            <input id="chatName" name="name" type="text" autocomplete="name" placeholder="Ex.: Bernardo Silva" />
+          </div>
+          <div class="field">
+            <label for="chatEmail">Seu e-mail</label>
+            <input id="chatEmail" name="email" type="email" autocomplete="email" placeholder="voce@exemplo.com" />
+          </div>
+          <div class="field">
+            <label for="chatQuestion">Sua dúvida</label>
+            <textarea id="chatQuestion" name="question" placeholder="Ex.: Paguei pelo Mercado Pago, como recebo o download e a chave?"></textarea>
+          </div>
+          <p class="field-error" id="chatError" role="alert"></p>
+          <div>
+            <p style="font-size:.85rem;font-weight:600;margin-bottom:8px">Dúvidas comuns — toque para preencher:</p>
+            <div class="quick" id="quickStart">
+              <button type="button" data-q="Como recebo o download depois de pagar?">Como recebo o download?</button>
+              <button type="button" data-q="É seguro? Posso desfazer as otimizações?">É seguro? Posso desfazer?</button>
+              <button type="button" data-q="Quais são os planos e o que cada um inclui?">Quais são os planos?</button>
+              <button type="button" data-q="Roda no meu Windows?">Roda no meu Windows?</button>
+            </div>
+          </div>
+          <button class="btn btn-lime" type="submit" style="width:100%">Enviar e ver a resposta</button>
+          <p class="chat-note">As respostas são geradas na hora por um assistente automático, a partir das dúvidas frequentes do OtimizerFPS. Nenhum dado é enviado para lugar nenhum — o nome e o e-mail servem só para personalizar esta conversa.</p>
+        </form>
+      </div>
+
+      <!-- Etapa 2: conversa -->
+      <div class="chat-conv" id="chatConv">
+        <div class="chat-meta"><span id="chatMetaText">Conversa de suporte</span><button type="button" id="chatRestart">Nova conversa</button></div>
+        <div class="messages" id="chatMessages" aria-live="polite"></div>
+        <div class="chat-compose">
+          <div class="quick" id="quickFollow">
+            <button type="button" data-q="Como recebo o download depois de pagar?">Download e chave</button>
+            <button type="button" data-q="Funciona com o meu jogo?">Funciona com meu jogo?</button>
+            <button type="button" data-q="O app não abriu, o que faço?">O app não abriu</button>
+          </div>
+          <div class="chat-compose-row">
+            <textarea id="chatFollowInput" rows="1" placeholder="Escreva outra dúvida..." aria-label="Escreva outra dúvida"></textarea>
+            <button class="btn btn-lime" type="button" id="chatSendFollow">Enviar</button>
+          </div>
+          <div class="chat-actions">
+            <button type="button" id="chatCopy">Copiar conversa</button>
+            <button type="button" id="chatEmailBtn">Enviar cópia por e-mail</button>
+          </div>
+          <p class="chat-note">Se a resposta automática não resolver, copie a conversa ou envie a cópia por e-mail a partir do seu próprio aplicativo de e-mail, informando o e-mail usado na compra.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+      (function(){
+        var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        /* Reveal on scroll */
+        var items = document.querySelectorAll(".reveal");
+        if ("IntersectionObserver" in window && !reduce) {
+          var io = new IntersectionObserver(function(entries){
+            entries.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+          }, { threshold: 0.12 });
+          items.forEach(function(el){ io.observe(el); });
+        } else { items.forEach(function(el){ el.classList.add("in"); }); }
+
+        /* Menu mobile (hambúrguer) */
+        var navToggle = document.getElementById("navToggle");
+        var navPanel = document.getElementById("navPanel");
+        function closeMenu(){
+          navPanel.classList.remove("open");
+          navToggle.classList.remove("open");
+          navToggle.setAttribute("aria-expanded", "false");
+        }
+        navToggle.addEventListener("click", function(){
+          var open = navPanel.classList.toggle("open");
+          navToggle.classList.toggle("open", open);
+          navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+        });
+        navPanel.querySelectorAll("a").forEach(function(a){ a.addEventListener("click", closeMenu); });
+        document.addEventListener("click", function(e){
+          if (navPanel.classList.contains("open") && !e.target.closest(".nav")) closeMenu();
+        });
+        document.addEventListener("keydown", function(e){ if (e.key === "Escape") closeMenu(); });
+
+        /* Animated score ring + FPS counter in the app mock */
+        var scoreNum = document.getElementById("scoreNum");
+        var ring = document.getElementById("ringArc");
+        var fpsNum = document.getElementById("fpsNum");
+        var targetScore = 87, targetFps = 214, circ = 283;
+        function animate(){
+          if (reduce) { scoreNum.textContent = targetScore; ring.style.strokeDashoffset = circ * (1 - targetScore/100); fpsNum.textContent = targetFps; return; }
+          var start = null, dur = 1400;
+          function frame(ts){
+            if (!start) start = ts;
+            var p = Math.min((ts - start) / dur, 1);
+            var ease = 1 - Math.pow(1 - p, 3);
+            scoreNum.textContent = Math.round(targetScore * ease);
+            ring.style.strokeDashoffset = circ * (1 - (targetScore * ease) / 100);
+            fpsNum.textContent = Math.round(62 + (targetFps - 62) * ease);
+            if (p < 1) requestAnimationFrame(frame);
+          }
+          requestAnimationFrame(frame);
+        }
+        var hero = document.querySelector(".mock");
+        if ("IntersectionObserver" in window) {
+          var io2 = new IntersectionObserver(function(entries){
+            entries.forEach(function(e){ if (e.isIntersecting) { animate(); io2.disconnect(); } });
+          }, { threshold: 0.3 });
+          io2.observe(hero);
+        } else { animate(); }
+
+        /* Checkout — Mercado Pago: links reais de pagamento de cada plano.
+           O download do .exe e a chave só são liberados após a confirmação
+           do pagamento. Se um link ficar vazio, o modal mostra um aviso
+           pedindo para tentar novamente, sem levar a nenhum endereço. */
+        var PAYMENT_LINKS = {
+          "mensal-base": "https://mpago.la/19oU9pR",
+          "mensal-completo": "https://mpago.la/29YGwit",
+          "vitalicio-base": "https://mpago.la/2gfFYFj",
+          "vitalicio-completo": "https://mpago.la/2UhdbBa"
+        };
+        var plans = {
+          "mensal-base":    { name: "Mensal Base — R$ 10/mês",          total: "R$ 10,00" },
+          "mensal-completo": { name: "Mensal Completo — R$ 15/mês",     total: "R$ 15,00" },
+          "vitalicio-base": { name: "Vitalício Base — pagamento único", total: "R$ 30,00" },
+          "vitalicio-completo": { name: "Vitalício Completo — pagamento único", total: "R$ 45,00" }
+        };
+        var overlay = document.getElementById("overlay");
+        var sumPlan = document.getElementById("sumPlan");
+        var sumTotal = document.getElementById("sumTotal");
+        var payBtn = document.getElementById("payBtn");
+        var payNotice = document.getElementById("payNotice");
+        var currentPlan = null;
+        var lastFocus = null;
+
+        function openModal(key){
+          var p = plans[key]; if (!p) return;
+          currentPlan = key;
+          sumPlan.textContent = p.name;
+          sumTotal.textContent = p.total;
+          var link = PAYMENT_LINKS[key] || "";
+          if (link) {
+            payBtn.setAttribute("href", link);
+            payBtn.setAttribute("target", "_blank");
+            payNotice.classList.remove("show");
+          } else {
+            payBtn.setAttribute("href", "#");
+            payBtn.removeAttribute("target");
+            payNotice.classList.add("show");
+          }
+          lastFocus = document.activeElement;
+          overlay.classList.add("open");
+          document.body.style.overflow = "hidden";
+          document.getElementById("closeModal").focus();
+        }
+        function closeModal(){
+          overlay.classList.remove("open");
+          document.body.style.overflow = "";
+          if (lastFocus) lastFocus.focus();
+        }
+        document.querySelectorAll("[data-buy]").forEach(function(btn){
+          btn.addEventListener("click", function(){ openModal(btn.getAttribute("data-buy")); });
+        });
+        document.getElementById("closeModal").addEventListener("click", closeModal);
+        document.getElementById("cancelModal").addEventListener("click", closeModal);
+        overlay.addEventListener("click", function(e){ if (e.target === overlay) closeModal(); });
+        document.addEventListener("keydown", function(e){ if (e.key === "Escape" && overlay.classList.contains("open")) closeModal(); });
+
+        /* Toast */
+        var toast = document.getElementById("toast"), toastTimer = null;
+        function showToast(msg){
+          toast.textContent = msg;
+          toast.classList.add("show");
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 3400);
+        }
+
+        payBtn.addEventListener("click", function(e){
+          var link = currentPlan ? (PAYMENT_LINKS[currentPlan] || "") : "";
+          if (!link) {
+            e.preventDefault();
+            payNotice.classList.add("show");
+            showToast("Não consegui abrir o checkout do Mercado Pago. Tente novamente em instantes.");
+          }
+          /* Com o link configurado, o botão abre o checkout do Mercado Pago
+             em nova aba; o download do .exe é liberado após a confirmação. */
+        });
+
+        /* ---------- Chat de suporte (resposta no próprio site) ---------- */
+        var chatFab = document.getElementById("chatFab");
+        var chatPanel = document.getElementById("chatPanel");
+        var chatClose = document.getElementById("chatClose");
+        var chatForm = document.getElementById("chatForm");
+        var chatStart = document.getElementById("chatStart");
+        var chatConv = document.getElementById("chatConv");
+        var chatMessages = document.getElementById("chatMessages");
+        var chatError = document.getElementById("chatError");
+        var chatMetaText = document.getElementById("chatMetaText");
+        var followInput = document.getElementById("chatFollowInput");
+        var visitor = { name: "", email: "" };
+        var transcript = [];
+
+        function openChat(){
+          chatPanel.classList.add("open");
+          chatFab.setAttribute("aria-expanded", "true");
+          var first = chatConv.classList.contains("show") ? followInput : document.getElementById("chatName");
+          if (first) first.focus();
+        }
+        function closeChat(){
+          chatPanel.classList.remove("open");
+          chatFab.setAttribute("aria-expanded", "false");
+          chatFab.focus();
+        }
+        chatFab.addEventListener("click", function(){
+          if (chatPanel.classList.contains("open")) closeChat(); else openChat();
+        });
+        chatClose.addEventListener("click", closeChat);
+        document.querySelectorAll("[data-open-chat]").forEach(function(b){ b.addEventListener("click", openChat); });
+        document.addEventListener("keydown", function(e){ if (e.key === "Escape" && chatPanel.classList.contains("open")) closeChat(); });
+
+        function norm(s){ return (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
+        function has(q, words){ return words.some(function(w){ return q.indexOf(w) !== -1; }); }
+
+        function answerFor(raw){
+          var q = norm(raw);
+          var first = visitor.name ? visitor.name.split(" ")[0] : "";
+          var hi = first ? first + ", " : "";
+          if (has(q, ["validacao","validar","demora","demorando","espera"]))
+            return hi + "isso é esperado na primeira vez: a primeira validação da licença pode demorar um pouquinho. Aguarde sem fechar o app — as validações seguintes são rápidas. Se demorar demais, feche e abra o app de novo e tente validar mais uma vez.";
+          if (has(q, ["anticheat","anti-cheat","anti cheat","vanguard","smartscreen","smart screen","assinatura digital"]))
+            return hi + "pode ficar tranquilo: o OtimizerFPS só usa recursos nativos do Windows (registro, energia, serviços e rede) — ele não altera arquivos de jogo nem a memória dos processos, por isso é compatível com anti-cheats como o Vanguard (Valorant) e o do CS2. No preset de Valorant, o app nunca desativa o VBS, justamente por causa do Vanguard.\n\nSobre o aviso na primeira execução: o .exe ainda não tem assinatura digital, então o SmartScreen pode pedir uma confirmação. Clique em “Mais informações” e depois em “Executar assim mesmo” — e baixe sempre pelo link oficial, liberado após o pagamento.";
+          if (has(q, ["download","baixar","chave","ativacao","licenca","recebo o app","depois de pagar","comprei","paguei"]))
+            return hi + "depois que o pagamento é confirmado no Mercado Pago (Pix ou cartão), o download do OtimizerFPS (.exe) e a sua chave de ativação são liberados — nos planos Completo, o Monitor e o Drivers são liberados junto, com a mesma chave. Aí é só baixar, abrir como administrador, ativar com a chave, escolher o preset do jogo e aplicar.\n\nSe você já pagou e não localizou, confira o e-mail usado na compra e a caixa de spam. Se continuar sem encontrar, copie esta conversa e envie por e-mail pelo botão abaixo informando o e-mail da compra.";
+          if (has(q, ["seguro","desfazer","reverter","revers","restauracao","virus","risco","perigoso"]))
+            return hi + "é seguro no sentido de ser reversível: o app só usa recursos nativos do Windows, cria um ponto de restauração antes de aplicar e faz backup das chaves de registro. Com o botão Reverter, os ajustes voltam — inclusive seu plano de energia original. A única exceção são as limpezas de temporários e Prefetch, que apagam arquivos de vez.";
+          if (has(q, ["mensal","vitalicio","diferenca","plano","preco","valor","custa","assinatura","cancelar","renova"]))
+            return hi + "são 5 opções: Grátis (R$ 0, com Score do PC, análise de gargalo e 5 itens grátis — 4 otimizações: Modo de Jogo, Game DVR off, Limpar cache DNS e Limpar arquivos temporários, mais a lista de inicialização, que é informativa) e 4 planos pagos. Base é só o app OtimizerFPS: Mensal Base R$ 10/mês ou Vitalício Base R$ 30 (pagamento único, que se paga em 3 meses do mensal). Completo é o app + o OtimizerFPS Monitor (FPS e hardware em tempo real) + o OtimizerFPS Drivers (verificador de drivers): Mensal Completo R$ 15/mês ou Vitalício Completo R$ 45. A versão grátis é baixada direto na seção Planos; os planos pagos já estão à venda lá também.";
+          if (has(q, ["windows","roda no","compativel","requisito","64 bits","notebook","pc fraco"]))
+            return hi + "o OtimizerFPS roda no Windows 10 e 11, 64 bits, e já traz tudo embutido — não precisa instalar nada extra. Abra como administrador, porque as otimizações mexem no registro e no plano de energia do Windows.";
+          if (has(q, ["jogo","cs2","valorant","fortnite","fivem","gta","preset"]))
+            return hi + "tem presets prontos para CS2, Valorant, Fortnite, FiveM (GTA RP) e Jogos AAA (preset Equilibrado), além do preset Competitivo, que serve para qualquer jogo. Como as otimizações são do Windows, o ganho vale para a biblioteca inteira.";
+          if (has(q, ["score","benchmark","gargalo","pontuacao"]))
+            return hi + "o score não é um benchmark: é uma estimativa de 0 a 100 calculada pelos níveis de CPU, GPU, RAM e armazenamento que você informa, mais um bônus pelas otimizações aplicadas. Ele serve para enxergar qual peça é o gargalo e o que vale melhorar primeiro.";
+          if (has(q, ["nao abre","nao abriu","erro","problema","travando","falha","antivirus","administrador"]))
+            return hi + "vamos por partes: 1) clique com o botão direito no .exe e escolha “Executar como administrador”; 2) confira se o Windows ou o antivírus não bloqueou o arquivo; 3) feche outros programas e tente de novo. Se já aplicou otimizações e algo piorou, use o botão Reverter do app para voltar ao ponto de restauração. Me conte em qual passo travou que eu te oriento daqui.";
+          if (has(q, ["fps","ganho","melhora","quanto","input lag","ping","lag"]))
+            return hi + "o foco é reduzir input lag e liberar FPS que o Windows segura: plano de energia em alto desempenho, Game DVR desligado, HAGS, Nagle desativado para o ping e menos apps em segundo plano. Não prometo um número fixo de ganho — ele varia com hardware, jogo e temperatura. O que melhora de forma consistente é a estabilidade dos quadros (1% low / frametime) e a resposta aos comandos; o app ainda mostra score e gargalo para você ver onde está o limite do seu setup.";
+          if (has(q, ["ola","oi ","bom dia","boa tarde","boa noite"]) && q.length < 30)
+            return "Olá, " + hi.replace(", ","") + "! Pode me escrever sua dúvida sobre planos, pagamento, download, chave, compatibilidade ou sobre um jogo específico — respondo aqui mesmo.";
+          if (has(q, ["pagamento","pagar","pix","cartao","mercado pago","boleto","cobranca"]))
+            return hi + "o pagamento é no checkout do Mercado Pago, com Pix ou cartão, na seção Planos aqui do site. Mensal Base R$ 10/mês, Mensal Completo R$ 15/mês, Vitalício Base R$ 30 e Vitalício Completo R$ 45 (pagamentos únicos nos vitalícios) — todos já estão à venda. O download e a chave só são liberados depois que o pagamento é confirmado.";
+          return hi + "obrigado pela pergunta! Pelo que você escreveu, a resposta mais próxima está nas dúvidas frequentes aqui da página — sobre pagamento e download, segurança e reversão, compatibilidade com Windows 10/11 e presets por jogo.\n\nPode detalhar um pouco mais? Por exemplo: é sobre a compra, a chave de ativação, o app não abrir, ou um jogo específico (CS2, Valorant, Fortnite, FiveM)? Assim respondo direto aqui no chat.";
+        }
+
+        function addBubble(text, who){
+          var div = document.createElement("div");
+          div.className = "bubble " + who;
+          div.textContent = text;
+          chatMessages.appendChild(div);
+          chatMessages.scrollTop = chatMessages.scrollHeight;
+          transcript.push((who === "user" ? visitor.name + ": " : "Suporte: ") + text);
+          return div;
+        }
+        function botReply(question){
+          var typing = addBubble("Digitando a resposta...", "bot typing");
+          transcript.pop();
+          var delay = reduce ? 60 : 650;
+          setTimeout(function(){
+            typing.remove();
+            addBubble(answerFor(question), "bot");
+          }, delay);
+        }
+
+        document.querySelectorAll("#quickStart button").forEach(function(b){
+          b.addEventListener("click", function(){ document.getElementById("chatQuestion").value = b.getAttribute("data-q"); document.getElementById("chatQuestion").focus(); });
+        });
+        document.querySelectorAll("#quickFollow button").forEach(function(b){
+          b.addEventListener("click", function(){ followInput.value = b.getAttribute("data-q"); sendFollow(); });
+        });
+
+        chatForm.addEventListener("submit", function(e){
+          e.preventDefault();
+          var name = document.getElementById("chatName").value.trim();
+          var email = document.getElementById("chatEmail").value.trim();
+          var question = document.getElementById("chatQuestion").value.trim();
+          if (name.length < 2) { chatError.textContent = "Escreva seu nome para começar a conversa."; return; }
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { chatError.textContent = "Confira seu e-mail — ele precisa estar no formato nome@exemplo.com."; return; }
+          if (question.length < 4) { chatError.textContent = "Escreva sua dúvida para eu responder aqui no chat."; return; }
+          chatError.textContent = "";
+          visitor.name = name; visitor.email = email;
+          chatMetaText.textContent = name.split(" ")[0] + " · " + email;
+          chatStart.style.display = "none";
+          chatConv.classList.add("show");
+          addBubble("Oi! Sou o suporte do OtimizerFPS. Vou responder sua dúvida aqui mesmo.", "bot");
+          addBubble(question, "user");
+          botReply(question);
+          setTimeout(function(){ followInput.focus(); }, 80);
+        });
+
+        function sendFollow(){
+          var text = followInput.value.trim();
+          if (!text) return;
+          followInput.value = "";
+          addBubble(text, "user");
+          botReply(text);
+        }
+        document.getElementById("chatSendFollow").addEventListener("click", sendFollow);
+        followInput.addEventListener("keydown", function(e){ if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendFollow(); } });
+
+        document.getElementById("chatRestart").addEventListener("click", function(){
+          chatMessages.innerHTML = ""; transcript = [];
+          chatConv.classList.remove("show");
+          chatStart.style.display = "";
+          document.getElementById("chatQuestion").value = "";
+          document.getElementById("chatName").focus();
+        });
+
+        document.getElementById("chatCopy").addEventListener("click", function(){
+          var text = "Suporte OtimizerFPS\nNome: " + visitor.name + "\nE-mail: " + visitor.email + "\n\n" + transcript.join("\n\n");
+          function done(){ showToast("Conversa copiada. Cole onde quiser enviar."); }
+          if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(done).catch(function(){ showToast("Não consegui copiar automaticamente neste navegador."); }); }
+          else { showToast("Cópia automática não disponível neste navegador."); }
+        });
+        document.getElementById("chatEmailBtn").addEventListener("click", function(){
+          var body = "Nome: " + visitor.name + "\nE-mail: " + visitor.email + "\n\n" + transcript.join("\n\n");
+          var a = document.createElement("a");
+          a.href = "mailto:?subject=" + encodeURIComponent("Suporte OtimizerFPS — " + visitor.name) + "&body=" + encodeURIComponent(body);
+          document.body.appendChild(a); a.click(); a.remove();
+        });
+      })();
+    </script>
+
+    <script>
+      (function(){
+        "use strict";
+        function norm(s){ return (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
+        function has(q, words){ return words.some(function(w){ return q.indexOf(w) !== -1; }); }
+        function clamp(v, lo, hi){ return Math.max(lo, Math.min(hi, v)); }
+        function fmt(n){ return Math.round(n).toLocaleString("pt-BR"); }
+        var TICK = '<span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>';
+
+        /* ============ FUNÇÃO 1 — Analisar meu PC (100% no navegador) ============ */
+        var runBtn = document.getElementById("iaRun");
+        var statusEl = document.getElementById("iaStatus");
+        var progress = document.getElementById("iaProgress");
+        var progressBar = document.getElementById("iaProgressBar");
+        var resultsEl = document.getElementById("iaResults");
+        var scoreNum = document.getElementById("iaScoreNum");
+        var scoreLabel = document.getElementById("iaScoreLabel");
+        var rowsEl = document.getElementById("iaRows");
+        var bneckEl = document.getElementById("iaBneck");
+        var gameSel = document.getElementById("iaGame");
+        var recsBody = document.getElementById("iaRecsBody");
+        var running = false;
+        var analysis = null;
+
+        function cpuTest(durationMs, onProgress, done){
+          var ops = 0;
+          var start = performance.now();
+          var end = start + durationMs;
+          var x = 0.987654321;
+          function chunk(){
+            var sliceEnd = Math.min(performance.now() + 40, end);
+            while (performance.now() < sliceEnd){
+              for (var i = 0; i < 5000; i++){
+                x = Math.sin(x) * Math.cos(x * 1.7) + Math.sqrt(Math.abs(x) + 1.000001);
+                if (x > 1e6) x = x * 0.001;
+              }
+              ops += 5000;
+            }
+            var now = performance.now();
+            onProgress(clamp((now - start) / durationMs, 0, 1));
+            if (now < end) { setTimeout(chunk, 0); }
+            else { done(ops / (durationMs / 1000)); }
+          }
+          chunk();
+        }
+
+        function coreScoreFor(cores){
+          if (!cores) return null;
+          if (cores >= 16) return 100;
+          if (cores >= 12) return 90;
+          if (cores >= 8) return 80;
+          if (cores >= 6) return 65;
+          if (cores >= 4) return 50;
+          if (cores >= 2) return 30;
+          return 15;
+        }
+        function ramScoreFor(gb){
+          if (gb === null) return null;
+          if (gb >= 8) return 90;
+          if (gb >= 4) return 60;
+          if (gb >= 2) return 35;
+          return 18;
+        }
+
+        function runAnalysis(){
+          if (running) return;
+          running = true;
+          runBtn.disabled = true;
+          runBtn.textContent = "Analisando...";
+          statusEl.textContent = "Medindo a CPU do seu PC (cerca de 3 segundos)...";
+          progress.classList.add("show");
+          progressBar.style.width = "0%";
+          resultsEl.classList.remove("show");
+
+          var cores = (typeof navigator.hardwareConcurrency === "number" && navigator.hardwareConcurrency > 0) ? navigator.hardwareConcurrency : null;
+          var mem = (typeof navigator.deviceMemory === "number" && navigator.deviceMemory > 0) ? navigator.deviceMemory : null;
+          var storagePromise = Promise.resolve(null);
+          if (navigator.storage && typeof navigator.storage.estimate === "function") {
+            storagePromise = navigator.storage.estimate().catch(function(){ return null; });
+          }
+
+          cpuTest(3000, function(p){ progressBar.style.width = Math.round(p * 100) + "%"; }, function(opsPerSec){
+            storagePromise.then(function(est){
+              finishAnalysis(opsPerSec, cores, mem, est);
+            });
+          });
+        }
+
+        function addRow(label, value){
+          var row = document.createElement("div");
+          row.className = "ia-row";
+          var a = document.createElement("span"); a.textContent = label;
+          var b = document.createElement("b"); b.textContent = value;
+          row.appendChild(a); row.appendChild(b);
+          rowsEl.appendChild(row);
+        }
+
+        function finishAnalysis(opsPerSec, cores, mem, est){
+          running = false;
+          runBtn.disabled = false;
+          runBtn.textContent = "Analisar de novo";
+          progress.classList.remove("show");
+          statusEl.textContent = "Análise concluída — veja o resultado abaixo.";
+
+          var cpuScore = clamp(Math.round((Math.log10(Math.max(opsPerSec, 1)) - 6.4) / 1.3 * 100), 3, 100);
+          var cScore = coreScoreFor(cores);
+          var rScore = ramScoreFor(mem);
+
+          var total = 0, weight = 0;
+          total += cpuScore * 0.5; weight += 0.5;
+          if (cScore !== null) { total += cScore * 0.2; weight += 0.2; }
+          if (rScore !== null) { total += rScore * 0.3; weight += 0.3; }
+          var score = Math.round(total / weight);
+
+          var bottleneck;
+          if (rScore !== null && rScore <= 45) bottleneck = "ram";
+          else if (Math.min(cpuScore, cScore === null ? 100 : cScore) <= 45) bottleneck = "cpu";
+          else bottleneck = "equilibrio";
+
+          analysis = { score: score, bottleneck: bottleneck };
+
+          scoreNum.textContent = score;
+          scoreLabel.textContent =
+            score >= 80 ? "PC forte para jogos, pelo que o navegador consegue medir." :
+            score >= 55 ? "PC equilibrado para jogos, pelo que o navegador consegue medir." :
+            score >= 35 ? "PC modesto para jogos — otimizar o Windows faz diferença aqui." :
+                          "PC bem limitado para jogos atuais — vale otimizar o que dá no Windows.";
+
+          rowsEl.innerHTML = "";
+          addRow("Teste de CPU (no navegador)", fmt(opsPerSec) + " operações/seg");
+          addRow("Núcleos do processador", cores ? String(cores) : "Não disponível neste navegador");
+          addRow("Memória RAM detectada", mem === null ? "Não disponível neste navegador" : (mem >= 8 ? "8 GB ou mais (o navegador limita esse número)" : "≈ " + mem + " GB"));
+          if (est && typeof est.quota === "number" && est.quota > 0) {
+            addRow("Armazenamento estimado pelo navegador", "até ≈ " + (est.quota / 1073741824).toFixed(1).replace(".", ",") + " GB para sites (estimativa — não é o tamanho do seu disco)");
+          } else {
+            addRow("Armazenamento estimado pelo navegador", "Não disponível neste navegador");
+          }
+          addRow("Placa de vídeo (GPU)", "O navegador não expõe o modelo de forma confiável — dado não medido");
+
+          if (bottleneck === "ram") {
+            bneckEl.innerHTML = "<strong>Gargalo principal: memória RAM.</strong> A memória detectada é pouca para os jogos atuais: quando a RAM lota, o Windows passa a usar o disco como memória e o jogo trava. Fechar programas e tirar peso do Windows pode melhorar a estabilidade enquanto um upgrade de RAM não vem.";
+          } else if (bottleneck === "cpu") {
+            bneckEl.innerHTML = "<strong>Gargalo principal: processador (CPU).</strong> No teste do navegador, a CPU foi o componente mais fraco do conjunto — é ela que tende a segurar o FPS e a causar travamentos em jogos que pesam no processador. Tirar serviços e economia de energia do caminho dela reduz travamentos.";
+          } else {
+            bneckEl.innerHTML = "<strong>Nenhum gargalo grave apareceu</strong> nos dados que o navegador consegue medir: CPU, núcleos e memória estão equilibrados. Nesse caso, o ganho vem de tirar peso do Windows — gravação em segundo plano, apps abertos e economia de energia — para os quadros ficarem mais estáveis.";
+          }
+
+          resultsEl.classList.add("show");
+          renderRecs();
+        }
+
+        /* ============ FUNÇÃO 2 — Recomendações a partir do gargalo ============ */
+        var RECS = {
+          cpu: [
+            ["Desligar Core Parking — todos os núcleos ativos", "Modo Turbo", "Mantém todos os núcleos prontos durante a partida, o que pode melhorar a estabilidade em jogos que pesam na CPU."],
+            ["Plano de energia Alto Desempenho", "Input Lag", "Impede o Windows de economizar energia no meio do jogo e reduz travamentos."],
+            ["Desativar SysMain (Superfetch)", "Sistema", "Tira um serviço que disputa CPU e disco com o jogo."],
+            ["Mostrar o que inicia com o Windows", "Inicialização", "Você enxerga o que está pesando na CPU desde a inicialização e decide o que fazer."]
+          ],
+          ram: [
+            ["Bloquear apps UWP em segundo plano", "Memória RAM", "Libera memória para o jogo e reduz travamentos quando a RAM está no limite."],
+            ["Liberar Working Set de processos ociosos", "Memória RAM", "Devolve ao jogo a memória parada em processos que não estão em uso."],
+            ["Limpar arquivos temporários", "Disco e SSD", "Libera espaço e tira peso do sistema (limpeza definitiva: apaga os arquivos de vez)."],
+            ["Ajustar efeitos visuais para desempenho", "Sistema", "Menos efeitos do Windows disputando memória e CPU com o jogo."]
+          ],
+          equilibrio: [
+            ["Desativar gravação em segundo plano (Game DVR)", "FPS e GPU", "Para de gravar a sua partida por trás dos panos e pode melhorar a estabilidade dos quadros."],
+            ["Agendamento de GPU acelerado por hardware (HAGS)", "FPS e GPU", "A fila de quadros da GPU anda mais rápido, com resposta mais consistente."],
+            ["Modo de Jogo do Windows", "FPS e GPU", "Prioriza o jogo e silencia o que não importa durante a partida."],
+            ["Reduzir latência de pacotes TCP (desativar Algoritmo de Nagle)", "Input Lag", "Pacotes de rede sem espera: pode melhorar a resposta em jogos online."],
+            ["Limpar cache DNS", "Rede", "Cache de rede limpo para a conexão começar do zero."]
+          ]
+        };
+        var PRESETS = {
+          geral: "<strong>Preset recomendado: geral.</strong> No app, use os presets Competitivo ou Equilibrado, que servem para qualquer jogo — as otimizações são do Windows e valem para a biblioteca inteira.",
+          cs2: "<strong>Preset recomendado: CS2.</strong> Foco em taxa de quadros estável: alto desempenho, Modo de Jogo, Game DVR desligado e Nagle off para o ping.",
+          valorant: "<strong>Preset recomendado: Valorant.</strong> Latência mínima com o Windows íntegro para o Vanguard: nesse preset, o app <strong>nunca</strong> desativa o VBS / Integridade de memória, porque o Vanguard exige essa proteção ativa.",
+          fortnite: "<strong>Preset recomendado: Fortnite.</strong> Combina com o modo Desempenho do jogo: HAGS, preferência de GPU em alto desempenho e efeitos visuais enxutos.",
+          fivem: "<strong>Preset recomendado: FiveM.</strong> FiveM pesa na CPU e no carregamento: CPU no máximo, disco limpo e nada gravando em segundo plano.",
+          aaa: "<strong>Preset recomendado: Jogos AAA.</strong> O preset Equilibrado do app: estabilidade de quadros e carregamentos mais leves, sem ajustes agressivos."
+        };
+
+        function renderRecs(){
+          if (!analysis) return;
+          var items = RECS[analysis.bottleneck] || RECS.equilibrio;
+          var html = '<div class="ia-preset">' + (PRESETS[gameSel.value] || PRESETS.geral) + "</div><ul>";
+          items.forEach(function(it){
+            html += "<li>" + TICK + "<span><strong>" + it[0] + "</strong> <span class='cat-count'>" + it[1] + "</span><small>" + it[2] + "</small></span></li>";
+          });
+          html += "</ul>";
+          html += '<p class="ia-honest">As recomendações usam o catálogo real do OtimizerFPS (26 otimizações, quase todas reversíveis em 1 clique). Nada aqui promete ganho fixo de FPS: o foco é estabilidade de quadros e menos travamentos — o resultado varia com o seu hardware e o jogo. No plano Grátis você já testa 5 itens sem pagar nada.</p>';
+          html += '<div style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn btn-lime btn-sm" href="#planos">Ver planos</a><a class="btn btn-ghost btn-sm" href="https://github.com/ghosttyboy/otimizerfps-site/releases/download/v1.0-gratis/OtimizerFPS.exe" rel="noopener">Baixar o Grátis (R$ 0)</a></div>';
+          recsBody.innerHTML = html;
+        }
+
+        runBtn.addEventListener("click", runAnalysis);
+        var recsRunBtn = document.getElementById("iaRecsRun");
+        if (recsRunBtn) recsRunBtn.addEventListener("click", function(){
+          document.getElementById("ia").scrollIntoView({ behavior: "smooth", block: "start" });
+          runAnalysis();
+        });
+        gameSel.addEventListener("change", function(){ if (analysis) renderRecs(); });
+
+        /* ============ FUNÇÃO 3 — Pergunte à IA (só dados oficiais) ============ */
+        var iaLog = document.getElementById("iaLog");
+        var iaForm = document.getElementById("iaForm");
+        var iaInput = document.getElementById("iaInput");
+        var FREE_URL = "https://github.com/ghosttyboy/otimizerfps-site/releases/download/v1.0-gratis/OtimizerFPS.exe";
+
+        function iaAdd(text, who, link){
+          var div = document.createElement("div");
+          div.className = "ia-bubble " + who;
+          div.textContent = text;
+          if (link) {
+            div.appendChild(document.createTextNode(" "));
+            var a = document.createElement("a");
+            a.href = link.href; a.textContent = link.label; a.rel = "noopener";
+            div.appendChild(a);
+          }
+          iaLog.appendChild(div);
+          iaLog.scrollTop = iaLog.scrollHeight;
+          return div;
+        }
+
+        function looksSensitive(t){
+          var digits = t.replace(/\D/g, "");
+          if (/ofps[-\s]?[a-z0-9]{3,}/i.test(t)) return true;
+          if (/\d{3}\.?\d{3}\.?\d{3}-?\d{2}/.test(t)) return true;
+          if (digits.length >= 13) return true;
+          if (/(minha|meu)\s+(senha|cpf|cartao|cartão)/i.test(t)) return true;
+          if (/senha\s*[:=]/i.test(t)) return true;
+          return false;
+        }
+
+        var OUT = "Isso foge do que eu consigo responder por aqui — eu só respondo sobre planos, preços, download, ativação, requisitos e os apps do OtimizerFPS, com as informações oficiais do site. Para suporte técnico específico ou problemas de pagamento, fale no chat de suporte do site: é o botão “Suporte”, no canto da página.";
+
+        function iaAnswer(raw){
+          var q = norm(raw);
+          if (has(q, ["smartscreen", "smart screen", "assinatura digital", "aviso do windows", "executar assim mesmo"]))
+            return { text: "É esperado: o .exe do OtimizerFPS ainda não tem assinatura digital, então na primeira abertura o Windows SmartScreen pode mostrar um aviso. Clique em “Mais informações” e depois em “Executar assim mesmo” — o app abre normalmente. E baixe sempre pelos canais oficiais: aqui no site ou na release oficial do GitHub." };
+          if (has(q, ["anticheat", "anti-cheat", "anti cheat", "vanguard", "ban"]))
+            return { text: "Pode ficar tranquilo: o OtimizerFPS só usa recursos nativos do Windows — ele não altera arquivos de jogo nem mexe na memória dos processos, por isso é compatível com anti-cheats como o Vanguard (Valorant) e o do CS2. No preset de Valorant, o app nunca desativa o VBS / Integridade de memória, porque o Vanguard exige essa proteção ativa." };
+          if (has(q, ["validacao", "validar", "demora", "demorando", "demorou"]))
+            return { text: "É normal na primeira vez: a primeira validação da licença pode demorar um pouquinho. Aguarde sem fechar o app — as validações seguintes são rápidas." };
+          if (has(q, ["meu pc roda", "reembolso", "cobranca", "problema", "erro", "nao funciona", "nao abre", "nao consigo", "suporte tecnico"]) && !has(q, ["ativar", "ativacao"]))
+            return { text: OUT };
+          if (has(q, ["ativar", "ativacao", "ativei", "chave", "licenca", "codigo"]))
+            return { text: "A ativação é assim: 1) você paga aqui no site; 2) recebe a sua chave OFPS por e-mail; 3) abre o OtimizerFPS como administrador; 4) vai na aba Ativação, cola a chave e clica em Ativar. A primeira validação pode demorar um pouquinho — aguarde sem fechar o app. Nunca digite a sua chave em chats ou para terceiros: ela é só sua." };
+          if (has(q, ["gratis", "gratuito", "de graca", "sem pagar", "testar", "teste"]))
+            return { text: "O plano Grátis custa R$ 0 e não pede cartão: vem com o Score do PC (0–100), a análise de gargalo, 5 itens grátis — 4 otimizações (Modo de Jogo, Game DVR off, Limpar cache DNS e Limpar arquivos temporários) + a lista de inicialização (informativa) — e o botão Reverter. Os presets por jogo e as demais otimizações ficam nos planos pagos.", link: { href: FREE_URL, label: "Baixar a versão grátis (.exe)" } };
+          if (has(q, ["baixar", "download", "instalar", "instalacao", "recebo o app", "depois de pagar", "comprei", "paguei"]))
+            return { text: "Nos planos pagos, assim que o pagamento é confirmado, você recebe por e-mail a chave OFPS e o acesso ao download do app — nos planos Completo, o Monitor e o Drivers vêm junto, com a mesma chave. A versão Grátis é baixada direto, sem pagamento:", link: { href: FREE_URL, label: "Baixar a versão grátis (.exe)" } };
+          if (has(q, ["monitor", "drivers", "driver"]))
+            return { text: "São os apps extras dos planos Completo. O OtimizerFPS Monitor é uma janelinha flutuante que mostra FPS, temperatura e uso de CPU e GPU em tempo real durante a partida, sem injetar nada no jogo. O OtimizerFPS Drivers verifica os drivers do PC, mostra versão e data de cada um e aponta os que vale atualizar, abrindo a página oficial do fabricante. Os dois só existem nos planos Completo (Mensal Completo R$ 15/mês e Vitalício Completo R$ 45) — nos planos Base, só o app OtimizerFPS está incluído." };
+          if (has(q, ["completo", "base", "diferenca entre"]))
+            return { text: "Base é só o app OtimizerFPS, completo: Mensal Base R$ 10/mês ou Vitalício Base R$ 30 (pagamento único). Completo é o app + o OtimizerFPS Monitor + o OtimizerFPS Drivers: Mensal Completo R$ 15/mês ou Vitalício Completo R$ 45 (pagamento único). E dá para começar no Grátis, por R$ 0." };
+          if (has(q, ["plano", "preco", "valor", "custa", "quanto", "mensal", "vitalicio", "assinatura", "pagar", "pagamento", "pix", "cartao", "mercado pago"]))
+            return { text: "São 5 opções: Grátis R$ 0 (Score do PC, análise de gargalo, 5 itens grátis e Reverter); Mensal Base R$ 10/mês (só o app); Mensal Completo R$ 15/mês (app + Monitor + Drivers); Vitalício Base R$ 30 (só o app, pagamento único); Vitalício Completo R$ 45 (app + Monitor + Drivers, pagamento único). O pagamento dos planos pagos é no checkout do Mercado Pago, com Pix ou cartão, pelos botões da seção Planos aqui do site." };
+          if (has(q, ["windows", "requisito", "roda no", "compativel", "64 bits", "administrador", "notebook"]))
+            return { text: "O OtimizerFPS roda no Windows 10 e 11, 64 bits, e precisa ser aberto como administrador, porque as otimizações mexem em configurações do Windows. O app tem 26 otimizações e presets prontos para CS2, Valorant, Fortnite, FiveM e Jogos AAA." };
+          if (has(q, ["fps", "ganho", "melhora", "input lag", "lag", "travamento"]))
+            return { text: "Sem promessa de número fixo: nenhum otimizador honesto garante “+X FPS”, porque o resultado varia com o seu hardware, o jogo e a temperatura. O que as 26 otimizações fazem é tirar peso do Windows — isso pode melhorar a estabilidade dos quadros e reduzir travamentos e input lag. Rode a análise aqui da seção para ver o gargalo do seu PC." };
+          if (has(q, ["seguro", "golpe", "confiavel", "senha", "cpf"]))
+            return { text: "Pontos oficiais: o pagamento é só pelos botões deste site, no checkout do Mercado Pago; o download é só aqui ou na release oficial do GitHub; e o OtimizerFPS nunca pede senha, CPF ou dados de cartão — nem no app, nem por chat, e-mail ou rede social. Se alguém pedir isso em nome do OtimizerFPS, é golpe." };
+          if (has(q, ["reverter", "desfazer", "reversivel", "restauracao"]))
+            return { text: "Quase tudo é reversível: antes de aplicar, o app cria um ponto de restauração, e o botão Reverter desfaz os ajustes. As exceções são as limpezas (arquivos temporários e Prefetch), que apagam arquivos de vez. No plano Grátis, o Reverter também está incluído." };
+          if (has(q, ["jogo", "cs2", "valorant", "fortnite", "fivem", "gta", "preset", "otimizac"]))
+            return { text: "O app tem 26 otimizações e presets prontos para CS2, Valorant, Fortnite, FiveM e Jogos AAA, além de ajustes gerais que valem para qualquer jogo. Quer saber o que ele recomenda para o seu PC? Rode a análise aqui nesta seção: ela aponta o gargalo e indica as otimizações certas do catálogo." };
+          if (has(q, ["ola", "oi", "bom dia", "boa tarde", "boa noite"]) && q.length < 40)
+            return { text: "Olá! Posso ajudar com planos e preços, o que cada plano inclui, como baixar (inclusive o Grátis, R$ 0), como ativar a chave, requisitos e o que são o Monitor e o Drivers. O que você quer saber?" };
+          return { text: OUT };
+        }
+
+        iaAdd("Oi! Eu sou a IA do OtimizerFPS e respondo dúvidas de compra com as informações oficiais do site: planos e preços, download, ativação, requisitos, Monitor e Drivers. Pergunte aí — e nunca envie senha, CPF, dados de cartão ou a sua chave de licença neste chat.", "bot");
+
+        function iaSend(text){
+          var value = (text || "").trim();
+          if (!value) return;
+          if (looksSensitive(value)) {
+            iaInput.value = "";
+            iaAdd("Por segurança, não envie senha, CPF, dados de cartão ou a sua chave de licença aqui — o OtimizerFPS nunca pede esses dados, e se alguém pedir isso em nome do OtimizerFPS, é golpe. Reformule a pergunta sem esses dados que eu respondo.", "warn");
+            iaInput.focus();
+            return;
+          }
+          iaAdd(value, "user");
+          iaInput.value = "";
+          var ans = iaAnswer(value);
+          iaAdd(ans.text, "bot", ans.link || null);
+        }
+
+        iaForm.addEventListener("submit", function(e){ e.preventDefault(); iaSend(iaInput.value); });
+        document.querySelectorAll("#iaQuick button").forEach(function(b){
+          b.addEventListener("click", function(){ iaSend(b.getAttribute("data-q")); });
+        });
+      })();
+    </script>
+  </body>
+</html>
