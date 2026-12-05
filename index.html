@@ -547,6 +547,53 @@
         .feat, .cat, .step, .support-card, .game, .plan{ transition:none; }
         .feat:hover, .cat:hover, .step:hover, .support-card:hover, .game:hover, .plan:hover{ transform:none; }
       }
+
+      /* ---------- Movimento: reveals, pulso neon e micro-interações ---------- */
+      @keyframes rv-in{ from{ opacity:0; transform:translateY(16px); } to{ opacity:1; transform:translateY(0); } }
+      .reveal{ transition:none; }
+      .reveal.in{ animation:rv-in .6s cubic-bezier(.22,.61,.36,1) backwards; animation-delay:var(--rd, 0s); }
+
+      /* Âncoras param logo abaixo do menu fixo */
+      main section[id]{ scroll-margin-top:78px; }
+
+      /* Menu: underline animado nos links */
+      .nav-links a:not(.btn){ position:relative; transition:color .18s ease, background-color .18s ease; }
+      .nav-links a:not(.btn)::after{ content:""; position:absolute; left:12px; right:12px; bottom:5px; height:2px; border-radius:2px; background:var(--lime); box-shadow:0 0 8px rgba(56,189,248,.65); transform:scaleX(0); transform-origin:left center; transition:transform .28s ease; }
+      .nav-links a:not(.btn):hover::after, .nav-links a:not(.btn):focus-visible::after{ transform:scaleX(1); }
+
+      /* Herói: brilho neon pulsando devagar (fundo e mockup) */
+      .hero::before{ content:""; position:absolute; inset:0; pointer-events:none;
+        background:radial-gradient(700px 360px at 85% -40px, rgba(56,189,248,.32), transparent 70%),
+                   radial-gradient(520px 300px at 6% 108%, rgba(37,99,235,.22), transparent 70%);
+        animation:hero-pulse 8s ease-in-out infinite alternate; }
+      @keyframes hero-pulse{ from{ opacity:.35; } to{ opacity:.95; } }
+      .mock{ animation:mock-pulse 6.5s ease-in-out infinite alternate; }
+      @keyframes mock-pulse{
+        from{ box-shadow:inset 0 1px 0 rgba(125,211,252,.25), 0 34px 60px rgba(0,0,0,.65), 0 10px 24px rgba(0,0,0,.5), 0 0 20px rgba(56,189,248,.26), 0 0 48px rgba(37,99,235,.15); }
+        to{ box-shadow:inset 0 1px 0 rgba(125,211,252,.25), 0 34px 60px rgba(0,0,0,.65), 0 10px 24px rgba(0,0,0,.5), 0 0 34px rgba(56,189,248,.5), 0 0 84px rgba(37,99,235,.3); }
+      }
+
+      /* Botões, abas e atalhos: hover/active suaves */
+      .pc-tab{ transition:color .18s ease, border-color .18s ease, background-color .18s ease, box-shadow .18s ease, transform .12s ease; }
+      .pc-tab:active{ transform:scale(.98); }
+      .quick button{ transition:border-color .18s ease, color .18s ease, transform .15s ease; }
+      .quick button:active{ transform:scale(.97); }
+      @media (hover:hover){
+        .btn:hover{ transform:translateY(-1px) scale(1.015); }
+        .btn:active{ transform:translateY(1px) scale(.985); }
+        .chat-fab{ transition:transform .18s ease, background .18s ease, box-shadow .18s ease; }
+        .chat-fab:hover{ transform:translateY(-2px); }
+        .quick button:hover{ transform:translateY(-1px); }
+      }
+      @media (hover:hover) and (min-width:701px){
+        .feat, .cat, .step, .support-card, .game, .plan{ transition:transform .22s ease, box-shadow .22s ease; }
+      }
+      @media (prefers-reduced-motion: reduce){
+        .reveal, .reveal.in{ animation:none; opacity:1; transform:none; }
+        .hero::before, .mock{ animation:none; }
+        .btn:hover, .chat-fab:hover, .quick button:hover{ transform:none; }
+        .nav-links a:not(.btn)::after{ transition:none; }
+      }
     </style>
   </head>
   <body>
@@ -982,7 +1029,7 @@
         <div class="wrap">
           <div class="sec-head reveal">
             <span class="kicker">Catálogo completo</span>
-            <h2>As 26 otimizações, sem mistério</h2>
+            <h2>As <span data-count="26">26</span> otimizações, sem mistério</h2>
             <p>Tudo que o OtimizerFPS aplica, organizado por área e com o tipo de cada ajuste marcado. Você sabe exatamente o que muda no seu Windows antes de aplicar.</p>
           </div>
           <div class="legend reveal">
@@ -1195,7 +1242,7 @@
           <div class="mon-stage reveal" role="img" aria-label="Ilustração da janelinha flutuante do OtimizerFPS Monitor sobre um jogo, mostrando 214 FPS, CPU a 62 graus e 47 por cento de uso, GPU a 71 graus e 89 por cento de uso, clock da GPU de 2610 MHz, RAM de 11,2 de 16 GB e ventoinhas a 1450 RPM">
             <div class="mon-win" aria-hidden="true">
               <div class="mon-win-bar"><span class="live"></span><b>OtimizerFPS Monitor</b> <span>por cima do jogo</span></div>
-              <div class="mon-fps"><b>214</b><span>FPS do jogo · ao vivo</span></div>
+              <div class="mon-fps"><b data-count="214">214</b><span>FPS do jogo · ao vivo</span></div>
               <div class="mon-stats">
                 <div class="mon-stat"><small>CPU</small><b>62°C · 47%</b></div>
                 <div class="mon-stat"><small>GPU</small><b>71°C · 89%</b></div>
@@ -1240,7 +1287,7 @@
               <span class="badge-free">TESTE SEM CARTÃO</span>
               <h3>Grátis</h3>
               <p class="desc">Baixe, veja o Score do seu PC e teste os 5 itens grátis com reversão — sem pagar nada e sem cartão.</p>
-              <div class="price"><span class="cur">R$</span><span class="val">0</span><span class="per">para testar</span></div>
+              <div class="price"><span class="cur">R$</span><span class="val" data-count="0">0</span><span class="per">para testar</span></div>
               <p class="once">Download imediato, sem pagamento.</p>
               <ul>
                 <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Score do PC (0–100) e análise de gargalo</li>
@@ -1257,7 +1304,7 @@
             <article class="plan reveal">
               <h3>Mensal Base</h3>
               <p class="desc">Só o app OtimizerFPS, para testar no seu jogo principal e sentir a diferença partida após partida.</p>
-              <div class="price"><span class="cur">R$</span><span class="val">10</span><span class="per">/mês</span></div>
+              <div class="price"><span class="cur">R$</span><span class="val" data-count="10">10</span><span class="per">/mês</span></div>
               <p class="once">Renova todo mês. Cancele quando quiser.</p>
               <ul>
                 <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>OtimizerFPS completo, sem limitações</li>
@@ -1274,7 +1321,7 @@
               <span class="badge">MAIS POPULAR</span>
               <h3>Mensal Completo</h3>
               <p class="desc">O pacote completo: o app de otimização, o monitoramento ao vivo e os drivers em dia.</p>
-              <div class="price"><span class="cur">R$</span><span class="val">15</span><span class="per">/mês</span></div>
+              <div class="price"><span class="cur">R$</span><span class="val" data-count="15">15</span><span class="per">/mês</span></div>
               <p class="once">Renova todo mês. Cancele quando quiser.</p>
               <ul>
                 <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Tudo do Mensal Base</li>
@@ -1289,7 +1336,7 @@
             <article class="plan reveal">
               <h3>Vitalício Base</h3>
               <p class="desc">Só o app, para sempre: pagamento único que se paga em 3 meses comparado ao Mensal Base.</p>
-              <div class="price"><span class="cur">R$</span><span class="val">30</span><span class="per">pagamento único</span></div>
+              <div class="price"><span class="cur">R$</span><span class="val" data-count="30">30</span><span class="per">pagamento único</span></div>
               <p class="once">Sem mensalidade, sem renovação, sem surpresa.</p>
               <ul>
                 <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>OtimizerFPS completo, para sempre</li>
@@ -1305,7 +1352,7 @@
             <article class="plan reveal">
               <h3>Vitalício Completo</h3>
               <p class="desc">Tudo para sempre: app + Monitor + Drivers em um pagamento único, sem mensalidade.</p>
-              <div class="price"><span class="cur">R$</span><span class="val">45</span><span class="per">pagamento único</span></div>
+              <div class="price"><span class="cur">R$</span><span class="val" data-count="45">45</span><span class="per">pagamento único</span></div>
               <p class="once">Sem mensalidade, sem renovação, sem surpresa.</p>
               <ul>
                 <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Tudo do Vitalício Base</li>
@@ -1518,8 +1565,15 @@
       (function(){
         var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-        /* Reveal on scroll */
+        /* Reveal on scroll — com stagger: cada card do mesmo grid entra um pouco depois do anterior */
         var items = document.querySelectorAll(".reveal");
+        var perParent = new Map();
+        items.forEach(function(el){
+          var p = el.parentElement;
+          var i = perParent.get(p) || 0;
+          perParent.set(p, i + 1);
+          el.style.setProperty("--rd", Math.min(i * 80, 480) + "ms");
+        });
         if ("IntersectionObserver" in window && !reduce) {
           var io = new IntersectionObserver(function(entries){
             entries.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
@@ -1572,6 +1626,29 @@
           }, { threshold: 0.3 });
           io2.observe(hero);
         } else { animate(); }
+
+        /* Contadores animados: números de destaque (data-count) contam de 0 ao valor final ao entrar na tela */
+        var counters = document.querySelectorAll("[data-count]");
+        function runCounter(el){
+          var target = parseInt(el.getAttribute("data-count"), 10);
+          if (!isFinite(target)) return;
+          if (reduce) { el.textContent = target; return; }
+          var start = null, dur = 1150;
+          function step(ts){
+            if (!start) start = ts;
+            var p = Math.min((ts - start) / dur, 1);
+            var ease = 1 - Math.pow(1 - p, 3);
+            el.textContent = Math.round(target * ease);
+            if (p < 1) requestAnimationFrame(step);
+          }
+          requestAnimationFrame(step);
+        }
+        if ("IntersectionObserver" in window && !reduce) {
+          var io3 = new IntersectionObserver(function(entries){
+            entries.forEach(function(en){ if (en.isIntersecting) { runCounter(en.target); io3.unobserve(en.target); } });
+          }, { threshold: 0.4 });
+          counters.forEach(function(el){ io3.observe(el); });
+        } else if (reduce) { counters.forEach(runCounter); }
 
         /* Checkout — Mercado Pago: links reais de pagamento de cada plano.
            O download do .exe e a chave só são liberados após a confirmação
@@ -1687,10 +1764,13 @@
         function looksSensitive(t){
           var digits = t.replace(/\D/g, "");
           if (/ofps[-\s]?[a-z0-9]{3,}/i.test(t)) return true;
+          if (/\b[a-z0-9]{4}[- ][a-z0-9]{4}[- ][a-z0-9]{4}[- ][a-z0-9]{4}\b/i.test(t)) return true;
           if (/\d{3}\.?\d{3}\.?\d{3}-?\d{2}/.test(t)) return true;
+          if (/\d{3}[\s.]\d{3}[\s.]\d{3}[\s.-]?\d{2}/.test(t)) return true;
           if (digits.length >= 13) return true;
           if (/(minha|meu)\s+(senha|cpf|cartao|cartão)/i.test(t)) return true;
           if (/senha\s*[:=]/i.test(t)) return true;
+          if (/chave\s*[:=]/i.test(t)) return true;
           if (/\bsenha\s+\S/i.test(t)) return true;
           return false;
         }
@@ -1758,6 +1838,7 @@
           var email = document.getElementById("chatEmail").value.trim();
           var question = document.getElementById("chatQuestion").value.trim();
           if (looksSensitive(question)) { chatError.textContent = "Por segurança, não envie senha, CPF, dados de cartão ou a sua chave de licença aqui — o OtimizerFPS nunca pede esses dados."; return; }
+          if (looksSensitive(name)) { chatError.textContent = "Por segurança, não coloque senha, CPF, dados de cartão ou a sua chave de licença no nome — o OtimizerFPS nunca pede esses dados."; return; }
           if (name.length < 2) { chatError.textContent = "Escreva seu nome para começar a conversa."; return; }
           if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { chatError.textContent = "Confira seu e-mail — ele precisa estar no formato nome@exemplo.com."; return; }
           if (question.length < 4) { chatError.textContent = "Escreva sua dúvida para eu responder aqui no chat."; return; }
@@ -1846,7 +1927,9 @@
           var sel = document.getElementById(id);
           if (!sel || !sel.value) return null;
           var opt = sel.options[sel.selectedIndex];
-          return { tier: parseInt(sel.value, 10), label: opt.textContent.trim(), unknown: opt.getAttribute("data-unknown") === "1" };
+          var tier = parseInt(sel.value, 10);
+          if (!isFinite(tier) || tier < 0 || tier > 100) return null;
+          return { tier: tier, label: opt.textContent.trim(), unknown: opt.getAttribute("data-unknown") === "1" };
         }
         function levelName(t){
           if (t >= 85) return "muito forte";
@@ -2165,10 +2248,13 @@
         function looksSensitive(t){
           var digits = t.replace(/\D/g, "");
           if (/ofps[-\s]?[a-z0-9]{3,}/i.test(t)) return true;
+          if (/\b[a-z0-9]{4}[- ][a-z0-9]{4}[- ][a-z0-9]{4}[- ][a-z0-9]{4}\b/i.test(t)) return true;
           if (/\d{3}\.?\d{3}\.?\d{3}-?\d{2}/.test(t)) return true;
+          if (/\d{3}[\s.]\d{3}[\s.]\d{3}[\s.-]?\d{2}/.test(t)) return true;
           if (digits.length >= 13) return true;
           if (/(minha|meu)\s+(senha|cpf|cartao|cartão)/i.test(t)) return true;
           if (/senha\s*[:=]/i.test(t)) return true;
+          if (/chave\s*[:=]/i.test(t)) return true;
           if (/\bsenha\s+\S/i.test(t)) return true;
           return false;
         }
