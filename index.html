@@ -330,6 +330,14 @@
       .ia-field label{ font-weight:600; font-size:.9rem; }
       .ia-field select{ width:100%; border:1.5px solid var(--line); border-radius:10px; padding:11px 12px; font:inherit; font-size:.95rem; background:var(--surface); color:var(--ink); min-height:48px; }
       .ia-field select:focus{ outline:2px solid var(--lime); outline-offset:1px; border-color:var(--lime); }
+      .pc-tabs{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px; }
+      .pc-tab{ flex:1 1 42%; display:inline-flex; align-items:center; justify-content:center; gap:8px; font-family:"Chakra Petch",sans-serif; font-weight:600; font-size:.92rem; color:var(--ink2); background:linear-gradient(180deg, #14264c, #0b1734); border:1.5px solid var(--line); border-radius:11px; padding:11px 10px; min-height:48px; cursor:pointer; box-shadow:inset 0 1px 0 rgba(125,211,252,.14), 0 6px 14px rgba(0,0,0,.35); }
+      .pc-tab:hover{ color:var(--ink); border-color:var(--lime); }
+      .pc-tab:focus-visible{ outline:2px solid var(--lime); outline-offset:2px; }
+      .pc-tab.is-active{ color:#ffffff; background:linear-gradient(180deg, #0ea5e9, #1d4ed8); border-color:rgba(125,211,252,.6); box-shadow:inset 0 1px 0 rgba(255,255,255,.3), 0 8px 18px rgba(0,0,0,.4), 0 0 16px rgba(56,189,248,.3); text-shadow:0 1px 2px rgba(2,6,23,.45); }
+      .pc-tab::after{ content:""; width:8px; height:8px; border-radius:50%; background:transparent; flex:none; }
+      .pc-tab.is-done::after{ background:var(--lime); box-shadow:0 0 8px rgba(56,189,248,.85); }
+      .pc-tab.is-active.is-done::after{ background:#ffffff; box-shadow:0 0 8px rgba(255,255,255,.85); }
       .ia-preset{ background:var(--surface2); border:1px solid var(--line); border-radius:12px; padding:13px 16px; font-size:.93rem; line-height:1.55; margin-bottom:12px; }
       .ia-preset strong{ font-family:"Chakra Petch",sans-serif; }
       .ia-recs .ia-honest{ font-size:.86rem; color:var(--ink2); line-height:1.55; margin-bottom:14px; }
@@ -344,6 +352,11 @@
       .ia-compose input:focus{ outline:2px solid var(--lime); outline-offset:1px; border-color:var(--lime); }
       .ia-compose .btn{ flex:none; }
       .ia-note{ font-size:.8rem; color:var(--ink2); margin-top:12px; line-height:1.5; }
+      .ia-estimate{ background:var(--warn-bg); border:1px solid var(--warn-ink); border-radius:12px; padding:13px 16px; font-size:.92rem; line-height:1.55; color:var(--warn-ink); margin-bottom:18px; }
+      .ia-estimate strong{ font-family:"Chakra Petch",sans-serif; }
+      .ia-warn{ display:none; background:var(--warn-bg); border:1px solid var(--warn-ink); border-radius:12px; padding:13px 16px; font-size:.92rem; line-height:1.55; color:var(--warn-ink); margin-bottom:14px; }
+      .ia-warn.show{ display:block; }
+      .ia-weights{ font-size:.85rem; color:var(--ink2); margin-top:10px; line-height:1.5; }
 
       /* ---------- Suporte ---------- */
       .support-grid{ display:grid; grid-template-columns:1fr 1fr; gap:16px; max-width:820px; margin:0 auto 28px; }
@@ -552,7 +565,7 @@
             <div class="hero-points">
               <span><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Otimizações classificadas: Reversível, Definitiva ou Informativo</span>
               <span><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Reversão em 1 clique (ponto de restauração + backup de registro)</span>
-              <span><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Score e gargalo no navegador e benchmark no app</span>
+              <span><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Monte seu PC: Score estimado pelas peças informadas · benchmark real só no app</span>
               <span><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Monitor + Drivers incluídos nos planos Completo</span>
             </div>
           </div>
@@ -588,27 +601,228 @@
           <div class="sec-head reveal">
             <span class="kicker">Assistente inteligente</span>
             <h2>IA OtimizerFPS</h2>
-            <p>Diagnóstico no navegador em cerca de 3 segundos e um assistente que responde só com informações oficiais — planos, preços, entrega da chave, ativação, requisitos, Monitor e Drivers. Tudo direto no navegador, sem instalar nada e sem enviar dados.</p>
+            <p>Monte seu PC: informe processador, placa de vídeo, RAM e armazenamento e veja um Score estimado (0 a 100) com o gargalo do seu setup — mais um assistente que responde só com informações oficiais: planos, preços, entrega da chave, ativação, requisitos, Monitor e Drivers. Tudo direto no navegador, sem instalar nada e sem enviar dados. O benchmark medido de verdade continua só no app.</p>
           </div>
           <div class="ia-grid">
 
             <div class="ia-card hl">
-              <h3>Analisar meu PC</h3>
-              <p class="lead">Um teste rápido de CPU (cerca de 3 segundos) junto com os dados que o seu navegador consegue enxergar: núcleos do processador, memória e armazenamento estimado. O resultado vira um Score de 0 a 100 e aponta o gargalo principal do seu PC.</p>
-              <button class="btn btn-lime" type="button" id="iaRun">Analisar meu PC</button>
-              <p class="ia-status" id="iaStatus" role="status" aria-live="polite"></p>
-              <div class="ia-progress" id="iaProgress" aria-hidden="true"><i id="iaProgressBar"></i></div>
+              <h3>Monte seu PC</h3>
+              <p class="lead">Informe as peças do seu PC nos campos abaixo. Com base nelas, o site calcula um Score estimado de 0 a 100 e aponta o gargalo — a peça mais fraca do conjunto — junto com as otimizações do catálogo que fazem sentido para o seu caso.</p>
+              <div class="ia-estimate"><strong>Estimativa, não medição:</strong> este Score é calculado a partir das peças que você informou aqui — ele <strong>não mede</strong> o seu PC de verdade. O benchmark medido (CPU, RAM, disco e renderização) continua existindo só no app OtimizerFPS.</div>
+
+              <form id="monteForm" novalidate>
+                <div class="pc-tabs" role="tablist" aria-label="Componentes do PC">
+                  <button type="button" class="pc-tab is-active" role="tab" id="tabCpu" data-tab="cpu" aria-controls="panelCpu" aria-selected="true">Processador</button>
+                  <button type="button" class="pc-tab" role="tab" id="tabGpu" data-tab="gpu" aria-controls="panelGpu" aria-selected="false" tabindex="-1">Placa de vídeo</button>
+                  <button type="button" class="pc-tab" role="tab" id="tabRam" data-tab="ram" aria-controls="panelRam" aria-selected="false" tabindex="-1">Memória RAM</button>
+                  <button type="button" class="pc-tab" role="tab" id="tabStorage" data-tab="storage" aria-controls="panelStorage" aria-selected="false" tabindex="-1">Armazenamento</button>
+                </div>
+                <div class="pc-panel" role="tabpanel" id="panelCpu" aria-labelledby="tabCpu">
+                <div class="ia-field">
+                  <label for="pcCpu">Processador (CPU)</label>
+                  <select id="pcCpu" required>
+                    <option value="" selected disabled>Selecione o processador…</option>
+                    <optgroup label="AMD Ryzen — série 3000">
+                      <option value="36">Ryzen 3 3100</option>
+                      <option value="40">Ryzen 3 3300X</option>
+                      <option value="42">Ryzen 5 2600</option>
+                      <option value="48">Ryzen 5 3600</option>
+                      <option value="50">Ryzen 5 3600X</option>
+                      <option value="58">Ryzen 7 3700X</option>
+                      <option value="66">Ryzen 9 3900X</option>
+                    </optgroup>
+                    <optgroup label="AMD Ryzen — série 4000">
+                      <option value="38">Ryzen 3 4100</option>
+                      <option value="50">Ryzen 5 4500</option>
+                      <option value="50">Ryzen 5 4600G</option>
+                    </optgroup>
+                    <optgroup label="AMD Ryzen — série 5000">
+                      <option value="57">Ryzen 5 5500</option>
+                      <option value="78">Ryzen 5 5500X3D</option>
+                      <option value="64">Ryzen 5 5600</option>
+                      <option value="55">Ryzen 5 5600G</option>
+                      <option value="67">Ryzen 5 5600X</option>
+                      <option value="80">Ryzen 5 5600X3D</option>
+                      <option value="58">Ryzen 7 5700G</option>
+                      <option value="74">Ryzen 7 5700X</option>
+                      <option value="83">Ryzen 7 5700X3D</option>
+                      <option value="78">Ryzen 7 5800X</option>
+                      <option value="88">Ryzen 7 5800X3D</option>
+                      <option value="84">Ryzen 9 5900X</option>
+                      <option value="87">Ryzen 9 5950X</option>
+                    </optgroup>
+                    <optgroup label="AMD Ryzen — série 7000">
+                      <option value="76">Ryzen 5 7600</option>
+                      <option value="78">Ryzen 5 7600X</option>
+                      <option value="80">Ryzen 7 7700</option>
+                      <option value="83">Ryzen 7 7700X</option>
+                      <option value="95">Ryzen 7 7800X3D</option>
+                      <option value="93">Ryzen 9 7900X</option>
+                      <option value="97">Ryzen 9 7950X</option>
+                    </optgroup>
+                    <optgroup label="AMD Ryzen — série 9000">
+                      <option value="84">Ryzen 5 9600X</option>
+                      <option value="86">Ryzen 7 9700X</option>
+                      <option value="100">Ryzen 7 9800X3D</option>
+                      <option value="95">Ryzen 9 9900X</option>
+                      <option value="99">Ryzen 9 9950X</option>
+                    </optgroup>
+                    <optgroup label="Intel Core — 8ª e 9ª geração">
+                      <option value="42">Core i5-9400F</option>
+                      <option value="50">Core i7-8700K</option>
+                      <option value="54">Core i7-9700K</option>
+                      <option value="62">Core i9-9900K</option>
+                    </optgroup>
+                    <optgroup label="Intel Core — 10ª geração">
+                      <option value="38">Core i3-10100F</option>
+                      <option value="47">Core i5-10400F</option>
+                      <option value="60">Core i7-10700</option>
+                      <option value="72">Core i9-10900K</option>
+                    </optgroup>
+                    <optgroup label="Intel Core — 11ª geração">
+                      <option value="56">Core i5-11400F</option>
+                      <option value="66">Core i7-11700</option>
+                    </optgroup>
+                    <optgroup label="Intel Core — 12ª geração">
+                      <option value="52">Core i3-12100F</option>
+                      <option value="64">Core i5-12400F</option>
+                      <option value="72">Core i5-12600K</option>
+                      <option value="78">Core i7-12700K</option>
+                      <option value="86">Core i9-12900K</option>
+                    </optgroup>
+                    <optgroup label="Intel Core — 13ª geração">
+                      <option value="55">Core i3-13100F</option>
+                      <option value="68">Core i5-13400F</option>
+                      <option value="80">Core i5-13600K</option>
+                      <option value="88">Core i7-13700K</option>
+                      <option value="96">Core i9-13900K</option>
+                    </optgroup>
+                    <optgroup label="Intel Core — 14ª geração">
+                      <option value="70">Core i5-14400F</option>
+                      <option value="82">Core i5-14600K</option>
+                      <option value="90">Core i7-14700K</option>
+                      <option value="98">Core i9-14900K</option>
+                    </optgroup>
+                    <option value="35" data-unknown="1">Outro / não sei</option>
+                  </select>
+                </div>
+                </div>
+                <div class="pc-panel" role="tabpanel" id="panelGpu" aria-labelledby="tabGpu" hidden>
+                <div class="ia-field">
+                  <label for="pcGpu">Placa de vídeo (GPU)</label>
+                  <select id="pcGpu" required>
+                    <option value="" selected disabled>Selecione a placa de vídeo…</option>
+                    <option value="12">Vídeo integrado (Intel UHD / AMD integrada)</option>
+                    <optgroup label="NVIDIA GeForce">
+                      <option value="34">GTX 1650</option>
+                      <option value="42">GTX 1650 Super</option>
+                      <option value="45">GTX 1660</option>
+                      <option value="49">GTX 1660 Super</option>
+                      <option value="51">GTX 1660 Ti</option>
+                      <option value="56">RTX 2060</option>
+                      <option value="65">RTX 2070</option>
+                      <option value="71">RTX 2080</option>
+                      <option value="56">RTX 3050</option>
+                      <option value="66">RTX 3060</option>
+                      <option value="73">RTX 3060 Ti</option>
+                      <option value="77">RTX 3070</option>
+                      <option value="82">RTX 3070 Ti</option>
+                      <option value="87">RTX 3080</option>
+                      <option value="92">RTX 3090</option>
+                      <option value="73">RTX 4060</option>
+                      <option value="79">RTX 4060 Ti</option>
+                      <option value="85">RTX 4070</option>
+                      <option value="90">RTX 4070 Super</option>
+                      <option value="96">RTX 4080</option>
+                      <option value="100">RTX 4090</option>
+                    </optgroup>
+                    <optgroup label="AMD Radeon">
+                      <option value="30">RX 570</option>
+                      <option value="34">RX 580</option>
+                      <option value="44">RX 5500 XT</option>
+                      <option value="52">RX 5600 XT</option>
+                      <option value="63">RX 6600</option>
+                      <option value="69">RX 6600 XT</option>
+                      <option value="75">RX 6700 XT</option>
+                      <option value="79">RX 6750 XT</option>
+                      <option value="84">RX 6800</option>
+                      <option value="90">RX 6900 XT</option>
+                      <option value="68">RX 7600</option>
+                      <option value="82">RX 7700 XT</option>
+                      <option value="88">RX 7800 XT</option>
+                      <option value="94">RX 7900 XT</option>
+                      <option value="99">RX 7900 XTX</option>
+                    </optgroup>
+                    <option value="35" data-unknown="1">Outra / não sei</option>
+                  </select>
+                </div>
+                </div>
+                <div class="pc-panel" role="tabpanel" id="panelRam" aria-labelledby="tabRam" hidden>
+                <div class="ia-field">
+                  <label for="pcRam">Memória RAM</label>
+                  <select id="pcRam" required>
+                    <option value="" selected disabled>Selecione a quantidade de RAM…</option>
+                    <option value="15">4 GB</option>
+                    <option value="38">8 GB</option>
+                    <option value="72">16 GB</option>
+                    <option value="90">32 GB</option>
+                    <option value="100">64 GB ou mais</option>
+                    <option value="35" data-unknown="1">Outro / não sei</option>
+                  </select>
+                </div>
+                <div class="ia-field">
+                  <label for="pcRamFreq">Frequência da RAM</label>
+                  <select id="pcRamFreq" required>
+                    <option value="" selected disabled>Selecione a frequência da RAM…</option>
+                    <optgroup label="DDR4">
+                      <option value="-6">DDR4 2133 MHz</option>
+                      <option value="-4">DDR4 2400 MHz</option>
+                      <option value="-2">DDR4 2666 MHz</option>
+                      <option value="1">DDR4 3000 MHz</option>
+                      <option value="3">DDR4 3200 MHz</option>
+                      <option value="5">DDR4 3600 MHz</option>
+                    </optgroup>
+                    <optgroup label="DDR5">
+                      <option value="4">DDR5 4800 MHz</option>
+                      <option value="5">DDR5 5200 MHz</option>
+                      <option value="6">DDR5 5600 MHz</option>
+                      <option value="8">DDR5 6000 MHz</option>
+                      <option value="9">DDR5 6400 MHz</option>
+                      <option value="10">DDR5 6800 MHz</option>
+                    </optgroup>
+                    <option value="0" data-unknown="1">Não sei</option>
+                  </select>
+                </div>
+                </div>
+                <div class="pc-panel" role="tabpanel" id="panelStorage" aria-labelledby="tabStorage" hidden>
+                <div class="ia-field">
+                  <label for="pcStorage">Armazenamento</label>
+                  <select id="pcStorage" required>
+                    <option value="" selected disabled>Selecione o armazenamento…</option>
+                    <option value="90">SSD NVMe</option>
+                    <option value="60">SSD SATA</option>
+                    <option value="20">HD (HDD)</option>
+                    <option value="65">Misto (SSD + HD)</option>
+                    <option value="35" data-unknown="1">Outro / não sei</option>
+                  </select>
+                </div>
+                </div>
+                <button class="btn btn-lime" type="submit" id="iaRun" style="width:100%">Calcular Score estimado</button>
+                <p class="ia-status" id="iaStatus" role="status" aria-live="polite"></p>
+                <p class="ia-weights">Como o Score é calculado: cada peça recebe um nível de 0 a 100 e o Score final pondera GPU (35%), CPU (30%), RAM (20%) e armazenamento (15%) — pesos parecidos com os do app. O gargalo é a peça com o menor nível.</p>
+              </form>
 
               <div class="ia-results" id="iaResults">
                 <div class="ia-score">
                   <div class="big" id="iaScoreNum">–</div>
-                  <div class="cap"><b>Score do seu PC</b><span id="iaScoreLabel">Calculado só com o que o navegador conseguiu medir.</span></div>
+                  <div class="cap"><b>Score estimado do seu PC</b><span id="iaScoreLabel">Estimativa a partir das peças informadas — não é uma medição.</span></div>
                 </div>
+                <div class="ia-warn" id="iaUnknownWarn" role="note"></div>
                 <div class="ia-rows" id="iaRows"></div>
                 <div class="ia-bneck" id="iaBneck"></div>
               </div>
 
-              <p class="ia-privacy"><strong>Privacidade:</strong> análise feita no seu navegador, nada é enviado para lugar nenhum. O que o navegador não expõe (como o modelo exato da placa de vídeo), a análise não inventa — ela avisa que o dado não está disponível.</p>
+              <p class="ia-privacy"><strong>Privacidade:</strong> tudo roda no seu navegador — as peças que você informa não são enviadas para lugar nenhum. Se você marcar “Outro / não sei” numa peça, o cálculo usa um nível conservador para ela e avisa que o Score pode estar impreciso naquela parte.</p>
 
               <div class="ia-recs" id="iaRecs">
                 <h4>Recomendações para o seu PC</h4>
@@ -624,8 +838,8 @@
                   </select>
                 </div>
                 <div id="iaRecsBody">
-                  <p style="color:var(--ink2);font-size:.94rem;margin-bottom:14px">As recomendações saem do gargalo encontrado na análise. Rode a análise primeiro para eu indicar as otimizações certas do catálogo para o seu PC.</p>
-                  <button class="btn btn-ghost btn-sm" type="button" id="iaRecsRun">Rodar a análise primeiro</button>
+                  <p style="color:var(--ink2);font-size:.94rem;margin-bottom:14px">As recomendações saem do gargalo das peças que você informar. Preencha o Monte seu PC acima e calcule o Score para eu indicar as otimizações certas do catálogo para o seu setup.</p>
+                  <button class="btn btn-ghost btn-sm" type="button" id="iaRecsRun">Preencher o Monte seu PC</button>
                 </div>
               </div>
             </div>
@@ -1075,7 +1289,7 @@
           <h4 class="faq-cat">CPU &amp; Energia</h4>
           <div class="faq-list">
             <details class="faq reveal"><summary>Roda no meu Windows?</summary><div class="a">Sim. O OtimizerFPS roda no Windows 10 e 11, 64 bits, e precisa ser aberto como administrador, porque as otimizações mexem no registro e no plano de energia. Sobre o que precisa instalar, depende da versão: a <strong>versão Grátis</strong> é leve (framework-dependent) e exige o <strong>.NET 8 Desktop Runtime</strong>, grátis, da Microsoft. Já a <strong>versão completa paga</strong> (.exe de ~154 MB) já traz tudo embutido — você não precisa instalar nenhum programa extra.</div></details>
-            <details class="faq reveal"><summary>O score é um benchmark?</summary><div class="a">Depende de qual score. O Score que aparece aqui no site é uma estimativa, calculada a partir dos níveis de CPU, GPU, RAM e armazenamento que você informa. Já o app OtimizerFPS tem um benchmark real: ele mede CPU, RAM, disco e renderização no seu PC e calcula o Score a partir do resultado medido.</div></details>
+            <details class="faq reveal"><summary>O score é um benchmark?</summary><div class="a">Depende de qual score. O Score do <strong>Monte seu PC</strong>, aqui no site, é uma <strong>estimativa</strong>: você informa processador, placa de vídeo, RAM e armazenamento, e o site calcula o Score (0 a 100) e o gargalo a partir dos níveis dessas peças — ele não mede o seu PC. Se você marcar “Outro / não sei” numa peça, o cálculo usa um nível conservador e o Score pode ficar impreciso naquela parte. Já o app OtimizerFPS tem um benchmark real: ele mede CPU, RAM, disco e renderização no seu PC e calcula o Score a partir do resultado medido.</div></details>
           </div>
 
           <h4 class="faq-cat">Latência &amp; Input Lag</h4>
@@ -1413,7 +1627,7 @@
           if (has(q, ["jogo","cs2","valorant","fortnite","fivem","gta","preset"]))
             return hi + "tem presets prontos para CS2, Valorant, Fortnite, FiveM (GTA RP) e Jogos AAA (preset Equilibrado), além do preset Competitivo, que serve para qualquer jogo. Como as otimizações são do Windows, o ganho vale para a biblioteca inteira.";
           if (has(q, ["score","benchmark","gargalo","pontuacao"]))
-            return hi + "o score não é um benchmark: é uma estimativa de 0 a 100 calculada pelos níveis de CPU, GPU, RAM e armazenamento que você informa, mais um bônus pelas otimizações aplicadas. Ele serve para enxergar qual peça é o gargalo e o que vale melhorar primeiro.";
+            return hi + "o Score do Monte seu PC aqui do site não é um benchmark: é uma estimativa de 0 a 100 calculada a partir das peças que você informa (processador, placa de vídeo, RAM e armazenamento) — ele não mede o seu PC, e se você marcar “Outro / não sei” numa peça, o cálculo usa um nível conservador para ela. O benchmark medido de verdade fica só no app. O Score serve para enxergar qual peça é o gargalo e o que vale melhorar primeiro.";
           if (has(q, ["nao abre","nao abriu","erro","problema","travando","falha","antivirus","administrador"]))
             return hi + "vamos por partes: 1) clique com o botão direito no .exe e escolha “Executar como administrador”; 2) confira se o Windows ou o antivírus não bloqueou o arquivo; 3) feche outros programas e tente de novo. Se já aplicou otimizações e algo piorou, use o botão Reverter do app para voltar ao ponto de restauração. Me conte em qual passo travou que eu te oriento daqui.";
           if (has(q, ["fps","ganho","melhora","quanto","input lag","ping","lag"]))
@@ -1512,85 +1726,36 @@
         function fmt(n){ return Math.round(n).toLocaleString("pt-BR"); }
         var TICK = '<span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>';
 
-        /* ============ FUNÇÃO 1 — Analisar meu PC (100% no navegador) ============ */
-        var runBtn = document.getElementById("iaRun");
+        /* ============ FUNÇÃO 1 — Monte seu PC (estimativa pelas peças informadas) ============ */
+        var monteForm = document.getElementById("monteForm");
         var statusEl = document.getElementById("iaStatus");
-        var progress = document.getElementById("iaProgress");
-        var progressBar = document.getElementById("iaProgressBar");
         var resultsEl = document.getElementById("iaResults");
         var scoreNum = document.getElementById("iaScoreNum");
         var scoreLabel = document.getElementById("iaScoreLabel");
         var rowsEl = document.getElementById("iaRows");
         var bneckEl = document.getElementById("iaBneck");
+        var unknownWarn = document.getElementById("iaUnknownWarn");
         var gameSel = document.getElementById("iaGame");
         var recsBody = document.getElementById("iaRecsBody");
-        var running = false;
         var analysis = null;
 
-        function cpuTest(durationMs, onProgress, done){
-          var ops = 0;
-          var start = performance.now();
-          var end = start + durationMs;
-          var x = 0.987654321;
-          function chunk(){
-            var sliceEnd = Math.min(performance.now() + 40, end);
-            while (performance.now() < sliceEnd){
-              for (var i = 0; i < 5000; i++){
-                x = Math.sin(x) * Math.cos(x * 1.7) + Math.sqrt(Math.abs(x) + 1.000001);
-                if (x > 1e6) x = x * 0.001;
-              }
-              ops += 5000;
-            }
-            var now = performance.now();
-            onProgress(clamp((now - start) / durationMs, 0, 1));
-            if (now < end) { setTimeout(chunk, 0); }
-            else { done(ops / (durationMs / 1000)); }
-          }
-          chunk();
+        /* Pesos parecidos com os do app: GPU 35%, CPU 30%, RAM 20%, armazenamento 15% */
+        var WEIGHTS = { cpu: 0.30, gpu: 0.35, ram: 0.20, storage: 0.15 };
+        var PART_LABEL = { cpu: "Processador (CPU)", gpu: "Placa de vídeo (GPU)", ram: "Memória RAM", storage: "Armazenamento" };
+
+        function readPart(id){
+          var sel = document.getElementById(id);
+          if (!sel || !sel.value) return null;
+          var opt = sel.options[sel.selectedIndex];
+          return { tier: parseInt(sel.value, 10), label: opt.textContent.trim(), unknown: opt.getAttribute("data-unknown") === "1" };
         }
-
-        function coreScoreFor(cores){
-          if (!cores) return null;
-          if (cores >= 16) return 100;
-          if (cores >= 12) return 90;
-          if (cores >= 8) return 80;
-          if (cores >= 6) return 65;
-          if (cores >= 4) return 50;
-          if (cores >= 2) return 30;
-          return 15;
+        function levelName(t){
+          if (t >= 85) return "muito forte";
+          if (t >= 70) return "forte";
+          if (t >= 55) return "bom";
+          if (t >= 40) return "modesto";
+          return "fraco";
         }
-        function ramScoreFor(gb){
-          if (gb === null) return null;
-          if (gb >= 8) return 90;
-          if (gb >= 4) return 60;
-          if (gb >= 2) return 35;
-          return 18;
-        }
-
-        function runAnalysis(){
-          if (running) return;
-          running = true;
-          runBtn.disabled = true;
-          runBtn.textContent = "Analisando...";
-          statusEl.textContent = "Medindo a CPU do seu PC (cerca de 3 segundos)...";
-          progress.classList.add("show");
-          progressBar.style.width = "0%";
-          resultsEl.classList.remove("show");
-
-          var cores = (typeof navigator.hardwareConcurrency === "number" && navigator.hardwareConcurrency > 0) ? navigator.hardwareConcurrency : null;
-          var mem = (typeof navigator.deviceMemory === "number" && navigator.deviceMemory > 0) ? navigator.deviceMemory : null;
-          var storagePromise = Promise.resolve(null);
-          if (navigator.storage && typeof navigator.storage.estimate === "function") {
-            storagePromise = navigator.storage.estimate().catch(function(){ return null; });
-          }
-
-          cpuTest(3000, function(p){ progressBar.style.width = Math.round(p * 100) + "%"; }, function(opsPerSec){
-            storagePromise.then(function(est){
-              finishAnalysis(opsPerSec, cores, mem, est);
-            });
-          });
-        }
-
         function addRow(label, value){
           var row = document.createElement("div");
           row.className = "ia-row";
@@ -1600,54 +1765,94 @@
           rowsEl.appendChild(row);
         }
 
-        function finishAnalysis(opsPerSec, cores, mem, est){
-          running = false;
-          runBtn.disabled = false;
-          runBtn.textContent = "Analisar de novo";
-          progress.classList.remove("show");
-          statusEl.textContent = "Análise concluída — veja o resultado abaixo.";
+        function calculate(e){
+          if (e) e.preventDefault();
+          var ramCap = readPart("pcRam");
+          var ramFreq = readPart("pcRamFreq");
+          var parts = {
+            cpu: readPart("pcCpu"),
+            gpu: readPart("pcGpu"),
+            ram: null,
+            storage: readPart("pcStorage")
+          };
+          var missing = [];
+          if (!parts.cpu) missing.push({ label: PART_LABEL.cpu, tab: "cpu" });
+          if (!parts.gpu) missing.push({ label: PART_LABEL.gpu, tab: "gpu" });
+          if (!ramCap) missing.push({ label: PART_LABEL.ram, tab: "ram" });
+          else if (!ramFreq) missing.push({ label: "Frequência da RAM", tab: "ram" });
+          if (!parts.storage) missing.push({ label: PART_LABEL.storage, tab: "storage" });
+          if (missing.length) {
+            statusEl.textContent = "Selecione para continuar: " + missing.map(function(m){ return m.label; }).join(", ") + ".";
+            resultsEl.classList.remove("show");
+            activateTab(missing[0].tab);
+            return;
+          }
+          /* Nível da RAM = capacidade + ajuste da frequência (frequência maior sobe um pouco;
+             frequência "Não sei" entra com ajuste conservador e marca a RAM como imprecisa) */
+          var freqAdj = ramFreq.tier;
+          if (ramCap.unknown) freqAdj = 0;
+          else if (ramFreq.unknown) freqAdj = -3;
+          parts.ram = {
+            tier: clamp(ramCap.tier + freqAdj, 0, 100),
+            label: ramCap.label + (ramFreq.unknown ? "" : " · " + ramFreq.label),
+            unknown: ramCap.unknown || ramFreq.unknown,
+            freqUnknownOnly: !ramCap.unknown && ramFreq.unknown
+          };
+          statusEl.textContent = "Score estimado calculado — veja o resultado abaixo. Lembre: é uma estimativa pelas peças informadas, não uma medição do seu PC.";
 
-          var cpuScore = clamp(Math.round((Math.log10(Math.max(opsPerSec, 1)) - 6.4) / 1.3 * 100), 3, 100);
-          var cScore = coreScoreFor(cores);
-          var rScore = ramScoreFor(mem);
+          var score = Math.round(
+            parts.cpu.tier * WEIGHTS.cpu +
+            parts.gpu.tier * WEIGHTS.gpu +
+            parts.ram.tier * WEIGHTS.ram +
+            parts.storage.tier * WEIGHTS.storage
+          );
+          score = clamp(score, 0, 100);
 
-          var total = 0, weight = 0;
-          total += cpuScore * 0.5; weight += 0.5;
-          if (cScore !== null) { total += cScore * 0.2; weight += 0.2; }
-          if (rScore !== null) { total += rScore * 0.3; weight += 0.3; }
-          var score = Math.round(total / weight);
+          var keys = ["cpu","gpu","ram","storage"];
+          var weakestKey = keys[0];
+          keys.forEach(function(k){ if (parts[k].tier < parts[weakestKey].tier) weakestKey = k; });
+          var weakestTier = parts[weakestKey].tier;
+          var bottleneck = weakestTier >= 75 ? "equilibrio" : weakestKey;
 
-          var bottleneck;
-          if (rScore !== null && rScore <= 45) bottleneck = "ram";
-          else if (Math.min(cpuScore, cScore === null ? 100 : cScore) <= 45) bottleneck = "cpu";
-          else bottleneck = "equilibrio";
-
-          analysis = { score: score, bottleneck: bottleneck };
+          var unknowns = keys.filter(function(k){ return parts[k].unknown; });
+          analysis = { score: score, bottleneck: bottleneck, weakestKey: weakestKey, unknowns: unknowns };
 
           scoreNum.textContent = score;
           scoreLabel.textContent =
-            score >= 80 ? "PC forte para jogos, pelo que o navegador consegue medir." :
-            score >= 55 ? "PC equilibrado para jogos, pelo que o navegador consegue medir." :
+            score >= 80 ? "PC forte para jogos, pela estimativa das peças informadas." :
+            score >= 55 ? "PC equilibrado para jogos, pela estimativa das peças informadas." :
             score >= 35 ? "PC modesto para jogos — otimizar o Windows faz diferença aqui." :
                           "PC bem limitado para jogos atuais — vale otimizar o que dá no Windows.";
 
-          rowsEl.innerHTML = "";
-          addRow("Teste de CPU (no navegador)", fmt(opsPerSec) + " operações/seg");
-          addRow("Núcleos do processador", cores ? String(cores) : "Não disponível neste navegador");
-          addRow("Memória RAM detectada", mem === null ? "Não disponível neste navegador" : (mem >= 8 ? "8 GB ou mais (o navegador limita esse número)" : "≈ " + mem + " GB"));
-          if (est && typeof est.quota === "number" && est.quota > 0) {
-            addRow("Armazenamento estimado pelo navegador", "até ≈ " + (est.quota / 1073741824).toFixed(1).replace(".", ",") + " GB para sites (estimativa — não é o tamanho do seu disco)");
+          if (unknowns.length) {
+            unknownWarn.innerHTML = "<strong>Atenção — Score pode estar impreciso:</strong> você marcou “Outro / não sei” em " + unknowns.map(function(k){ return (k === "ram" && parts.ram.freqUnknownOnly) ? "Frequência da RAM" : PART_LABEL[k]; }).join(", ") + ". Para " + (unknowns.length === 1 ? "essa peça usamos" : "essas peças usamos") + " um nível conservador" + (unknowns.some(function(k){ return !(k === "ram" && parts.ram.freqUnknownOnly); }) ? " (35 de 100)" : "") + ", então o Score e o gargalo podem não refletir essa parte do seu PC.";
+            unknownWarn.classList.add("show");
           } else {
-            addRow("Armazenamento estimado pelo navegador", "Não disponível neste navegador");
+            unknownWarn.innerHTML = "";
+            unknownWarn.classList.remove("show");
           }
-          addRow("Placa de vídeo (GPU)", "O navegador não expõe o modelo de forma confiável — dado não medido");
+
+          rowsEl.innerHTML = "";
+          keys.forEach(function(k){
+            var p = parts[k];
+            if (k === "ram" && p.freqUnknownOnly) {
+              addRow(PART_LABEL[k] + " — " + p.label, p.tier + "/100 · " + levelName(p.tier) + " (frequência não informada — ajuste conservador)");
+            } else {
+              addRow(PART_LABEL[k] + " — " + p.label, p.unknown ? "35/100 (conservador — outro/não sei)" : (p.tier + "/100 · " + levelName(p.tier)));
+            }
+          });
+          addRow("Como foi calculado", "GPU 35% · CPU 30% · RAM 20% · Armazenamento 15%");
 
           if (bottleneck === "ram") {
-            bneckEl.innerHTML = "<strong>Gargalo principal: memória RAM.</strong> A memória detectada é pouca para os jogos atuais: quando a RAM lota, o Windows passa a usar o disco como memória e o jogo trava. Fechar programas e tirar peso do Windows pode melhorar a estabilidade enquanto um upgrade de RAM não vem.";
+            bneckEl.innerHTML = "<strong>Gargalo principal: memória RAM (" + parts.ram.label + " — " + parts.ram.tier + "/100).</strong> É a peça mais fraca do conjunto que você informou: quando a RAM lota, o Windows passa a usar o disco como memória e o jogo trava. Fechar programas e tirar peso do Windows pode melhorar a estabilidade enquanto um upgrade de RAM não vem.";
           } else if (bottleneck === "cpu") {
-            bneckEl.innerHTML = "<strong>Gargalo principal: processador (CPU).</strong> No teste do navegador, a CPU foi o componente mais fraco do conjunto — é ela que tende a segurar o FPS e a causar travamentos em jogos que pesam no processador. Tirar serviços e economia de energia do caminho dela reduz travamentos.";
+            bneckEl.innerHTML = "<strong>Gargalo principal: processador (CPU) (" + parts.cpu.label + " — " + parts.cpu.tier + "/100).</strong> É a peça mais fraca do conjunto que você informou — ela tende a segurar o FPS e a causar travamentos em jogos que pesam no processador. Tirar serviços e economia de energia do caminho dela reduz travamentos.";
+          } else if (bottleneck === "gpu") {
+            bneckEl.innerHTML = "<strong>Gargalo principal: placa de vídeo (GPU) (" + parts.gpu.label + " — " + parts.gpu.tier + "/100).</strong> É a peça mais fraca do conjunto que você informou — ela tende a limitar a taxa de quadros e a qualidade gráfica. No Windows, dá para ajudá-la com HAGS, preferência de GPU em alto desempenho e o fim da gravação em segundo plano.";
+          } else if (bottleneck === "storage") {
+            bneckEl.innerHTML = "<strong>Gargalo principal: armazenamento (" + parts.storage.label + " — " + parts.storage.tier + "/100).</strong> É a peça mais fraca do conjunto que você informou — ela pesa nos carregamentos e pode causar engasgos quando o jogo lê dados do disco. Limpezas e tirar serviços que disputam o disco ajudam; o salto maior vem de um SSD, se ainda usa HD.";
           } else {
-            bneckEl.innerHTML = "<strong>Nenhum gargalo grave apareceu</strong> nos dados que o navegador consegue medir: CPU, núcleos e memória estão equilibrados. Nesse caso, o ganho vem de tirar peso do Windows — gravação em segundo plano, apps abertos e economia de energia — para os quadros ficarem mais estáveis.";
+            bneckEl.innerHTML = "<strong>Nenhum gargalo grave nas peças informadas:</strong> a peça mais fraca é " + PART_LABEL[weakestKey] + " (" + parts[weakestKey].tier + "/100) e o conjunto está equilibrado. Nesse caso, o ganho vem de tirar peso do Windows — gravação em segundo plano, apps abertos e economia de energia — para os quadros ficarem mais estáveis.";
           }
 
           resultsEl.classList.add("show");
@@ -1662,11 +1867,25 @@
             ["Desativar SysMain (Superfetch)", "Sistema", "Tira um serviço que disputa CPU e disco com o jogo."],
             ["Mostrar o que inicia com o Windows", "Inicialização", "Você enxerga o que está pesando na CPU desde a inicialização e decide o que fazer."]
           ],
+          gpu: [
+            ["Agendamento de GPU acelerado por hardware (HAGS)", "FPS e GPU", "A fila de quadros da GPU anda mais rápido, com resposta mais consistente."],
+            ["Preferência de GPU: Alto desempenho", "FPS e GPU", "Garante que o jogo use a GPU em modo de alto desempenho."],
+            ["Desativar gravação em segundo plano (Game DVR)", "FPS e GPU", "Para de gravar a sua partida por trás dos panos e libera a GPU para o jogo."],
+            ["Prioridade alta de CPU e GPU para jogos (MMCSS)", "FPS e GPU", "Prioriza o jogo na fila de CPU e GPU do Windows."],
+            ["Modo de Jogo do Windows", "FPS e GPU", "Prioriza o jogo e silencia o que não importa durante a partida."]
+          ],
           ram: [
             ["Bloquear apps UWP em segundo plano", "Memória RAM", "Libera memória para o jogo e reduz travamentos quando a RAM está no limite."],
             ["Liberar Working Set de processos ociosos", "Memória RAM", "Devolve ao jogo a memória parada em processos que não estão em uso."],
             ["Limpar arquivos temporários", "Disco e SSD", "Libera espaço e tira peso do sistema (limpeza definitiva: apaga os arquivos de vez)."],
             ["Ajustar efeitos visuais para desempenho", "Sistema", "Menos efeitos do Windows disputando memória e CPU com o jogo."]
+          ],
+          storage: [
+            ["Limpar arquivos temporários", "Disco e SSD", "Libera espaço e tira peso do sistema (limpeza definitiva: apaga os arquivos de vez)."],
+            ["Desativar SysMain (Superfetch)", "Sistema", "Tira um serviço que disputa disco com o jogo e com os carregamentos."],
+            ["Limpar Prefetch antigo", "Disco e SSD", "Remove Prefetch antigo que só ocupa o disco (limpeza definitiva)."],
+            ["Desativar hibernação (libera espaço em disco)", "Disco e SSD", "Libera espaço no disco do sistema."],
+            ["Mostrar o que inicia com o Windows", "Inicialização", "Você enxerga o que está pesando no disco desde a inicialização e decide o que fazer."]
           ],
           equilibrio: [
             ["Desativar gravação em segundo plano (Game DVR)", "FPS e GPU", "Para de gravar a sua partida por trás dos panos e pode melhorar a estabilidade dos quadros."],
@@ -1693,16 +1912,56 @@
             html += "<li>" + TICK + "<span><strong>" + it[0] + "</strong> <span class='cat-count'>" + it[1] + "</span><small>" + it[2] + "</small></span></li>";
           });
           html += "</ul>";
-          html += '<p class="ia-honest">As recomendações usam o catálogo real do OtimizerFPS (26 otimizações, quase todas reversíveis em 1 clique). Nada aqui promete ganho fixo de FPS: o foco é estabilidade de quadros e menos travamentos — o resultado varia com o seu hardware e o jogo. No plano Grátis você já testa 5 itens sem pagar nada.</p>';
+          html += '<p class="ia-honest">Recomendações a partir do gargalo <strong>estimado</strong> pelas peças que você informou (não de uma medição do seu PC). Elas usam o catálogo real do OtimizerFPS (26 otimizações, quase todas reversíveis em 1 clique). Nada aqui promete ganho fixo de FPS: o foco é estabilidade de quadros e menos travamentos — o resultado varia com o seu hardware e o jogo. No plano Grátis você já testa 5 itens sem pagar nada.</p>';
           html += '<div style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn btn-lime btn-sm" href="#planos">Ver planos</a><a class="btn btn-ghost btn-sm" href="https://github.com/ghosttyboy/otimizerfps-site/releases/download/v1.0-gratis/OtimizerFPS.exe" rel="noopener">Baixar o Grátis (R$ 0)</a></div>';
           recsBody.innerHTML = html;
         }
 
-        runBtn.addEventListener("click", runAnalysis);
+        /* ============ Abas de componentes do Monte seu PC ============ */
+        var tabBtns = Array.prototype.slice.call(document.querySelectorAll(".pc-tab"));
+        var tabPanels = {};
+        tabBtns.forEach(function(b){ tabPanels[b.getAttribute("data-tab")] = document.getElementById(b.getAttribute("aria-controls")); });
+        function activateTab(key, focus){
+          tabBtns.forEach(function(b){
+            var active = b.getAttribute("data-tab") === key;
+            b.classList.toggle("is-active", active);
+            b.setAttribute("aria-selected", active ? "true" : "false");
+            b.tabIndex = active ? 0 : -1;
+            if (active && focus) b.focus();
+          });
+          Object.keys(tabPanels).forEach(function(k){ if (tabPanels[k]) tabPanels[k].hidden = k !== key; });
+        }
+        function refreshTabsDone(){
+          var filled = {
+            cpu: !!document.getElementById("pcCpu").value,
+            gpu: !!document.getElementById("pcGpu").value,
+            ram: !!document.getElementById("pcRam").value && !!document.getElementById("pcRamFreq").value,
+            storage: !!document.getElementById("pcStorage").value
+          };
+          tabBtns.forEach(function(b){ b.classList.toggle("is-done", !!filled[b.getAttribute("data-tab")]); });
+        }
+        tabBtns.forEach(function(b, i){
+          b.addEventListener("click", function(){ activateTab(b.getAttribute("data-tab")); });
+          b.addEventListener("keydown", function(ev){
+            var idx = null;
+            if (ev.key === "ArrowRight") idx = (i + 1) % tabBtns.length;
+            else if (ev.key === "ArrowLeft") idx = (i - 1 + tabBtns.length) % tabBtns.length;
+            else if (ev.key === "Home") idx = 0;
+            else if (ev.key === "End") idx = tabBtns.length - 1;
+            if (idx !== null) { ev.preventDefault(); activateTab(tabBtns[idx].getAttribute("data-tab"), true); }
+          });
+        });
+        refreshTabsDone();
+
+        if (monteForm) monteForm.addEventListener("submit", calculate);
+        ["pcCpu","pcGpu","pcRam","pcRamFreq","pcStorage"].forEach(function(id){
+          var el = document.getElementById(id);
+          if (el) el.addEventListener("change", function(){ refreshTabsDone(); if (analysis) calculate(); });
+        });
         var recsRunBtn = document.getElementById("iaRecsRun");
         if (recsRunBtn) recsRunBtn.addEventListener("click", function(){
-          document.getElementById("ia").scrollIntoView({ behavior: "smooth", block: "start" });
-          runAnalysis();
+          var first = document.getElementById("pcCpu");
+          if (first) { first.scrollIntoView({ behavior: "smooth", block: "center" }); first.focus(); }
         });
         gameSel.addEventListener("change", function(){ if (analysis) renderRecs(); });
 
@@ -1764,13 +2023,13 @@
           if (has(q, ["windows", "requisito", "roda no", "compativel", "64 bits", "administrador", "notebook"]))
             return { text: "O OtimizerFPS roda no Windows 10 e 11, 64 bits, e precisa ser aberto como administrador, porque as otimizações mexem em configurações do Windows. A versão Grátis é leve e exige o .NET 8 Desktop Runtime (grátis, da Microsoft); a versão completa paga (.exe ~154 MB) já traz tudo embutido. O app tem 26 otimizações e presets prontos para CS2, Valorant, Fortnite, FiveM e Jogos AAA." };
           if (has(q, ["fps", "ganho", "melhora", "input lag", "lag", "travamento"]))
-            return { text: "Sem promessa de número fixo: nenhum otimizador honesto garante “+X FPS”, porque o resultado varia com o seu hardware, o jogo e a temperatura. O que as 26 otimizações fazem é tirar peso do Windows — isso pode melhorar a estabilidade dos quadros e reduzir travamentos e input lag. Rode a análise aqui da seção para ver o gargalo do seu PC." };
+            return { text: "Sem promessa de número fixo: nenhum otimizador honesto garante “+X FPS”, porque o resultado varia com o seu hardware, o jogo e a temperatura. O que as 26 otimizações fazem é tirar peso do Windows — isso pode melhorar a estabilidade dos quadros e reduzir travamentos e input lag. Use o Monte seu PC aqui da seção: informe suas peças e veja o Score estimado e o gargalo do seu setup." };
           if (has(q, ["seguro", "golpe", "confiavel", "senha", "cpf"]))
             return { text: "Pontos oficiais: o pagamento é só pelos botões deste site, no checkout do Mercado Pago; o download é só aqui ou na release oficial do GitHub; e o OtimizerFPS nunca pede senha, CPF ou dados de cartão — nem no app, nem por chat, e-mail ou rede social. Se alguém pedir isso em nome do OtimizerFPS, é golpe." };
           if (has(q, ["reverter", "desfazer", "reversivel", "restauracao"]))
             return { text: "Quase tudo é reversível: antes de aplicar, o app cria um ponto de restauração, e o botão Reverter desfaz os ajustes. As exceções são as limpezas (arquivos temporários e Prefetch), que apagam arquivos de vez. No plano Grátis, o Reverter também está incluído." };
           if (has(q, ["jogo", "cs2", "valorant", "fortnite", "fivem", "gta", "preset", "otimizac"]))
-            return { text: "O app tem 26 otimizações e presets prontos para CS2, Valorant, Fortnite, FiveM e Jogos AAA, além de ajustes gerais que valem para qualquer jogo. Quer saber o que ele recomenda para o seu PC? Rode a análise aqui nesta seção: ela aponta o gargalo e indica as otimizações certas do catálogo." };
+            return { text: "O app tem 26 otimizações e presets prontos para CS2, Valorant, Fortnite, FiveM e Jogos AAA, além de ajustes gerais que valem para qualquer jogo. Quer saber o que ele recomenda para o seu PC? Use o Monte seu PC aqui nesta seção: informe suas peças e ele estima o Score, aponta o gargalo e indica as otimizações certas do catálogo para o seu jogo." };
           if (has(q, ["ola", "oi", "bom dia", "boa tarde", "boa noite"]) && q.length < 40)
             return { text: "Olá! Posso ajudar com planos e preços, o que cada plano inclui, como baixar (inclusive o Grátis, R$ 0), como ativar a chave, requisitos e o que são o Monitor e o Drivers. O que você quer saber?" };
           return { text: OUT };
