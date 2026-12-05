@@ -6,7 +6,7 @@
     <meta name="color-scheme" content="dark" />
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.googleapis.com https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; base-uri 'self'; form-action 'self'" />
     <meta name="referrer" content="no-referrer" />
-    <link rel="icon" href="data:," />
+    <link rel="icon" type="image/png" href="/logo.png" />
     <title>OtimizerFPS — Mais FPS, menos input lag no seu PC</title>
     <meta name="description" content="OtimizerFPS: 26 otimizações do Windows para jogos, presets por jogo (CS2, Valorant, Fortnite, FiveM), compatível com anti-cheats como o Vanguard, score do PC e reversão em 1 clique. Grátis R$ 0, Mensal a partir de R$ 10 ou Vitalício a partir de R$ 30." />
     <meta name="google-site-verification" content="T46QO6yQ88ni1Z176yC30Hn7dP-kFeYqbNh_V1AJqcE" />
@@ -17,9 +17,14 @@
     <meta property="og:url" content="https://otimizerfps.com.br/" />
     <meta property="og:title" content="OtimizerFPS — Mais FPS, menos input lag no seu PC" />
     <meta property="og:description" content="OtimizerFPS: 26 otimizações do Windows para jogos, presets por jogo (CS2, Valorant, Fortnite, FiveM), compatível com anti-cheats como o Vanguard, score do PC e reversão em 1 clique. Grátis R$ 0, Mensal a partir de R$ 10 ou Vitalício a partir de R$ 30." />
+    <meta property="og:image" content="https://otimizerfps.com.br/logo.png" />
+    <meta property="og:image:width" content="1080" />
+    <meta property="og:image:height" content="1080" />
+    <meta property="og:image:alt" content="OtimizerFPS — otimizador de PC gamer" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="OtimizerFPS — Mais FPS, menos input lag no seu PC" />
     <meta name="twitter:description" content="OtimizerFPS: 26 otimizações do Windows para jogos, presets por jogo (CS2, Valorant, Fortnite, FiveM), compatível com anti-cheats como o Vanguard, score do PC e reversão em 1 clique. Grátis R$ 0, Mensal a partir de R$ 10 ou Vitalício a partir de R$ 30." />
+    <meta name="twitter:image" content="https://otimizerfps.com.br/logo.png" />
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -426,6 +431,9 @@
       footer{ padding:26px 0 calc(34px + env(safe-area-inset-bottom, 0px)); color:var(--ink2); font-size:.88rem; }
       @media (max-width:640px){ footer{ padding-bottom:calc(96px + env(safe-area-inset-bottom, 0px)); } }
       .foot-in{ display:flex; flex-wrap:wrap; gap:10px 22px; align-items:center; justify-content:space-between; border-top:1px solid var(--line); padding-top:22px; }
+      .foot-social{ flex-basis:100%; display:flex; flex-wrap:wrap; gap:4px 20px; }
+      .foot-social a{ color:var(--ink2); text-decoration:none; font-weight:500; padding:4px 0; }
+      .foot-social a:hover{ color:var(--lime-strong); text-decoration:underline; }
 
       /* ---------- Modal ---------- */
       .overlay{ position:fixed; inset:0; background:rgba(2,6,23,.66); display:none; align-items:flex-end; justify-content:center; z-index:80; padding:0; }
@@ -1035,6 +1043,13 @@
               <ul><li>Alto desempenho + Modo de Jogo</li><li>Game DVR off</li><li>Limpeza de temporários</li></ul>
               <code>Sem gravação em segundo plano</code>
             </article>
+            <article class="game reveal">
+              <span class="tag">EQUILIBRADO</span>
+              <h3>Jogos AAA</h3>
+              <p>Jogos AAA usam o preset Equilibrado do app: estabilidade de quadros e carregamentos mais leves, sem ajustes agressivos.</p>
+              <ul><li>Alto desempenho + Modo de Jogo</li><li>Limpeza de temporários</li><li>Game DVR off</li></ul>
+              <code>Preset Equilibrado do app</code>
+            </article>
           </div>
         </div>
       </section>
@@ -1339,6 +1354,12 @@
       <div class="wrap foot-in">
         <span><strong>OtimizerFPS</strong> — otimizador de PC gamer para Windows 10 e 11.</span>
         <span>Mensal Base R$ 10 · Mensal Completo R$ 15 · Vitalício Base R$ 30 · Vitalício Completo R$ 45</span>
+        <nav class="foot-social" aria-label="Redes sociais">
+          <a href="https://www.instagram.com/otimizerfps.oficial/" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.tiktok.com/@otimizer.fps" target="_blank" rel="noopener">TikTok</a>
+          <a href="https://www.facebook.com/profile.php?id=61597293747463" target="_blank" rel="noopener">Facebook</a>
+          <a href="https://www.youtube.com/@OtimizerFPS" target="_blank" rel="noopener">YouTube</a>
+        </nav>
       </div>
     </footer>
 
