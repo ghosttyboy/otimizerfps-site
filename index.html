@@ -1080,35 +1080,30 @@
               <h3>CS2</h3>
               <p>Tela cheia, sem gravação em segundo plano e HAGS ligado — foco total em taxa de quadros estável.</p>
               <ul><li>Alto desempenho + Modo de Jogo</li><li>Game DVR off</li><li>Nagle off para o ping</li></ul>
-              <code>-novid -high +fps_max 0</code>
             </article>
             <article class="game reveal">
               <span class="tag">LATÊNCIA MÍNIMA</span>
               <h3>Valorant</h3>
               <p>Latência baixa e tela cheia exclusiva, com o Windows íntegro para o Vanguard funcionar sem problema.</p>
               <ul><li>Alto desempenho + Modo de Jogo</li><li>HAGS ligado</li><li>Apps em segundo plano off</li><li>VBS nunca desativado — exigência do Vanguard</li></ul>
-              <code>Tela cheia exclusiva no jogo</code>
             </article>
             <article class="game reveal">
               <span class="tag">MODO DESEMPENHO</span>
               <h3>Fortnite</h3>
               <p>Combina o modo Desempenho do jogo com otimizações de GPU e energia do OtimizerFPS.</p>
               <ul><li>Alto desempenho + Modo de Jogo</li><li>HAGS + GPU alto desempenho</li><li>Efeitos visuais enxutos</li></ul>
-              <code>Renderização = Desempenho</code>
             </article>
             <article class="game reveal">
               <span class="tag">CPU E DISCO</span>
               <h3>FiveM · GTA RP</h3>
               <p>FiveM pesa na CPU e no carregamento: preset com CPU no máximo, disco limpo e nada gravando por trás.</p>
               <ul><li>Alto desempenho + Modo de Jogo</li><li>Game DVR off</li><li>Limpeza de temporários</li></ul>
-              <code>Sem gravação em segundo plano</code>
             </article>
             <article class="game reveal">
               <span class="tag">EQUILIBRADO</span>
               <h3>Jogos AAA</h3>
               <p>Jogos AAA usam o preset Equilibrado do app: estabilidade de quadros e carregamentos mais leves, sem ajustes agressivos.</p>
               <ul><li>Alto desempenho + Modo de Jogo</li><li>Limpeza de temporários</li><li>Game DVR off</li></ul>
-              <code>Preset Equilibrado do app</code>
             </article>
           </div>
         </div>
@@ -1692,12 +1687,10 @@
         function looksSensitive(t){
           var digits = t.replace(/\D/g, "");
           if (/ofps[-\s]?[a-z0-9]{3,}/i.test(t)) return true;
-          if (/\d{3}[\s.]?\d{3}[\s.]?\d{3}[- ]?\d{2}/.test(t)) return true;
-          if (/\b[0-9a-z]{4}([ -][0-9a-z]{4}){3}\b/i.test(t)) return true;
+          if (/\d{3}\.?\d{3}\.?\d{3}-?\d{2}/.test(t)) return true;
           if (digits.length >= 13) return true;
           if (/(minha|meu)\s+(senha|cpf|cartao|cartão)/i.test(t)) return true;
           if (/senha\s*[:=]/i.test(t)) return true;
-          if (/chave\s*[:=]/i.test(t)) return true;
           if (/\bsenha\s+\S/i.test(t)) return true;
           return false;
         }
@@ -1765,7 +1758,6 @@
           var email = document.getElementById("chatEmail").value.trim();
           var question = document.getElementById("chatQuestion").value.trim();
           if (looksSensitive(question)) { chatError.textContent = "Por segurança, não envie senha, CPF, dados de cartão ou a sua chave de licença aqui — o OtimizerFPS nunca pede esses dados."; return; }
-          if (looksSensitive(name)) { chatError.textContent = "Por segurança, não use senha, CPF, dados de cartão ou a sua chave de licença como nome — o OtimizerFPS nunca pede esses dados."; return; }
           if (name.length < 2) { chatError.textContent = "Escreva seu nome para começar a conversa."; return; }
           if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { chatError.textContent = "Confira seu e-mail — ele precisa estar no formato nome@exemplo.com."; return; }
           if (question.length < 4) { chatError.textContent = "Escreva sua dúvida para eu responder aqui no chat."; return; }
@@ -1853,10 +1845,8 @@
         function readPart(id){
           var sel = document.getElementById(id);
           if (!sel || !sel.value) return null;
-          var tier = parseInt(sel.value, 10);
-          if (!isFinite(tier) || tier < 0 || tier > 100) return null;
           var opt = sel.options[sel.selectedIndex];
-          return { tier: tier, label: opt.textContent.trim(), unknown: opt.getAttribute("data-unknown") === "1" };
+          return { tier: parseInt(sel.value, 10), label: opt.textContent.trim(), unknown: opt.getAttribute("data-unknown") === "1" };
         }
         function levelName(t){
           if (t >= 85) return "muito forte";
@@ -2175,12 +2165,10 @@
         function looksSensitive(t){
           var digits = t.replace(/\D/g, "");
           if (/ofps[-\s]?[a-z0-9]{3,}/i.test(t)) return true;
-          if (/\d{3}[\s.]?\d{3}[\s.]?\d{3}[- ]?\d{2}/.test(t)) return true;
-          if (/\b[0-9a-z]{4}([ -][0-9a-z]{4}){3}\b/i.test(t)) return true;
+          if (/\d{3}\.?\d{3}\.?\d{3}-?\d{2}/.test(t)) return true;
           if (digits.length >= 13) return true;
           if (/(minha|meu)\s+(senha|cpf|cartao|cartão)/i.test(t)) return true;
           if (/senha\s*[:=]/i.test(t)) return true;
-          if (/chave\s*[:=]/i.test(t)) return true;
           if (/\bsenha\s+\S/i.test(t)) return true;
           return false;
         }
