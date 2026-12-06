@@ -2242,6 +2242,8 @@
           var digits = t.replace(/\D/g, "");
           if (/ofps[-\s]?[a-z0-9]{3,}/i.test(t)) return true;
           if (/\b[a-z0-9]{4}[- ][a-z0-9]{4}[- ][a-z0-9]{4}[- ][a-z0-9]{4}\b/i.test(t)) return true;
+          var m16 = t.match(/\b[a-z0-9]{16}\b/gi);
+          if (m16 && m16.some(function(x){ return /[a-z]/i.test(x) && /\d/.test(x); })) return true;
           if (/\d{3}\.?\d{3}\.?\d{3}-?\d{2}/.test(t)) return true;
           if (/\d{3}[\s.]\d{3}[\s.]\d{3}[\s.-]?\d{2}/.test(t)) return true;
           if (digits.length >= 13) return true;
@@ -2726,6 +2728,8 @@
           var digits = t.replace(/\D/g, "");
           if (/ofps[-\s]?[a-z0-9]{3,}/i.test(t)) return true;
           if (/\b[a-z0-9]{4}[- ][a-z0-9]{4}[- ][a-z0-9]{4}[- ][a-z0-9]{4}\b/i.test(t)) return true;
+          var m16 = t.match(/\b[a-z0-9]{16}\b/gi);
+          if (m16 && m16.some(function(x){ return /[a-z]/i.test(x) && /\d/.test(x); })) return true;
           if (/\d{3}\.?\d{3}\.?\d{3}-?\d{2}/.test(t)) return true;
           if (/\d{3}[\s.]\d{3}[\s.]\d{3}[\s.-]?\d{2}/.test(t)) return true;
           if (digits.length >= 13) return true;
