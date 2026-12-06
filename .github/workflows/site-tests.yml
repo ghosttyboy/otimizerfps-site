@@ -79,6 +79,7 @@ jobs:
         uses: zaproxy/action-baseline@v0.14.0
         with:
           target: 'https://otimizerfps.com.br'
+          rules_file_name: '.zap/rules.tsv'
           fail_action: true
           allow_issue_writing: false
           artifact_name: 'zap-baseline-report'

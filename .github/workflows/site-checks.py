@@ -359,7 +359,8 @@ def main():
     ap.add_argument("--live", action="store_true")
     ap.add_argument("--root", default=None)
     args = ap.parse_args()
-    root = Path(args.root) if args.root else Path(__file__).resolve().parent.parent
+    # O script mora em .github/workflows/ -> raiz do repo = 3 niveis acima.
+    root = Path(args.root) if args.root else Path(__file__).resolve().parent.parent.parent
     do_static = args.static or not args.live
     do_live = args.live or not args.static
     if do_static:
