@@ -75,6 +75,13 @@ jobs:
     name: OWASP ZAP baseline
     runs-on: ubuntu-latest
     steps:
+      # OBRIGATORIO: o arquivo de regras .zap/rules.tsv vive no repo. Sem o
+      # checkout o workspace fica vazio, a action nao acha o arquivo e roda
+      # SEM as regras (log: "Error when reading the rules file", IGNORE: 0)
+      # — foi por isso que as runs 2, 4 e 5 ficaram vermelhas com os mesmos
+      # 9 WARNs mesmo com o rules.tsv correto no repo.
+      - uses: actions/checkout@v4
+
       - name: ZAP Baseline Scan
         uses: zaproxy/action-baseline@v0.14.0
         with:
