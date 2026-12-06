@@ -1,0 +1,84 @@
+# Testes automaticos do site OtimizerFPS.
+#
+# Roda a cada push, PR, 1x ao dia e manualmente. Complementa (nao substitui):
+# - o cron horario de uptime/integridade (silencioso salvo queda)
+# - a auditoria noturna profunda (~03:40, revisao de seguranca completa)
+# - o teste do site no PC do Bernardo (mobile/renderizacao visual)
+#
+# Regras:
+# - Nenhum segredo aqui: o repo e publico. Os testes usam so URLs publicas.
+# - Se um teste achar um bug real no site, NAO conserte o site neste workflow:
+#   reporte o bug; o conserto passa pelo artefato site-otimizerfps e pelo fluxo normal.
+# - O job "Ao vivo" espera o deploy do Render (~2 min) apos push; em PR ele
+#   testa o site como esta no ar (sem espera), porque PR nao publica nada.
+#
+# Validacao de HTML: o site usa estilos inline, tags void auto-fechadas
+# (<meta/>, <input/>), video com autoplay mutado, DOCTYPE minusculo e tabelas
+# sem <tbody> por decisao de design — essas 7 regras estao desligadas em
+# .github/htmlvalidate.json. O resto (estrutura, ids duplicados, atributos
+# obrigatorios, referencias quebradas) continua valendo e falha o job.
+
+name: Testes do site
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: '0 12 * * *' # todo dia ~09:00 (America/Sao_Paulo)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  static:
+    name: Estatico + filtro
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Validar HTML
+        run: npx -y html-validate@9 --config .github/htmlvalidate.json index.html links.html privacidade.html
+
+      - name: Checagens estaticas (fatos do site)
+        run: python3 .github/workflows/site-checks.py --static
+
+      - name: Testes do filtro looksSensitive
+        run: node .github/workflows/filter-tests.js
+
+  live:
+    name: Ao vivo
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Checagens ao vivo
+        run: python3 .github/workflows/site-checks.py --live
+
+  zap:
+    name: OWASP ZAP baseline
+    runs-on: ubuntu-latest
+    steps:
+      - name: ZAP Baseline Scan
+        uses: zaproxy/action-baseline@v0.14.0
+        with:
+          target: 'https://otimizerfps.com.br'
+          fail_action: true
+          allow_issue_writing: false
+          artifact_name: 'zap-baseline-report'
