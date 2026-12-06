@@ -13,7 +13,9 @@
 # site-otimizerfps ou melhoria no dashboard da Render.
 # Verificado contra o relatório da run 47704198361 (FAIL-NEW: 0, WARN-NEW: 9,
 # PASS: 59) e confirmado igual nas runs 47705774337 e 47707491453: as 9
-# regras abaixo são exatamente as 9 do WARN-NEW.
+# regras abaixo são exatamente as do WARN-NEW (eram 9; a 10063 saiu em
+# 2026-12-06 ~20:05 quando o header Permissions-Policy entrou no ar —
+# agora o próprio ZAP valida o header em vez de ignorá-lo).
 
 # 10055 — CSP com 'unsafe-inline' (script-src e style-src). REAL, porém
 # deliberado: o site é uma página estática de arquivo único com 2 blocos
@@ -42,15 +44,13 @@
 # ligado sem testar (pode quebrar o Google Fonts).
 90004	IGNORE	.*
 
-# 10063 — Permissions-Policy ausente. Achado REAL e corrigível: o site não
-# usa câmera, microfone, geolocalização, pagamento, USB, acelerômetro,
-# giroscópio nem magnetômetro (confirmado por grep no index.html). A
-# correção é adicionar o header no dashboard da Render (mesmo lugar do
-# CSP): Permissions-Policy: accelerometer=(), camera=(), geolocation=(),
-# gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=().
-# Esta linha é TEMPORÁRIA: remover após o header estar no ar — o próprio
-# ZAP passa a validar o header nas próximas execuções.
-10063	IGNORE	.*
+# 10063 — Permissions-Policy: REMOVIDA em 2026-12-06 ~20:05. O header
+# entrou no ar no dashboard da Render (mesmo lugar do CSP):
+# Permissions-Policy: accelerometer=(), camera=(), geolocation=(),
+# gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=() —
+# confirmado ao vivo por curl. O ZAP agora valida o header por conta
+# própria; se ele sumir, o job volta a ficar vermelho (é o comportamento
+# certo). O site não usa nenhuma dessas APIs (confirmado por grep).
 
 # 10024 — "Informação sensível na URL". Falso positivo do próprio scanner:
 # a evidência é o email zaproxy@example.com que o ZAP colocou na URL ao
