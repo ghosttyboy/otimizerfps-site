@@ -1,17 +1,19 @@
 # rules.tsv — regras do ZAP baseline ignoradas, com motivo documentado.
-# Formato do ZAP: <id-da-regra> <TAB> IGNORE|WARN|FAIL [ <TAB> <URL> ]
-# IMPORTANTE: a terceira coluna do ZAP é um padrão de URL (regex), NÃO um
-# campo de motivo. Por isso as regras aqui têm SÓ 2 colunas — o motivo vai
-# nos comentários (#) acima de cada regra. Na versão anterior os motivos
-# estavam na terceira coluna e o ZAP os tratou como filtro de URL, então
-# nenhuma regra foi ignorada e o job continuou vermelho.
+# Formato do ZAP (obrigatório): <id-da-regra> <TAB> IGNORE|WARN|FAIL <TAB> <URL>
+# A terceira coluna é OBRIGATÓRIA e é um padrão de URL (regex): o ZAP
+# rejeita linhas com menos de 3 colunas ("there should be at least 3, tab
+# separated") e o scan inteiro falha com exit 3. Use ".*" para valer a
+# regra em TODAS as URLs. Motivo NUNCA vai na terceira coluna: ele seria
+# tratado como filtro de URL que nunca casa e nada seria ignorado (foi o
+# que aconteceu na run 47707491453, IGNORE: 0). O motivo vai nos
+# comentários (#) acima de cada regra.
 # Regra geral: só se ignora o que for comprovadamente falso positivo ou
 # benigno neste site (página estática, sem login, sem cookies, sem dados
 # de usuário). Achado REAL nunca entra aqui: vira conserto no artefato
 # site-otimizerfps ou melhoria no dashboard da Render.
 # Verificado contra o relatório da run 47704198361 (FAIL-NEW: 0, WARN-NEW: 9,
-# PASS: 59) e confirmado igual na run 47705774337: as 9 regras abaixo são
-# exatamente as 9 do WARN-NEW.
+# PASS: 59) e confirmado igual nas runs 47705774337 e 47707491453: as 9
+# regras abaixo são exatamente as 9 do WARN-NEW.
 
 # 10055 — CSP com 'unsafe-inline' (script-src e style-src). REAL, porém
 # deliberado: o site é uma página estática de arquivo único com 2 blocos
@@ -20,7 +22,7 @@
 # não tem sessões, cookies nem dados de usuário para roubar. Remover o
 # 'unsafe-inline' exige mover todo o JS/CSS inline para arquivos externos
 # com nonces — refactor futuro no artefato, não um bug.
-10055	IGNORE
+10055	IGNORE	.*
 
 # 90003 — SRI ausente. O único recurso externo é o <link> do Google Fonts
 # (css2?family=...). A URL do Google Fonts serve CSS DIFERENTE por
@@ -28,7 +30,7 @@
 # Não há <script src> externo. Risco residual (Google servir CSS
 # comprometido) fora do nosso modelo de ameaça; font-src da CSP já
 # restringe fontes a fonts.googleapis.com / fonts.gstatic.com.
-90003	IGNORE
+90003	IGNORE	.*
 
 # 90004 — COEP/COOP/CORP ausentes. O site não usa SharedArrayBuffer nem
 # precisa de isolamento cross-origin (COEP), não abre popups que precisem
@@ -38,7 +40,7 @@
 # não vulnerabilidade. Recomendação: avaliar COOP: same-origin e
 # CORP: same-site no dashboard da Render; COEP: require-corp NÃO deve ser
 # ligado sem testar (pode quebrar o Google Fonts).
-90004	IGNORE
+90004	IGNORE	.*
 
 # 10063 — Permissions-Policy ausente. Achado REAL e corrigível: o site não
 # usa câmera, microfone, geolocalização, pagamento, USB, acelerômetro,
@@ -48,28 +50,28 @@
 # gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=().
 # Esta linha é TEMPORÁRIA: remover após o header estar no ar — o próprio
 # ZAP passa a validar o header nas próximas execuções.
-10063	IGNORE
+10063	IGNORE	.*
 
 # 10024 — "Informação sensível na URL". Falso positivo do próprio scanner:
 # a evidência é o email zaproxy@example.com que o ZAP colocou na URL ao
 # testar o formulário de suporte (?email=zaproxy%40example.com&name=ZAP).
 # O site não coloca dado de usuário em URL.
-10024	IGNORE
+10024	IGNORE	.*
 
 # 10109 — "Modern Web Application". Apenas informativo: diz que o site
 # parece uma aplicação web moderna e sugere outro spider. Não é
 # vulnerabilidade.
-10109	IGNORE
+10109	IGNORE	.*
 
 # 10015 — Cache-control. O site é conteúdo público estático, sem dado
 # sensível ou de usuário; cache de CDN (public, max-age=0, s-maxage=300)
 # é o comportamento padrão/intencional da Render. Benigno.
-10015	IGNORE
+10015	IGNORE	.*
 
 # 10050 — "Retrieved from Cache". Mesmo motivo do 10015: conteúdo público
 # estático servido pelo CDN; não há dado de usuário para vazar via cache.
-10050	IGNORE
+10050	IGNORE	.*
 
 # 10049 — "Storable and Cacheable Content". Mesmo motivo do 10015/10050:
 # página estática pública; cacheável por design.
-10049	IGNORE
+10049	IGNORE	.*
