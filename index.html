@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.googleapis.com https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'none'; base-uri 'self'; form-action 'self'" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.googleapis.com https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src https://otimizerfps-licencas.onrender.com; base-uri 'self'; form-action 'self'" />
     <meta name="referrer" content="no-referrer" />
     <link rel="icon" type="image/png" href="/logo.png" />
     <title>OtimizerFPS — Mais FPS, menos input lag no seu PC</title>
@@ -1885,6 +1885,9 @@
           </div>
         </div>
         <div class="foot-word" aria-hidden="true">OTIMIZERFPS</div>
+        <div class="foot-in" style="justify-content:center">
+          <span id="visitCounter" style="font-variant-numeric:tabular-nums">Visitas: …</span>
+        </div>
       </div>
     </footer>
 
@@ -1986,6 +1989,22 @@
     <script>
       (function(){
         var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        /* Contador de visitas — conta 1 visita por sessão no servidor de licenças */
+        (function(){
+          var el = document.getElementById("visitCounter");
+          if (!el) return;
+          var url = "https://otimizerfps-licencas.onrender.com/visitas";
+          function show(n){ el.textContent = "Visitas: " + Number(n).toLocaleString("pt-BR"); }
+          function fail(){ el.textContent = ""; }
+          try {
+            if (sessionStorage.getItem("ofps-visita")) {
+              fetch(url).then(function(r){ return r.json(); }).then(function(j){ if (j && j.total != null) show(j.total); }).catch(fail);
+            } else {
+              fetch(url, { method: "POST" }).then(function(r){ return r.json(); }).then(function(j){ if (j && j.total != null) { show(j.total); sessionStorage.setItem("ofps-visita", "1"); } }).catch(fail);
+            }
+          } catch (e) { fail(); }
+        })();
 
         /* Reveal on scroll — com stagger: cada card do mesmo grid entra um pouco depois do anterior */
         var items = document.querySelectorAll(".reveal");
