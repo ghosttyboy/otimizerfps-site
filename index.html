@@ -674,23 +674,6 @@
       details.faq .a{ padding:0 20px 18px 72px; color:var(--ink2); font-size:.95rem; }
       @media (max-width:560px){ details.faq .a{ padding-left:20px; } }
 
-      /* ---------- Feedback ---------- */
-      .fb-layout{ display:grid; grid-template-columns:1.15fr .85fr; gap:28px; align-items:start; }
-      @media (max-width:900px){ .fb-layout{ grid-template-columns:1fr; } }
-      .fb-card{ background:linear-gradient(165deg, rgba(255,255,255,.055), rgba(255,255,255,.02)); border:1px solid var(--line); border-radius:var(--radius); padding:26px; }
-      .fb-form{ display:grid; gap:14px; }
-      .fb-type{ border:0; padding:0; margin:0; display:grid; gap:8px; }
-      .fb-type legend{ font-weight:600; font-size:.9rem; padding:0; margin-bottom:2px; }
-      .fb-type-row{ display:flex; flex-wrap:wrap; gap:8px; }
-      .fb-type label{ display:inline-flex; align-items:center; gap:8px; border:1px solid var(--line); background:rgba(255,255,255,.04); border-radius:999px; padding:10px 15px; font-size:.9rem; font-weight:500; cursor:pointer; min-height:44px; }
-      .fb-type input{ accent-color:#38bdf8; }
-      .fb-type label:has(input:checked){ background:var(--lime-soft); border-color:rgba(56,189,248,.55); color:var(--lime-strong); }
-      .fb-actions{ display:flex; flex-wrap:wrap; gap:10px; }
-      .fb-actions .btn{ flex:1; min-width:220px; }
-      .fb-ok{ display:none; background:var(--lime-soft); border:1px solid rgba(56,189,248,.45); color:var(--lime-strong); border-radius:12px; padding:13px 15px; font-size:.92rem; }
-      .fb-ok.show{ display:block; }
-      .fb-side{ display:grid; gap:14px; align-content:start; }
-
       /* ---------- Final CTA / footer ---------- */
       .final{ background:
           radial-gradient(820px 420px at 50% -140px, rgba(139,92,246,.42), transparent 66%),
@@ -952,7 +935,6 @@
         <a href="#seguranca">Segurança</a>
         <a href="#como-funciona">Como funciona</a>
         <a href="#suporte">Suporte</a>
-        <a href="#feedback">Deixe seu feedback</a>
         <a href="#faq">Dúvidas</a>
         <a href="#planos">Ver planos</a>
         <a class="btn btn-lime" href="https://github.com/ghosttyboy/otimizerfps-site/releases/download/v1.0-gratis/OtimizerFPS.exe" rel="noopener">Baixar grátis</a>
@@ -960,7 +942,7 @@
     </header>
 
     <div class="section-nav"><div class="wrap"><nav class="section-nav-in" aria-label="Navegação por seções">
-      <a href="#ia">Monte seu PC</a><a href="#otimizacoes">Catálogo</a><a href="#jogos">Presets</a><a href="#seguranca">Segurança</a><a href="#monitor">Monitor</a><a href="#como-funciona">Como funciona</a><a href="#novidades">O que mudou</a><a href="#faq">FAQ</a><a href="#suporte">Suporte</a><a href="#feedback">Feedback</a><a class="sn-cta" href="#planos">Planos</a>
+      <a href="#ia">Monte seu PC</a><a href="#otimizacoes">Catálogo</a><a href="#jogos">Presets</a><a href="#seguranca">Segurança</a><a href="#monitor">Monitor</a><a href="#como-funciona">Como funciona</a><a href="#novidades">O que mudou</a><a href="#faq">FAQ</a><a href="#suporte">Suporte</a><a class="sn-cta" href="#planos">Planos</a>
     </nav></div></div>
 
     <main id="topo">
@@ -1023,7 +1005,7 @@
             <span class="seal"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.6-3 7.7-7 9.2C8 18.7 5 15.6 5 11V6l7-3Z"/><path d="M9 11.8l2.2 2.2 4-4.4"/></svg>Não mexe na BIOS</span>
             <span class="seal"><svg viewBox="0 0 24 24"><path d="M4 9a8 8 0 0 1 14.5-3M20 15a8 8 0 0 1-14.5 3"/><path d="M18.5 2v4h-4M5.5 22v-4h4"/></svg>Quase tudo reversível em 1 clique</span>
             <span class="seal"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.2l2.4 2.4 4.6-5"/></svg>Não toca no jogo</span>
-            <a class="seal" href="https://www.virustotal.com/gui/file/2f021cd5684586680af174c81e8427012cc7bb5c233a1cdc23ecb96f14eeb0bc" target="_blank" rel="noopener" title="Ver o relatório no VirusTotal"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.6-3 7.7-7 9.2C8 18.7 5 15.6 5 11V6l7-3Z"/><path d="M9 11.8l2.2 2.2 4-4.4"/></svg>VirusTotal: 2 de 68 detecções (verificado em 07/12/2026)</a>
+            <a class="seal" href="https://www.virustotal.com/gui/file/44037bb8374bd44c23ddb59b71de72c495f94e9c5868e40aa229fd2f55e65499" target="_blank" rel="noopener" title="Ver o relatório no VirusTotal"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.6-3 7.7-7 9.2C8 18.7 5 15.6 5 11V6l7-3Z"/><path d="M9 11.8l2.2 2.2 4-4.4"/></svg>VirusTotal: 2 de 68 detecções (verificado em 07/12/2026)</a>
           </div>
         </div>
       </div>
@@ -1756,7 +1738,7 @@
             </ol>
           </div>
 
-          <div class="vt-seal reveal"><b>VirusTotal: 2 de 68</b><span class="vt-date">Relatório do arquivo da versão grátis verificado em 07/12/2026 — 2 sinalizações consideradas falsos positivos de app novo sem assinatura. Isto é um relatório público de análise, não uma certificação de segurança.</span><a href="https://www.virustotal.com/gui/file/2f021cd5684586680af174c81e8427012cc7bb5c233a1cdc23ecb96f14eeb0bc" target="_blank" rel="noopener">Ver o relatório</a></div>
+          <div class="vt-seal reveal"><b>VirusTotal: 2 de 68</b><span class="vt-date">Relatório do arquivo da versão grátis verificado em 07/12/2026 — 2 sinalizações consideradas falsos positivos de app novo sem assinatura. Isto é um relatório público de análise, não uma certificação de segurança.</span><a href="https://www.virustotal.com/gui/file/44037bb8374bd44c23ddb59b71de72c495f94e9c5868e40aa229fd2f55e65499" target="_blank" rel="noopener">Ver o relatório</a></div>
 
           <div class="tech reveal">
             <h3>Transparência técnica</h3>
@@ -2056,58 +2038,6 @@
         </div>
       </section>
 
-      <!-- FEEDBACK -->
-      <section id="feedback">
-        <div class="wrap">
-          <div class="sec-head reveal">
-            <span class="kicker">11 · Feedback</span>
-            <h2>Deixe seu feedback</h2>
-            <p>Conta o que achou do OtimizerFPS, o que podia melhorar ou o que você quer ver na próxima versão. O feedback vai pelo seu próprio aplicativo de e-mail — nada é enviado automaticamente daqui.</p>
-          </div>
-          <div class="fb-layout">
-            <div class="fb-card reveal">
-              <form class="fb-form" id="fbForm" novalidate>
-                <div class="field">
-                  <label for="fbName">Seu nome <span style="font-weight:400;color:var(--ink2)">(opcional)</span></label>
-                  <input id="fbName" name="name" type="text" autocomplete="name" placeholder="Ex.: Bernardo Silva" />
-                </div>
-                <fieldset class="fb-type">
-                  <legend>Tipo de feedback</legend>
-                  <div class="fb-type-row">
-                    <label><input type="radio" name="fbType" value="Sugestão" checked /> Sugestão</label>
-                    <label><input type="radio" name="fbType" value="Elogio" /> Elogio</label>
-                    <label><input type="radio" name="fbType" value="Problema" /> Problema</label>
-                    <label><input type="radio" name="fbType" value="Ideia pra próxima versão" /> Ideia pra próxima versão</label>
-                  </div>
-                </fieldset>
-                <div class="field">
-                  <label for="fbMsg">Sua mensagem</label>
-                  <textarea id="fbMsg" name="message" rows="5" placeholder="Ex.: seria legal ter um atalho pra abrir o Monitor direto da bandeja..."></textarea>
-                </div>
-                <p class="field-error" id="fbError" role="alert"></p>
-                <p class="fb-ok" id="fbOk" role="status"></p>
-                <div class="fb-actions">
-                  <button class="btn btn-lime" type="submit">Enviar feedback por e-mail</button>
-                  <button class="btn btn-ghost" type="button" id="fbWhats">Mandar pelo WhatsApp</button>
-                </div>
-                <p class="chat-note">Ao enviar, abrimos o seu aplicativo de e-mail (ou o WhatsApp) com a mensagem já pronta — você revisa e envia. Nada é enviado automaticamente. Nunca inclua senha, CPF, dados de cartão ou a sua chave de licença: o OtimizerFPS nunca pede esses dados.</p>
-              </form>
-            </div>
-            <div class="fb-side">
-              <article class="support-card reveal">
-                <h3>O que acontece depois?</h3>
-                <p>Seu feedback chega direto pra mim por e-mail ou WhatsApp. Eu leio tudo — sugestão boa vira item da próxima versão do app ou do site.</p>
-              </article>
-              <article class="support-card reveal">
-                <h3>Prefere falar com o suporte?</h3>
-                <p>Se é dúvida, problema na compra ou reembolso, o caminho mais rápido é o chat automático aqui do site ou os canais de suporte.</p>
-                <a class="btn btn-ghost" href="#suporte">Ir para o suporte</a>
-              </article>
-            </div>
-          </div>
-        </div>
-      </section>
-
       <!-- FINAL -->
       <section class="final">
         <div class="wrap reveal">
@@ -2157,7 +2087,6 @@
             <h4>Ajuda</h4>
             <nav aria-label="Ajuda">
               <a href="#suporte">Suporte</a>
-              <a href="#feedback">Deixe seu feedback</a>
               <a href="#faq">Dúvidas frequentes</a>
               <a href="mailto:ghosttyboyy229@gmail.com">E-mail</a>
               <a href="https://wa.me/5541987123976" target="_blank" rel="noopener">WhatsApp</a>
@@ -3116,45 +3045,6 @@
         document.querySelectorAll("#iaQuick button").forEach(function(b){
           b.addEventListener("click", function(){ iaSend(b.getAttribute("data-q")); });
         });
-
-        /* Feedback — monta o mailto / WhatsApp no cliente do usuário; nada é enviado automaticamente.
-           Reusa a mesma guarda looksSensitive do chat e da IA: bloqueia senha, CPF, cartão e chave de licença. */
-        var fbForm = document.getElementById("fbForm");
-        if (fbForm) {
-          var fbName = document.getElementById("fbName");
-          var fbMsg = document.getElementById("fbMsg");
-          var fbError = document.getElementById("fbError");
-          var fbOk = document.getElementById("fbOk");
-          function fbType(){ var c = fbForm.querySelector('input[name="fbType"]:checked'); return c ? c.value : "Sugestão"; }
-          function fbBuild(){
-            var name = fbName.value.trim();
-            var msg = fbMsg.value.trim();
-            if (looksSensitive(msg)) { fbError.textContent = "Por segurança, não inclua senha, CPF, dados de cartão ou a sua chave de licença no feedback — o OtimizerFPS nunca pede esses dados. Apague essa parte e envie de novo."; fbOk.classList.remove("show"); return null; }
-            if (looksSensitive(name)) { fbError.textContent = "Por segurança, não coloque senha, CPF, dados de cartão ou a sua chave de licença no nome — o OtimizerFPS nunca pede esses dados."; fbOk.classList.remove("show"); return null; }
-            if (msg.length < 4) { fbError.textContent = "Escreva sua mensagem antes de enviar — conta o que achou ou o que podia melhorar."; fbOk.classList.remove("show"); return null; }
-            fbError.textContent = "";
-            var lines = ["Tipo: " + fbType()];
-            if (name) lines.push("Nome: " + name);
-            lines.push("", msg);
-            return lines.join("\n");
-          }
-          fbForm.addEventListener("submit", function(e){
-            e.preventDefault();
-            var body = fbBuild();
-            if (body === null) return;
-            var href = "mailto:ghosttyboyy229@gmail.com?subject=" + encodeURIComponent("Feedback OtimizerFPS") + "&body=" + encodeURIComponent(body);
-            fbOk.textContent = "Abrimos o seu aplicativo de e-mail com o feedback pronto — é só revisar e enviar.";
-            fbOk.classList.add("show");
-            window.location.href = href;
-          });
-          document.getElementById("fbWhats").addEventListener("click", function(){
-            var body = fbBuild();
-            if (body === null) return;
-            fbOk.textContent = "Abrimos o WhatsApp com o feedback pronto — é só revisar e enviar.";
-            fbOk.classList.add("show");
-            window.open("https://wa.me/5541987123976?text=" + encodeURIComponent("Feedback OtimizerFPS\n\n" + body), "_blank", "noopener");
-          });
-        }
       })();
     </script>
   </body>
