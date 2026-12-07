@@ -65,12 +65,12 @@
   <table>
     <tr><th>Dado</th><th>Para quê</th></tr>
     <tr><td>Chave de licença (formato OFPS-XXXX-XXXX-XXXX-XXXX)</td><td>Identificar a sua licença e validar o uso do app</td></tr>
-    <tr><td>Plano contratado</td><td>Saber quais recursos estão liberados (Grátis, Mensal ou Vitalício)</td></tr>
-    <tr><td>Validade da licença</td><td>Saber até quando a licença está ativa (licenças mensais expiram em 30 dias; licenças vitalícias não expiram)</td></tr>
+    <tr><td>Plano contratado</td><td>Saber quais recursos estão liberados (Grátis, 30 Dias (Avulso) ou Vitalício)</td></tr>
+    <tr><td>Validade da licença</td><td>Saber até quando a licença está ativa (licenças de 30 dias expiram em 30 dias; licenças vitalícias não expiram)</td></tr>
     <tr><td>E-mail do comprador</td><td>Enviar a sua chave após o pagamento e identificar você no suporte</td></tr>
     <tr><td>Identificador do pagamento no Mercado Pago</td><td>Evitar duas licenças para o mesmo pagamento</td></tr>
     <tr><td>Registro de validações (chave, ID de máquina, resultado, data/hora — últimas 200)</td><td>Validar o uso e detectar tentativas de adivinhar chaves</td></tr>
-    <tr><td>ID de máquina (um código aleatório gerado no seu PC, sem relação com seu nome ou hardware)</td><td>Acompanhar as validações da licença. Ele aparece apenas no registro das últimas 200 validações, não fica gravado junto à sua licença, e em casos raros de falha ao gerar o código o app pode enviar o nome do computador no lugar.</td></tr>
+    <tr><td>ID de máquina (um código aleatório gerado no seu PC, sem relação com seu nome ou hardware)</td><td>Acompanhar as validações da licença. Ele aparece apenas no registro das últimas 200 validações e não fica gravado junto à sua licença. O app nunca envia o nome do computador: se a geração do código falhar, ele gera um código aleatório em memória.</td></tr>
   </table>
   <p><strong>Não coletamos</strong> nome, endereço, CPF, dados de cartão, senhas, arquivos do seu computador, lista de programas instalados ou qualquer informação sobre o que você faz no seu PC. O aplicativo não envia dados sobre os seus jogos, seu hardware ou o resultado do benchmark — isso fica só no seu PC, exceto pelo diagnóstico opcional da seção 2.3, que só é enviado se você ligar essa opção. A única coisa enviada aos nossos servidores é a sua chave de licença e o ID de máquina, a cada abertura do app, para validar a licença (veja a seção 2.2) — e, se você ligar o diagnóstico, os dados anônimos listados na seção 2.3.</p>
   <h3>2.3. Diagnóstico opcional do aplicativo (opt-in — desligado por padrão)</h3>
@@ -85,13 +85,16 @@
     <tr><td>Quantidade de otimizações aplicadas</td><td>Entender o uso geral do aplicativo, sem detalhar quais itens você aplicou</td></tr>
     <tr><td>Trecho do log de erro, limpo</td><td>Identificar a causa de falhas do aplicativo; o trecho é limpo antes do envio para não conter dados pessoais</td></tr>
   </table>
-  <p>O diagnóstico é <strong>anônimo</strong>: ele <strong>não</strong> inclui a sua chave de licença, nenhum identificador do seu computador ou de você, nenhum caminho de arquivo e nenhum nome de usuário. Não é possível identificar você a partir dos dados do diagnóstico.</p>
+  <p>O diagnóstico é <strong>anônimo</strong>: ele <strong>não</strong> inclui a sua chave de licença, nenhum identificador do seu computador ou de você, nenhum caminho de arquivo e nenhum nome de usuário. Não é possível identificar você a partir dos dados do diagnóstico. O servidor vê o endereço IP de origem no transporte, como em qualquer requisição, e o usa só para limitar abusos em memória (janela de 60 segundos, sem persistir) — ele nunca é guardado junto ao relatório.</p>
   <p>Se você desligar a opção "Compartilhar diagnóstico", o envio para imediatamente — nenhum dado novo é enviado a partir daí.</p>
   <h3>2.4. Pagamentos — Mercado Pago</h3>
   <p>Os pagamentos são processados exclusivamente pelo <strong>Mercado Pago</strong>. O OtimizerFPS <strong>não recebe, não vê e não armazena dados de cartão de crédito, débito ou qualquer dado bancário</strong> do comprador. Esses dados são tratados diretamente pelo Mercado Pago, conforme a política de privacidade dele.</p>
   <p>Após a confirmação do pagamento aprovado, a sua chave de licença é enviada para o e-mail informado na compra.</p>
   <h3>2.5. Contato com o suporte</h3>
   <p>Quando você entra em contato com o suporte humano por e-mail (ghosttyboyy229@gmail.com) ou WhatsApp (+55 41 98712-3976), usamos apenas as informações que você mesmo nos envia — por exemplo, o seu e-mail, o seu número e a sua chave de licença — para responder ao seu pedido, conferir a compra e, quando for o caso, processar um reembolso ou revogar uma chave. Não pedimos nem armazenamos senhas, CPF ou dados de cartão por esses canais, e você nunca deve enviá-los.</p>
+
+  <h3>2.6. Dados guardados no seu próprio PC (AppData)</h3>
+  <p>O aplicativo guarda dados locais no seu PC, na pasta de dados do aplicativo (AppData): as configurações, os backups de reversão das chaves de registro, o estado da licença, os logs e os arquivos de atualização. Nada disso é enviado aos nossos servidores — exceto a validação da licença (seção 2.2) e o diagnóstico opcional (seção 2.3). Para restaurar os ajustes do Windows aos padrões, use o botão "Reverter tudo" no aplicativo antes de desinstalá-lo; ao desinstalar, os dados locais do aplicativo são removidos.</p>
 
   <h3>3. Base legal (LGPD — Lei nº 13.709/2018)</h3>
   <p>Tratamos os poucos dados descritos acima com as seguintes bases legais da LGPD:</p>
@@ -133,7 +136,7 @@
     <li>Acesso restrito ao painel de licenças, protegido por token de administrador;</li>
     <li>Limite de tentativas de acesso para dificultar adivinhação de chaves ou de credenciais;</li>
     <li>Cabeçalhos de segurança no site e no servidor de licenças;</li>
-    <li>Guardamos apenas os dados da tabela da seção 2.2. O painel de licenças é protegido por token de administrador e o acesso ao banco é restrito. Atenção: o backup das licenças é guardado em texto puro num repositório privado do GitHub — só quem tem acesso ao repositório vê as chaves, e o repositório nunca será tornado público.</li>
+    <li>Guardamos apenas os dados da tabela da seção 2.2. O painel de licenças é protegido por token de administrador e o acesso ao banco é restrito. Atenção: o backup das licenças é cifrado com AES-256-GCM antes de ser guardado num repositório privado do GitHub — só quem tem a chave de cifragem e acesso ao repositório vê as chaves, e o repositório nunca será tornado público.</li>
   </ul>
   <p>Nenhum sistema é 100% seguro. Se você suspeitar de uso indevido da sua chave de licença, avise o suporte imediatamente pelo e-mail ghosttyboyy229@gmail.com para que a chave possa ser verificada e, se necessário, revogada e substituída.</p>
   <p><strong>Atenção:</strong> a sua chave de licença é pessoal. Não a compartilhe publicamente. Chaves compartilhadas ou revendidas podem ser revogadas.</p>
@@ -166,7 +169,7 @@
   <h3>1. O que é o OtimizerFPS</h3>
   <p>O OtimizerFPS é um aplicativo para Windows 10/11 (64-bit) que aplica otimizações de sistema voltadas a jogos: ajustes de energia, de rede, de registro do Windows e de limpeza, com o objetivo de melhorar a estabilidade, o tempo de resposta (frametime, 1% Low) e a latência de entrada (input lag) em jogos.</p>
   <ul>
-    <li>O aplicativo possui <strong>26 otimizações</strong>, todas <strong>reversíveis em 1 clique</strong>.</li>
+    <li>O aplicativo possui <strong>26 otimizações</strong>, quase todas <strong>reversíveis em 1 clique</strong> — a exceção são as duas limpezas definitivas (Limpar arquivos temporários e Limpar Prefetch antigo), que apagam arquivos de vez e não têm como desfazer.</li>
     <li>Antes de aplicar alterações, o aplicativo <strong>cria um ponto de restauração do Windows</strong> e faz <strong>backup das chaves de registro alteradas</strong>, permitindo desfazer tudo.</li>
     <li>O aplicativo <strong>roda como administrador</strong>, porque precisa de permissão para alterar configurações do sistema.</li>
     <li>A versão gratuita requer a instalação do <strong>.NET 8 Desktop Runtime</strong>; a versão paga é autocontida (não exige instalação separada do .NET).</li>
@@ -176,21 +179,22 @@
   <table>
     <tr><th>Plano</th><th>Preço</th><th>O que inclui</th></tr>
     <tr><td>Grátis</td><td>R$ 0</td><td>Pontuação (Score 0–100) + análise de gargalo + 5 itens gratuitos + reversão</td></tr>
-    <tr><td>Mensal</td><td>R$ 10 (vale 30 dias)</td><td>Aplicativo OtimizerFPS + OtimizerFPS Monitor + OtimizerFPS Drivers, tudo incluso</td></tr>
+    <tr><td>30 Dias (Avulso)</td><td>R$ 10 (vale 30 dias)</td><td>Aplicativo OtimizerFPS + OtimizerFPS Monitor + OtimizerFPS Drivers, tudo incluso</td></tr>
     <tr><td>Vitalício</td><td>R$ 30 (pagamento único)</td><td>Aplicativo OtimizerFPS + OtimizerFPS Monitor + OtimizerFPS Drivers, tudo incluso, sem expiração</td></tr>
   </table>
   <p>Os preços podem ser alterados no futuro, mas <strong>nunca de forma retroativa</strong>: quem já comprou mantém as condições da compra. Licenças mensais expiram em 30 dias a partir da ativação; licenças vitalícias não expiram.</p>
-  <p>O OtimizerFPS Monitor (monitoramento de FPS, temperatura e uso de CPU/GPU) e o OtimizerFPS Drivers (verificação de drivers desatualizados) são aplicativos opcionais incluídos nos planos pagos (Mensal e Vitalício), sem custo adicional, e usam a mesma licença da compra.</p>
+  <p>O OtimizerFPS Monitor (monitoramento de FPS, temperatura e uso de CPU/GPU) e o OtimizerFPS Drivers (verificação de drivers desatualizados) são recursos embutidos no aplicativo principal, liberados nos planos pagos (30 Dias (Avulso) e Vitalício), sem custo adicional, e usam a mesma licença da compra.</p>
 
   <h3>3. Licença de uso</h3>
-  <p>Ao comprar ou baixar o OtimizerFPS, você recebe uma licença <strong>pessoal, intransferível e não exclusiva</strong> para usar o aplicativo no seu computador, conforme o plano contratado.</p>
+  <p>Ao comprar ou baixar o OtimizerFPS, você recebe uma licença <strong>pessoal e não exclusiva</strong> para usar o aplicativo no seu computador, conforme o plano contratado.</p>
   <p>Você <strong>não pode</strong>:</p>
   <ul>
-    <li>Revender, alugar, emprestar, doar ou transferir a sua chave de licença;</li>
+    <li>Revender, alugar, emprestar ou doar a sua chave de licença;</li>
     <li>Compartilhar a sua chave publicamente;</li>
     <li>Copiar, modificar, descompilar ou tentar extrair o código-fonte do aplicativo;</li>
     <li>Usar o aplicativo para qualquer finalidade ilegal.</li>
   </ul>
+  <p>Cada chave vale em 1 PC. Se você trocar de PC ou formatar o computador, a chave transfere junto: fale com o suporte (e-mail ghosttyboyy229@gmail.com ou WhatsApp +55 41 98712-3976) que a gente libera a chave no PC novo, sem custo. Revenda e compartilhamento continuam proibidos.</p>
   <p>A chave de licença é validada pela internet a cada abertura do aplicativo. A primeira validação pode demorar um pouquinho. O aplicativo também funciona offline por até 7 dias após a última validação online. Licenças expiradas ou revogadas bloqueiam o uso das funções pagas.</p>
   <p>Podemos revogar uma licença em caso de violação destes termos, fraude, estorno indevido ou compartilhamento/revenda da chave.</p>
 
@@ -201,7 +205,7 @@
     <li>Mede o desempenho do seu PC (benchmark de CPU, RAM, disco e renderização) e calcula uma pontuação (Score);</li>
     <li>Analisa o resultado e sugere otimizações e presets, com linguagem honesta e sem promessas de ganho fixo de FPS;</li>
     <li>Cria ponto de restauração do Windows e backup das chaves de registro antes de alterar qualquer coisa;</li>
-    <li>Permite reverter todas as otimizações em 1 clique.</li>
+    <li>Permite reverter quase todas as otimizações em 1 clique — exceto as duas limpezas definitivas (Limpar arquivos temporários e Limpar Prefetch antigo), que apagam arquivos de vez.</li>
     <li>Pode enviar um <strong>diagnóstico anônimo e opcional</strong> (versão do app e do Windows, CPU/GPU/RAM/tipo de disco, Score do benchmark e resultado por teste, quantidade de otimizações aplicadas e trecho limpo do log de erro) para ajudar a corrigir erros — <strong>somente se você ligar</strong> a opção "Compartilhar diagnóstico" na seção Licença do app. Ela vem desligada por padrão, não inclui chave de licença, identificador, caminhos ou nome de usuário, e pode ser desligada quando você quiser. Veja a seção 2.3 da Política de Privacidade.</li>
   </ul>
   <h3>4.2. O que o aplicativo NÃO faz</h3>
@@ -213,7 +217,7 @@
     <li><strong>Não promete um ganho fixo de FPS:</strong> o resultado varia conforme o hardware, os jogos e as configurações de cada PC. Qualquer número de FPS exibido é uma medição ou estimativa do seu próprio PC, não uma garantia.</li>
   </ul>
   <h3>4.3. Compatibilidade com anti-cheats</h3>
-  <p>O OtimizerFPS é compatível com os principais sistemas anti-cheat — Vanguard, VAC, EAC e BattlEye — justamente porque não injeta código, não altera arquivos de jogos e não acessa memória de processos. Ainda assim, não nos responsabilizamos por punições aplicadas por terceiros (desenvolvedoras de jogos ou plataformas) por motivos alheios ao nosso aplicativo, como o uso de outros programas no mesmo computador.</p>
+  <p>O OtimizerFPS não interfere com os principais sistemas anti-cheat — Vanguard, VAC, EAC e BattlEye — justamente porque não injeta código, não altera arquivos de jogos e não acessa memória de processos. Ainda assim, não nos responsabilizamos por punições aplicadas por terceiros (desenvolvedoras de jogos ou plataformas) por motivos alheios ao nosso aplicativo, como o uso de outros programas no mesmo computador.</p>
 
   <h3>5. Requisitos e instalação</h3>
   <ul>
@@ -236,7 +240,7 @@
 
   <h3>8. Cancelamento</h3>
   <ul>
-    <li><strong>Planos mensais:</strong> não há renovação automática. Ao fim dos 30 dias, a licença simplesmente expira, salvo se você comprar novamente. Não há cobrança recorrente.</li>
+    <li><strong>Planos de 30 dias (Avulso):</strong> não há renovação automática. Ao fim dos 30 dias, a licença simplesmente expira, salvo se você comprar novamente. Não há cobrança recorrente.</li>
     <li><strong>Planos vitalícios:</strong> não expiram e não precisam de cancelamento.</li>
     <li>Se você quiser encerrar o uso, basta desinstalar o aplicativo. A exclusão dos dados da licença pode ser solicitada conforme a seção 7 da Política de Privacidade, respeitadas as obrigações legais de guarda de registros da venda.</li>
   </ul>
