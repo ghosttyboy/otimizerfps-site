@@ -75,3 +75,11 @@
 # 10049 — "Storable and Cacheable Content". Mesmo motivo do 10015/10050:
 # página estática pública; cacheável por design.
 10049	IGNORE	.*
+
+# 10031 — "User Controllable HTML Element Attribute (Potential XSS)".
+# Falso positivo: o ZAP submete o form de feedback (?fbType=Sugestão...)
+# e casa o valor do parâmetro com o atributo value="Sugestão" fixo do
+# radio do próprio formulário. Site estático, sem reflexão server-side;
+# nenhum JS lê location.search; o form só monta mailto/WhatsApp com
+# encodeURIComponent. Confirmado nas runs 47864493004 e 47871753073.
+10031	IGNORE	.*
