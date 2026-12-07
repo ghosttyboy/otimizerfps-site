@@ -42,7 +42,7 @@
 </header>
 <main>
   <h1>Política de Privacidade e Termos de Uso</h1>
-  <p class="meta">Última atualização: 05 de dezembro de 2026 &middot; Site: otimizerfps.com.br &middot; Produto: OtimizerFPS — otimizador de PC gamer para Windows 10/11 64-bit</p>
+  <p class="meta">Última atualização: 07 de dezembro de 2026 &middot; Site: otimizerfps.com.br &middot; Produto: OtimizerFPS — otimizador de PC gamer para Windows 10/11 64-bit</p>
 
   <h2>PARTE 1 — POLÍTICA DE PRIVACIDADE</h2>
 
@@ -57,7 +57,7 @@
 
   <h3>2. Quais dados coletamos — e quais não coletamos</h3>
   <h3>2.1. Dados dos visitantes no site</h3>
-  <p>Navegar no site não exige cadastro e não coleta dados pessoais. Se você usar o chat de suporte do site, pediremos seu nome e e-mail para responder — esses dados só saem do seu navegador quando você clicar em enviar (pela abertura do seu próprio aplicativo de e-mail) ou em copiar (para a sua área de transferência) (veja a seção 2.4).</p>
+  <p>Navegar no site não exige cadastro e não coleta dados pessoais. Se você usar o chat de suporte do site, pediremos seu nome e e-mail para responder — esses dados só saem do seu navegador quando você clicar em enviar (pela abertura do seu próprio aplicativo de e-mail) ou em copiar (para a sua área de transferência) (veja a seção 2.5).</p>
   <p>A seção "Pergunte à IA" funciona <strong>apenas no navegador do visitante</strong>: as perguntas e respostas não são enviadas a nenhum servidor do OtimizerFPS nem armazenadas por nós, e ela não pede nome, e-mail ou telefone.</p>
   <p>Para exibir a página, o navegador carrega as fontes do site a partir do Google Fonts e a página é entregue pela nossa hospedagem (Render, por meio da Cloudflare). Ao carregar esses recursos, esses serviços recebem dados técnicos necessários para entregar a página, como o endereço IP e informações do navegador. Não usamos esses dados para identificar visitantes nem para publicidade.</p>
   <h3>2.2. Dados armazenados pelo servidor de licenças</h3>
@@ -72,17 +72,32 @@
     <tr><td>Registro de validações (chave, ID de máquina, resultado, data/hora — últimas 200)</td><td>Validar o uso e detectar tentativas de adivinhar chaves</td></tr>
     <tr><td>ID de máquina (um código aleatório gerado no seu PC, sem relação com seu nome ou hardware)</td><td>Acompanhar as validações da licença. Ele aparece apenas no registro das últimas 200 validações, não fica gravado junto à sua licença, e em casos raros de falha ao gerar o código o app pode enviar o nome do computador no lugar.</td></tr>
   </table>
-  <p><strong>Não coletamos</strong> nome, endereço, CPF, dados de cartão, senhas, arquivos do seu computador, lista de programas instalados ou qualquer informação sobre o que você faz no seu PC. O aplicativo não envia dados sobre os seus jogos, seu hardware ou o resultado do benchmark — isso fica só no seu PC. A única coisa enviada aos nossos servidores é a sua chave de licença e o ID de máquina, a cada abertura do app, para validar a licença (veja a seção 2.2).</p>
-  <h3>2.3. Pagamentos — Mercado Pago</h3>
+  <p><strong>Não coletamos</strong> nome, endereço, CPF, dados de cartão, senhas, arquivos do seu computador, lista de programas instalados ou qualquer informação sobre o que você faz no seu PC. O aplicativo não envia dados sobre os seus jogos, seu hardware ou o resultado do benchmark — isso fica só no seu PC, exceto pelo diagnóstico opcional da seção 2.3, que só é enviado se você ligar essa opção. A única coisa enviada aos nossos servidores é a sua chave de licença e o ID de máquina, a cada abertura do app, para validar a licença (veja a seção 2.2) — e, se você ligar o diagnóstico, os dados anônimos listados na seção 2.3.</p>
+  <h3>2.3. Diagnóstico opcional do aplicativo (opt-in — desligado por padrão)</h3>
+  <p>O aplicativo possui um recurso opcional de <strong>diagnóstico</strong>, que serve para sabermos como o OtimizerFPS está rodando em outros computadores e para corrigirmos erros. Ele vem <strong>desligado por padrão</strong>: <strong>nada é enviado sem o seu consentimento</strong>. O diagnóstico só passa a enviar dados depois que você liga a opção <strong>"Compartilhar diagnóstico"</strong>, na seção <strong>Licença</strong> do aplicativo — e você pode desligá-la quando quiser, no mesmo lugar.</p>
+  <p>Quando a opção está ligada, o aplicativo envia <strong>somente</strong> estes dados:</p>
+  <table>
+    <tr><th>Dado enviado</th><th>Para quê</th></tr>
+    <tr><td>Versão do aplicativo</td><td>Saber em qual versão o erro ou o comportamento aconteceu</td></tr>
+    <tr><td>Versão e build do Windows</td><td>Identificar problemas específicos de uma versão do sistema</td></tr>
+    <tr><td>CPU, GPU, quantidade de RAM e tipo de disco</td><td>Entender em que tipos de hardware o app roda bem ou apresenta problemas</td></tr>
+    <tr><td>Pontuação (Score) do benchmark e resultado por teste</td><td>Saber como o desempenho medido se comporta em diferentes PCs</td></tr>
+    <tr><td>Quantidade de otimizações aplicadas</td><td>Entender o uso geral do aplicativo, sem detalhar quais itens você aplicou</td></tr>
+    <tr><td>Trecho do log de erro, limpo</td><td>Identificar a causa de falhas do aplicativo; o trecho é limpo antes do envio para não conter dados pessoais</td></tr>
+  </table>
+  <p>O diagnóstico é <strong>anônimo</strong>: ele <strong>não</strong> inclui a sua chave de licença, nenhum identificador do seu computador ou de você, nenhum caminho de arquivo e nenhum nome de usuário. Não é possível identificar você a partir dos dados do diagnóstico.</p>
+  <p>Se você desligar a opção "Compartilhar diagnóstico", o envio para imediatamente — nenhum dado novo é enviado a partir daí.</p>
+  <h3>2.4. Pagamentos — Mercado Pago</h3>
   <p>Os pagamentos são processados exclusivamente pelo <strong>Mercado Pago</strong>. O OtimizerFPS <strong>não recebe, não vê e não armazena dados de cartão de crédito, débito ou qualquer dado bancário</strong> do comprador. Esses dados são tratados diretamente pelo Mercado Pago, conforme a política de privacidade dele.</p>
   <p>Após a confirmação do pagamento aprovado, a sua chave de licença é enviada para o e-mail informado na compra.</p>
-  <h3>2.4. Contato com o suporte</h3>
+  <h3>2.5. Contato com o suporte</h3>
   <p>Quando você entra em contato com o suporte humano por e-mail (ghosttyboyy229@gmail.com) ou WhatsApp (+55 41 98712-3976), usamos apenas as informações que você mesmo nos envia — por exemplo, o seu e-mail, o seu número e a sua chave de licença — para responder ao seu pedido, conferir a compra e, quando for o caso, processar um reembolso ou revogar uma chave. Não pedimos nem armazenamos senhas, CPF ou dados de cartão por esses canais, e você nunca deve enviá-los.</p>
 
   <h3>3. Base legal (LGPD — Lei nº 13.709/2018)</h3>
   <p>Tratamos os poucos dados descritos acima com as seguintes bases legais da LGPD:</p>
   <ul>
     <li><strong>Execução de contrato</strong> (art. 7º, V): armazenar a chave de licença, o plano, a validade e o ID anônimo de máquina é necessário para entregar o produto que você comprou e validar o seu uso.</li>
+    <li><strong>Consentimento</strong> (art. 7º, I): o diagnóstico opcional descrito na seção 2.3 só é enviado quando você liga a opção "Compartilhar diagnóstico" no aplicativo. Você pode revogar esse consentimento a qualquer momento desligando a opção, e o envio para na hora.</li>
     <li><strong>Legítimo interesse</strong> (art. 7º, IX): responder às suas mensagens de suporte e proteger o produto contra uso indevido das licenças.</li>
     <li><strong>Cumprimento de obrigação legal</strong> (art. 7º, II): quando a lei exigir a guarda de algum registro relacionado à venda.</li>
   </ul>
@@ -90,6 +105,7 @@
   <h3>4. Por quanto tempo guardamos os dados</h3>
   <ul>
     <li><strong>Dados da licença</strong> (chave, e-mail, plano, validade e registro de validações): guardados enquanto a licença estiver ativa. Após expirar, ser revogada ou ser excluída a seu pedido, removemos o registro do banco ativo — mas cópias podem permanecer nos backups (veja a seção 4.1). Licenças vitalícias ficam registradas enquanto o produto existir, salvo pedido de exclusão.</li>
+    <li><strong>Dados do diagnóstico opcional</strong> (seção 2.3): guardados apenas pelo tempo necessário para analisar o funcionamento do aplicativo e corrigir erros. Como são anônimos — sem chave de licença, sem identificador, sem caminhos e sem nome de usuário —, não é possível associá-los a você, e eles não são usados para nenhuma outra finalidade.</li>
     <li><strong>Mensagens de suporte</strong> (e-mail e WhatsApp): apagadas após a resolução do pedido, salvo quando precisarem ser guardadas para comprovar um reembolso ou disputa.</li>
     <li><strong>Dados de pagamento:</strong> não guardamos nenhum — eles ficam apenas com o Mercado Pago.</li>
   </ul>
@@ -99,6 +115,7 @@
 
   <h3>5. Com quem compartilhamos os dados</h3>
   <p>Não vendemos, alugamos ou compartilhamos os seus dados com terceiros para fins de marketing.</p>
+  <p>Os dados do diagnóstico opcional (seção 2.3) não são compartilhados com terceiros: são anônimos e usados apenas internamente para entender como o aplicativo está rodando e corrigir erros.</p>
   <p>Seus dados são compartilhados apenas com:</p>
   <ul>
     <li><strong>Mercado Pago</strong>, para processar o pagamento e confirmar a compra (o Mercado Pago trata os dados de pagamento conforme a política dele);</li>
@@ -187,6 +204,7 @@
     <li>Analisa o resultado e sugere otimizações e presets, com linguagem honesta e sem promessas de ganho fixo de FPS;</li>
     <li>Cria ponto de restauração do Windows e backup das chaves de registro antes de alterar qualquer coisa;</li>
     <li>Permite reverter todas as otimizações em 1 clique.</li>
+    <li>Pode enviar um <strong>diagnóstico anônimo e opcional</strong> (versão do app e do Windows, CPU/GPU/RAM/tipo de disco, Score do benchmark e resultado por teste, quantidade de otimizações aplicadas e trecho limpo do log de erro) para ajudar a corrigir erros — <strong>somente se você ligar</strong> a opção "Compartilhar diagnóstico" na seção Licença do app. Ela vem desligada por padrão, não inclui chave de licença, identificador, caminhos ou nome de usuário, e pode ser desligada quando você quiser. Veja a seção 2.3 da Política de Privacidade.</li>
   </ul>
   <h3>4.2. O que o aplicativo NÃO faz</h3>
   <ul>
