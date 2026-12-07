@@ -750,6 +750,156 @@
         .btn-lime::after, .hero-ctas .btn-lime, .mon-live-dot, .mon-win-bar .live, .chat-fab .dot-live{ animation:none !important; }
       }
 
+
+      /* ===== Rodada de design D28–D49 ===== */
+      /* D41 — navegação por seções */
+      .section-nav{ position:sticky; top:74px; z-index:39; margin-top:8px; }
+      .section-nav-in{ display:flex; gap:6px; overflow-x:auto; scrollbar-width:none; background:rgba(16,11,48,.92); backdrop-filter:blur(14px); border:1px solid var(--line); border-radius:999px; padding:7px 10px; box-shadow:0 10px 26px rgba(3,0,24,.4); }
+      .section-nav-in::-webkit-scrollbar{ display:none; }
+      .section-nav a{ flex:none; text-decoration:none; font-family:"Archivo",sans-serif; font-weight:600; font-size:.84rem; color:var(--ink2); padding:8px 13px; border-radius:999px; white-space:nowrap; min-height:38px; display:inline-flex; align-items:center; }
+      .section-nav a:hover, .section-nav a:focus-visible{ color:var(--ink); background:rgba(255,255,255,.07); }
+      .section-nav a.sn-cta{ background:var(--grad-btn); color:#fff; }
+      @media (max-width:640px){ .section-nav{ top:70px; } .section-nav-in{ border-radius:16px; } }
+
+      /* D28/D29/D46 — hero: mockup protagonista, score grande */
+      .hero .mock{ max-width:820px; }
+      .mock-hero-score{ text-align:center; padding:6px 0 2px; }
+      .mock-hero-score .ring{ width:150px; height:150px; margin:0 auto; }
+      .mock-hero-score .ring svg{ width:150px; height:150px; }
+      .mock-hero-score .ring .num b{ font-size:2.6rem; }
+      .mock-hero-score .ring .num small{ font-size:.74rem; }
+      .mock-hero-title{ font-family:"Archivo",sans-serif; font-weight:700; font-size:1.15rem; margin-top:12px; }
+      .mock-bonus{ display:inline-flex; margin-top:8px; font-family:"Archivo",sans-serif; font-size:.8rem; font-weight:700; color:var(--violet-strong); background:rgba(139,92,246,.16); border:1px solid rgba(167,139,250,.45); border-radius:999px; padding:5px 12px; }
+      .mock-bneck{ background:rgba(56,189,248,.1); border:1px solid rgba(56,189,248,.4); border-radius:12px; padding:13px 16px; font-size:.93rem; line-height:1.55; }
+      .mock-bneck strong{ font-family:"Archivo",sans-serif; }
+      .mock-disclaimer{ font-size:.82rem; color:var(--on-dark2); border:1px dashed var(--line); border-radius:10px; padding:10px 14px; text-align:center; }
+      .hero .sub{ max-width:36rem; }
+      @media (max-width:640px){
+        .hero{ padding-top:56px; }
+        .hero h1{ font-size:clamp(2.1rem,11.5vw,3rem); max-width:12ch; margin-left:auto; margin-right:auto; }
+        .hero-ctas{ flex-direction:column; align-items:stretch; max-width:340px; margin-left:auto; margin-right:auto; }
+        .hero-ctas .btn{ width:100%; }
+        .hero-ctas .btn-ghost{ background:transparent; border-color:transparent; text-decoration:underline; min-height:44px; }
+      }
+
+      /* D33 — "O que muda": grade uniforme de 6 cards */
+      .benef-layout{ grid-template-columns:1fr; gap:28px; }
+      .benef-intro{ position:static; max-width:640px; }
+      .benef-list{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+      @media (max-width:900px){ .benef-list{ grid-template-columns:repeat(2,1fr); } }
+      @media (max-width:560px){ .benef-list{ grid-template-columns:1fr; } }
+      .benef-item{ background:linear-gradient(165deg, rgba(255,255,255,.055), rgba(255,255,255,.02)); border:1px solid var(--line); border-radius:var(--radius); padding:24px; }
+      .benef-item:first-child{ padding-top:24px; }
+      .benef-item:last-child{ border-bottom:1px solid var(--line); }
+      .benef-item .bic{ width:44px; height:44px; border-radius:11px; background:var(--lime-soft); border:1px solid rgba(56,189,248,.35); display:grid; place-items:center; margin-bottom:14px; }
+      .benef-item .bic svg{ width:23px; height:23px; stroke:var(--lime-strong); fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+      .benef-item.is-rev{ border-color:rgba(56,189,248,.55); background:linear-gradient(165deg, rgba(56,189,248,.14), rgba(139,92,246,.08) 60%, rgba(255,255,255,.02)); }
+      .benef-item.is-rev .bic{ background:linear-gradient(135deg,#0ea5e9,#8b5cf6); border-color:transparent; }
+      .benef-item.is-rev .bic svg{ stroke:#fff; }
+
+      /* D32 — presets: nota de escopo */
+      .preset-note{ margin-top:18px; background:rgba(255,255,255,.04); border:1px dashed var(--line); border-radius:12px; padding:14px 18px; font-size:.93rem; color:var(--on-dark2); max-width:820px; }
+      .preset-note strong{ color:var(--on-dark); font-family:"Archivo",sans-serif; }
+      .game h3{ font-size:1.45rem; letter-spacing:-.01em; }
+
+      /* D35 — blocos visuais de segurança */
+      .sec-blocks{ display:grid; grid-template-columns:repeat(5,1fr); gap:14px; margin-bottom:26px; }
+      @media (max-width:980px){ .sec-blocks{ grid-template-columns:repeat(2,1fr); } }
+      @media (max-width:520px){ .sec-blocks{ grid-template-columns:1fr; } }
+      .sec-block{ background:linear-gradient(165deg, rgba(255,255,255,.055), rgba(255,255,255,.02)); border:1px solid var(--line); border-radius:var(--radius); padding:20px; }
+      .sec-block .ic{ width:42px; height:42px; border-radius:11px; background:var(--lime-soft); border:1px solid rgba(56,189,248,.35); display:grid; place-items:center; margin-bottom:12px; }
+      .sec-block .ic svg{ width:22px; height:22px; stroke:var(--lime-strong); fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+      .sec-block h3{ font-size:.98rem; margin-bottom:5px; }
+      .sec-block p{ color:var(--ink2); font-size:.88rem; line-height:1.5; }
+      .vt-seal{ margin-top:16px; display:flex; flex-wrap:wrap; align-items:center; gap:10px 16px; background:rgba(255,255,255,.03); border:1px solid var(--line); border-radius:12px; padding:14px 18px; font-size:.92rem; }
+      .vt-seal b{ font-family:"Archivo",sans-serif; }
+      .vt-seal .vt-date{ color:var(--ink2); font-size:.85rem; }
+      .vt-seal a{ color:var(--lime-strong); font-weight:600; }
+
+      /* D36 — Monitor: palco grande */
+      .mon-stage{ min-height:420px; background:
+        radial-gradient(560px 300px at 18% 8%, rgba(219,39,119,.28), transparent 62%),
+        radial-gradient(520px 300px at 85% 90%, rgba(34,211,238,.24), transparent 62%),
+        radial-gradient(420px 260px at 60% 30%, rgba(139,92,246,.3), transparent 64%),
+        repeating-linear-gradient(0deg, transparent 0 34px, rgba(255,255,255,.045) 34px 35px),
+        repeating-linear-gradient(90deg, transparent 0 34px, rgba(255,255,255,.045) 34px 35px),
+        linear-gradient(160deg,#241657,#120b34); }
+      .mon-caps{ position:absolute; left:20px; top:16px; display:flex; flex-wrap:wrap; gap:7px; max-width:55%; }
+      .mon-caps span{ font-family:"Archivo",sans-serif; font-size:.7rem; font-weight:700; letter-spacing:.07em; background:rgba(10,6,32,.72); border:1px solid rgba(125,211,252,.4); color:var(--lime-strong); border-radius:999px; padding:4px 10px; }
+      .mon-illus{ position:absolute; left:20px; bottom:44px; font-size:.8rem; color:var(--on-dark2); }
+      @media (max-width:640px){ .mon-caps{ max-width:100%; position:static; margin-bottom:14px; } .mon-stage{ min-height:0; } .mon-illus{ position:static; margin-top:14px; display:block; } }
+
+      /* D34 — planos: reembolso visível + detalhes expansíveis */
+      .refund-strip{ max-width:820px; margin:0 auto 26px; display:flex; align-items:center; justify-content:center; gap:10px; text-align:center; background:rgba(56,189,248,.1); border:1px solid rgba(56,189,248,.45); border-radius:12px; padding:13px 18px; font-size:.95rem; }
+      .refund-strip svg{ width:20px; height:20px; stroke:var(--lime-strong); fill:none; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; flex:none; }
+      .plan .price .val{ font-size:4.4rem; }
+      .plan details.plan-more{ margin:0 0 20px; border-top:1px dashed var(--line); padding-top:14px; }
+      .plan details.plan-more summary{ cursor:pointer; font-family:"Archivo",sans-serif; font-weight:600; font-size:.92rem; color:var(--lime-strong); list-style:none; min-height:44px; display:flex; align-items:center; }
+      .plan details.plan-more summary::-webkit-details-marker{ display:none; }
+      .plan details.plan-more ul{ border-top:0; margin:8px 0 4px; padding:0; }
+
+      /* D39 — Como funciona: linha de conexão */
+      .steps{ position:relative; }
+      @media (min-width:821px){
+        .steps::before{ content:""; position:absolute; top:52px; left:16%; right:16%; height:2px; background:linear-gradient(90deg, rgba(56,189,248,.55), rgba(139,92,246,.55), rgba(244,114,182,.55)); z-index:0; }
+        .step{ z-index:1; }
+      }
+      @media (max-width:820px){
+        .steps{ gap:0; }
+        .step{ border-radius:0; border-bottom:0; }
+        .step:first-child{ border-radius:var(--radius) var(--radius) 0 0; }
+        .step:last-child{ border-radius:0 0 var(--radius) var(--radius); border-bottom:1px solid var(--line); }
+      }
+      .step .lead-line{ font-family:"Archivo",sans-serif; font-weight:700; font-size:1.02rem; margin-bottom:4px; }
+
+      /* D38 — O que mudou: selo de versão */
+      .ver-badge{ display:inline-flex; align-items:center; gap:10px; background:var(--grad-btn); color:#fff; font-family:"Archivo",sans-serif; font-weight:800; font-size:1.05rem; border-radius:12px; padding:10px 18px; box-shadow:0 10px 24px rgba(37,99,235,.35); }
+      .ver-meta{ display:block; margin-top:8px; color:var(--ink2); font-size:.88rem; }
+
+      /* D42 — O que o app NÃO faz: grade de cards */
+      .naofaz-box{ display:grid; grid-template-columns:1fr 1fr; gap:12px; max-width:900px; background:transparent; border:0; padding:0; font-family:inherit; }
+      @media (max-width:640px){ .naofaz-box{ grid-template-columns:1fr; } }
+      .naofaz-box p{ background:#0d0928; border:1px solid rgba(248,113,113,.35); border-radius:12px; padding:16px 18px; }
+
+      /* D40 — rodapé em colunas */
+      .foot-grid{ grid-template-columns:1.4fr .8fr .8fr .8fr .9fr; }
+      @media (max-width:980px){ .foot-grid{ grid-template-columns:1fr 1fr; } }
+      @media (max-width:480px){ .foot-grid{ grid-template-columns:1fr; } }
+      .foot-col a{ display:block; padding:6px 0; min-height:32px; }
+
+      /* D30/D43 — IA: experiências distintas + resultado sem parede */
+      .ia-card{ position:relative; }
+      .ia-card .ia-kind{ display:inline-flex; font-family:"Archivo",sans-serif; font-size:.72rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; border-radius:999px; padding:5px 11px; margin-bottom:12px; }
+      .ia-card.hl .ia-kind{ background:rgba(139,92,246,.2); border:1px solid rgba(167,139,250,.5); color:var(--violet-strong); }
+      .ia-card.chat .ia-kind{ background:rgba(56,189,248,.13); border:1px solid rgba(56,189,248,.45); color:var(--lime-strong); }
+      .ia-rel{ font-size:.9rem; color:var(--ink2); border-left:3px solid rgba(56,189,248,.5); padding:2px 0 2px 12px; margin-bottom:16px; line-height:1.55; }
+      .ia-score{ flex-direction:column; text-align:center; gap:8px; padding:22px 18px; }
+      .ia-score .big{ font-size:3.6rem; }
+      .ia-bneck{ font-size:1rem; padding:16px 18px; }
+      .ia-recs ul li{ background:rgba(255,255,255,.04); border:1px solid var(--line); border-radius:12px; padding:12px 14px; }
+      .ia-field select{ min-height:46px; }
+      @media (max-width:640px){ .ia-card{ padding:20px; } .ia-field{ margin-bottom:12px; } }
+
+      /* D37 — FAQ: categorias com ícone + accordion compacto no mobile */
+      .faq-cat .fc-ic{ width:30px; height:30px; border-radius:9px; background:var(--lime-soft); border:1px solid rgba(56,189,248,.35); display:grid; place-items:center; flex:none; font-size:.95rem; }
+      @media (max-width:640px){
+        details.faq summary{ padding:13px 16px; font-size:.95rem; min-height:48px; }
+        details.faq .a{ padding:0 16px 14px; font-size:.92rem; }
+        .faq-cat{ margin:22px 0 10px; font-size:1rem; }
+      }
+
+      /* D47/D49 — mobile: filtros com rolagem própria, ritmo entre seções */
+      @media (max-width:640px){
+        .exp-chips{ flex-wrap:nowrap; overflow-x:auto; padding-bottom:6px; scrollbar-width:none; margin:0 -20px; padding-left:20px; padding-right:20px; }
+        .exp-chips::-webkit-scrollbar{ display:none; }
+        .exp-chip{ flex:none; }
+        section{ border-top:1px solid rgba(169,180,255,.07); }
+        section:first-of-type{ border-top:0; }
+      }
+      /* D48 — menu mobile: trava de rolagem */
+      body.menu-locked{ overflow:hidden; }
+      .nav-panel a{ font-size:1.05rem; padding:15px 12px; min-height:52px; }
+      .nav-panel .btn{ margin-top:8px; width:100%; }
     </style>
   </head>
   <body>
@@ -786,8 +936,14 @@
         <a href="#como-funciona">Como funciona</a>
         <a href="#suporte">Suporte</a>
         <a href="#faq">Dúvidas</a>
+        <a href="#planos">Ver planos</a>
+        <a class="btn btn-lime" href="https://github.com/ghosttyboy/otimizerfps-site/releases/download/v1.0-gratis/OtimizerFPS.exe" rel="noopener">Baixar grátis</a>
       </nav>
     </header>
+
+    <div class="section-nav"><div class="wrap"><nav class="section-nav-in" aria-label="Navegação por seções">
+      <a href="#ia">Monte seu PC</a><a href="#otimizacoes">Catálogo</a><a href="#jogos">Presets</a><a href="#seguranca">Segurança</a><a href="#monitor">Monitor</a><a href="#como-funciona">Como funciona</a><a href="#novidades">O que mudou</a><a href="#faq">FAQ</a><a href="#suporte">Suporte</a><a class="sn-cta" href="#planos">Planos</a>
+    </nav></div></div>
 
     <main id="topo">
       <!-- HERO -->
@@ -803,17 +959,10 @@
           <div class="hero-center">
             <span class="kicker">Otimizador de PC gamer · Windows&nbsp;10&nbsp;e&nbsp;11</span>
             <h1>Otimize seu PC para jogos em 1 clique</h1>
-            <p class="sub">26 ajustes do Windows com preset pronto pro seu jogo — CS2, Valorant, Fortnite, FiveM e Jogos AAA. Frametime mais estável, 1% Low mais alto e menos input lag, sem tocar no jogo e com reversão em 1 clique.</p>
-            <p class="sub" style="margin-top:12px">Antes de aplicar qualquer coisa, ele cria ponto de restauração e backup do registro — e se você não curtir, volta tudo em 1 clique. Só as limpezas de arquivo em disco não têm volta, porque apagam de vez.</p>
+            <p class="sub">26 ajustes do Windows com preset pronto pro seu jogo. Frametime mais estável, 1% Low mais alto e menos input lag — sem tocar no jogo e com reversão em 1 clique.</p>
             <div class="hero-ctas">
-              <a class="btn btn-lime" href="#planos">Quero otimizar meu PC</a>
-              <a class="btn btn-ghost" href="#jogos">Ver presets por jogo</a>
-            </div>
-            <div class="hero-points">
-              <span><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Cada ajuste marcado: reversível, definitivo ou só informativo</span>
-              <span><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Não gostou? Volta tudo em 1 clique</span>
-              <span><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Monte seu PC: score estimado pelas suas peças — o benchmark de verdade só no app</span>
-              <span><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Monitor e Drivers incluídos nos planos pagos</span>
+              <a class="btn btn-lime" href="https://github.com/ghosttyboy/otimizerfps-site/releases/download/v1.0-gratis/OtimizerFPS.exe" rel="noopener">Começar grátis — baixar o app</a>
+              <a class="btn btn-ghost" href="#jogos">Ver presets</a>
             </div>
           </div>
 
@@ -821,23 +970,21 @@
             <div class="mock-bar"><span class="dot" style="background:#f87171"></span><span class="dot" style="background:#fbbf24"></span><span class="dot" style="background:#38bdf8"></span><span class="t">OtimizerFPS — Meu PC</span></div>
             <div class="mock-tag">Exemplo — os números vão ser os do seu PC</div>
             <div class="mock-body">
-              <div class="mock-score">
+              <div class="mock-hero-score">
                 <div class="ring">
-                  <svg width="104" height="104" viewBox="0 0 104 104"><circle cx="52" cy="52" r="45" fill="none" stroke="#334155" stroke-width="9"/><circle id="ringArc" cx="52" cy="52" r="45" fill="none" stroke="#38bdf8" stroke-width="9" stroke-linecap="round" stroke-dasharray="283" stroke-dashoffset="283"/></svg>
+                  <svg width="150" height="150" viewBox="0 0 104 104"><circle cx="52" cy="52" r="45" fill="none" stroke="#334155" stroke-width="9"/><circle id="ringArc" cx="52" cy="52" r="45" fill="none" stroke="#38bdf8" stroke-width="9" stroke-linecap="round" stroke-dasharray="283" stroke-dashoffset="283"/></svg>
                   <div class="num"><b id="scoreNum">0</b> <small>DE 100</small></div>
                 </div>
-                <div>
-                  <h3>PC forte para jogos</h3>
-                  <p>Score do hardware: 79 · Bônus das otimizações: +8</p>
-                  <p style="margin-top:6px">Gargalo: placa de vídeo é a peça mais fraca do setup.</p>
-                </div>
+                <p class="mock-hero-title">PC forte para jogos</p>
+                <span class="mock-bonus">Score do hardware: 79 · Bônus das otimizações: +8</span>
               </div>
+              <div class="mock-bneck"><strong>Gargalo:</strong> placa de vídeo é a peça mais fraca do setup — é nela que o app concentra os ajustes de GPU.</div>
               <div class="mock-list">
                 <div class="mock-item">Plano de energia Alto desempenho <span class="st">APLICADO</span></div>
                 <div class="mock-item">Game DVR e gravação em segundo plano off <span class="st">APLICADO</span></div>
                 <div class="mock-item">Algoritmo de Nagle desativado (ping) <span class="st">APLICADO</span></div>
               </div>
-              <p class="mock-example-line">Exemplo — no seu PC, os números vão ser os seus.</p>
+              <p class="mock-disclaimer">Valores ilustrativos de exemplo — no seu PC, o score, o gargalo e os ajustes são medidos e calculados a partir do seu hardware.</p>
             </div>
           </div>
 
@@ -882,7 +1029,9 @@
           <div class="ia-grid">
 
             <div class="ia-card hl">
+              <span class="ia-kind">Experiência 1 · Calculadora de setup</span>
               <h3>Monte seu PC</h3>
+              <p class="ia-rel">Serve pra descobrir onde seu PC tá perdendo desempenho — e quais otimizações do app atacam exatamente esse gargalo.</p>
               <p class="lead">Informa as peças do seu PC aí embaixo. O site calcula um score estimado de 0 a 100, aponta o gargalo — a peça mais fraca — e mostra quais otimizações do catálogo fazem sentido pro seu caso.</p>
               <div class="ia-estimate"><strong>Estimativa, não medição:</strong> este Score é calculado a partir das peças que você informou aqui — ele <strong>não mede</strong> o seu PC de verdade. O benchmark medido (CPU, RAM, disco e renderização) continua existindo só no app OtimizerFPS.</div>
 
@@ -1174,8 +1323,10 @@
               </div>
             </div>
 
-            <div class="ia-card">
+            <div class="ia-card chat">
+              <span class="ia-kind">Experiência 2 · Conversa</span>
               <h3>Pergunte à IA</h3>
+              <p class="ia-rel">Serve pra tirar dúvidas antes de baixar ou comprar — planos, chave e o que cada otimização faz, sem sair da página.</p>
               <p class="lead">Tá com dúvida de compra? Pergunta aqui: plano, preço, download, chave, requisitos, Monitor e Drivers. Resposta na hora, só com informação oficial.</p>
               <div class="quick" id="iaQuick">
                 <button type="button" data-q="Quais são os planos e os preços?">Planos e preços</button>
@@ -1207,31 +1358,37 @@
             </div>
             <div class="benef-list">
               <article class="benef-item reveal">
+                <div class="bic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2Z"/></svg></div>
                 <h3>Energia sem economia</h3>
                 <p>Plano Alto Desempenho e USB sem suspensão seletiva: CPU e GPU entregando tudo durante a partida, sem micro-atraso em mouse, teclado e dongle wireless.</p>
                 <div class="code-chips"><span class="chip-code">Alto desempenho</span><span class="chip-code">USB sem suspensão</span></div>
               </article>
               <article class="benef-item reveal">
+                <div class="bic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="11" rx="2"/><path d="M7 18v2M17 18v2M7 11h4M15 11h2"/></svg></div>
                 <h3>GPU focada no jogo</h3>
                 <p>HAGS, preferência de GPU em alto desempenho e prioridade alta pros jogos no MMCSS — frametime mais consistente e menos engasgo justo na troca de tiro.</p>
                 <div class="code-chips"><span class="chip-code">HAGS</span><span class="chip-code">MMCSS</span><span class="chip-code">GPU alto desempenho</span></div>
               </article>
               <article class="benef-item reveal">
+                <div class="bic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></div>
                 <h3>Menos input lag e ping</h3>
                 <p>Game DVR desligado, Nagle desativado e cache DNS limpo: menos tempo entre o clique e a resposta na tela, e pacote de rede sem espera.</p>
                 <div class="code-chips"><span class="chip-code">Game DVR off</span><span class="chip-code">Nagle off</span><span class="chip-code">DNS limpo</span></div>
               </article>
               <article class="benef-item reveal">
+                <div class="bic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="8" rx="2"/><path d="M7 8v8M11 8v8M15 8v8M19 8v8"/></svg></div>
                 <h3>RAM e sistema livres</h3>
                 <p>Apps em segundo plano bloqueados, telemetria reduzida, SysMain ajustado e limpeza de temporários e Prefetch: mais memória e CPU sobrando pro jogo.</p>
                 <div class="code-chips"><span class="chip-code">SysMain</span><span class="chip-code">Temporários</span><span class="chip-code">Prefetch</span></div>
               </article>
-              <article class="benef-item reveal">
+              <article class="benef-item reveal is-rev">
+                <div class="bic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9a8 8 0 0 1 14.5-3M20 15a8 8 0 0 1-14.5 3"/><path d="M18.5 2v4h-4M5.5 22v-4h4"/></svg></div>
                 <h3>Reversível em 1 clique</h3>
                 <p>Antes de aplicar, o app cria ponto de restauração e faz backup das chaves de registro. Não gostou? O Reverter desfaz tudo e volta até o plano de energia original. Só as limpezas não voltam — elas apagam arquivos de vez.</p>
                 <div class="code-chips"><span class="chip-code">Reverter</span><span class="chip-code">Ponto de restauração</span></div>
               </article>
               <article class="benef-item reveal">
+                <div class="bic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19V10M10 19V5M16 19v-8M22 19H2"/></svg></div>
                 <h3>Score e gargalo do PC</h3>
                 <p>Informa as peças e vê um score de 0 a 100, qual componente tá segurando o FPS e o que vale a pena melhorar primeiro.</p>
                 <div class="code-chips"><span class="chip-code">Score 0–100</span><span class="chip-code">Gargalo</span></div>
@@ -1532,6 +1689,7 @@
               <ul><li>Alto desempenho + Modo de Jogo</li><li>Limpeza de temporários</li><li>Game DVR off</li></ul>
             </article>
           </div>
+          <p class="preset-note reveal"><strong>Importante:</strong> o preset é uma configuração sugerida para o <strong>Windows</strong> — ele não altera nada dentro do jogo. Você escolhe o preset no app, confere os ajustes marcados e aplica quando quiser; dá pra desfazer em 1 clique.</p>
         </div>
       </section>
 
@@ -1542,6 +1700,13 @@
             <span class="kicker">05 · Segurança e anti-cheat</span>
             <h2>Otimiza o Windows. Não toca no seu jogo.</h2>
             <p>O OtimizerFPS é um .exe pra Windows 10 e 11 (64 bits), aberto como administrador. Ele trabalha só com o que o próprio Windows oferece — sem injetar nada em jogo nenhum.</p>
+          </div>
+          <div class="sec-blocks">
+            <article class="sec-block reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.6-3 7.7-7 9.2C8 18.7 5 15.6 5 11V6l7-3Z"/><path d="M9 11.8l2.2 2.2 4-4.4"/></svg></div><h3>É seguro?</h3><p>Sim: só recursos nativos do Windows, com ponto de restauração e backup antes de aplicar.</p></article>
+            <article class="sec-block reveal"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.2l2.4 2.4 4.6-5"/></svg></div><h3>Problema com anti-cheat?</h3><p>Não: não injeta nada no jogo — compatível com Vanguard, VAC, EAC e BattlEye.</p></article>
+            <article class="sec-block reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 9a8 8 0 0 1 14.5-3M20 15a8 8 0 0 1-14.5 3"/><path d="M18.5 2v4h-4M5.5 22v-4h4"/></svg></div><h3>Posso desfazer?</h3><p>Sim: o botão Reverter desfaz os ajustes em 1 clique. Só as limpezas de arquivos não voltam.</p></article>
+            <article class="sec-block reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg></div><h3>O que modifica?</h3><p>Registro, planos de energia, serviços e rede do Windows — os ajustes que você faria na mão.</p></article>
+            <article class="sec-block reveal"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg></div><h3>O que não modifica?</h3><p>Arquivos de jogo, memória dos processos e BIOS ficam intocados.</p></article>
           </div>
           <div class="feat-grid">
             <article class="feat reveal">
@@ -1572,6 +1737,8 @@
               <li><span class="fn">3</span><span>Abra como administrador e ative com a sua chave.<small>Se o antivírus pedir uma decisão, permita apenas o arquivo baixado pelo link oficial.</small></span></li>
             </ol>
           </div>
+
+          <div class="vt-seal reveal"><b>VirusTotal: 2 de 68</b><span class="vt-date">Relatório do arquivo da versão grátis verificado em 07/12/2026 — 2 sinalizações consideradas falsos positivos de app novo sem assinatura. Isto é um relatório público de análise, não uma certificação de segurança.</span><a href="https://www.virustotal.com/gui/file/2f021cd5684586680af174c81e8427012cc7bb5c233a1cdc23ecb96f14eeb0bc" target="_blank" rel="noopener">Ver o relatório</a></div>
 
           <div class="tech reveal">
             <h3>Transparência técnica</h3>
@@ -1633,10 +1800,11 @@
               <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span><span><strong>FPS medido pelos eventos do próprio Windows</strong> — o mesmo princípio do PresentMon — sem hook em processo nenhum.</span></li>
               <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span><span><strong>Só leitura, sem overclock:</strong> o Monitor só lê os sensores do PC — não mexe em clock, voltagem nem em configuração nenhuma. Precisa abrir como administrador pra acessar os sensores.</span></li>
             </ul>
-            <div class="mon-note">O Monitor vem nos planos pagos (Mensal, R$ 10/mês, e Vitalício, R$ 30), junto com o Drivers — os dois planos incluem tudo: app + Monitor + Drivers. O download dos dois é liberado depois da confirmação do pagamento, com a mesma chave.</div>
+            <div class="mon-note"><strong>Comparando:</strong> o app principal otimiza o Windows antes da partida; o Monitor acompanha o PC durante a partida, na mesma tela. O Monitor vem nos planos pagos (Mensal, R$ 10/mês, e Vitalício, R$ 30), junto com o Drivers — os dois planos incluem tudo: app + Monitor + Drivers. O download dos dois é liberado depois da confirmação do pagamento, com a mesma chave.</div>
           </div>
 
-          <div class="mon-stage reveal" role="img" aria-label="Exemplo da janelinha flutuante do OtimizerFPS Monitor sobre um jogo, com valores de exemplo: FPS ao vivo, CPU a 62 graus e 47 por cento de uso, GPU a 71 graus e 89 por cento de uso, clock da GPU de 2610 MHz, RAM de 11,2 de 16 GB e ventoinhas a 1450 RPM">
+          <div class="mon-stage reveal" role="img" aria-label="Ilustração da janelinha flutuante do OtimizerFPS Monitor sobre uma cena abstrata, com valores de exemplo: FPS ao vivo, CPU a 62 graus e 47 por cento de uso, GPU a 71 graus e 89 por cento de uso, clock da GPU de 2610 MHz, RAM de 11,2 de 16 GB e ventoinhas a 1450 RPM">
+            <div class="mon-caps" aria-hidden="true"><span>FPS ao vivo</span><span>CPU</span><span>GPU</span><span>RAM</span><span>Frametime</span></div>
             <div class="mon-win" aria-hidden="true">
               <div class="mon-win-bar"><span class="live"></span><b>OtimizerFPS Monitor</b> <span>por cima do jogo</span></div>
               <div class="mon-fps"><span class="mon-live-dot" aria-hidden="true"></span><b class="mon-live-txt">ao vivo</b><span>FPS do jogo · ao vivo</span><span class="mon-example-chip">exemplo</span></div>
@@ -1649,7 +1817,8 @@
                 <div class="mon-stat"><small>Frametime</small><b>4,7 ms</b></div>
               </div>
             </div>
-            <span class="stage-tag">Seu jogo rodando por baixo</span>
+            <span class="stage-tag">Cena ilustrativa — a imagem real do overlay entra aqui</span>
+            <span class="mon-illus">Ilustração em CSS do overlay (CPU, GPU, RAM e FPS) — estrutura pronta para receber o print real do Monitor em uso.</span>
           </div>
         </div>
       </section>
@@ -1662,6 +1831,8 @@
             <h2>Preço na mesa, sem letra miúda</h2>
             <p>Sem pegadinha: o Grátis é R$ 0 de verdade, e os pagos são esses dois — e os dois incluem tudo: app + Monitor + Drivers. Mensal ou vitalício, você escolhe.</p>
           </div>
+
+          <div class="refund-strip reveal"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.6-3 7.7-7 9.2C8 18.7 5 15.6 5 11V6l7-3Z"/><path d="M9 11.8l2.2 2.2 4-4.4"/></svg><span><strong>Reembolso total em até 7 dias</strong> depois da compra, sem perguntas — vale pros dois planos pagos.</span></div>
 
           <div class="price-grid">
             <article class="plan free reveal">
@@ -1744,9 +1915,9 @@
             <h2>Em menos de 2 minutos</h2>
           </div>
           <div class="steps">
-            <div class="step reveal"><div class="n">01</div><h3>Escolha o plano</h3><p>Grátis pra testar, ou um dos planos pagos — Mensal ou Vitalício, os dois com app + Monitor + Drivers. Sem criar conta.</p></div>
-            <div class="step reveal"><div class="n">02</div><h3>Pague com Pix ou cartão</h3><p>No checkout seguro do Mercado Pago — é o único lugar onde o pagamento acontece. Nada de pagar por mensagem ou rede social.</p></div>
-            <div class="step reveal"><div class="n">03</div><h3>Liberado na hora</h3><p>Pagamento confirmado, o download do .exe e a sua chave são liberados. Baixa, ativa, escolhe o preset do jogo (CS2, Valorant, Fortnite, FiveM ou Equilibrado) e joga. Windows 10 e 11 (64 bits), como administrador.</p></div>
+            <div class="step reveal"><div class="n">01</div><h3>Escolha o plano</h3><p class="lead-line">Grátis pra testar, pago pra liberar tudo.</p><p>Mensal ou Vitalício, os dois com app + Monitor + Drivers. Sem criar conta.</p></div>
+            <div class="step reveal"><div class="n">02</div><h3>Pague com Pix ou cartão</h3><p class="lead-line">Pagamento só no Mercado Pago.</p><p>Checkout seguro — nada de pagar por mensagem ou rede social.</p></div>
+            <div class="step reveal"><div class="n">03</div><h3>Liberado na hora</h3><p class="lead-line">Baixa, ativa e joga.</p><p>Download e chave liberados após a confirmação. Windows 10 e 11 (64 bits), como administrador.</p></div>
           </div>
           <div class="license-note reveal" role="note"><strong>Aviso sobre a ativação:</strong> a primeira validação da licença pode demorar um pouquinho. Se isso acontecer, aguarde sem fechar o app — as validações seguintes são rápidas.</div>
         </div>
@@ -1758,31 +1929,32 @@
           <div class="sec-head reveal">
             <span class="kicker">Novidades</span>
             <h2>O que mudou</h2>
-            <p>Versão atual do app: <strong>1.2.1</strong> — atualizado em 07/12/2026. As novidades mais recentes:</p>
+            <span class="ver-badge">Versão 1.2.1</span>
+            <span class="ver-meta">Atualizado em 07/12/2026 · as novidades agrupadas pelo que você ganha com cada uma:</span>
           </div>
           <div class="feat-grid">
             <article class="feat reveal">
-              <h3>Mixer de volume por app</h3>
+              <h3>Volume de cada app na ponta dos dedos</h3>
               <p>Controle o volume de cada app direto da bandeja, com atalho e rodinha do mouse — grátis pra todo mundo.</p>
             </article>
             <article class="feat reveal">
-              <h3>Reverter sem travar</h3>
+              <h3>Desfazer sem medo de travar</h3>
               <p>O botão Reverter agora roda em segundo plano, com barra de progresso e botão Cancelar — e pede confirmação mostrando quantos itens serão revertidos.</p>
             </article>
             <article class="feat reveal">
-              <h3>Busca nas otimizações</h3>
+              <h3>Agora dá pra achar qualquer otimização rapidinho</h3>
               <p>Encontre qualquer otimização do catálogo digitando o nome, sem rolar a lista inteira.</p>
             </article>
             <article class="feat reveal">
-              <h3>Minimizar para a bandeja</h3>
+              <h3>App fora do caminho enquanto você joga</h3>
               <p>O app vai direto pra bandeja do sistema ao minimizar, em vez de ficar aberto na barra de tarefas.</p>
             </article>
             <article class="feat reveal">
-              <h3>Configs dos Pros</h3>
+              <h3>Configs dos pros pra copiar e colar</h3>
               <p>Configurações dos pros de CS2 pra copiar, com comandos de console prontos — sem escrever nada nas pastas do jogo.</p>
             </article>
             <article class="feat reveal">
-              <h3>Mais por dentro</h3>
+              <h3>Ajuda por perto quando algo dá errado</h3>
               <p>Suporte dentro do app, teto de download e registro de erros pra facilitar o diagnóstico.</p>
             </article>
           </div>
@@ -1826,39 +1998,40 @@
           </div>
           <div class="sup-faq">
           <h3 class="faq-title" id="faq">Dúvidas frequentes</h3>
-          <h4 class="faq-cat">CPU &amp; Energia</h4>
+          <h4 class="faq-cat"><span class="fc-ic" aria-hidden="true">◈</span>Planos</h4>
           <div class="faq-list">
-            <details class="faq reveal"><summary>Roda no meu Windows?</summary><div class="a">Sim — Windows 10 e 11, 64 bits, aberto como administrador, porque os ajustes mexem no registro e no plano de energia. O que precisa instalar depende da versão: a Grátis é leve e pede o .NET 8 Desktop Runtime (grátis, da Microsoft). A paga (.exe de ~171 MB) já vem com tudo dentro — não precisa instalar mais nada.</div></details>
-            <details class="faq reveal"><summary>O score é um benchmark?</summary><div class="a">Depende. O score do Monte seu PC aqui no site é uma estimativa: você informa as peças e o site calcula score (0 a 100) e gargalo pelos níveis delas — ele não mede o seu PC. Se marcar ‘Outro / não sei’ numa peça, o cálculo usa um nível conservador e o score pode ficar impreciso ali. O app tem benchmark de verdade: mede CPU, RAM, disco e renderização no seu PC e calcula o score pelo resultado medido.</div></details>
+          <details class="faq reveal"><summary>Quantos FPS eu vou ganhar?</summary><div class="a">Nenhum número garantido — e desconfia de quem promete. Varia com hardware, jogo e até temperatura. O que o app faz é deixar o cenário pronto pro jogo render melhor: quadros mais estáveis (1% low e frametime mais consistentes), menos input lag e resposta mais previsível, partida após partida.</div></details>
+          <details class="faq reveal"><summary>Qual a diferença entre Mensal e Vitalício?</summary><div class="a">No conteúdo, nenhuma: os dois incluem tudo — o app (26 otimizações, presets, benchmark e Modo Turbo) + Monitor (FPS e hardware em tempo real) + Drivers (verificador de drivers). A diferença é o tempo: Mensal R$ 10 (pagamento único, vale por 30 dias, sem renovação automática) e Vitalício R$ 30 (pagamento único, pra sempre). O Vitalício se paga em 3 meses de Mensal.</div></details>
+          <details class="faq reveal"><summary>A chave vale em 2 PCs?</summary><div class="a">Não — cada chave vale em 1 PC. Se trocar de PC, a chave transfere junto: fala com o suporte (e-mail ghosttyboyy229@gmail.com ou WhatsApp +55 41 98712-3976) que a gente libera a chave no PC novo.</div></details>
+          <details class="faq reveal"><summary>O que são o OtimizerFPS Monitor e o OtimizerFPS Drivers?</summary><div class="a">São os apps extras que vêm em todos os planos pagos. O Monitor é uma janelinha flutuante com métricas e sensores ao vivo — FPS, temperatura e uso de CPU e GPU — sem injetar nada no jogo. O Drivers escaneia os drivers do PC, mostra versão e data de cada um, destaca os desatualizados e abre a página oficial do fabricante pra baixar o driver certo. Os dois são liberados junto com o .exe depois da confirmação do pagamento de qualquer plano pago (Mensal ou Vitalício).</div></details>
+          <details class="faq reveal"><summary>E se eu quiser reembolso?</summary><div class="a">Reembolso total em até 7 dias depois da compra, sem perguntas: pede por qualquer um dos três canais — chat do site, e-mail ou WhatsApp. Depois de 7 dias, cada caso é avaliado separado. Quando o reembolso é aprovado, a chave é revogada e o acesso é bloqueado.</div></details>
           </div>
-
-          <h4 class="faq-cat">Latência &amp; Input Lag</h4>
+          
+          <h4 class="faq-cat"><span class="fc-ic" aria-hidden="true">⬇</span>Instalação</h4>
           <div class="faq-list">
-            <details class="faq reveal"><summary>Quantos FPS eu vou ganhar?</summary><div class="a">Nenhum número garantido — e desconfia de quem promete. Varia com hardware, jogo e até temperatura. O que o app faz é deixar o cenário pronto pro jogo render melhor: quadros mais estáveis (1% low e frametime mais consistentes), menos input lag e resposta mais previsível, partida após partida.</div></details>
-            <details class="faq reveal"><summary>Funciona com o meu jogo?</summary><div class="a">Tem preset pronto pra CS2, Valorant, Fortnite, FiveM (GTA RP) e Jogos AAA (preset próprio), além do Competitivo, que serve pra qualquer jogo. Como os ajustes são do Windows, vale pra biblioteca inteira.</div></details>
+          <details class="faq reveal"><summary>Roda no meu Windows?</summary><div class="a">Sim — Windows 10 e 11, 64 bits, aberto como administrador, porque os ajustes mexem no registro e no plano de energia. O que precisa instalar depende da versão: a Grátis é leve e pede o .NET 8 Desktop Runtime (grátis, da Microsoft). A paga (.exe de ~171 MB) já vem com tudo dentro — não precisa instalar mais nada.</div></details>
+          <details class="faq reveal"><summary>Como recebo o app depois de pagar?</summary><div class="a">Paga no checkout do Mercado Pago, com Pix ou cartão. Pagamento confirmado, a chave OFPS chega por e-mail e o download do .exe é liberado — nos planos pagos, Monitor e Drivers vão junto, com a mesma chave. Aí é baixar, abrir como administrador, ativar com a chave e escolher o preset. Na primeira abertura, a validação da licença pode demorar um pouquinho — espera sem fechar o app; as próximas são rápidas. Vale pros planos pagos — o Grátis baixa direto pelo botão do card Grátis, sem pagar.</div></details>
+          <details class="faq reveal"><summary>O Windows mostrou um aviso do SmartScreen. É vírus?</summary><div class="a">Não. O OtimizerFPS é um app novo, tá começando agora e ainda não tem certificado de assinatura — por isso, na primeira execução, o Windows pode mostrar o aviso de editor desconhecido do SmartScreen (e às vezes o antivírus mostra um alerta de precaução pra programas novos). Isso pode acontecer com app novo sem assinatura e não é vírus: o arquivo foi verificado no VirusTotal em 07/12/2026: 2 de 68 antivírus sinalizaram o arquivo — 2 falsos positivos conhecidos de app novo sem assinatura digital, não é vírus. Conforme o app cresce, esse aviso tende a melhorar. Clica em ‘Mais informações’ e depois em ‘Executar assim mesmo’. E baixa só pelos canais oficiais: o botão deste site ou a release oficial no GitHub (github.com/ghosttyboy/otimizerfps-site/releases) — a versão paga é liberada depois da confirmação do pagamento.</div></details>
           </div>
-
-          <h4 class="faq-cat">Rede &amp; Registro</h4>
+          
+          <h4 class="faq-cat"><span class="fc-ic" aria-hidden="true">↩</span>Reversão</h4>
           <div class="faq-list">
-            <details class="faq reveal"><summary>É seguro? Posso desfazer?</summary><div class="a">É. O app só usa recurso nativo do Windows e, antes de aplicar, cria ponto de restauração e salva backup das chaves de registro. O botão Reverter desfaz os ajustes — inclusive o plano de energia original. Só as limpezas não voltam: temporários e Prefetch apagados não têm volta.</div></details>
-            <details class="faq reveal"><summary>Funciona com anti-cheat? E com o Vanguard do Valorant?</summary><div class="a">Ele não interfere com anti-cheats. Não injeta DLL, não altera arquivo de jogo, não lê nem escreve na memória dos processos — só usa recurso nativo do Windows (registro, energia, serviços e rede). Por isso não interfere com Vanguard (Valorant), VAC (CS2), EAC e BattlEye — e se algum jogo reclamar, é só desfazer os ajustes com o botão Reverter e falar com o suporte. E no preset de Valorant o VBS / Integridade de memória nunca é desativado, porque o Vanguard exige essa proteção ativa. Mais detalhes na seção Segurança aqui da página.</div></details>
-            <details class="faq reveal"><summary>O Windows mostrou um aviso do SmartScreen. É vírus?</summary><div class="a">Não. O OtimizerFPS é um app novo, tá começando agora e ainda não tem certificado de assinatura — por isso, na primeira execução, o Windows pode mostrar o aviso de editor desconhecido do SmartScreen (e às vezes o antivírus mostra um alerta de precaução pra programas novos). Isso pode acontecer com app novo sem assinatura e não é vírus: o arquivo foi verificado no VirusTotal em 07/12/2026: 2 de 68 antivírus sinalizaram o arquivo — 2 falsos positivos conhecidos de app novo sem assinatura digital, não é vírus. Conforme o app cresce, esse aviso tende a melhorar. Clica em ‘Mais informações’ e depois em ‘Executar assim mesmo’. E baixa só pelos canais oficiais: o botão deste site ou a release oficial no GitHub (github.com/ghosttyboy/otimizerfps-site/releases) — a versão paga é liberada depois da confirmação do pagamento.</div></details>
+          <details class="faq reveal"><summary>É seguro? Posso desfazer?</summary><div class="a">É. O app só usa recurso nativo do Windows e, antes de aplicar, cria ponto de restauração e salva backup das chaves de registro. O botão Reverter desfaz os ajustes — inclusive o plano de energia original. Só as limpezas não voltam: temporários e Prefetch apagados não têm volta.</div></details>
+          <details class="faq reveal"><summary>O que o app limpa no meu PC?</summary><div class="a">São três itens com ‘limpeza’ no nome, mas de dois tipos. Limpar arquivos temporários e Limpar Prefetch antigo apagam arquivos em disco de vez — por isso estão marcados como ‘Definitiva’ no catálogo e são o único ponto sem volta no Reverter. Já Limpar cache DNS não apaga arquivo nenhum: só limpa a resolução de nomes de rede, pra conexão resolver os endereços do zero.</div></details>
           </div>
-
-          <h4 class="faq-cat">Limpeza</h4>
+          
+          <h4 class="faq-cat"><span class="fc-ic" aria-hidden="true">🛡</span>Anti-cheat</h4>
           <div class="faq-list">
-            <details class="faq reveal"><summary>O que o app limpa no meu PC?</summary><div class="a">São três itens com ‘limpeza’ no nome, mas de dois tipos. Limpar arquivos temporários e Limpar Prefetch antigo apagam arquivos em disco de vez — por isso estão marcados como ‘Definitiva’ no catálogo e são o único ponto sem volta no Reverter. Já Limpar cache DNS não apaga arquivo nenhum: só limpa a resolução de nomes de rede, pra conexão resolver os endereços do zero.</div></details>
+          <details class="faq reveal"><summary>Funciona com anti-cheat? E com o Vanguard do Valorant?</summary><div class="a">Ele não interfere com anti-cheats. Não injeta DLL, não altera arquivo de jogo, não lê nem escreve na memória dos processos — só usa recurso nativo do Windows (registro, energia, serviços e rede). Por isso não interfere com Vanguard (Valorant), VAC (CS2), EAC e BattlEye — e se algum jogo reclamar, é só desfazer os ajustes com o botão Reverter e falar com o suporte. E no preset de Valorant o VBS / Integridade de memória nunca é desativado, porque o Vanguard exige essa proteção ativa. Mais detalhes na seção Segurança aqui da página.</div></details>
+          <details class="faq reveal"><summary>Funciona com o meu jogo?</summary><div class="a">Tem preset pronto pra CS2, Valorant, Fortnite, FiveM (GTA RP) e Jogos AAA (preset próprio), além do Competitivo, que serve pra qualquer jogo. Como os ajustes são do Windows, vale pra biblioteca inteira.</div></details>
           </div>
-
-          <h4 class="faq-cat">Planos e compra</h4>
+          
+          <h4 class="faq-cat"><span class="fc-ic" aria-hidden="true">✉</span>Suporte</h4>
           <div class="faq-list">
-            <details class="faq reveal"><summary>Qual a diferença entre Mensal e Vitalício?</summary><div class="a">No conteúdo, nenhuma: os dois incluem tudo — o app (26 otimizações, presets, benchmark e Modo Turbo) + Monitor (FPS e hardware em tempo real) + Drivers (verificador de drivers). A diferença é o tempo: Mensal R$ 10 (pagamento único, vale por 30 dias, sem renovação automática) e Vitalício R$ 30 (pagamento único, pra sempre). O Vitalício se paga em 3 meses de Mensal.</div></details>
-            <details class="faq reveal"><summary>A chave vale em 2 PCs?</summary><div class="a">Não — cada chave vale em 1 PC. Se trocar de PC, a chave transfere junto: fala com o suporte (e-mail ghosttyboyy229@gmail.com ou WhatsApp +55 41 98712-3976) que a gente libera a chave no PC novo.</div></details>
-            <details class="faq reveal"><summary>O que são o OtimizerFPS Monitor e o OtimizerFPS Drivers?</summary><div class="a">São os apps extras que vêm em todos os planos pagos. O Monitor é uma janelinha flutuante com métricas e sensores ao vivo — FPS, temperatura e uso de CPU e GPU — sem injetar nada no jogo. O Drivers escaneia os drivers do PC, mostra versão e data de cada um, destaca os desatualizados e abre a página oficial do fabricante pra baixar o driver certo. Os dois são liberados junto com o .exe depois da confirmação do pagamento de qualquer plano pago (Mensal ou Vitalício).</div></details>
-            <details class="faq reveal"><summary>Como recebo o app depois de pagar?</summary><div class="a">Paga no checkout do Mercado Pago, com Pix ou cartão. Pagamento confirmado, a chave OFPS chega por e-mail e o download do .exe é liberado — nos planos pagos, Monitor e Drivers vão junto, com a mesma chave. Aí é baixar, abrir como administrador, ativar com a chave e escolher o preset. Na primeira abertura, a validação da licença pode demorar um pouquinho — espera sem fechar o app; as próximas são rápidas. Vale pros planos pagos — o Grátis baixa direto pelo botão do card Grátis, sem pagar.</div></details>
-            <details class="faq reveal"><summary>Como evito golpes com o nome do OtimizerFPS?</summary><div class="a">O OtimizerFPS nunca pede senha, CPF ou dados do cartão por WhatsApp, e-mail ou redes sociais. O pagamento é só pelos botões deste site, no checkout do Mercado Pago, e o download só aqui ou na release oficial do GitHub. Se alguém pedir esses dados em outro lugar, não manda — é golpe.</div></details>
-            <details class="faq reveal"><summary>Como falo com o suporte humano?</summary><div class="a">O chat do site é automático e responde na hora. Pra falar com uma pessoa, usa o e-mail ghosttyboyy229@gmail.com ou o WhatsApp +55 41 98712-3976 — quem responde sou eu.</div></details>
-            <details class="faq reveal"><summary>E se eu quiser reembolso?</summary><div class="a">Reembolso total em até 7 dias depois da compra, sem perguntas: pede por qualquer um dos três canais — chat do site, e-mail ou WhatsApp. Depois de 7 dias, cada caso é avaliado separado. Quando o reembolso é aprovado, a chave é revogada e o acesso é bloqueado.</div></details>
+          <details class="faq reveal"><summary>O score é um benchmark?</summary><div class="a">Depende. O score do Monte seu PC aqui no site é uma estimativa: você informa as peças e o site calcula score (0 a 100) e gargalo pelos níveis delas — ele não mede o seu PC. Se marcar ‘Outro / não sei’ numa peça, o cálculo usa um nível conservador e o score pode ficar impreciso ali. O app tem benchmark de verdade: mede CPU, RAM, disco e renderização no seu PC e calcula o score pelo resultado medido.</div></details>
+          <details class="faq reveal"><summary>Como evito golpes com o nome do OtimizerFPS?</summary><div class="a">O OtimizerFPS nunca pede senha, CPF ou dados do cartão por WhatsApp, e-mail ou redes sociais. O pagamento é só pelos botões deste site, no checkout do Mercado Pago, e o download só aqui ou na release oficial do GitHub. Se alguém pedir esses dados em outro lugar, não manda — é golpe.</div></details>
+          <details class="faq reveal"><summary>Como falo com o suporte humano?</summary><div class="a">O chat do site é automático e responde na hora. Pra falar com uma pessoa, usa o e-mail ghosttyboyy229@gmail.com ou o WhatsApp +55 41 98712-3976 — quem responde sou eu.</div></details>
+          </div>
           </div>
           </div>
           </div>
@@ -1916,7 +2089,14 @@
               <a href="#suporte">Suporte</a>
               <a href="#faq">Dúvidas frequentes</a>
               <a href="mailto:ghosttyboyy229@gmail.com">E-mail</a>
+              <a href="https://wa.me/5541987123976" target="_blank" rel="noopener">WhatsApp</a>
+            </nav>
+          </div>
+          <div class="foot-col">
+            <h4>Informações legais</h4>
+            <nav aria-label="Informações legais">
               <a href="privacidade.html">Privacidade e Termos</a>
+              <a href="#faq">Reembolso em até 7 dias</a>
             </nav>
           </div>
         </div>
@@ -2088,11 +2268,13 @@
           navPanel.classList.remove("open");
           navToggle.classList.remove("open");
           navToggle.setAttribute("aria-expanded", "false");
+          document.body.classList.remove("menu-locked");
         }
         navToggle.addEventListener("click", function(){
           var open = navPanel.classList.toggle("open");
           navToggle.classList.toggle("open", open);
           navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+          document.body.classList.toggle("menu-locked", open);
         });
         navPanel.querySelectorAll("a").forEach(function(a){ a.addEventListener("click", closeMenu); });
         document.addEventListener("click", function(e){
