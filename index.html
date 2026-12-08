@@ -128,7 +128,7 @@
           "name": "O Windows mostrou um aviso do SmartScreen. É vírus?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Não. O OtimizerFPS é um app novo e ainda não tem certificado de assinatura — por isso, na primeira execução, o Windows SmartScreen pode mostrar o aviso de editor desconhecido (e o antivírus, um alerta de precaução pra programas novos). Não é vírus: o arquivo foi verificado no VirusTotal em 07/12/2026 (2 de 68 detecções, sem confirmação dos fornecedores). Clica em ‘Mais informações’ e depois em ‘Executar assim mesmo’ — o passo a passo completo está na seção Segurança aqui da página. E baixa só pelos canais oficiais: o botão deste site ou a release oficial no GitHub (github.com/ghosttyboy/otimizerfps-site/releases) — a versão paga é liberada depois da confirmação do pagamento."
+            "text": "Não. O OtimizerFPS é um app novo e ainda não tem certificado de assinatura — por isso, na primeira execução, o Windows SmartScreen pode mostrar o aviso de editor desconhecido (e o antivírus, um alerta de precaução pra programas novos). Não é vírus: o arquivo foi verificado no VirusTotal em 08/12/2026 (2 de 68 detecções, sem confirmação dos fornecedores). Clica em ‘Mais informações’ e depois em ‘Executar assim mesmo’ — o passo a passo completo está na seção Segurança aqui da página. E baixa só pelos canais oficiais: o botão deste site ou a release oficial no GitHub (github.com/ghosttyboy/otimizerfps-site/releases) — a versão paga é liberada depois da confirmação do pagamento."
           }
         },
         {
@@ -153,6 +153,14 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Ele não interfere com anti-cheats. Não injeta DLL, não altera arquivo de jogo, não lê nem escreve na memória dos processos — só usa recurso nativo do Windows (registro, energia, serviços e rede). Por isso não interfere com Vanguard (Valorant), VAC (CS2), EAC e BattlEye — e se algum jogo reclamar, é só desfazer os ajustes com o botão Reverter e falar com o suporte. E no preset de Valorant o VBS / Integridade de memória nunca é desativado, porque o Vanguard exige essa proteção ativa. Mais detalhes na seção Segurança aqui da página."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "O que é Integridade de Memória (HVCI)? O app desliga ela?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "É uma proteção do Windows que isola partes importantes do sistema (o kernel) para dificultar ataques. Ligada, protege mais — mas em alguns jogos pode custar um pouco de frametime e 1% Low. Desligada, é o inverso. O app só mostra se ela está ligada ou desligada, na Análise Inteligente: ele nunca desliga sozinho nem muda nada. Se você quiser mudar, o caminho é Segurança do Windows → Segurança do dispositivo → Isolamento do núcleo → Integridade de Memória — e dá pra voltar atrás quando quiser. Atenção: no Valorant, o Vanguard exige ela ligada, e o preset de Valorant nunca desliga."
           }
         },
         {
@@ -1280,7 +1288,7 @@
             <span class="seal"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.6-3 7.7-7 9.2C8 18.7 5 15.6 5 11V6l7-3Z"/><path d="M9 11.8l2.2 2.2 4-4.4"/></svg>Não mexe na BIOS</span>
             <span class="seal"><svg viewBox="0 0 24 24"><path d="M4 9a8 8 0 0 1 14.5-3M20 15a8 8 0 0 1-14.5 3"/><path d="M18.5 2v4h-4M5.5 22v-4h4"/></svg>Quase tudo reversível em 1 clique</span>
             <span class="seal"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.2l2.4 2.4 4.6-5"/></svg>Não toca no jogo</span>
-            <a class="seal" href="https://www.virustotal.com/gui/file/5c64d8b246b52c7bcee04ea7c57446ef653287ec03c5823f08ba6dea14018a8c" target="_blank" rel="noopener" title="Ver o relatório no VirusTotal"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.6-3 7.7-7 9.2C8 18.7 5 15.6 5 11V6l7-3Z"/><path d="M9 11.8l2.2 2.2 4-4.4"/></svg>VirusTotal: 2 de 68 detecções (verificado em 07/12/2026)</a>
+            <a class="seal" href="https://www.virustotal.com/gui/file/60f51ed5a3e487db6c3521dc2f1068208e56a557722dae343162ab7a0bb03aea" target="_blank" rel="noopener" title="Ver o relatório no VirusTotal"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.6-3 7.7-7 9.2C8 18.7 5 15.6 5 11V6l7-3Z"/><path d="M9 11.8l2.2 2.2 4-4.4"/></svg>VirusTotal: 2 de 68 detecções (verificado em 08/12/2026)</a>
           </div>
         </div>
       </div>
@@ -1698,7 +1706,7 @@
           <div class="smart reveal">
             <div>
               <h3>Na primeira abertura, o Windows pode mostrar um aviso</h3>
-              <p>O .exe do OtimizerFPS ainda não tem assinatura digital — o app é novo, tá começando agora e ainda não tem certificado de assinatura. Por isso, na primeira execução, o Windows SmartScreen — e, em alguns PCs, o antivírus — pode exibir um alerta de precaução para programas novos, como o aviso de editor desconhecido. Não é uma detecção de vírus: é o Windows avisando que o programa é novo e sem assinatura. O arquivo foi verificado no VirusTotal em 07/12/2026: 2 de 68 antivírus sinalizaram o arquivo — são 2 sinalizações sem confirmação dos fornecedores, típicas de app novo sem assinatura digital e sob análise. O app só usa recursos nativos do Windows e não toca em arquivos de jogos. E dá pra conferir antes de aplicar: no app, o botão “Ver scripts” mostra cada script antes de aplicar — não precisa confiar na gente. Conforme o app cresce, esse aviso tende a melhorar. Baixe sempre pelo link oficial deste site: a versão Grátis sai direto pelo botão do card Grátis, e a versão paga é liberada após a confirmação do pagamento.</p>
+              <p>O .exe do OtimizerFPS ainda não tem assinatura digital — o app é novo, tá começando agora e ainda não tem certificado de assinatura. Por isso, na primeira execução, o Windows SmartScreen — e, em alguns PCs, o antivírus — pode exibir um alerta de precaução para programas novos, como o aviso de editor desconhecido. Não é uma detecção de vírus: é o Windows avisando que o programa é novo e sem assinatura. O arquivo foi verificado no VirusTotal em 08/12/2026: 2 de 68 antivírus sinalizaram o arquivo — são 2 sinalizações sem confirmação dos fornecedores, típicas de app novo sem assinatura digital e sob análise. O app só usa recursos nativos do Windows e não toca em arquivos de jogos. E dá pra conferir antes de aplicar: no app, o botão “Ver scripts” mostra cada script antes de aplicar — não precisa confiar na gente. Conforme o app cresce, esse aviso tende a melhorar. Baixe sempre pelo link oficial deste site: a versão Grátis sai direto pelo botão do card Grátis, e a versão paga é liberada após a confirmação do pagamento.</p>
             </div>
             <ol>
               <li><span class="fn">1</span><span>Na tela azul do SmartScreen, clique em <strong>“Mais informações”</strong>.<small>O Windows mostra então os detalhes do arquivo.</small></span></li>
@@ -1707,8 +1715,8 @@
             </ol>
           </div>
 
-          <div class="vt-seal reveal"><b>VirusTotal: 2 de 68</b><span class="vt-date">Relatório do arquivo da versão grátis verificado em 07/12/2026 — 2 sinalizações sem confirmação dos fornecedores, típicas de app novo sem assinatura. Isto é um relatório público de análise, não uma certificação de segurança.</span><a href="https://www.virustotal.com/gui/file/5c64d8b246b52c7bcee04ea7c57446ef653287ec03c5823f08ba6dea14018a8c" target="_blank" rel="noopener">Ver o relatório</a></div>
-          <p class="vt-hash reveal">SHA-256 da versão grátis (1.2.1): <code>5c64d8b246b52c7bcee04ea7c57446ef653287ec03c5823f08ba6dea14018a8c</code> — confira o hash do arquivo baixado antes de abrir.</p>
+          <div class="vt-seal reveal"><b>VirusTotal: 2 de 68</b><span class="vt-date">Relatório do arquivo da versão grátis verificado em 08/12/2026 — 2 sinalizações sem confirmação dos fornecedores, típicas de app novo sem assinatura. Isto é um relatório público de análise, não uma certificação de segurança.</span><a href="https://www.virustotal.com/gui/file/60f51ed5a3e487db6c3521dc2f1068208e56a557722dae343162ab7a0bb03aea" target="_blank" rel="noopener">Ver o relatório</a></div>
+          <p class="vt-hash reveal">SHA-256 da versão grátis (1.2.1): <code>60f51ed5a3e487db6c3521dc2f1068208e56a557722dae343162ab7a0bb03aea</code> — confira o hash do arquivo baixado antes de abrir.</p>
 
           <div class="tech reveal">
             <h3>Transparência técnica</h3>
@@ -1829,7 +1837,7 @@
                 <li class="locked"><span class="xmark" aria-hidden="true">✕</span>OtimizerFPS Monitor e OtimizerFPS Drivers — indisponível no Grátis</li>
               </ul>
               <a class="btn btn-lime" href="https://github.com/ghosttyboy/otimizerfps-site/releases/download/v1.2.1-gratis/OtimizerFPS.exe" rel="noopener">Baixar versão grátis (.exe)</a>
-              <a class="seal vt-mini" href="https://www.virustotal.com/gui/file/5c64d8b246b52c7bcee04ea7c57446ef653287ec03c5823f08ba6dea14018a8c" target="_blank" rel="noopener" title="Ver o relatório no VirusTotal">VirusTotal: 2 de 68 detecções (verificado em 07/12/2026)</a>
+              <a class="seal vt-mini" href="https://www.virustotal.com/gui/file/60f51ed5a3e487db6c3521dc2f1068208e56a557722dae343162ab7a0bb03aea" target="_blank" rel="noopener" title="Ver o relatório no VirusTotal">VirusTotal: 2 de 68 detecções (verificado em 08/12/2026)</a>
               <p class="dl-note">Versão grátis leve (framework-dependent): requer o <strong>.NET 8 Desktop Runtime</strong> (grátis, da Microsoft — <a href="https://aka.ms/dotnet/8.0/windowsdesktop-runtime-win-x64.exe" target="_blank" rel="noopener">baixar o instalador x64</a>) e executar como administrador. É diferente da versão completa paga: o .exe pago (~171 MB) já traz tudo embutido e não precisa instalar nada extra.</p>
               <p class="dl-note"><strong>Na primeira abertura, o Windows pode mostrar o aviso de editor desconhecido (SmartScreen).</strong> É esperado em app novo sem assinatura: clique em “Mais informações” e depois em “Executar assim mesmo”. O passo a passo e o relatório do VirusTotal estão na seção <a href="#seguranca">Segurança</a>.</p>
             </article>
@@ -2243,9 +2251,21 @@
             <span class="kicker">Novidades</span>
             <h2>O que mudou</h2>
             <span class="ver-badge">Versão 1.2.1</span>
-            <span class="ver-meta">Atualizado em 07/12/2026 · as novidades agrupadas pelo que você ganha com cada uma:</span>
+            <span class="ver-meta">Atualizado em 08/12/2026 · as novidades agrupadas pelo que você ganha com cada uma:</span>
           </div>
           <div class="feat-grid">
+            <article class="feat reveal">
+              <h3>O app agora mostra se a Integridade de Memória está ligada</h3>
+              <p>Na Análise Inteligente, o app mostra se a proteção Integridade de Memória (HVCI) do Windows está ligada ou desligada — só leitura, sem mudar nada no seu PC — e explica o equilíbrio entre proteção e frametime, com o caminho para ligar ou desligar em Segurança do Windows.</p>
+            </article>
+            <article class="feat reveal">
+              <h3>Aviso de atualização que não some no silêncio</h3>
+              <p>A checagem de atualização ao abrir agora espera o servidor acordar e tenta de novo; com o app aberto, ele verifica de tempos em tempos e, se houver versão nova, avisa com um balão na bandeja e um selo “Atualização disponível” que fica até você atualizar.</p>
+            </article>
+            <article class="feat reveal">
+              <h3>Histórico do Score: veja sua evolução</h3>
+              <p>O Painel agora guarda cada Score medido no seu PC e mostra a evolução — por exemplo, 62 → 79 depois das otimizações. Fica só no seu PC, nada é enviado.</p>
+            </article>
             <article class="feat reveal">
               <h3>Volume de cada app na ponta dos dedos</h3>
               <p>Controle o volume de cada app direto da bandeja, com atalho e rodinha do mouse — grátis pra todo mundo.</p>
@@ -2338,7 +2358,7 @@
           <details class="faq reveal"><summary>Roda no meu Windows?</summary><div class="a">Sim — Windows 10 e 11, 64 bits, aberto como administrador, porque os ajustes mexem no registro e no plano de energia. O que precisa instalar depende da versão: a Grátis é leve e pede o .NET 8 Desktop Runtime (grátis, da Microsoft). A paga (.exe de ~171 MB) já vem com tudo dentro — não precisa instalar mais nada.</div></details>
           <details class="faq reveal"><summary>Como recebo o app depois de pagar?</summary><div class="a">Paga no checkout do Mercado Pago, com Pix ou cartão. Pagamento confirmado, a chave OFPS chega por e-mail e o download do .exe é liberado — nos planos pagos, Monitor e Drivers vão junto, com a mesma chave. Aí é baixar, abrir como administrador, ativar com a chave e escolher o preset. Na primeira abertura, a validação da licença pode demorar um pouquinho — espera sem fechar o app; as próximas são rápidas. Vale pros planos pagos — o Grátis baixa direto pelo botão do card Grátis, sem pagar.</div></details>
           <details class="faq reveal"><summary>E se eu ficar sem internet?</summary><div class="a">Sem internet, a licença continua valendo por até 7 dias desde a última validação online — depois disso, o app precisa validar de novo pra liberar as funções pagas. A validação acontece a cada abertura do app, quando há internet; a primeira validação pode demorar um pouquinho.</div></details>
-          <details class="faq reveal"><summary>O Windows mostrou um aviso do SmartScreen. É vírus?</summary><div class="a">Não. O OtimizerFPS é um app novo e ainda não tem certificado de assinatura — por isso, na primeira execução, o Windows SmartScreen pode mostrar o aviso de editor desconhecido (e o antivírus, um alerta de precaução pra programas novos). Não é vírus: o arquivo foi verificado no VirusTotal em 07/12/2026 (2 de 68 detecções, sem confirmação dos fornecedores). Clica em ‘Mais informações’ e depois em ‘Executar assim mesmo’ — o passo a passo completo está na seção Segurança aqui da página. E baixa só pelos canais oficiais: o botão deste site ou a release oficial no GitHub (github.com/ghosttyboy/otimizerfps-site/releases) — a versão paga é liberada depois da confirmação do pagamento.</div></details>
+          <details class="faq reveal"><summary>O Windows mostrou um aviso do SmartScreen. É vírus?</summary><div class="a">Não. O OtimizerFPS é um app novo e ainda não tem certificado de assinatura — por isso, na primeira execução, o Windows SmartScreen pode mostrar o aviso de editor desconhecido (e o antivírus, um alerta de precaução pra programas novos). Não é vírus: o arquivo foi verificado no VirusTotal em 08/12/2026 (2 de 68 detecções, sem confirmação dos fornecedores). Clica em ‘Mais informações’ e depois em ‘Executar assim mesmo’ — o passo a passo completo está na seção Segurança aqui da página. E baixa só pelos canais oficiais: o botão deste site ou a release oficial no GitHub (github.com/ghosttyboy/otimizerfps-site/releases) — a versão paga é liberada depois da confirmação do pagamento.</div></details>
           </div>
 
           <h4 class="faq-cat"><span class="fc-ic" aria-hidden="true">↩</span>Reversão</h4>
@@ -2350,6 +2370,7 @@
           <h4 class="faq-cat"><span class="fc-ic" aria-hidden="true">🛡</span>Anti-cheat</h4>
           <div class="faq-list">
           <details class="faq reveal"><summary>Funciona com anti-cheat? E com o Vanguard do Valorant?</summary><div class="a">Ele não interfere com anti-cheats. Não injeta DLL, não altera arquivo de jogo, não lê nem escreve na memória dos processos — só usa recurso nativo do Windows (registro, energia, serviços e rede). Por isso não interfere com Vanguard (Valorant), VAC (CS2), EAC e BattlEye — e se algum jogo reclamar, é só desfazer os ajustes com o botão Reverter e falar com o suporte. E no preset de Valorant o VBS / Integridade de memória nunca é desativado, porque o Vanguard exige essa proteção ativa. Mais detalhes na seção Segurança aqui da página.</div></details>
+          <details class="faq reveal"><summary>O que é Integridade de Memória (HVCI)? O app desliga ela?</summary><div class="a">É uma proteção do Windows que isola partes importantes do sistema (o kernel) para dificultar ataques. Ligada, protege mais — mas em alguns jogos pode custar um pouco de frametime e 1% Low. Desligada, é o inverso. O app só mostra se ela está ligada ou desligada, na Análise Inteligente: ele nunca desliga sozinho nem muda nada. Se você quiser mudar, o caminho é Segurança do Windows → Segurança do dispositivo → Isolamento do núcleo → Integridade de Memória — e dá pra voltar atrás quando quiser. Atenção: no Valorant, o Vanguard exige ela ligada, e o preset de Valorant nunca desliga.</div></details>
           <details class="faq reveal"><summary>O Valorant vai exigir TPM 2.0 e Secure Boot? O app verifica isso?</summary><div class="a">A partir de 11/12/2026, quem joga Valorant no Windows 10 no Ascendente ou acima precisa ter TPM 2.0 e Secure Boot ligados para jogar (patch 13.11 da Riot). No Windows 11 os dois já são obrigatórios, e a Riot diz que cerca de 90% dos jogadores já cumprem a exigência. Ao longo de 2027 a exigência vai se expandir para mais elos. O OtimizerFPS mostra essa prontidão na seção Meus jogos: o cartão "Prontidão para o Valorant — Vanguard" verifica TPM 2.0 e Secure Boot separadamente, sem alterar nada no PC, e avisa antes de aplicar o preset de Valorant se algo estiver desligado. Se algo estiver desligado, é preciso ligar na BIOS (Intel PTT ou AMD fTPM para o TPM; Secure Boot no menu de boot) — e se a BIOS estiver em modo Legacy, o disco precisa ser convertido de MBR para GPT antes, senão o Windows não inicia. Os guias oficiais da Riot estão no próprio cartão.</div></details>
           <details class="faq reveal"><summary>Funciona com o meu jogo?</summary><div class="a">Tem preset pronto pra CS2, Valorant, Fortnite, FiveM (GTA RP) e Jogos AAA (preset próprio), além do Competitivo, que serve pra qualquer jogo. Como os ajustes são do Windows, vale pra biblioteca inteira.</div></details>
           </div>
