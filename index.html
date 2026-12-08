@@ -157,6 +157,14 @@
         },
         {
           "@type": "Question",
+          "name": "O Valorant vai exigir TPM 2.0 e Secure Boot? O app verifica isso?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A partir de 11/12/2026, quem joga Valorant no Windows 10 no Ascendente ou acima precisa ter TPM 2.0 e Secure Boot ligados para jogar (patch 13.11 da Riot). No Windows 11 os dois já são obrigatórios, e a Riot diz que cerca de 90% dos jogadores já cumprem a exigência. Ao longo de 2027 a exigência vai se expandir para mais elos. O OtimizerFPS mostra essa prontidão na seção Meus jogos: o cartão \"Prontidão para o Valorant — Vanguard\" verifica TPM 2.0 e Secure Boot separadamente, sem alterar nada no PC, e avisa antes de aplicar o preset de Valorant se algo estiver desligado. Se algo estiver desligado, é preciso ligar na BIOS (Intel PTT ou AMD fTPM para o TPM; Secure Boot no menu de boot) — e se a BIOS estiver em modo Legacy, o disco precisa ser convertido de MBR para GPT antes, senão o Windows não inicia. Os guias oficiais da Riot estão no próprio cartão."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "Funciona com o meu jogo?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -2244,6 +2252,7 @@
           <h4 class="faq-cat"><span class="fc-ic" aria-hidden="true">🛡</span>Anti-cheat</h4>
           <div class="faq-list">
           <details class="faq reveal"><summary>Funciona com anti-cheat? E com o Vanguard do Valorant?</summary><div class="a">Ele não interfere com anti-cheats. Não injeta DLL, não altera arquivo de jogo, não lê nem escreve na memória dos processos — só usa recurso nativo do Windows (registro, energia, serviços e rede). Por isso não interfere com Vanguard (Valorant), VAC (CS2), EAC e BattlEye — e se algum jogo reclamar, é só desfazer os ajustes com o botão Reverter e falar com o suporte. E no preset de Valorant o VBS / Integridade de memória nunca é desativado, porque o Vanguard exige essa proteção ativa. Mais detalhes na seção Segurança aqui da página.</div></details>
+          <details class="faq reveal"><summary>O Valorant vai exigir TPM 2.0 e Secure Boot? O app verifica isso?</summary><div class="a">A partir de 11/12/2026, quem joga Valorant no Windows 10 no Ascendente ou acima precisa ter TPM 2.0 e Secure Boot ligados para jogar (patch 13.11 da Riot). No Windows 11 os dois já são obrigatórios, e a Riot diz que cerca de 90% dos jogadores já cumprem a exigência. Ao longo de 2027 a exigência vai se expandir para mais elos. O OtimizerFPS mostra essa prontidão na seção Meus jogos: o cartão "Prontidão para o Valorant — Vanguard" verifica TPM 2.0 e Secure Boot separadamente, sem alterar nada no PC, e avisa antes de aplicar o preset de Valorant se algo estiver desligado. Se algo estiver desligado, é preciso ligar na BIOS (Intel PTT ou AMD fTPM para o TPM; Secure Boot no menu de boot) — e se a BIOS estiver em modo Legacy, o disco precisa ser convertido de MBR para GPT antes, senão o Windows não inicia. Os guias oficiais da Riot estão no próprio cartão.</div></details>
           <details class="faq reveal"><summary>Funciona com o meu jogo?</summary><div class="a">Tem preset pronto pra CS2, Valorant, Fortnite, FiveM (GTA RP) e Jogos AAA (preset próprio), além do Competitivo, que serve pra qualquer jogo. Como os ajustes são do Windows, vale pra biblioteca inteira.</div></details>
           </div>
 
