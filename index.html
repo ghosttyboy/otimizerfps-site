@@ -218,8 +218,8 @@
       html { scroll-behavior: smooth; }
       :root{
         color-scheme:dark;
-        --bg:#070B14; --bg2:#080D1B;
-        --surface:#0E172C; --surface2:#111C35;
+        --bg:#080B14; --bg2:#080D1B;
+        --surface:#0E1628; --surface2:#152038;
         --ink:#F8FAFC; --ink2:#CBD5E1;
         --line:#1E2E52;
         --lime:#38bdf8; --lime-strong:#7dd3fc; --lime-soft:rgba(56,189,248,.15);
@@ -256,7 +256,7 @@
       .wrap{ max-width:1120px; margin:0 auto; padding:0 20px; }
       section{ padding:92px 0; }
       @media (max-width:640px){ section{ padding:64px 0; } }
-      main section[id]{ scroll-margin-top:96px; }
+      main section[id]{ scroll-margin-top:140px; }
       .kicker{ display:inline-flex; align-items:center; gap:10px; font-family:"Space Grotesk",sans-serif; font-weight:600; font-size:.8rem; letter-spacing:.16em; text-transform:uppercase; color:var(--lime-strong); }
       .kicker::before{ content:""; width:26px; height:3px; background:linear-gradient(90deg,var(--lime),var(--violet),var(--pink)); border-radius:2px; flex:none; }
       .sec-head{ max-width:640px; margin-bottom:40px; }
@@ -280,12 +280,12 @@
       /* C3 — ritmo: fundos alternados leves nas seções longas sem fundo próprio */
       #otimizacoes, #como-funciona, #suporte{ background:linear-gradient(180deg,#0A1322,#081120); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
       .nav{ position:sticky; top:0; z-index:40; background:transparent; padding:12px 0 6px; }
-      .nav-in{ display:flex; align-items:center; gap:18px; padding:8px 10px 8px 20px; background:rgba(8,13,27,.9); backdrop-filter:blur(14px); border:1px solid var(--line); border-radius:999px; box-shadow:0 16px 36px rgba(3,0,24,.45); }
-      .brand{ display:flex; align-items:center; gap:10px; font-family:"Space Grotesk",sans-serif; font-weight:700; font-size:1.15rem; text-decoration:none; letter-spacing:-.01em; }
+      .nav-in{ display:flex; flex-wrap:nowrap; align-items:center; gap:18px; padding:8px 10px 8px 20px; background:rgba(8,13,27,.9); backdrop-filter:blur(14px); border:1px solid var(--line); border-radius:999px; box-shadow:0 16px 36px rgba(3,0,24,.45); }
+      .brand{ display:flex; align-items:center; gap:10px; font-family:"Space Grotesk",sans-serif; font-weight:700; font-size:1.15rem; text-decoration:none; letter-spacing:-.01em; white-space:nowrap; flex:none; }
       .brand .pad{ width:38px; height:38px; border-radius:10px; background:linear-gradient(140deg, rgba(56,189,248,.28), rgba(139,92,246,.28)); border:1px solid rgba(125,211,252,.45); display:grid; place-items:center; flex:none; }
       .brand em{ font-style:normal; background:linear-gradient(92deg,var(--lime-strong),var(--violet-strong)); -webkit-background-clip:text; background-clip:text; color:transparent; }
-      .nav-links{ margin-left:auto; display:flex; align-items:center; gap:4px; }
-      .nav-links a{ text-decoration:none; font-weight:500; font-size:.95rem; padding:9px 12px; border-radius:9px; color:var(--ink2); position:relative; transition:color .18s ease, background-color .18s ease; }
+      .nav-links{ margin-left:auto; display:flex; flex-wrap:nowrap; align-items:center; gap:4px; }
+      .nav-links a{ text-decoration:none; font-weight:500; font-size:.95rem; padding:9px 12px; border-radius:9px; color:var(--ink2); position:relative; transition:color .18s ease, background-color .18s ease; white-space:nowrap; }
       .nav-links a:hover{ color:var(--ink); background:rgba(255,255,255,.05); }
       .nav-links a:not(.btn)::after{ content:""; position:absolute; left:12px; right:12px; bottom:5px; height:2px; border-radius:2px; background:linear-gradient(90deg,var(--lime),var(--violet)); transform:scaleX(0); transform-origin:left center; transition:transform .28s ease; }
       .nav-links a:not(.btn):hover::after, .nav-links a:not(.btn):focus-visible::after{ transform:scaleX(1); }
@@ -415,14 +415,15 @@
 
       /* Letreiro rolante */
       .marquee{ position:relative; z-index:2; border-top:1px solid var(--line); background:linear-gradient(90deg, rgba(37,99,235,.16), rgba(139,92,246,.16), rgba(219,39,119,.16)); overflow:hidden; padding:16px 0; }
-      .marquee-track{ display:flex; width:max-content; animation:mq 26s linear infinite; }
+      .marquee-track{ display:flex; width:max-content; animation:mq 26s linear infinite; will-change:transform; }
       .marquee-track span{ font-family:"Space Grotesk",sans-serif; font-weight:800; font-size:1.25rem; letter-spacing:.06em; text-transform:uppercase; white-space:nowrap; padding:0 18px; color:var(--lime-strong); }
       .marquee-track span.alt{ color:transparent; -webkit-text-stroke:1px rgba(240,171,252,.85); }
       .marquee-track span:nth-child(4n+3){ color:var(--violet-strong); }
       .marquee-track span:nth-child(6n+5){ color:var(--pink-strong); }
       .marquee-track i{ font-style:normal; color:var(--magenta); align-self:center; font-size:.9rem; }
-      @keyframes mq{ from{ transform:translateX(0); } to{ transform:translateX(-50%); } }
+      @keyframes mq{ from{ transform:translate3d(0,0,0); } to{ transform:translate3d(-50%,0,0); } }
       @media (prefers-reduced-motion: reduce){ .marquee-track{ animation:none; } }
+      .marquee:hover .marquee-track{ animation-play-state:paused; }
       .marquee.band{ border-bottom:1px solid var(--line); }
 
       /* Faixa de selos de confiança (abaixo do herói) */
@@ -966,16 +967,32 @@
 
       /* ===== Rodada de design D28–D49 ===== */
       /* D41 — navegação por seções */
-      .section-nav{ position:sticky; top:74px; z-index:39; margin-top:8px; }
+      .section-nav{ position:sticky; top:86px; z-index:39; margin-top:8px; }
       .section-nav-in{ display:flex; gap:6px; overflow-x:auto; scrollbar-width:none; background:rgba(8,13,27,.92); backdrop-filter:blur(14px); border:1px solid var(--line); border-radius:999px; padding:7px 10px; box-shadow:0 10px 26px rgba(3,0,24,.4); }
       .section-nav-in::-webkit-scrollbar{ display:none; }
       .section-nav a{ flex:none; text-decoration:none; font-family:"Space Grotesk",sans-serif; font-weight:600; font-size:.84rem; color:var(--ink2); padding:8px 13px; border-radius:999px; white-space:nowrap; min-height:38px; display:inline-flex; align-items:center; }
       .section-nav a:hover, .section-nav a:focus-visible{ color:var(--ink); background:rgba(255,255,255,.07); }
       .section-nav a.sn-cta{ background:var(--grad-btn); color:#fff; }
-      @media (max-width:640px){ .section-nav{ top:70px; } .section-nav-in{ border-radius:16px; } }
+      @media (max-width:640px){ .section-nav{ top:86px; } .section-nav-in{ border-radius:16px; } }
+
+      /* R1/R3/R5/R6/R8 — Fase 1 redesign clean (2026-12-08) */
+      .hero-points b{ color:var(--lime-strong); font-weight:700; }
+      .section-nav a.active{ color:#fff; background:rgba(255,255,255,.1); box-shadow:inset 0 0 0 1px rgba(125,211,252,.55); }
+      .game-cta{ margin-top:auto; width:100%; }
+      .plan>ul{ margin-bottom:12px; }
+      .plan-rest{ font-size:.88rem; color:var(--ink2); margin:0 0 10px; }
+      .plan-more{ margin:0 0 24px; }
+      .plan-more summary{ cursor:pointer; font-family:"Space Grotesk",sans-serif; font-weight:600; font-size:.92rem; color:var(--lime-strong); list-style:none; }
+      .plan-more summary::-webkit-details-marker{ display:none; }
+      .plan-more summary::before{ content:"+ "; }
+      .plan-more[open ] summary::before{ content:"\2013  "; }
+      .plan-more ul{ margin:12px 0 0; padding:0; border-top:0; }
+      .dl-details{ margin-top:10px; font-size:.85rem; color:var(--ink2); line-height:1.55; }
+      .dl-details summary{ cursor:pointer; font-family:"Space Grotesk",sans-serif; font-weight:600; color:var(--lime-strong); }
+      .dl-details p{ margin-top:8px; }
 
       /* D28/D29/D46 — hero: mockup protagonista, score grande */
-      .mock-wrap{ max-width:820px; margin:52px auto 0; position:relative; }
+      .mock-wrap{ max-width:820px; margin:52px auto 0; position:relative; padding-bottom:56px; }
       .mock-hero-score{ text-align:center; padding:6px 0 2px; }
       .mock-hero-score .ring{ width:150px; height:150px; margin:0 auto; }
       .mock-hero-score .ring svg{ width:150px; height:150px; }
@@ -1003,9 +1020,7 @@
       .mock-float i{ font-style:normal; font-size:.74rem; color:var(--ink2); }
       .mf-score{ top:-20px; right:14px; }
       .mf-score b{ color:var(--cyan-strong); }
-      .mf-bneck{ top:44%; left:-46px; }
-      .mf-bneck b{ color:#FCD34D; }
-      .mf-low{ bottom:-18px; left:26px; }
+      .mf-low{ bottom:0; left:26px; }
       .mf-low b{ color:var(--violet-strong); }
       @media (max-width:900px){
         .mock-floats{ position:static; display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:16px; }
@@ -1209,7 +1224,7 @@
     </header>
 
     <div class="section-nav"><div class="wrap"><nav class="section-nav-in" aria-label="Navegação por seções">
-      <a href="#otimizacoes">Catálogo</a><a href="#jogos">Presets</a><a href="#seguranca">Segurança</a><a href="#monitor">Monitor</a><a href="#ia">Monte seu PC</a><a href="#como-funciona">Como funciona</a><a href="#novidades">O que mudou</a><a href="#faq">FAQ</a><a href="#suporte">Suporte</a><a href="#feedback">Feedback</a><a class="sn-cta" href="#planos">Planos</a>
+      <a href="#monitor">Monitor</a><a href="#novidades">O que mudou</a><a href="#feedback">Feedback</a>
     </nav></div></div>
 
     <main id="topo">
@@ -1225,13 +1240,17 @@
         <div class="wrap">
           <div class="hero-center">
             <span class="kicker">Otimizador de PC gamer · Windows&nbsp;10&nbsp;e&nbsp;11</span>
-            <h1>Otimize seu PC para jogos em 1 clique</h1>
-            <p class="sub">27 ajustes do Windows com preset pronto pro seu jogo. Frametime mais estável, 1% Low mais alto e menos input lag — sem tocar no jogo e com reversão em 1 clique.</p>
+            <h1>Seu PC pronto para jogar melhor.</h1>
+            <p class="sub">27 ajustes do Windows com preset pronto pro seu jogo — frametime mais estável, 1% Low mais alto e menos input lag, sem tocar no jogo.</p>
             <div class="hero-ctas">
               <a class="btn btn-lime" href="https://github.com/ghosttyboy/otimizerfps-site/releases/download/v1.2.1-gratis/OtimizerFPS.exe" rel="noopener">Começar grátis — baixar o app</a>
               <a class="btn btn-ghost" href="#jogos">Ver presets</a>
             </div>
-            <p class="hero-nocadastro">Sem conta, sem cadastro — é só baixar e abrir.</p>
+            <div class="hero-points" aria-label="Garantias do OtimizerFPS">
+              <span><b aria-hidden="true">✓</b> Não mexe na BIOS</span>
+              <span><b aria-hidden="true">✓</b> Sem conta para baixar</span>
+              <span><b aria-hidden="true">✓</b> Reversão em 1 clique</span>
+            </div>
           </div>
 
           <div class="mock-wrap">
@@ -1248,7 +1267,7 @@
                 </div>
                 <div class="mock-panel-side">
                   <p class="mock-hero-title">PC forte para jogos</p>
-                  <span class="mock-bonus">Score do hardware: 79 · Bônus das otimizações: +8 · valores ilustrativos</span>
+                  <span class="mock-bonus">Score do hardware: 79 · Bônus das otimizações: +8</span>
                   <div class="mock-chips">
                     <span class="mock-chip"><b>Processador</b><span>8 núcleos</span></span>
                     <span class="mock-chip"><b>Placa de vídeo</b><span>Dedicada</span></span>
@@ -1262,18 +1281,17 @@
                 <div class="mock-item">Game DVR e gravação em segundo plano off <span class="st">APLICADO</span></div>
                 <div class="mock-item">Algoritmo de Nagle desativado (ping) <span class="st">APLICADO</span></div>
               </div>
-              <p class="mock-disclaimer">Valores ilustrativos de exemplo — no seu PC, o score, o gargalo e os ajustes são medidos e calculados a partir do seu hardware.</p>
+              <p class="mock-disclaimer">No seu PC, o score, o gargalo e os ajustes são medidos e calculados a partir do seu hardware.</p>
             </div>
             </div>
             <div class="mock-floats" aria-hidden="true">
               <span class="mock-float mf-score"><b>Score 79</b><i>de 100 · hardware</i></span>
-              <span class="mock-float mf-bneck"><b>Gargalo: GPU</b><i>placa de vídeo</i></span>
               <span class="mock-float mf-low"><b>1% Low</b><i>mais estável</i></span>
             </div>
           </div>
 
           <div class="hero-games" aria-label="Jogos com preset pronto no OtimizerFPS">
-            <a class="hgame" href="#jogos"><span class="hg-mark" aria-hidden="true">CS2</span><span class="hg-name">CS2</span><span class="hg-tag">Preset pronto · FPS competitivo</span></a>
+            <a class="hgame" href="#jogos"><span class="hg-mark" aria-hidden="true">CS</span><span class="hg-name">CS2</span><span class="hg-tag">Preset pronto · FPS competitivo</span></a>
             <a class="hgame" href="#jogos"><span class="hg-mark" aria-hidden="true">VAL</span><span class="hg-name">Valorant</span><span class="hg-tag">Preset pronto · Latência mínima</span></a>
             <a class="hgame" href="#jogos"><span class="hg-mark" aria-hidden="true">FN</span><span class="hg-name">Fortnite</span><span class="hg-tag">Preset pronto · Modo desempenho</span></a>
             <a class="hgame" href="#jogos"><span class="hg-mark" aria-hidden="true">5M</span><span class="hg-name">FiveM</span><span class="hg-tag">Preset pronto · GTA RP</span></a>
@@ -1309,43 +1327,43 @@
             <div class="benef-intro reveal">
               <span class="kicker">01 · O que muda</span>
               <h2>O que muda no seu PC</h2>
-              <p>Não é número mágico de FPS: é frametime estável (1% low consistente), menos engasgo e menos tempo entre o clique e a resposta na tela. Tudo com recurso nativo do Windows — plano de energia, registro e serviços — sem mexer em arquivo de jogo, memória de processo ou BIOS.</p>
+              <p>Não é número mágico de FPS: é frametime estável, menos engasgo e menos tempo entre o clique e a resposta na tela.</p>
             </div>
             <div class="benef-list">
               <article class="benef-item reveal">
                 <div class="bic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2Z"/></svg></div>
                 <h3>Energia sem economia</h3>
-                <p>Plano Alto Desempenho e USB sem suspensão seletiva: CPU e GPU entregando tudo durante a partida, sem micro-atraso em mouse, teclado e dongle wireless.</p>
+                <p>Menos economia de energia durante o jogo: CPU e GPU entregando tudo, sem micro-atraso em mouse e teclado.</p>
                 <div class="code-chips"><span class="chip-code">Alto desempenho</span><span class="chip-code">USB sem suspensão</span></div>
               </article>
               <article class="benef-item reveal">
                 <div class="bic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="11" rx="2"/><path d="M7 18v2M17 18v2M7 11h4M15 11h2"/></svg></div>
                 <h3>GPU focada no jogo</h3>
-                <p>HAGS, preferência de GPU em alto desempenho e prioridade alta pros jogos no MMCSS — frametime mais consistente e menos engasgo justo na troca de tiro.</p>
+                <p>HAGS, GPU em alto desempenho e prioridade alta pros jogos: frametime mais consistente na troca de tiro.</p>
                 <div class="code-chips"><span class="chip-code">HAGS</span><span class="chip-code">MMCSS</span><span class="chip-code">GPU alto desempenho</span></div>
               </article>
               <article class="benef-item reveal">
                 <div class="bic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></div>
                 <h3>Menos input lag e ping</h3>
-                <p>Game DVR desligado, Nagle desativado e cache DNS limpo: menos tempo entre o clique e a resposta na tela, e pacote de rede sem espera.</p>
+                <p>Game DVR off, Nagle off e DNS limpo: menos tempo entre o clique e a resposta na tela.</p>
                 <div class="code-chips"><span class="chip-code">Game DVR off</span><span class="chip-code">Nagle off</span><span class="chip-code">DNS limpo</span></div>
               </article>
               <article class="benef-item reveal">
                 <div class="bic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="8" rx="2"/><path d="M7 8v8M11 8v8M15 8v8M19 8v8"/></svg></div>
                 <h3>RAM e sistema livres</h3>
-                <p>Apps em segundo plano bloqueados, telemetria reduzida, SysMain ajustado e limpeza de temporários e Prefetch: mais memória e CPU sobrando pro jogo.</p>
+                <p>Apps em 2º plano off e temporários limpos: mais memória e CPU sobrando pro jogo.</p>
                 <div class="code-chips"><span class="chip-code">SysMain</span><span class="chip-code">Temporários</span><span class="chip-code">Prefetch</span></div>
               </article>
               <article class="benef-item reveal is-rev">
                 <div class="bic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9a8 8 0 0 1 14.5-3M20 15a8 8 0 0 1-14.5 3"/><path d="M18.5 2v4h-4M5.5 22v-4h4"/></svg></div>
                 <h3>Reversível em 1 clique</h3>
-                <p>Antes de aplicar, o app cria ponto de restauração e faz backup das chaves de registro. Não gostou? O Reverter desfaz tudo e volta até o plano de energia original. <strong>Só as limpezas não voltam — elas apagam arquivos de vez.</strong></p>
+                <p>Ponto de restauração e backup antes de aplicar — o Reverter desfaz tudo em 1 clique. <strong>Só as limpezas não voltam.</strong></p>
                 <div class="code-chips"><span class="chip-code">Reverter</span><span class="chip-code">Ponto de restauração</span></div>
               </article>
               <article class="benef-item reveal">
                 <div class="bic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19V10M10 19V5M16 19v-8M22 19H2"/></svg></div>
                 <h3>Score e gargalo do PC</h3>
-                <p>Informa as peças e vê um score de 0 a 100, qual componente tá segurando o FPS e o que vale a pena melhorar primeiro.</p>
+                <p>Score de 0 a 100, gargalo e o que vale a pena melhorar primeiro.</p>
                 <div class="code-chips"><span class="chip-code">Score 0–100</span><span class="chip-code">Gargalo</span></div>
               </article>
             </div>
@@ -1629,6 +1647,7 @@
               <div class="game-tags"><span>Frame pacing estável</span><span>Input lag mínimo</span><span>Game DVR off</span></div>
               <div class="game-prog"><div class="gp-track"><i></i></div><span class="gp-label"><b>0 de 13</b> ajustes aplicados</span></div>
               <span class="game-pill">Preset pronto • 13 ajustes</span>
+              <a class="btn btn-ghost btn-sm game-cta" href="#planos">Ver preset</a>
             </article>
             <article class="game reveal">
               <div class="game-cover"><span class="gc-mono" aria-hidden="true">V</span><span class="gc-name" aria-hidden="true">VALORANT</span><span class="gc-seal">VBS nunca desativado — exigência do Vanguard</span></div>
@@ -1638,6 +1657,7 @@
               <div class="game-tags"><span>Latência mínima</span><span>Tela cheia exclusiva</span><span>Apps em 2º plano off</span></div>
               <div class="game-prog"><div class="gp-track"><i></i></div><span class="gp-label"><b>0 de 12</b> ajustes aplicados</span></div>
               <span class="game-pill">Preset pronto • 12 ajustes</span>
+              <a class="btn btn-ghost btn-sm game-cta" href="#planos">Ver preset</a>
             </article>
             <article class="game reveal">
               <div class="game-cover"><span class="gc-mono" aria-hidden="true">F</span><span class="gc-name" aria-hidden="true">FORTNITE</span></div>
@@ -1647,6 +1667,7 @@
               <div class="game-tags"><span>Modo Desempenho</span><span>GPU em alto desempenho</span><span>Energia sem economia</span></div>
               <div class="game-prog"><div class="gp-track"><i></i></div><span class="gp-label"><b>0 de 12</b> ajustes aplicados</span></div>
               <span class="game-pill">Preset pronto • 12 ajustes</span>
+              <a class="btn btn-ghost btn-sm game-cta" href="#planos">Ver preset</a>
             </article>
             <article class="game reveal">
               <div class="game-cover"><span class="gc-mono" aria-hidden="true">5M</span><span class="gc-name" aria-hidden="true">FIVEM</span></div>
@@ -1656,6 +1677,7 @@
               <div class="game-tags"><span>CPU sem interrupções</span><span>Disco limpo</span><span>Game DVR off</span></div>
               <div class="game-prog"><div class="gp-track"><i></i></div><span class="gp-label"><b>0 de 10</b> ajustes aplicados</span></div>
               <span class="game-pill">Preset pronto • 10 ajustes</span>
+              <a class="btn btn-ghost btn-sm game-cta" href="#planos">Ver preset</a>
             </article>
             <article class="game reveal">
               <div class="game-cover"><span class="gc-mono" aria-hidden="true">AAA</span><span class="gc-name" aria-hidden="true">JOGOS AAA</span></div>
@@ -1665,9 +1687,10 @@
               <div class="game-tags"><span>Quadros estáveis</span><span>VRAM/RAM livre</span><span>Sem ajustes agressivos</span></div>
               <div class="game-prog"><div class="gp-track"><i></i></div><span class="gp-label"><b>0 de 9</b> ajustes aplicados</span></div>
               <span class="game-pill">Preset pronto • 9 ajustes</span>
+              <a class="btn btn-ghost btn-sm game-cta" href="#planos">Ver preset</a>
             </article>
           </div>
-          <p class="preset-note reveal"><strong>Importante:</strong> o preset é uma configuração sugerida para o <strong>Windows</strong> — ele não altera nada dentro do jogo. Você escolhe o preset no app, confere os ajustes marcados e aplica quando quiser; dá pra desfazer em 1 clique.</p>
+          <p class="preset-note reveal"><strong>Importante:</strong> o preset ajusta o Windows, não o jogo — e dá pra desfazer em 1 clique.</p>
         </div>
       </section>
 
@@ -1827,20 +1850,23 @@
               <div class="price"><span class="cur">R$</span><span class="val" data-count="0">0</span><span class="per">para testar</span></div>
               <p class="once">Download imediato, sem pagamento.</p>
               <ul>
-                <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Score do PC (0–100) e análise de gargalo</li>
-                <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Benchmark e score do PC</li>
+                <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Score do PC (0–100), benchmark e análise de gargalo</li>
                 <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>8 itens grátis: 7 otimizações (Modo de Jogo, Game DVR off, Limpar cache DNS, Limpar arquivos temporários, Plano de energia Alto Desempenho, Prioridade alta de CPU e GPU e Reduzir latência TCP/Nagle) + a lista de inicialização (mostra e deixa desativar o que você quiser)</li>
                 <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Ponto de restauração + botão Reverter</li>
-                <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Ferramentas grátis: Liberar RAM, Reparo do Windows, Testes, Check-up de saúde, Mixer de volume e Bateria dos periféricos</li>
                 <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Analisador de disco e Limpeza de armazenamento — análise e prévia grátis (limpeza avançada e duplicados pagos)</li>
+                <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>OtimizerFPS Drivers — verificação grátis (links oficiais, exportação e ponto de restauração pagos)</li>
+              </ul>
+              <p class="plan-rest">O resto libera nos planos pagos: presets por jogo, demais otimizações e o Monitor.</p>
+              <details class="plan-more"><summary>Ver tudo incluso</summary><ul>
+                <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Ferramentas grátis: Liberar RAM, Reparo do Windows, Testes, Check-up de saúde, Mixer de volume e Bateria dos periféricos</li>
                 <li class="locked"><span class="xmark" aria-hidden="true">✕</span>Presets por jogo (CS2, Valorant, Fortnite, FiveM e Jogos AAA) — indisponível no Grátis</li>
                 <li class="locked"><span class="xmark" aria-hidden="true">✕</span>Demais otimizações + Modo Turbo — indisponível no Grátis</li>
-                <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>OtimizerFPS Drivers — verificação grátis (links oficiais, exportação e ponto de restauração pagos)</li>
                 <li class="locked"><span class="xmark" aria-hidden="true">✕</span>OtimizerFPS Monitor — indisponível no Grátis</li>
-              </ul>
+              </ul></details>
               <a class="btn btn-lime" href="https://github.com/ghosttyboy/otimizerfps-site/releases/download/v1.2.1-gratis/OtimizerFPS.exe" rel="noopener">Baixar versão grátis (.exe)</a>
               <a class="seal vt-mini" href="https://www.virustotal.com/gui/file/461bc7701201ae72827488e988136a95bdf67febfb960b80b94219add2daf70f" target="_blank" rel="noopener" title="Ver o relatório no VirusTotal">VirusTotal: 2 de 68 detecções (verificado em 08/12/2026)</a>
-              <p class="dl-note">Versão grátis leve (~35 MB, framework-dependent): requer o <strong>.NET 8 Desktop Runtime</strong> (grátis, da Microsoft — <a href="https://aka.ms/dotnet/8.0/windowsdesktop-runtime-win-x64.exe" target="_blank" rel="noopener">baixar o instalador x64</a>) e executar como administrador. É diferente da versão completa paga: o .exe pago (~195 MB) já traz tudo embutido e não precisa instalar nada extra.</p>
+              <p class="dl-note">Requer Windows 10/11 e .NET 8 Desktop Runtime (instalador gratuito da Microsoft — <a href="https://aka.ms/dotnet/8.0/windowsdesktop-runtime-win-x64.exe" target="_blank" rel="noopener">baixar o instalador x64</a>).</p>
+              <details class="dl-details"><summary>Detalhes de instalação</summary><p>Versão grátis leve (~35 MB, framework-dependent). Execute como administrador. É diferente da versão completa paga: o .exe pago (~195 MB) já traz tudo embutido e não precisa instalar nada extra.</p></details>
               <p class="dl-note"><strong>Na primeira abertura, o Windows pode mostrar o aviso de editor desconhecido (SmartScreen).</strong> É esperado em app novo sem assinatura: clique em “Mais informações” e depois em “Executar assim mesmo”. O passo a passo e o relatório do VirusTotal estão na seção <a href="#seguranca">Segurança</a>.</p>
             </article>
 
@@ -1855,11 +1881,13 @@
                 <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>27 otimizações + presets por jogo</li>
                 <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Modo Turbo</li>
                 <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Reversão em 1 clique</li>
+              </ul>
+              <details class="plan-more"><summary>Ver tudo incluso</summary><ul>
                 <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>OtimizerFPS Drivers — mostra versões e datas, destaca desatualizados e abre a página oficial do fabricante</li>
                 <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Analisador de disco — encontra arquivos duplicados e grandes sem uso; você escolhe o que apagar e tudo vai pra Lixeira</li>
                 <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Limpeza de armazenamento — libera espaço com limpeza segura, mostrando o total antes de apagar</li>
                 <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Atualizações enquanto o plano estiver ativo</li>
-              </ul>
+              </ul></details>
               <button class="btn btn-ghost" type="button" data-buy="mensal">Comprar 30 Dias (Avulso)</button>
               <p class="dl-note">Versão completa paga (.exe ~195 MB): já traz tudo embutido — você <strong>não precisa instalar nenhum programa extra</strong> (o .NET 8 Desktop Runtime só é exigido na versão Grátis leve).</p>
             </article>
@@ -1875,11 +1903,13 @@
                 <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>OtimizerFPS Monitor — métricas e sensores ao vivo, sem injeção no jogo</li>
                 <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>27 otimizações + presets por jogo</li>
                 <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Modo Turbo</li>
+                <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Atualizações futuras de todos os apps incluídas</li>
+              </ul>
+              <details class="plan-more"><summary>Ver tudo incluso</summary><ul>
                 <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>OtimizerFPS Drivers — mostra versões e datas, destaca desatualizados e abre a página oficial do fabricante</li>
                 <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Analisador de disco — encontra arquivos duplicados e grandes sem uso; você escolhe o que apagar e tudo vai pra Lixeira</li>
                 <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Limpeza de armazenamento — libera espaço com limpeza segura, mostrando o total antes de apagar</li>
-                <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Atualizações futuras de todos os apps incluídas</li>
-              </ul>
+              </ul></details>
               <button class="btn btn-lime" type="button" data-buy="vitalicio">Quero o Vitalício</button>
               <p class="dl-note">Versão completa paga (.exe ~195 MB): já traz tudo embutido — você <strong>não precisa instalar nenhum programa extra</strong> (o .NET 8 Desktop Runtime só é exigido na versão Grátis leve).</p>
             </article>
@@ -2760,7 +2790,7 @@
         /* Animated score ring + FPS counter in the app mock */
         var scoreNum = document.getElementById("scoreNum");
         var ring = document.getElementById("ringArc");
-        var targetScore = 87, circ = 283;
+        var targetScore = 79, circ = 283;
         function animate(){
           if (reduce) { scoreNum.textContent = targetScore; ring.style.strokeDashoffset = circ * (1 - targetScore/100); return; }
           var start = null, dur = 1400;
@@ -3054,6 +3084,55 @@
           a.href = "mailto:?subject=" + encodeURIComponent("Suporte OtimizerFPS — " + visitor.name) + "&body=" + encodeURIComponent(body);
           document.body.appendChild(a); a.click(); a.remove();
         });
+
+        /* R4 — ticker: garante o loop (conteúdo duplicado >= 2x a faixa) e fallback estático com reduced-motion.
+           Diagnóstico: a animação CSS estava correta (2 cópias + translateX(-50%)); a causa mais provável
+           no PC do Bernardo é o prefers-reduced-motion ativo no Windows, que desliga a animação por CSS.
+           O guarda abaixo cobre os demais casos: conteúdo curto demais para o loop e animação que não inicia. */
+        (function(){
+          var track = document.querySelector(".marquee-track");
+          var band = document.querySelector(".marquee");
+          if (!track || !band) return;
+          var half = track.innerHTML;
+          if (reduce) {
+            track.innerHTML = half;
+            track.style.margin = "0 auto";
+            return;
+          }
+          var guard = 0;
+          while (track.scrollWidth < (band.clientWidth || 0) * 2 + 40 && guard < 4) {
+            track.innerHTML += half;
+            guard++;
+          }
+          setTimeout(function(){
+            var cs = window.getComputedStyle(track);
+            if (cs.animationName === "none" || cs.animationName === "") {
+              track.style.animation = "none";
+              void track.offsetWidth;
+              track.style.animation = "";
+            }
+          }, 600);
+        })();
+
+        /* R3 — indicador da seção atual no menu fixo de seções */
+        (function(){
+          var links = document.querySelectorAll(".section-nav-in a");
+          if (!links.length || !("IntersectionObserver" in window)) return;
+          var map = {};
+          links.forEach(function(a){ map[a.getAttribute("href").slice(1)] = a; });
+          var obs = new IntersectionObserver(function(entries){
+            entries.forEach(function(e){
+              if (!e.isIntersecting) return;
+              links.forEach(function(a){ a.classList.remove("active"); });
+              var a = map[e.target.id];
+              if (a) a.classList.add("active");
+            });
+          }, { rootMargin: "-30% 0px -60% 0px" });
+          Object.keys(map).forEach(function(id){
+            var sec = document.getElementById(id);
+            if (sec) obs.observe(sec);
+          });
+        })();
       })();
     </script>
 
