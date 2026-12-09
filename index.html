@@ -358,7 +358,7 @@
       .hero-clip{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0; pointer-events:none; opacity:0; transition:opacity 1s ease; }
       .hero-clip.is-active{ opacity:1; }
       .hero-shade{ position:absolute; inset:0; z-index:1; pointer-events:none;
-        background:linear-gradient(180deg, rgba(7,11,20,.66) 0%, rgba(8,13,27,.58) 42%, rgba(9,15,32,.82) 100%); }
+        background:linear-gradient(180deg, rgba(7,11,20,.54) 0%, rgba(8,13,27,.46) 42%, rgba(9,15,32,.72) 100%); }
       .hero::before{ content:""; position:absolute; inset:-12%; z-index:0; pointer-events:none;
         background:
           radial-gradient(620px 340px at 22% 16%, rgba(56,189,248,.3), transparent 65%),
@@ -523,11 +523,12 @@
       .game code{ font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.78rem; background:#0A1128; border:1px solid var(--line); border-radius:7px; padding:6px 9px; color:#bfdbfe; word-break:break-all; }
       /* C4 — capa tipográfica original por jogo (nome gigante + formas + cor-tema; sem logos) */
       .game-cover{ position:relative; overflow:hidden; margin:-24px -24px 0; padding:22px 22px 18px; min-height:138px; display:flex; flex-direction:column; justify-content:flex-end; background:linear-gradient(180deg, color-mix(in srgb, var(--gc) 88%, #ffffff 12%), color-mix(in srgb, var(--gc) 55%, #000000 45%)); border-bottom:1px solid color-mix(in srgb, var(--gc) 45%, transparent); }
-      .game-cover::before{ content:""; position:absolute; inset:0; background:linear-gradient(115deg, transparent 52%, rgba(255,255,255,.13) 52%, rgba(255,255,255,.13) 66%, transparent 66%), radial-gradient(130px 130px at 88% 14%, rgba(255,255,255,.22), transparent 70%); }
-      .game-cover::after{ content:""; position:absolute; width:150px; height:150px; border:2px solid rgba(255,255,255,.16); border-radius:50%; right:-42px; top:-62px; }
-      .gc-mono{ position:relative; font-family:"Space Grotesk",sans-serif; font-weight:700; font-size:3.4rem; line-height:.95; letter-spacing:-.02em; color:#fff; text-shadow:0 2px 14px rgba(0,0,0,.35); }
-      .gc-name{ position:relative; font-family:"Space Grotesk",sans-serif; font-weight:600; font-size:.8rem; letter-spacing:.22em; color:rgba(255,255,255,.92); margin-top:6px; }
-      .gc-seal{ position:relative; align-self:flex-start; margin-top:10px; font-size:.72rem; font-weight:700; line-height:1.4; color:#FECDD3; background:rgba(5,8,20,.55); border:1px solid rgba(254,205,211,.4); border-radius:8px; padding:4px 8px; }
+      .game-cover::before{ content:""; position:absolute; inset:0; z-index:1; background:linear-gradient(180deg, rgba(4,8,20,.08) 0%, rgba(4,8,20,.38) 55%, rgba(4,8,20,.82) 100%), linear-gradient(115deg, transparent 52%, rgba(255,255,255,.13) 52%, rgba(255,255,255,.13) 66%, transparent 66%), radial-gradient(130px 130px at 88% 14%, rgba(255,255,255,.22), transparent 70%); }
+      .game-cover::after{ content:""; position:absolute; width:150px; height:150px; border:2px solid rgba(255,255,255,.16); border-radius:50%; right:-42px; top:-62px; z-index:1; }
+      .game-img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0; pointer-events:none; }
+      .gc-mono{ position:relative; z-index:2; font-family:"Space Grotesk",sans-serif; font-weight:700; font-size:3.4rem; line-height:.95; letter-spacing:-.02em; color:#fff; text-shadow:0 2px 14px rgba(0,0,0,.35); }
+      .gc-name{ position:relative; z-index:2; font-family:"Space Grotesk",sans-serif; font-weight:600; font-size:.8rem; letter-spacing:.22em; color:rgba(255,255,255,.92); margin-top:6px; }
+      .gc-seal{ position:relative; z-index:2; align-self:flex-start; margin-top:10px; font-size:.72rem; font-weight:700; line-height:1.4; color:#FECDD3; background:rgba(5,8,20,.55); border:1px solid rgba(254,205,211,.4); border-radius:8px; padding:4px 8px; }
       .game-tags{ display:flex; flex-wrap:wrap; gap:6px; }
       .game-tags span{ font-size:.8rem; font-weight:600; color:var(--ink); background:color-mix(in srgb, var(--gc) 14%, transparent); border:1px solid color-mix(in srgb, var(--gc) 40%, transparent); border-radius:999px; padding:4px 10px; }
       .game-prog{ display:grid; gap:6px; }
@@ -1325,7 +1326,7 @@
             <span class="seal"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.6-3 7.7-7 9.2C8 18.7 5 15.6 5 11V6l7-3Z"/><path d="M9 11.8l2.2 2.2 4-4.4"/></svg>Não mexe na BIOS</span>
             <span class="seal"><svg viewBox="0 0 24 24"><path d="M4 9a8 8 0 0 1 14.5-3M20 15a8 8 0 0 1-14.5 3"/><path d="M18.5 2v4h-4M5.5 22v-4h4"/></svg>Quase tudo reversível em 1 clique</span>
             <span class="seal"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.2l2.4 2.4 4.6-5"/></svg>Não toca no jogo</span>
-            <a class="seal" href="https://www.virustotal.com/gui/file/0812cdc2dfac27ff4ed253b211f087ae097a8e79f118bb96c233afcb32c718bb" target="_blank" rel="noopener" title="Ver o relatório no VirusTotal"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.6-3 7.7-7 9.2C8 18.7 5 15.6 5 11V6l7-3Z"/><path d="M9 11.8l2.2 2.2 4-4.4"/></svg>VirusTotal: 2 de 67 detecções (verificado em 09/12/2026)</a>
+            <a class="seal" href="https://www.virustotal.com/gui/file/69d843f9127f0beac924a85a05708144bfe28914fab59689d2c4ad041665b3f4" target="_blank" rel="noopener" title="Ver o relatório no VirusTotal"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.6-3 7.7-7 9.2C8 18.7 5 15.6 5 11V6l7-3Z"/><path d="M9 11.8l2.2 2.2 4-4.4"/></svg>VirusTotal: 2 de 67 detecções (verificado em 09/12/2026)</a>
           </div>
         </div>
       </div>
@@ -1666,7 +1667,7 @@
           </div>
           <div class="game-grid">
             <article class="game reveal">
-              <div class="game-cover"><span class="gc-mono" aria-hidden="true">CS2</span><span class="gc-name" aria-hidden="true">COUNTER-STRIKE 2</span></div>
+              <div class="game-cover"><img class="game-img" src="preset-cs2.jpg" alt="" aria-hidden="true" loading="lazy" /><span class="gc-mono" aria-hidden="true">CS2</span><span class="gc-name" aria-hidden="true">COUNTER-STRIKE 2</span></div>
               <span class="tag">FPS COMPETITIVO</span>
               <h3>CS2</h3>
               <p>Tela cheia, sem gravação em segundo plano e HAGS ligado — foco total em taxa de quadros estável.</p>
@@ -1676,7 +1677,7 @@
               <a class="btn btn-ghost btn-sm game-cta" href="#planos">Ver preset</a>
             </article>
             <article class="game reveal">
-              <div class="game-cover"><span class="gc-mono" aria-hidden="true">V</span><span class="gc-name" aria-hidden="true">VALORANT</span><span class="gc-seal">VBS nunca desativado — exigência do Vanguard</span></div>
+              <div class="game-cover"><img class="game-img" src="preset-valorant.jpg" alt="" aria-hidden="true" loading="lazy" /><span class="gc-mono" aria-hidden="true">V</span><span class="gc-name" aria-hidden="true">VALORANT</span><span class="gc-seal">VBS nunca desativado — exigência do Vanguard</span></div>
               <span class="tag">LATÊNCIA MÍNIMA</span>
               <h3>Valorant</h3>
               <p>Latência baixa e tela cheia exclusiva, com o Windows íntegro para o Vanguard funcionar sem problema.</p>
@@ -1686,7 +1687,7 @@
               <a class="btn btn-ghost btn-sm game-cta" href="#planos">Ver preset</a>
             </article>
             <article class="game reveal">
-              <div class="game-cover"><span class="gc-mono" aria-hidden="true">F</span><span class="gc-name" aria-hidden="true">FORTNITE</span></div>
+              <div class="game-cover"><img class="game-img" src="preset-fortnite.jpg" alt="" aria-hidden="true" loading="lazy" /><span class="gc-mono" aria-hidden="true">F</span><span class="gc-name" aria-hidden="true">FORTNITE</span></div>
               <span class="tag">MODO DESEMPENHO</span>
               <h3>Fortnite</h3>
               <p>Combina o modo Desempenho do jogo com as otimizações de GPU e energia do app.</p>
@@ -1696,7 +1697,7 @@
               <a class="btn btn-ghost btn-sm game-cta" href="#planos">Ver preset</a>
             </article>
             <article class="game reveal">
-              <div class="game-cover"><span class="gc-mono" aria-hidden="true">5M</span><span class="gc-name" aria-hidden="true">FIVEM</span></div>
+              <div class="game-cover"><img class="game-img" src="preset-fivem.jpg" alt="" aria-hidden="true" loading="lazy" /><span class="gc-mono" aria-hidden="true">5M</span><span class="gc-name" aria-hidden="true">FIVEM</span></div>
               <span class="tag">CPU E DISCO</span>
               <h3>FiveM · GTA RP</h3>
               <p>FiveM pesa na CPU e no carregamento: preset com CPU no máximo, disco limpo e nada gravando por trás.</p>
@@ -1706,7 +1707,7 @@
               <a class="btn btn-ghost btn-sm game-cta" href="#planos">Ver preset</a>
             </article>
             <article class="game reveal">
-              <div class="game-cover"><span class="gc-mono" aria-hidden="true">AAA</span><span class="gc-name" aria-hidden="true">JOGOS AAA</span></div>
+              <div class="game-cover"><img class="game-img" src="preset-aaa.jpg" alt="" aria-hidden="true" loading="lazy" /><span class="gc-mono" aria-hidden="true">AAA</span><span class="gc-name" aria-hidden="true">JOGOS AAA</span></div>
               <span class="tag">PRESET PRÓPRIO</span>
               <h3>Jogos AAA</h3>
               <p>Jogos AAA têm preset próprio no app: estabilidade de quadros e carregamentos mais leves, sem ajustes agressivos.</p>
@@ -1765,8 +1766,8 @@
             </ol>
           </div>
 
-          <div class="vt-seal reveal"><b>VirusTotal: 2 de 67</b><span class="vt-date">Relatório do arquivo da versão grátis verificado em 09/12/2026 — 2 sinalizações sem confirmação dos fornecedores (Arctic Wolf e SecureAge), típicas de app novo sem assinatura. Isto é um relatório público de análise, não uma certificação de segurança.</span><a href="https://www.virustotal.com/gui/file/0812cdc2dfac27ff4ed253b211f087ae097a8e79f118bb96c233afcb32c718bb" target="_blank" rel="noopener">Ver o relatório</a></div>
-          <p class="vt-hash reveal">SHA-256 do instalador grátis (1.2.1): <code>1ff931896f0985c2f0c71eaafdccab9149f1a31878d296048c0f5b36288b1bb0</code> · versão portátil: <code>0812cdc2dfac27ff4ed253b211f087ae097a8e79f118bb96c233afcb32c718bb</code> — confira o hash do arquivo baixado antes de abrir.</p>
+          <div class="vt-seal reveal"><b>VirusTotal: 2 de 67</b><span class="vt-date">Relatório do arquivo da versão grátis verificado em 09/12/2026 — 2 sinalizações sem confirmação dos fornecedores (Arctic Wolf e SecureAge), típicas de app novo sem assinatura. Isto é um relatório público de análise, não uma certificação de segurança.</span><a href="https://www.virustotal.com/gui/file/69d843f9127f0beac924a85a05708144bfe28914fab59689d2c4ad041665b3f4" target="_blank" rel="noopener">Ver o relatório</a></div>
+          <p class="vt-hash reveal">SHA-256 do instalador grátis (1.2.1): <code>1ff931896f0985c2f0c71eaafdccab9149f1a31878d296048c0f5b36288b1bb0</code> · versão portátil: <code>69d843f9127f0beac924a85a05708144bfe28914fab59689d2c4ad041665b3f4</code> — confira o hash do arquivo baixado antes de abrir.</p>
 
           <div class="tech reveal">
             <h3>Transparência técnica</h3>
@@ -1891,7 +1892,7 @@
               </ul></details>
               <a class="btn btn-lime" href="https://github.com/ghosttyboy/otimizerfps-site/releases/download/v1.2.1-gratis/OtimizerFPS-Setup.exe" rel="noopener">Baixar instalador grátis</a>
               <p class="dl-note">Prefere sem instalar? <a href="https://github.com/ghosttyboy/otimizerfps-site/releases/download/v1.2.1-gratis/OtimizerFPS.exe" rel="noopener">Baixar versão portátil (.exe)</a></p>
-              <a class="seal vt-mini" href="https://www.virustotal.com/gui/file/0812cdc2dfac27ff4ed253b211f087ae097a8e79f118bb96c233afcb32c718bb" target="_blank" rel="noopener" title="Ver o relatório no VirusTotal">VirusTotal: 2 de 67 detecções (verificado em 09/12/2026)</a>
+              <a class="seal vt-mini" href="https://www.virustotal.com/gui/file/69d843f9127f0beac924a85a05708144bfe28914fab59689d2c4ad041665b3f4" target="_blank" rel="noopener" title="Ver o relatório no VirusTotal">VirusTotal: 2 de 67 detecções (verificado em 09/12/2026)</a>
               <p class="dl-note">Requer Windows 10/11. O instalador baixa o .NET 8 Desktop Runtime oficial se faltar no PC — a versão portátil precisa dele já instalado.</p>
               <details class="dl-details"><summary>Detalhes de instalação</summary><p>O instalador (~8,5 MB) pede admin ao abrir, instala em C:\Program Files\OtimizerFPS e cria atalho no menu Iniciar e na área de trabalho. A versão portátil (~35 MB) roda sem instalar, mas precisa do .NET 8 Desktop Runtime. A versão completa paga também tem instalador próprio e versão portátil (~195 MB, com tudo embutido).</p></details>
               <p class="dl-note"><strong>O Windows pode mostrar o aviso de editor desconhecido (SmartScreen) ao abrir o instalador.</strong> É esperado em app novo sem assinatura: clique em “Mais informações” e depois em “Executar assim mesmo”. O aviso aparece só na instalação — depois de instalado, o app abre pelo menu Iniciar sem aviso. O aviso pode voltar a cada versão nova do instalador — é só repetir. O passo a passo e o relatório do VirusTotal estão na seção <a href="#seguranca">Segurança</a>.</p>
@@ -2746,14 +2747,25 @@
         /* Fundo do herói: ciclo de clipes dos jogos (CS2 → Valorant → Fortnite → FiveM), com fade de 1s.
            Cada clipe toca até ~1s antes do fim; o próximo entra com fade e o anterior pausa.
            Com reduced-motion não há vídeo: os clipes ficam escondidos por CSS e o poster estático aparece.
-           Se um clipe falhar, ele é pulado; se todos falharem, fica só o poster estático. */
+           Se um clipe falhar, ele é pulado; se todos falharem, fica só o poster estático.
+           Início de segurança: se o loadedmetadata não disparar em 2s, o ciclo inicia mesmo assim;
+           o próximo clipe já fica com preload="auto" quando o atual começa (sem quadro preto no fade). */
         var heroClips = Array.prototype.slice.call(document.querySelectorAll(".hero-clip"));
         if (heroClips.length && !reduce) {
           var heroIdx = 0, heroTimer = null, heroStarted = false;
-          var heroPlay = function(v){ var p = v.play(); if (p && p.catch) p.catch(function(){}); };
+          var heroPlay = function(v, tries){ if (v.style.display === "none") return; var p = v.play(); if (p && p.catch) p.catch(function(){ if ((tries || 0) < 2) setTimeout(function(){ if (v.classList.contains("is-active")) heroPlay(v, (tries || 0) + 1); }, 800); }); };
           var heroShow = function(i){
-            heroIdx = i;
             var cur = heroClips[i];
+            if (cur.style.display === "none") {
+              var aliveNow = heroClips.filter(function(x){ return x.style.display !== "none"; });
+              if (!aliveNow.length) { clearTimeout(heroTimer); return; }
+              var j = i;
+              do { j = (j + 1) % heroClips.length; } while (heroClips[j].style.display === "none");
+              i = j; cur = heroClips[j];
+            }
+            heroIdx = i;
+            var next = heroClips[(i + 1) % heroClips.length];
+            if (next !== cur) next.preload = "auto";
             heroClips.forEach(function(v, j){
               if (j === i) { v.classList.add("is-active"); v.preload = "auto"; heroPlay(v); }
               else { v.classList.remove("is-active"); }
@@ -2764,22 +2776,26 @@
             heroTimer = setTimeout(function(){
               var prev = cur;
               heroShow((i + 1) % heroClips.length);
-              setTimeout(function(){ prev.pause(); }, 1000);
+              setTimeout(function(){ if (!prev.classList.contains("is-active")) prev.pause(); }, 1000);
             }, hold);
           };
           var heroStart = function(){
             if (heroStarted) return;
             heroStarted = true;
-            heroShow(0);
+            clearTimeout(heroStartTimer);
+            var first = 0;
+            heroClips.some(function(v, j){ if (v.style.display !== "none") { first = j; return true; } return false; });
+            heroShow(first);
           };
           heroClips.forEach(function(v){
             v.addEventListener("error", function(){
               v.style.display = "none";
               var alive = heroClips.filter(function(x){ return x.style.display !== "none"; });
               if (!alive.length) { clearTimeout(heroTimer); return; }
-              if (v.classList.contains("is-active")) heroShow(heroClips.indexOf(alive[0]));
+              if (v.classList.contains("is-active")) heroShow((heroClips.indexOf(v) + 1) % heroClips.length);
             }, true);
           });
+          var heroStartTimer = setTimeout(heroStart, 2000);
           if (heroClips[0].readyState >= 1) heroStart();
           else heroClips[0].addEventListener("loadedmetadata", heroStart, { once: true });
           document.addEventListener("visibilitychange", function(){
