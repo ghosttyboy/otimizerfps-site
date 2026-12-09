@@ -1000,7 +1000,7 @@
       .dl-details p{ margin-top:8px; }
 
       /* D28/D29/D46 — hero: mockup protagonista, score grande */
-      .mock-wrap{ max-width:820px; margin:52px auto 0; position:relative; padding-bottom:56px; }
+      .mock-wrap{ max-width:820px; margin:52px auto 0; position:relative; padding-bottom:0; }
       .mock-hero-score{ text-align:center; padding:6px 0 2px; }
       .mock-hero-score .ring{ width:150px; height:150px; margin:0 auto; }
       .mock-hero-score .ring svg{ width:150px; height:150px; }
@@ -1022,18 +1022,12 @@
       .mock-chip span{ font-size:.92rem; font-weight:600; color:#fff; }
       .mock-ver{ margin-left:auto; font-family:"Space Grotesk",sans-serif; font-size:.74rem; font-weight:600; color:var(--on-dark2); border:1px solid var(--line); border-radius:999px; padding:3px 10px; }
       /* C2 — chips flutuantes ao redor da moldura (Score, Gargalo, 1% Low) */
-      .mock-floats{ position:absolute; inset:0; pointer-events:none; }
-      .mock-float{ position:absolute; display:grid; gap:1px; background:#0E172C; border:1px solid #293B5D; border-radius:12px; padding:9px 13px; box-shadow:0 14px 30px rgba(3,0,24,.55); text-align:left; }
+      .mock-floats{ position:static; display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:16px; pointer-events:none; }
+      .mock-float{ position:static; display:grid; gap:1px; background:#0E172C; border:1px solid #293B5D; border-radius:12px; padding:9px 13px; box-shadow:0 14px 30px rgba(3,0,24,.55); text-align:left; }
       .mock-float b{ font-family:"Space Grotesk",sans-serif; font-size:.92rem; font-weight:700; color:var(--ink); }
       .mock-float i{ font-style:normal; font-size:.74rem; color:var(--ink2); }
-      .mf-score{ top:-20px; right:14px; }
       .mf-score b{ color:var(--cyan-strong); }
-      .mf-low{ bottom:0; left:26px; }
       .mf-low b{ color:var(--violet-strong); }
-      @media (max-width:900px){
-        .mock-floats{ position:static; display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:16px; }
-        .mock-float{ position:static; }
-      }
       @media (max-width:640px){
         .mock-panel{ grid-template-columns:1fr; gap:18px; padding:20px; text-align:center; }
         .mock-panel .mock-hero-score{ margin:0 auto; }
