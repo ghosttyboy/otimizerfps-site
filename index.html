@@ -2907,6 +2907,18 @@
           toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 3400);
         }
 
+        /* Bloqueio de download no celular: o OtimizerFPS é só para PC com Windows. */
+        (function(){
+          var isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 0 && Math.min(screen.width, screen.height) < 820);
+          if (!isMobile) return;
+          document.addEventListener("click", function(e){
+            var a = e.target && e.target.closest ? e.target.closest('a[href*="releases/download/"]') : null;
+            if (!a) return;
+            e.preventDefault();
+            showToast("Só funciona no PC com Windows — abra o site no computador para baixar.");
+          }, true);
+        })();
+
         /* Copiar e-mail de suporte (B2) — copia sem abrir o cliente de e-mail. */
         document.querySelectorAll("[data-copy-email]").forEach(function(btn){
           btn.addEventListener("click", function(){
