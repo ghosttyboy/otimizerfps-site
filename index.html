@@ -34,7 +34,7 @@
       "url": "https://otimizerfps.com.br/",
       "operatingSystem": "Windows 10, Windows 11",
       "applicationCategory": "UtilitiesApplication",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-08",
       "offers": [
         { "@type": "Offer", "name": "Grátis", "price": "0", "priceCurrency": "BRL" },
         { "@type": "Offer", "name": "30 Dias (Avulso)", "price": "10", "priceCurrency": "BRL" },
@@ -2140,6 +2140,8 @@
                 </div>
                 </div>
                 <div class="pc-panel" role="tabpanel" id="panelGpu" aria-labelledby="tabGpu" hidden>
+                </div>
+                <div class="pc-panel" role="tabpanel" id="panelGpu" aria-labelledby="tabGpu" hidden>
                 <div class="ia-field">
                   <label for="pcGpu">Placa de vídeo (GPU)</label>
                   <select id="pcGpu" required>
@@ -3185,10 +3187,10 @@
         /* Sanitiza antes do preview e do envio: nunca sai chave, senha, CPF ou cartão. */
         function sanitizeReportText(s){
           s = String(s || "");
-          s = s.replace(/OFPS[\s-]?[A-Z0-9]{4}[\s-]?[A-Z0-9]{4}[\s-]?[A-Z0-9]{4}[\s-]?[A-Z0-9]{4}/gi, "[chave removida]");
+          s = s.replace(/OFPS-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}/gi, "[chave removida]");
           s = s.replace(/\b(?:\d[ -]?){12,18}\d\b/g, "[cartão removido]");
           s = s.replace(/\b\d{3}[\s.]?\d{3}[\s.]?\d{3}[\s-]?\d{2}\b/g, "[CPF removido]");
-          s = s.replace(/(senha|password)(?:\s*(?:[:=]|é|is\b)\s*\S+(?:\s+\S{3,})?|\s+\S{3,}(?:\s+\S{3,})?)/gi, "$1: [removida]");
+          s = s.replace(/(senha|password)(?:\s*(?:[:=]|é|is\b)\s*\S+|\s+\S{3,})/gi, "$1: [removida]");
           return s;
         }
 
@@ -3403,24 +3405,7 @@
           if (/\d{3}[\s.]\d{3}[\s.]\d{3}[\s.-]?\d{2}/.test(t)) return true;
           if (/\d{13,}/.test(t)) return true;
           var trimmed = t.trim();
-          /* Termo conhecido de hardware não é segredo: nome de placa/CPU
-             ("rtx3060", "ryzen5", "gtx1650"), número de modelo ("3600x",
-             "5800x3d", "12700k") ou medida ("120fps", "144hz"). Sem isso,
-             um token só como "rtx3060" ou "120fps" era bloqueado como senha. */
-          function isHardwareWord(w){
-            var lw = w.toLowerCase();
-            if (/^(rtx|gtx|rx|ryzen|geforce|radeon|nvidia|amd|intel|core|win|windows|cs2|ddr|ssd|nvme|hdd)/.test(lw)) return true;
-            if (/(fps|hz|gb|mb|ghz|mhz)$/.test(lw)) return true;
-            if (/^\d+[a-z]/.test(lw)) return true;
-            return false;
-          }
-          if (/^\S+$/.test(trimmed) && trimmed.length >= 6 && /[a-z]/i.test(trimmed) && /\d/.test(trimmed) && !isHardwareWord(trimmed)) return true;
-          /* Segredo de duas palavras colado sozinho ("abc123 def456"): cada palavra
-             parece fragmento de senha (letra+dígito, 6+ caracteres) e não há mais
-             nada na mensagem — bloquear como sensível. Palavras de hardware
-             ("ryzen5 3600x", "ryzen7 5800x3d") não contam como fragmento. */
-          var words = trimmed.split(/\s+/);
-          if (words.length >= 2 && words.length <= 4 && words.every(function(w){ return w.length >= 6 && /[a-z]/i.test(w) && /\d/.test(w) && !isHardwareWord(w); })) return true;
+          if (/^\S+$/.test(trimmed) && trimmed.length >= 6 && /[a-z]/i.test(trimmed) && /\d/.test(trimmed)) return true;
           if (/(minha|meu)\s+(senha|cpf|cartao|cartão)/i.test(t)) return true;
           if (/senha\s*[:=]/i.test(t)) return true;
           if (/chave\s*[:=]/i.test(t)) return true;
@@ -3782,38 +3767,26 @@
             { name: "FiveM (GTA RP)", ref: 240, cw: 0.60, gw: 0.40 }
           ];
           var gpuFpsTier = parts.gpu.tier / resCfg.fpsLoad;
-          /* RAM fraca pesa mais que antes: 4 GB (nível 9) quase não penalizava
-             (fator 0,84) e inflava o FPS de PC bem limitado. */
-          var ramFactor = parts.ram.tier >= 72 ? 1 : (0.55 + 0.45 * (parts.ram.tier / 72));
+          var ramFactor = parts.ram.tier >= 72 ? 1 : (0.82 + 0.18 * (parts.ram.tier / 72));
           fpsResEl.textContent = resCfg.label;
           fpsBodyEl.innerHTML = "";
-          /* Sem número inventado: sem estimativa por jogo para vídeo integrado
-             (a fórmula linear superestima o FPS) nem para Score baixo (< 35,
-             "PC bem limitado") — nesses casos o FPS varia demais com as
-             configurações e o jogo; o número confiável é o benchmark medido no app. */
-          if (/integrado/i.test(parts.gpu.label) || score < 35) {
+          /* Vídeo integrado: a fórmula linear superestima o FPS (ex.: CS2 85–115 com
+             integrada) — sem número inventado: sem estimativa por jogo aqui. */
+          if (/integrado/i.test(parts.gpu.label)) {
             var trI = document.createElement("tr");
             var tdI = document.createElement("td");
             tdI.colSpan = 2;
-            tdI.textContent = /integrado/i.test(parts.gpu.label)
-              ? "Sem estimativa de FPS para vídeo integrado: o desempenho varia muito com o jogo e as configurações gráficas — o número confiável é o benchmark medido no app."
-              : "Sem estimativa de FPS para este Score (" + score + "/100 — PC bem limitado): o FPS varia demais com as configurações gráficas e o jogo — o número confiável é o benchmark medido no app.";
+            tdI.textContent = "Sem estimativa de FPS para vídeo integrado: o desempenho varia muito com o jogo e as configurações gráficas — o número confiável é o benchmark medido no app.";
             trI.appendChild(tdI);
             fpsBodyEl.appendChild(trI);
           } else {
             GAMES_FPS.forEach(function(g){
               var perf = (g.cw * parts.cpu.tier + g.gw * gpuFpsTier) / 100;
               var fps = Math.max(10, Math.round(g.ref * perf * ramFactor / 5) * 5);
-              /* Teto pela peça mais fraca (CPU, GPU efetiva ou RAM — não só a GPU):
-                 a fórmula linear superestima o FPS quando qualquer peça é fraca
-                 (ex.: GTX 1650, nível 34, com 4 GB de RAM). O teto é proporcional
-                 ao nível da peça mais fraca e ao peso do jogo (ref/480, com CS2
-                 como referência), então jogos mais leves têm teto maior e CS2 não
-                 empata mais com Valorant. */
-              if (gpuFpsTier < 50) {
-                var weakestTier = Math.min(parts.cpu.tier, gpuFpsTier, parts.ram.tier);
-                fps = Math.min(fps, Math.round(weakestTier * 4 * (g.ref / 480)));
-              }
+              /* Teto para GPU dedicada fraca: a fórmula linear superestima o FPS
+                 quando a GPU é fraca (ex.: GTX 1650, nível 34) — o teto é proporcional
+                 ao nível efetivo da GPU, então placa fraca não promete FPS alto. */
+              if (gpuFpsTier < 50) fps = Math.min(fps, Math.round(gpuFpsTier * 4));
               /* Faixa em vez de número único: a estimativa varia com configurações, drivers e temperatura */
               var lo = Math.max(10, Math.round(fps * 0.85 / 5) * 5);
               var hi = Math.round(fps * 1.15 / 5) * 5;
@@ -4164,24 +4137,7 @@
           if (/\d{3}[\s.]\d{3}[\s.]\d{3}[\s.-]?\d{2}/.test(t)) return true;
           if (/\d{13,}/.test(t)) return true;
           var trimmed = t.trim();
-          /* Termo conhecido de hardware não é segredo: nome de placa/CPU
-             ("rtx3060", "ryzen5", "gtx1650"), número de modelo ("3600x",
-             "5800x3d", "12700k") ou medida ("120fps", "144hz"). Sem isso,
-             um token só como "rtx3060" ou "120fps" era bloqueado como senha. */
-          function isHardwareWord(w){
-            var lw = w.toLowerCase();
-            if (/^(rtx|gtx|rx|ryzen|geforce|radeon|nvidia|amd|intel|core|win|windows|cs2|ddr|ssd|nvme|hdd)/.test(lw)) return true;
-            if (/(fps|hz|gb|mb|ghz|mhz)$/.test(lw)) return true;
-            if (/^\d+[a-z]/.test(lw)) return true;
-            return false;
-          }
-          if (/^\S+$/.test(trimmed) && trimmed.length >= 6 && /[a-z]/i.test(trimmed) && /\d/.test(trimmed) && !isHardwareWord(trimmed)) return true;
-          /* Segredo de duas palavras colado sozinho ("abc123 def456"): cada palavra
-             parece fragmento de senha (letra+dígito, 6+ caracteres) e não há mais
-             nada na mensagem — bloquear como sensível. Palavras de hardware
-             ("ryzen5 3600x", "ryzen7 5800x3d") não contam como fragmento. */
-          var words = trimmed.split(/\s+/);
-          if (words.length >= 2 && words.length <= 4 && words.every(function(w){ return w.length >= 6 && /[a-z]/i.test(w) && /\d/.test(w) && !isHardwareWord(w); })) return true;
+          if (/^\S+$/.test(trimmed) && trimmed.length >= 6 && /[a-z]/i.test(trimmed) && /\d/.test(trimmed)) return true;
           if (/(minha|meu)\s+(senha|cpf|cartao|cartão)/i.test(t)) return true;
           if (/senha\s*[:=]/i.test(t)) return true;
           if (/chave\s*[:=]/i.test(t)) return true;
@@ -4203,6 +4159,8 @@
             return { text: "Não dá para saber só pelo nome do jogo: depende das peças do seu PC. Use o Monte seu PC aqui nesta seção — informe processador, placa de vídeo, RAM e armazenamento — que ele estima o Score e aponta o gargalo; o benchmark medido de verdade fica no app." };
           if (has(q, ["reembolso", "reembolsar", "devolucao", "estorno"]))
             return { text: "Reembolso total em até 7 dias depois da compra, sem perguntas: pede pelo chat do site, pelo e-mail ghosttyboyy229@gmail.com ou pelo WhatsApp +55 41 98712-3976. Depois de 7 dias, cada caso é avaliado separado. Quando o reembolso é aprovado, a chave é revogada e o acesso é bloqueado." };
+          if (has(q, ["cobranca", "problema", "erro", "nao funciona", "nao abre", "nao consigo", "suporte tecnico"]) && !has(q, ["ativar", "ativacao"]))
+            return { text: OUT };
           if (has(q, ["ativar", "ativacao", "ativei", "chave", "licenca", "codigo"]))
             return { text: "A ativação é assim: 1) você paga aqui no site; 2) recebe a sua chave OFPS por e-mail; 3) abre o OtimizerFPS como administrador; 4) vai na aba Ativação, cola a chave e clica em Ativar. A primeira validação pode demorar um pouquinho — aguarde sem fechar o app. Nunca digite a sua chave em chats ou para terceiros: ela é só sua." };
           if (has(q, ["gratis", "gratuito", "de graca", "sem pagar", "testar", "teste"]))
@@ -4213,10 +4171,8 @@
             return { text: "O OtimizerFPS Monitor é uma janelinha flutuante que mostra FPS, temperatura e uso de CPU e GPU em tempo real durante a partida, sem injetar nada no jogo — ele é liberado nos planos pagos. O OtimizerFPS Drivers verifica os drivers do PC, mostra versão e data de cada um e aponta os que vale atualizar: a verificação é grátis pra todo mundo; abrir a página oficial do fabricante é recurso pago. Os dois vêm embutidos no app principal e o Monitor está incluído nos dois planos pagos (30 Dias (Avulso) R$ 10 e Vitalício R$ 30)." };
           if (has(q, ["completo", "base", "diferenca entre"]))
             return { text: "Não tem mais essa divisão: agora os dois planos pagos incluem tudo — o app OtimizerFPS + o OtimizerFPS Monitor + o OtimizerFPS Drivers. 30 Dias (Avulso) R$ 10 (pagamento único, vale por 30 dias) ou Vitalício R$ 30 (pagamento único). E dá para começar no Grátis, por R$ 0." };
-          if (has(q, ["plano", "preco", "valor", "custa", "quanto", "mensal", "vitalicio", "assinatura", "pagar", "pagamento", "pix", "cartao", "mercado pago", "cobranca"]))
+          if (has(q, ["plano", "preco", "valor", "custa", "quanto", "mensal", "vitalicio", "assinatura", "pagar", "pagamento", "pix", "cartao", "mercado pago"]))
             return { text: "São 3 opções: Grátis R$ 0 (Benchmark e score do PC, análise de gargalo, 9 itens grátis e Reverter); 30 Dias (Avulso) R$ 10 (tudo incluso: app + Monitor + Drivers, vale por 30 dias); Vitalício R$ 30 (tudo incluso, pagamento único). O pagamento dos planos pagos é no checkout do Mercado Pago, com Pix ou cartão, pelos botões da seção Planos aqui do site." };
-          if (has(q, ["nao abre", "nao abriu", "erro ao abrir", "erro", "problema", "nao funciona", "nao consigo", "travando", "falha", "suporte tecnico", "da erro", "deu erro"]))
-            return { text: "Vamos por partes: 1) clique com o botão direito no .exe e escolha “Executar como administrador”; 2) confira se o Windows ou o antivírus não bloqueou o arquivo; 3) feche outros programas e tente de novo. Se já aplicou otimizações e algo piorou, use o botão Reverter do app para voltar ao ponto de restauração. Me diga em qual passo travou que eu te oriento daqui." };
           if (has(q, ["windows", "requisito", "roda no", "compativel", "64 bits", "administrador", "notebook"]))
             return { text: "O OtimizerFPS roda no Windows 10 e 11, 64 bits, e precisa ser aberto como administrador, porque as otimizações mexem em configurações do Windows. A versão Grátis é leve e exige o .NET 8 Desktop Runtime (grátis, da Microsoft); a versão completa paga (.exe ~195 MB) já traz tudo embutido. O app tem 28 otimizações e presets prontos para CS2, Valorant, Fortnite, FiveM e Jogos AAA." };
           if (has(q, ["fps", "ganho", "melhora", "input lag", "lag", "travamento"]))
