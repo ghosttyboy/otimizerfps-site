@@ -1201,7 +1201,8 @@
       /* Tudo aqui é mouse-only (hover:hover + pointer:fine).
          Decisão do Bernardo 2026-12-09: anima para todo mundo — prefers-reduced-motion ignorado. */
       @media (hover:hover) and (pointer:fine){
-        /* Tilt sutil nos cards de presets: a rotação vem de --rx/--ry (JS), máx. ~6°.
+        /* Tilt nos cards de presets: a rotação vem de --rx/--ry (JS), máx. ~10°.
+           (Antes ~6°: o diagnóstico mediu escala 0,98× e deslocamento ~2,7px — o tilt existia, mas era imperceptível. 10° continua sutil e fica visível.)
            O floatY usa a propriedade `translate` (não `transform`), então compõe com o tilt.
            Regra depois de .reveal.in para prevalecer quando o card já revelou. */
         .game.tilt{ transform:perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition:transform .12s ease-out, border-color .2s ease, box-shadow .2s ease; }
@@ -2819,8 +2820,8 @@
               var r = card.getBoundingClientRect();
               var px = (ev.clientX - r.left) / r.width;
               var py = (ev.clientY - r.top) / r.height;
-              card.style.setProperty("--rx", ((0.5 - py) * 12).toFixed(2) + "deg");
-              card.style.setProperty("--ry", ((px - 0.5) * 12).toFixed(2) + "deg");
+              card.style.setProperty("--rx", ((0.5 - py) * 20).toFixed(2) + "deg");
+              card.style.setProperty("--ry", ((px - 0.5) * 20).toFixed(2) + "deg");
               card.style.setProperty("--mx", (px * 100).toFixed(1) + "%");
               card.style.setProperty("--my", (py * 100).toFixed(1) + "%");
             });
