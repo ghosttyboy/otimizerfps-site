@@ -1177,7 +1177,7 @@
       .mobile-dl-bar{ display:none; }
       @media (max-width:640px){
         body{ padding-bottom:56px; }
-        .mobile-dl-bar{ display:flex; align-items:center; justify-content:center; position:fixed; left:0; right:0; bottom:0; z-index:60; min-height:52px; background:var(--grad-btn); color:#fff; font-family:"Space Grotesk",sans-serif; font-weight:700; font-size:1rem; text-decoration:none; box-shadow:0 -8px 24px rgba(3,0,24,.5); border:0; cursor:pointer; }
+        .mobile-dl-bar{ display:flex; align-items:center; justify-content:center; position:fixed; left:0; right:0; bottom:0; z-index:60; min-height:52px; background:var(--grad-btn); color:#fff; font-family:"Space Grotesk",sans-serif; font-weight:700; font-size:1rem; text-decoration:none; box-shadow:0 -8px 24px rgba(3,0,24,.5); border:0; cursor:pointer; padding:0 64px 0 12px; }
         /* "Enviar link para o PC" (mobile): o app é só para Windows, então a barra não tenta baixar — abre um painel com copiar link e WhatsApp. */
         .sendlink-sheet{ display:none; position:fixed; left:12px; right:12px; bottom:64px; z-index:70; background:#101830; border:1px solid var(--line); border-radius:16px; padding:16px; box-shadow:0 12px 40px rgba(0,0,0,.55); }
         .sendlink-sheet.show{ display:block; }
@@ -1190,8 +1190,8 @@
         .chat-fab{ bottom:4px; right:10px; width:44px; height:44px; min-height:44px; }
         .chat-panel{ bottom:130px; }
       }
-      /* Telas bem estreitas (<=360px): dá respiro ao texto da barra de download para o FAB não cobrir o fim de "Baixar Grátis — OtimizerFPS". */
-      @media (max-width:360px){ .mobile-dl-bar{ padding-right:60px; } }
+      /* Telas bem estreitas (<=360px): respiro extra ao texto da barra para o FAB não cobrir o fim de "Enviar link para o PC — OtimizerFPS". */
+      @media (max-width:360px){ .mobile-dl-bar{ padding-right:64px; } }
       .fb-includes{ font-size:.85rem; color:var(--ink2); margin:10px 0 0; }
       .foot-copy{ background:none; border:0; padding:0; color:inherit; font:inherit; cursor:pointer; text-decoration:underline; display:block; margin-top:6px; text-align:left; }
       .support-card .btn + .btn{ margin-top:10px; }
@@ -2756,6 +2756,9 @@
       </div>
     </div>
 
+    <!-- Rodada visual 2026-12-09: voltar ao topo — o botão fica ANTES do script, para o getElementById("toTop") encontrá-lo (antes estava depois dos scripts e o JS nunca ativava o botão). -->
+    <button type="button" class="to-top" id="toTop" aria-label="Voltar ao topo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
     <script>
       (function(){
         var reduce = false; /* Decisão do Bernardo 2026-12-09: anima para todo mundo — o site não respeita prefers-reduced-motion. */
@@ -4062,8 +4065,5 @@
         }
       })();
     </script>
-
-    <!-- Rodada visual 2026-12-09: voltar ao topo (JS no primeiro script) -->
-    <button type="button" class="to-top" id="toTop" aria-label="Voltar ao topo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   </body>
 </html>
