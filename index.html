@@ -2820,14 +2820,19 @@
               var r = card.getBoundingClientRect();
               var px = (ev.clientX - r.left) / r.width;
               var py = (ev.clientY - r.top) / r.height;
-              card.style.setProperty("--rx", ((0.5 - py) * 20).toFixed(2) + "deg");
-              card.style.setProperty("--ry", ((px - 0.5) * 20).toFixed(2) + "deg");
+              var rx = ((0.5 - py) * 20).toFixed(2);
+              var ry = ((px - 0.5) * 20).toFixed(2);
+              card.style.setProperty("--rx", rx + "deg");
+              card.style.setProperty("--ry", ry + "deg");
               card.style.setProperty("--mx", (px * 100).toFixed(1) + "%");
               card.style.setProperty("--my", (py * 100).toFixed(1) + "%");
+              /* Transform inline (mesmo padrão do botão magnético, que funciona): nenhuma regra da folha pode sobrepor o tilt. */
+              card.style.transform = "perspective(900px) rotateX(" + rx + "deg) rotateY(" + ry + "deg) translateY(-3px)";
             });
             card.addEventListener("mouseleave", function(){
               card.style.setProperty("--rx", "0deg");
               card.style.setProperty("--ry", "0deg");
+              card.style.transform = "";
             });
           });
           /* Spotlight azul nos demais cards (sem tilt) */
