@@ -786,6 +786,21 @@
       .ia-field label{ font-weight:600; font-size:.9rem; }
       .ia-field select{ width:100%; border:1px solid var(--line); border-radius:10px; padding:11px 12px; font:inherit; font-size:.95rem; background:#0B1226; color:var(--ink); min-height:48px; }
       .ia-field select:focus{ outline:2px solid var(--lime); outline-offset:1px; border-color:var(--lime); }
+      /* ---------- Decodificador de Ryzen (Monte seu PC) ---------- */
+      .ryzen-decoder{ margin-top:16px; border-top:1px dashed var(--line); padding-top:16px; }
+      .ryzen-decoder h4{ font-size:1.05rem; margin-bottom:6px; }
+      .ryzen-decoder .ryzen-intro{ color:var(--ink2); font-size:.92rem; line-height:1.55; margin-bottom:12px; }
+      .ryzen-decoder input{ width:100%; border:1px solid var(--line); border-radius:10px; padding:11px 12px; font:inherit; font-size:.95rem; background:#0B1226; color:var(--ink); min-height:48px; }
+      .ryzen-decoder input:focus{ outline:2px solid var(--lime); outline-offset:1px; border-color:var(--lime); }
+      .ryzen-result{ margin-top:14px; }
+      .ryzen-result:empty{ display:none; }
+      .ryzen-result .ryzen-title{ font-family:"Space Grotesk",sans-serif; font-weight:700; font-size:1rem; margin-bottom:10px; }
+      .ryzen-trap{ background:var(--warn-bg); border:1px solid var(--warn-ink); border-radius:12px; padding:13px 16px; font-size:.92rem; line-height:1.55; color:var(--warn-ink); margin-top:12px; }
+      .ryzen-trap strong{ font-family:"Space Grotesk",sans-serif; }
+      .ryzen-rec{ margin-top:12px; font-size:.93rem; line-height:1.6; color:var(--ink2); }
+      .ryzen-rec strong{ color:var(--ink); }
+      .ryzen-error{ background:rgba(251,77,109,.12); border:1px solid rgba(251,77,109,.45); border-radius:12px; padding:13px 16px; font-size:.92rem; line-height:1.55; color:#fda4af; }
+      .ryzen-note{ margin-top:12px; font-size:.85rem; color:var(--ink2); line-height:1.5; }
       .pc-tabs{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px; }
       .pc-tab{ flex:1 1 42%; display:inline-flex; align-items:center; justify-content:center; gap:8px; font-family:"Space Grotesk",sans-serif; font-weight:600; font-size:.92rem; color:var(--ink2); background:rgba(255,255,255,.04); border:1px solid var(--line); border-radius:10px; padding:11px 10px; min-height:48px; cursor:pointer; transition:color .18s ease, border-color .18s ease, background-color .18s ease, transform .12s ease; }
       .pc-tab:hover{ color:var(--ink); border-color:rgba(56,189,248,.55); }
@@ -2112,6 +2127,19 @@
                     <option value="35" data-unknown="1">Outro / não sei</option>
                   </select>
                 </div>
+                <div class="ryzen-decoder" id="ryzenDecoder">
+                  <h4>Decodificador de Ryzen</h4>
+                  <p class="ryzen-intro">Não sabe o que o nome do seu Ryzen significa? Digite o nome completo aqui que eu decodifico: família, geração, a letra do final e o cache — e aviso se for um modelo com nome enganoso.</p>
+                  <div class="ia-field">
+                    <label for="ryzenName">Nome do processador Ryzen</label>
+                    <input id="ryzenName" type="text" placeholder="Ex.: Ryzen 7 5700, Ryzen 5 5600, Ryzen 7 9800X3D" autocomplete="off" spellcheck="false">
+                  </div>
+                  <button class="btn btn-lime btn-sm" type="button" id="ryzenDecodeBtn">Decodificar</button>
+                  <div class="ryzen-result" id="ryzenResult" role="status" aria-live="polite"></div>
+                  <p class="ryzen-note">Decodificação do nome — uma estimativa a partir do nome do modelo, não uma medição do seu PC. Os valores de cache são os do modelo conhecido; para modelos fora da lista, o cache mostrado é o típico da linha.</p>
+                </div>
+                </div>
+                <div class="pc-panel" role="tabpanel" id="panelGpu" aria-labelledby="tabGpu" hidden>
                 </div>
                 <div class="pc-panel" role="tabpanel" id="panelGpu" aria-labelledby="tabGpu" hidden>
                 <div class="ia-field">
@@ -3875,6 +3903,160 @@
           html += '<div style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn btn-lime btn-sm" href="#planos">Ver planos</a><a class="btn btn-ghost btn-sm" href="https://github.com/ghosttyboy/otimizerfps-site/releases/download/v1.2.1-gratis/OtimizerFPS-Setup.exe" rel="noopener">Baixar o Grátis (R$ 0)</a></div>';
           recsBody.innerHTML = html;
         }
+
+        /* RYZEN-DECODER-START — Decodificador de Ryzen (Monte seu PC).
+           Tudo client-side: lê só o nome digitado, não envia nada.
+           Decodifica família, geração (1º dígito), letra final e cache L3
+           de modelos conhecidos; o resto é estimativa pelo nome. */
+        var RYZEN_GERACOES = {
+          "1": { serie: "1000", ano: "2017", socket: "AM4", memoria: "DDR4", zen: "Zen" },
+          "2": { serie: "2000", ano: "2018", socket: "AM4", memoria: "DDR4", zen: "Zen+" },
+          "3": { serie: "3000", ano: "2019", socket: "AM4", memoria: "DDR4", zen: "Zen 2" },
+          "4": { serie: "4000", ano: "2020", socket: "AM4", memoria: "DDR4", zen: "Zen 2" },
+          "5": { serie: "5000", ano: "2020", socket: "AM4", memoria: "DDR4", zen: "Zen 3" },
+          "6": { serie: "6000", ano: "2022", socket: "notebook", memoria: "DDR5", zen: "Zen 3+" },
+          "7": { serie: "7000", ano: "2022", socket: "AM5", memoria: "DDR5", zen: "Zen 4" },
+          "8": { serie: "8000", ano: "2024", socket: "AM5", memoria: "DDR5", zen: "Zen 4" },
+          "9": { serie: "9000", ano: "2024", socket: "AM5", memoria: "DDR5", zen: "Zen 5" }
+        };
+        var RYZEN_FAMILIAS = {
+          "3": "Ryzen 3 — entrada (geralmente 4 núcleos)",
+          "5": "Ryzen 5 — intermediário (geralmente 6 núcleos)",
+          "7": "Ryzen 7 — alto desempenho (geralmente 8 núcleos)",
+          "9": "Ryzen 9 — topo (12 ou 16 núcleos)"
+        };
+        var RYZEN_LETRAS = {
+          "X3D": "X3D — cache 3D V-Cache: uma camada extra de cache empilhada, feita para jogos.",
+          "X": "X — versão mais rápida, com clocks mais altos. Geralmente vem sem cooler na caixa.",
+          "XT": "XT — versão um pouco mais rápida que o X, com clocks mais altos.",
+          "T": "T — versão com clocks um pouco mais altos que o modelo sem letra.",
+          "": "Sem letra — modelo padrão, geralmente com cooler na caixa e clocks um pouco menores que o X.",
+          "F": "F — sem vídeo integrado: o PC só funciona com placa de vídeo.",
+          "G": "G — com vídeo integrado (APU): o PC liga e roda sem placa de vídeo.",
+          "GE": "GE — como o G (vídeo integrado), mas com consumo menor.",
+          "GT": "GT — como o G (vídeo integrado), com clocks um pouco mais altos.",
+          "U": "U — notebook fino, feito para economizar bateria.",
+          "H": "H — notebook de desempenho.",
+          "HS": "HS — notebook fino de desempenho.",
+          "HX": "HX — notebook de alto desempenho, o mais forte da linha móvel."
+        };
+        /* Cache L3 (MB) de modelos conhecidos. Modelos com 16 MB têm o cache
+           cortado pela metade em relação ao normal da série (32 MB). */
+        var RYZEN_CACHE_MB = {
+          "5500": 16, "5700": 16, "5600G": 16, "5700G": 16, "5600GT": 16,
+          "8500G": 16, "8600G": 16, "8700G": 16,
+          "5600": 32, "5600X": 32, "5600T": 32, "5700X": 32, "5800X": 32, "5800XT": 32,
+          "5900X": 64, "5950X": 64,
+          "7600": 32, "7600X": 32, "7700": 32, "7700X": 32, "7900X": 64, "7950X": 64,
+          "9600": 32, "9600X": 32, "9700X": 32, "9900X": 64, "9950X": 64,
+          "5500X3D": 96, "5600X3D": 96, "5700X3D": 96, "5800X3D": 96,
+          "7800X3D": 96, "9800X3D": 96,
+          "7900X3D": 128, "7950X3D": 128, "9900X3D": 128, "9950X3D": 128
+        };
+        function decodificarRyzen(raw){
+          var original = (raw || "").replace(/\s+/g, " ").replace(/^\s+|\s+$/g, "");
+          if (!original) return { ok: false, erro: "vazio" };
+          var s = original.toUpperCase().replace(/^AMD\s+/, "");
+          if (s.indexOf("RYZEN") === -1) {
+            if (/\b(INTEL|CORE\s+I[3579]|I[3579][-\s]\d|CELERON|PENTIUM)\b/.test(s)) return { ok: false, erro: "intel" };
+            return { ok: false, erro: "nao-ryzen" };
+          }
+          if (/RYZEN\s*AI\b/.test(s)) return { ok: false, erro: "ai" };
+          var m = s.match(/RYZEN\s*([3579])\s*(\d{4})\s*(X3D|XT|HX|HS|GE|GT|G|F|U|H|X|T)?/);
+          if (!m) {
+            if (/RYZEN\s*(\d{4})/.test(s)) return { ok: false, erro: "sem-familia" };
+            return { ok: false, erro: "sem-numero" };
+          }
+          var familia = m[1], numero = m[2], letra = m[3] || "";
+          var chave = numero + letra;
+          var ger = RYZEN_GERACOES[numero.charAt(0)];
+          var cacheMB = RYZEN_CACHE_MB[chave];
+          var cacheEstimado = false, cacheTexto;
+          if (cacheMB) {
+            cacheTexto = cacheMB + " MB de cache L3";
+          } else {
+            cacheEstimado = true;
+            if (letra === "X3D") cacheTexto = "96 MB ou mais de cache L3 (cache 3D V-Cache — o valor exato varia com o modelo)";
+            else if (letra === "G" || letra === "GE" || letra === "GT") cacheTexto = "geralmente 16 MB de cache L3";
+            else if (familia === "9") cacheTexto = "geralmente 64 MB de cache L3";
+            else cacheTexto = "geralmente 32 MB de cache L3";
+          }
+          var isNotebook = (letra === "U" || letra === "H" || letra === "HS" || letra === "HX") || numero.charAt(0) === "6";
+          var armadilha = null;
+          if (chave === "5700") {
+            armadilha = "Armadilha do nome: este Ryzen 7 tem só 16 MB de cache L3 — metade dos 32 MB do Ryzen 5 5600. Em jogos, ele tende a perder para o Ryzen 5 5600, mesmo sendo de uma família acima. O número maior nem sempre significa mais desempenho em jogos. Ele também usa só PCIe 3.0, e não 4.0 como o 5700X.";
+          } else if (cacheMB === 16) {
+            armadilha = "Atenção ao cache: este modelo tem só 16 MB de cache L3 — metade do normal (32 MB) para a série. Em jogos, o cache menor pesa, e um Ryzen de família abaixo com 32 MB pode passar dele.";
+          }
+          var recomendacao;
+          if (isNotebook) {
+            recomendacao = "É um processador de notebook: o desempenho depende do modelo do notebook e da refrigeração dele. Não dá para instalar numa placa-mãe de mesa.";
+          } else if (letra === "X3D") {
+            recomendacao = "Para jogos com placa de vídeo, o X3D é o melhor tipo de Ryzen: o cache extra ajuda na estabilidade dos quadros. Para edição e renderização pesada, um Ryzen 9 sem X3D rende mais, porque tem mais núcleos.";
+          } else if (letra === "G" || letra === "GE" || letra === "GT") {
+            recomendacao = "Sem placa de vídeo, ele é uma boa escolha: o vídeo integrado dá conta de jogos leves e do dia a dia. Com placa de vídeo, prefira um modelo sem G ou um X3D — o cache maior rende mais em jogos.";
+          } else if (familia === "9") {
+            recomendacao = "Para edição de vídeo, renderização e programação pesada, os núcleos a mais fazem diferença. Só para jogos, o Ryzen 7 9800X3D (com cache extra) tende a passar dele — mais núcleos nem sempre significam mais desempenho em jogos.";
+          } else if (numero.charAt(0) === "5") {
+            recomendacao = "Com placa de vídeo, ainda é uma boa opção para jogos em AM4. Se for montar do zero, prefira a geração atual (AM5); se já tem placa-mãe AM4, um X3D da série 5000 é um ótimo upgrade.";
+          } else {
+            recomendacao = "Com placa de vídeo, é uma boa base para jogos. Se for montar do zero e o foco for jogo, um X3D da mesma geração rende mais; se o foco for trabalho pesado, um Ryzen 9 vale mais.";
+          }
+          if (letra === "F") recomendacao += " Lembre: sem vídeo integrado, o PC só liga com placa de vídeo.";
+          var socketTexto = ger.socket === "notebook"
+            ? "Notebook (não usa soquete de mesa)"
+            : ger.socket + " · memória " + ger.memoria;
+          return {
+            ok: true,
+            nome: "Ryzen " + familia + " " + numero + letra,
+            familia: RYZEN_FAMILIAS[familia],
+            geracao: "Série " + ger.serie + " · " + ger.zen + " · por volta de " + ger.ano,
+            socket: socketTexto,
+            letra: RYZEN_LETRAS[letra],
+            cache: cacheTexto + (cacheEstimado ? " (estimativa)" : ""),
+            armadilha: armadilha,
+            recomendacao: recomendacao
+          };
+        }
+        var RYZEN_ERROS = {
+          "vazio": "Digite o nome completo do processador — por exemplo: Ryzen 7 5700, Ryzen 5 5600 ou Ryzen 7 9800X3D.",
+          "intel": "Esse nome parece ser de um processador Intel, não Ryzen. O decodificador só entende Ryzen — digite o nome completo, por exemplo: Ryzen 7 5700.",
+          "nao-ryzen": "Não consegui identificar um Ryzen aí. Digite o nome completo, por exemplo: Ryzen 7 5700 ou Ryzen 5 9600X.",
+          "ai": "Esse é um Ryzen AI, da linha de notebooks com NPU. Este decodificador cobre os Ryzen de mesa — tente um nome como Ryzen 7 5700.",
+          "sem-familia": "Faltou a família (3, 5, 7 ou 9) no nome. Digite o nome completo, por exemplo: Ryzen 7 5700.",
+          "sem-numero": "Faltou o número do modelo. Digite o nome completo, por exemplo: Ryzen 7 5700 ou Ryzen 5 5600."
+        };
+        function ryzenEsc(t){ return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+        function renderRyzenResult(r){
+          var box = document.getElementById("ryzenResult");
+          if (!box) return;
+          if (!r.ok) {
+            box.innerHTML = '<div class="ryzen-error">' + ryzenEsc(RYZEN_ERROS[r.erro] || RYZEN_ERROS["nao-ryzen"]) + "</div>";
+            return;
+          }
+          var html = '<div class="ryzen-title">' + ryzenEsc(r.nome) + " — o que o nome diz</div>";
+          html += '<div class="ia-rows">';
+          html += '<div class="ia-row"><span>Família</span><b>' + ryzenEsc(r.familia) + "</b></div>";
+          html += '<div class="ia-row"><span>Geração</span><b>' + ryzenEsc(r.geracao) + "</b></div>";
+          html += '<div class="ia-row"><span>Soquete e memória</span><b>' + ryzenEsc(r.socket) + "</b></div>";
+          html += '<div class="ia-row"><span>Letra do final</span><b>' + ryzenEsc(r.letra) + "</b></div>";
+          html += '<div class="ia-row"><span>Cache L3</span><b>' + ryzenEsc(r.cache) + "</b></div>";
+          html += "</div>";
+          if (r.armadilha) html += '<div class="ryzen-trap"><strong>⚠️ Armadilha do nome</strong><br>' + ryzenEsc(r.armadilha) + "</div>";
+          html += '<p class="ryzen-rec"><strong>Para que ele serve:</strong> ' + ryzenEsc(r.recomendacao) + "</p>";
+          box.innerHTML = html;
+        }
+        function ryzenDecodificarAgora(){
+          var input = document.getElementById("ryzenName");
+          if (!input) return;
+          renderRyzenResult(decodificarRyzen(input.value));
+        }
+        var ryzenBtn = document.getElementById("ryzenDecodeBtn");
+        if (ryzenBtn) ryzenBtn.addEventListener("click", ryzenDecodificarAgora);
+        var ryzenInput = document.getElementById("ryzenName");
+        if (ryzenInput) ryzenInput.addEventListener("keydown", function(e){ if (e.key === "Enter") { e.preventDefault(); ryzenDecodificarAgora(); } });
+        if (typeof window !== "undefined") window.decodificarRyzen = decodificarRyzen;
+        /* RYZEN-DECODER-END */
 
         /* ============ Abas de componentes do Monte seu PC ============ */
         var tabBtns = Array.prototype.slice.call(document.querySelectorAll(".pc-tab"));
