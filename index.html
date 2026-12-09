@@ -1175,6 +1175,8 @@
       .compare-strip .cs-vs{ align-self:center; font-family:"Space Grotesk",sans-serif; font-weight:800; color:var(--lime-strong); }
       @media (max-width:640px){ .compare-strip{ flex-direction:column; gap:8px; } .compare-strip .cs-vs{ align-self:flex-start; } }
       .mobile-dl-bar{ display:none; }
+      /* O painel "Enviar link para o PC" só existe no celular: escondido por padrão em qualquer largura (o display:none dele estava só dentro do media query de celular e o painel aparecia sem estilo no desktop). */
+      .sendlink-sheet{ display:none; }
       @media (max-width:640px){
         body{ padding-bottom:56px; }
         .mobile-dl-bar{ display:flex; align-items:center; justify-content:center; position:fixed; left:0; right:0; bottom:0; z-index:60; min-height:52px; background:var(--grad-btn); color:#fff; font-family:"Space Grotesk",sans-serif; font-weight:700; font-size:1rem; text-decoration:none; box-shadow:0 -8px 24px rgba(3,0,24,.5); border:0; cursor:pointer; padding:0 64px 0 12px; }
