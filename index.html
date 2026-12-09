@@ -129,7 +129,7 @@
           "name": "O Windows mostrou um aviso do SmartScreen. É vírus?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Não. O OtimizerFPS é um app novo e ainda não tem certificado de assinatura — por isso, ao abrir o instalador, o Windows SmartScreen pode mostrar o aviso de editor desconhecido (e o antivírus, um alerta de precaução pra programas novos). Depois de instalado, o app abre pelo menu Iniciar sem esse aviso. Não é vírus: o arquivo foi verificado no VirusTotal em 09/12/2026 (2 de 67 detecções, sem confirmação dos fornecedores). Clica em ‘Mais informações’ e depois em ‘Executar assim mesmo’ — o passo a passo completo está na seção Segurança aqui da página. E baixa só pelos canais oficiais: o botão deste site ou a release oficial no GitHub (github.com/ghosttyboy/otimizerfps-site/releases) — a versão paga é liberada depois da confirmação do pagamento."
+            "text": "Não. O OtimizerFPS é um app novo e ainda não tem certificado de assinatura — por isso, ao abrir o instalador, o Windows SmartScreen pode mostrar o aviso de editor desconhecido (e o antivírus, um alerta de precaução pra programas novos). Depois de instalado, o app abre pelo menu Iniciar sem esse aviso. Não é vírus: o instalador foi verificado no VirusTotal em 09/12/2026 (3 de 67 detecções, sem confirmação dos fornecedores). Clica em ‘Mais informações’ e depois em ‘Executar assim mesmo’ — o passo a passo completo está na seção Segurança aqui da página. E baixa só pelos canais oficiais: o botão deste site ou a release oficial no GitHub (github.com/ghosttyboy/otimizerfps-site/releases) — a versão paga é liberada depois da confirmação do pagamento."
           }
         },
         {
@@ -433,7 +433,6 @@
       .marquee-track span:nth-child(6n+5){ color:var(--pink-strong); }
       .marquee-track i{ font-style:normal; color:var(--magenta); align-self:center; font-size:.9rem; }
       @keyframes mq{ from{ transform:translate3d(0,0,0); } to{ transform:translate3d(-50%,0,0); } }
-      @media (prefers-reduced-motion: reduce){ .marquee-track{ animation:none; } }
       .marquee:hover .marquee-track{ animation-play-state:paused; }
       .marquee.band{ border-bottom:1px solid var(--line); }
 
@@ -972,15 +971,7 @@
       @keyframes rv-in{ from{ opacity:0; transform:translateY(16px); } to{ opacity:1; transform:translateY(0); } }
       .reveal{ opacity:0; transform:translateY(14px); }
       .reveal.in{ opacity:1; transform:none; animation:rv-in .6s cubic-bezier(.22,.61,.36,1) backwards; animation-delay:var(--rd, 0s); }
-      @media (prefers-reduced-motion: reduce){
-        html{ scroll-behavior:auto; }
-        .reveal, .reveal.in{ opacity:1; transform:none; transition:none; animation:none; }
-        .btn, .chat-fab, .quick button, .pc-tab, .nav-links a:not(.btn)::after{ transition:none; }
-        .feat:hover, .cat:hover, .step:hover, .support-card:hover, .game:hover, .plan:hover, .btn:hover, .chat-fab:hover, .quick button:hover{ transform:none; }
-        .hero-clip{ display:none; }
-        .hero::before, .orb, .hero h1, .hero .mock, .hgame, .game, .ring, .ring::before,
-        .btn-lime::after, .hero-ctas .btn-lime, .mon-live-dot, .mon-win-bar .live, .chat-fab .dot-live{ animation:none !important; }
-      }
+      /* prefers-reduced-motion ignorado por decisão do Bernardo (2026-12-09): o site anima para todo mundo. */
 
 
       /* ===== Rodada de design D28–D49 ===== */
@@ -1186,8 +1177,16 @@
       .mobile-dl-bar{ display:none; }
       @media (max-width:640px){
         body{ padding-bottom:56px; }
-        .mobile-dl-bar{ display:flex; align-items:center; justify-content:center; position:fixed; left:0; right:0; bottom:0; z-index:60; min-height:52px; background:var(--grad-btn); color:#fff; font-family:"Space Grotesk",sans-serif; font-weight:700; font-size:1rem; text-decoration:none; box-shadow:0 -8px 24px rgba(3,0,24,.5); }
-        /* Mobile: FAB acoplado à barra de download (faixa 0–52px, fixa e opaca) — fica sobre a barra e nunca cobre o conteúdo da página (selo do VirusTotal, botões "Ver preset", chips do catálogo, texto). Antes estava em bottom:66px, no meio do conteúdo rolado. */
+        .mobile-dl-bar{ display:flex; align-items:center; justify-content:center; position:fixed; left:0; right:0; bottom:0; z-index:60; min-height:52px; background:var(--grad-btn); color:#fff; font-family:"Space Grotesk",sans-serif; font-weight:700; font-size:1rem; text-decoration:none; box-shadow:0 -8px 24px rgba(3,0,24,.5); border:0; cursor:pointer; }
+        /* "Enviar link para o PC" (mobile): o app é só para Windows, então a barra não tenta baixar — abre um painel com copiar link e WhatsApp. */
+        .sendlink-sheet{ display:none; position:fixed; left:12px; right:12px; bottom:64px; z-index:70; background:#101830; border:1px solid var(--line); border-radius:16px; padding:16px; box-shadow:0 12px 40px rgba(0,0,0,.55); }
+        .sendlink-sheet.show{ display:block; }
+        .sendlink-sheet h3{ font-family:"Space Grotesk",sans-serif; font-size:1.05rem; margin:0 0 6px; }
+        .sendlink-sheet p{ color:var(--ink2); font-size:.92rem; margin:0 0 12px; }
+        .sendlink-sheet .sl-actions{ display:flex; flex-direction:column; gap:10px; }
+        .sendlink-sheet .btn{ text-align:center; }
+        .sendlink-sheet .sl-close{ background:none; border:0; color:var(--ink2); font:inherit; cursor:pointer; text-decoration:underline; margin-top:4px; }
+        /* Mobile: FAB acoplado à barra de download (faixa 0–52px, fixa e opaca) — fica sobre a barra e nunca cobre o conteúdo da página (selo do VirusTotal, botões "Ver planos", chips do catálogo, texto). Antes estava em bottom:66px, no meio do conteúdo rolado. */
         .chat-fab{ bottom:4px; right:10px; width:44px; height:44px; min-height:44px; }
         .chat-panel{ bottom:130px; }
       }
@@ -1196,6 +1195,31 @@
       .fb-includes{ font-size:.85rem; color:var(--ink2); margin:10px 0 0; }
       .foot-copy{ background:none; border:0; padding:0; color:inherit; font:inherit; cursor:pointer; text-decoration:underline; display:block; margin-top:6px; text-align:left; }
       .support-card .btn + .btn{ margin-top:10px; }
+      /* ---------- Rodada visual 2026-12-09: tilt, spotlight, botão magnético, voltar ao topo ---------- */
+      /* Tudo aqui é mouse-only (hover:hover + pointer:fine).
+         Decisão do Bernardo 2026-12-09: anima para todo mundo — prefers-reduced-motion ignorado. */
+      @media (hover:hover) and (pointer:fine){
+        /* Tilt sutil nos cards de presets: a rotação vem de --rx/--ry (JS), máx. ~6°.
+           O floatY usa a propriedade `translate` (não `transform`), então compõe com o tilt.
+           Regra depois de .reveal.in para prevalecer quando o card já revelou. */
+        .game.tilt{ transform:perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition:transform .12s ease-out, border-color .2s ease, box-shadow .2s ease; }
+        .game.tilt:hover{ transform:perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-3px); }
+        /* Spotlight azul nos cards: brilho radial que segue o cursor (--mx/--my, JS).
+           ::after fica abaixo do conteúdo (z-index) e só aparece no hover. */
+        .spot{ position:relative; }
+        .spot::after{ content:""; position:absolute; inset:0; z-index:0; border-radius:inherit; pointer-events:none; opacity:0; transition:opacity .25s ease; background:radial-gradient(240px 240px at var(--mx, 50%) var(--my, 50%), rgba(56,189,248,.16), transparent 70%); }
+        .spot:hover::after{ opacity:1; }
+        .spot > *{ position:relative; z-index:1; }
+        /* Botão magnético do herói: o JS move o botão com transform inline; a transição suaviza. */
+        .hero-ctas .btn-lime.magnetic{ transition:transform .18s ease-out, background .15s ease, border-color .15s ease, filter .15s ease; will-change:transform; }
+      }
+      /* Voltar ao topo — desktop: acima do FAB de chat; mobile: acima da barra fixa + FAB. */
+      .to-top{ position:fixed; right:18px; bottom:84px; z-index:65; width:48px; height:48px; border-radius:50%; border:1px solid rgba(125,211,252,.5); background:linear-gradient(135deg,#2563eb,#1d4ed8); color:#fff; cursor:pointer; box-shadow:0 10px 26px rgba(37,99,235,.45); opacity:0; visibility:hidden; transform:translateY(8px); transition:opacity .25s ease, transform .25s ease, visibility .25s; display:flex; align-items:center; justify-content:center; padding:0; }
+      .to-top svg{ width:22px; height:22px; }
+      .to-top.show{ opacity:1; visibility:visible; transform:translateY(0); }
+      .to-top:hover{ filter:brightness(1.12); }
+      .to-top:focus-visible{ outline:2px solid #93c5fd; outline-offset:2px; }
+      @media (max-width:640px){ .to-top{ right:12px; bottom:112px; width:44px; height:44px; } }
     </style>
   </head>
   <body>
@@ -1292,7 +1316,7 @@
                 </div>
                 <div class="mock-panel-side">
                   <p class="mock-hero-title">PC forte para jogos</p>
-                  <span class="mock-bonus">Score do hardware: 79 · Bônus das otimizações: +8</span>
+                  <span class="mock-bonus">Score do hardware: 79 · Bônus das otimizações: +8 pontos no Score</span>
                   <div class="mock-chips">
                     <span class="mock-chip"><b>Processador</b><span>8 núcleos</span></span>
                     <span class="mock-chip"><b>Placa de vídeo</b><span>Dedicada</span></span>
@@ -1332,7 +1356,7 @@
             <span class="seal"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.6-3 7.7-7 9.2C8 18.7 5 15.6 5 11V6l7-3Z"/><path d="M9 11.8l2.2 2.2 4-4.4"/></svg>Não mexe na BIOS</span>
             <span class="seal"><svg viewBox="0 0 24 24"><path d="M4 9a8 8 0 0 1 14.5-3M20 15a8 8 0 0 1-14.5 3"/><path d="M18.5 2v4h-4M5.5 22v-4h4"/></svg>Quase tudo reversível em 1 clique</span>
             <span class="seal"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.2l2.4 2.4 4.6-5"/></svg>Não toca no jogo</span>
-            <a class="seal" href="https://www.virustotal.com/gui/file/69d843f9127f0beac924a85a05708144bfe28914fab59689d2c4ad041665b3f4" target="_blank" rel="noopener" title="Ver o relatório no VirusTotal"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.6-3 7.7-7 9.2C8 18.7 5 15.6 5 11V6l7-3Z"/><path d="M9 11.8l2.2 2.2 4-4.4"/></svg>VirusTotal: 2 de 67 detecções (verificado em 09/12/2026)</a>
+            <a class="seal" href="https://www.virustotal.com/gui/file/ec5d5b5eb8ea38a93e4d110336c77b541bc67e338b1845be0c1e67dfeb1ad052" target="_blank" rel="noopener" title="Ver o relatório do instalador no VirusTotal"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.6-3 7.7-7 9.2C8 18.7 5 15.6 5 11V6l7-3Z"/><path d="M9 11.8l2.2 2.2 4-4.4"/></svg>VirusTotal: 3 de 67 detecções — instalador (verificado em 09/12/2026)</a>
           </div>
         </div>
       </div>
@@ -1340,8 +1364,8 @@
       <!-- LETREIRO -->
       <div class="marquee band" aria-hidden="true">
         <div class="marquee-track">
-          <span>CS2</span><i>✦</i><span class="alt">Valorant</span><i>✦</i><span>Fortnite</span><i>✦</i><span class="alt">FiveM · GTA RP</span><i>✦</i><span>Jogos AAA</span><i>✦</i><span class="alt">28 otimizações</span><i>✦</i><span>Preset pronto</span><i>✦</i><span class="alt">Reversível em 1 clique</span><i>✦</i>
-          <span>CS2</span><i>✦</i><span class="alt">Valorant</span><i>✦</i><span>Fortnite</span><i>✦</i><span class="alt">FiveM · GTA RP</span><i>✦</i><span>Jogos AAA</span><i>✦</i><span class="alt">28 otimizações</span><i>✦</i><span>Preset pronto</span><i>✦</i><span class="alt">Reversível em 1 clique</span><i>✦</i>
+          <span>Baixar grátis</span><i>✦</i><span class="alt">Sem conta obrigatória</span><i>✦</i><span>Reembolso em até 7 dias</span><i>✦</i><span class="alt">Suporte direto com o criador</span><i>✦</i><span>30 Dias (Avulso) R$ 10</span><i>✦</i><span class="alt">Vitalício R$ 30</span><i>✦</i>
+          <span>Baixar grátis</span><i>✦</i><span class="alt">Sem conta obrigatória</span><i>✦</i><span>Reembolso em até 7 dias</span><i>✦</i><span class="alt">Suporte direto com o criador</span><i>✦</i><span>30 Dias (Avulso) R$ 10</span><i>✦</i><span class="alt">Vitalício R$ 30</span><i>✦</i>
         </div>
       </div>
 
@@ -1680,7 +1704,7 @@
               <div class="game-tags"><span>Frame pacing estável</span><span>Input lag mínimo</span><span>Game DVR off</span></div>
               <div class="game-prog"><div class="gp-track"><i></i></div><span class="gp-label"><b>0 de 13</b> ajustes aplicados</span></div>
               <span class="game-pill">Preset pronto • 13 ajustes</span>
-              <a class="btn btn-ghost btn-sm game-cta" href="#planos">Ver preset</a>
+              <a class="btn btn-ghost btn-sm game-cta" href="#planos">Ver planos</a>
             </article>
             <article class="game reveal">
               <div class="game-cover"><img class="game-img" src="preset-valorant.jpg" alt="" aria-hidden="true" loading="lazy" /><span class="gc-mono" aria-hidden="true">V</span><span class="gc-name" aria-hidden="true">VALORANT</span><span class="gc-seal">VBS nunca desativado — exigência do Vanguard</span></div>
@@ -1690,7 +1714,7 @@
               <div class="game-tags"><span>Latência mínima</span><span>Tela cheia exclusiva</span><span>Apps em 2º plano off</span></div>
               <div class="game-prog"><div class="gp-track"><i></i></div><span class="gp-label"><b>0 de 12</b> ajustes aplicados</span></div>
               <span class="game-pill">Preset pronto • 12 ajustes</span>
-              <a class="btn btn-ghost btn-sm game-cta" href="#planos">Ver preset</a>
+              <a class="btn btn-ghost btn-sm game-cta" href="#planos">Ver planos</a>
             </article>
             <article class="game reveal">
               <div class="game-cover"><img class="game-img" src="preset-fortnite.jpg" alt="" aria-hidden="true" loading="lazy" /><span class="gc-mono" aria-hidden="true">F</span><span class="gc-name" aria-hidden="true">FORTNITE</span></div>
@@ -1700,7 +1724,7 @@
               <div class="game-tags"><span>Modo Desempenho</span><span>GPU em alto desempenho</span><span>Energia sem economia</span></div>
               <div class="game-prog"><div class="gp-track"><i></i></div><span class="gp-label"><b>0 de 12</b> ajustes aplicados</span></div>
               <span class="game-pill">Preset pronto • 12 ajustes</span>
-              <a class="btn btn-ghost btn-sm game-cta" href="#planos">Ver preset</a>
+              <a class="btn btn-ghost btn-sm game-cta" href="#planos">Ver planos</a>
             </article>
             <article class="game reveal">
               <div class="game-cover"><img class="game-img" src="preset-fivem.jpg" alt="" aria-hidden="true" loading="lazy" /><span class="gc-mono" aria-hidden="true">5M</span><span class="gc-name" aria-hidden="true">FIVEM</span></div>
@@ -1710,7 +1734,7 @@
               <div class="game-tags"><span>CPU sem interrupções</span><span>Disco limpo</span><span>Game DVR off</span></div>
               <div class="game-prog"><div class="gp-track"><i></i></div><span class="gp-label"><b>0 de 10</b> ajustes aplicados</span></div>
               <span class="game-pill">Preset pronto • 10 ajustes</span>
-              <a class="btn btn-ghost btn-sm game-cta" href="#planos">Ver preset</a>
+              <a class="btn btn-ghost btn-sm game-cta" href="#planos">Ver planos</a>
             </article>
             <article class="game reveal">
               <div class="game-cover"><img class="game-img" src="preset-aaa.jpg" alt="" aria-hidden="true" loading="lazy" /><span class="gc-mono" aria-hidden="true">AAA</span><span class="gc-name" aria-hidden="true">JOGOS AAA</span></div>
@@ -1720,7 +1744,7 @@
               <div class="game-tags"><span>Quadros estáveis</span><span>VRAM/RAM livre</span><span>Sem ajustes agressivos</span></div>
               <div class="game-prog"><div class="gp-track"><i></i></div><span class="gp-label"><b>0 de 9</b> ajustes aplicados</span></div>
               <span class="game-pill">Preset pronto • 9 ajustes</span>
-              <a class="btn btn-ghost btn-sm game-cta" href="#planos">Ver preset</a>
+              <a class="btn btn-ghost btn-sm game-cta" href="#planos">Ver planos</a>
             </article>
           </div>
           <p class="preset-note reveal"><strong>Importante:</strong> o preset ajusta o Windows, não o jogo — e dá pra desfazer em 1 clique.</p>
@@ -1763,7 +1787,7 @@
           <div class="smart reveal">
             <div>
               <h3>O Windows pode mostrar um aviso ao instalar o app</h3>
-              <p>O .exe do OtimizerFPS ainda não tem assinatura digital — o app é novo, tá começando agora e ainda não tem certificado de assinatura. Por isso, ao abrir o instalador, o Windows SmartScreen — e, em alguns PCs, o antivírus — pode exibir um alerta de precaução para programas novos, como o aviso de editor desconhecido. Depois de instalado, o app abre pelo menu Iniciar sem esse aviso. Não é uma detecção de vírus: é o Windows avisando que o programa é novo e sem assinatura. O arquivo foi verificado no VirusTotal em 09/12/2026: 2 de 67 antivírus sinalizaram o arquivo (Arctic Wolf e SecureAge) — são 2 sinalizações sem confirmação dos fornecedores, típicas de app novo sem assinatura digital e sob análise. O app só usa recursos nativos do Windows e não toca em arquivos de jogos. E dá pra conferir antes de aplicar: no app, o botão “Ver scripts” mostra cada script antes de aplicar — não precisa confiar na gente. Conforme o app cresce, esse aviso tende a melhorar. Baixe sempre pelo link oficial deste site: a versão Grátis sai direto pelo botão do card Grátis, e a versão paga é liberada após a confirmação do pagamento.</p>
+              <p>O .exe do OtimizerFPS ainda não tem assinatura digital — o app é novo, tá começando agora e ainda não tem certificado de assinatura. Por isso, ao abrir o instalador, o Windows SmartScreen — e, em alguns PCs, o antivírus — pode exibir um alerta de precaução para programas novos, como o aviso de editor desconhecido. Depois de instalado, o app abre pelo menu Iniciar sem esse aviso. Não é uma detecção de vírus: é o Windows avisando que o programa é novo e sem assinatura. O instalador foi verificado no VirusTotal em 09/12/2026: 3 de 67 antivírus sinalizaram o arquivo (Arctic Wolf, DeepInstinct e SecureAge) — são 3 sinalizações sem confirmação dos fornecedores, típicas de app novo sem assinatura digital e sob análise. O app só usa recursos nativos do Windows e não toca em arquivos de jogos. E dá pra conferir antes de aplicar: no app, o botão “Ver scripts” mostra cada script antes de aplicar — não precisa confiar na gente. Conforme o app cresce, esse aviso tende a melhorar. Baixe sempre pelo link oficial deste site: a versão Grátis sai direto pelo botão do card Grátis, e a versão paga é liberada após a confirmação do pagamento.</p>
             </div>
             <ol>
               <li><span class="fn">1</span><span>Na tela azul do SmartScreen, clique em <strong>“Mais informações”</strong>.<small>O Windows mostra então os detalhes do arquivo.</small></span></li>
@@ -1772,29 +1796,29 @@
             </ol>
           </div>
 
-          <div class="vt-seal reveal"><b>VirusTotal: 2 de 67</b><span class="vt-date">Relatório do arquivo da versão grátis verificado em 09/12/2026 — 2 sinalizações sem confirmação dos fornecedores (Arctic Wolf e SecureAge), típicas de app novo sem assinatura. Isto é um relatório público de análise, não uma certificação de segurança.</span><a href="https://www.virustotal.com/gui/file/69d843f9127f0beac924a85a05708144bfe28914fab59689d2c4ad041665b3f4" target="_blank" rel="noopener">Ver o relatório</a></div>
+          <div class="vt-seal reveal"><b>VirusTotal: 3 de 67</b><span class="vt-date">Relatório do instalador (grátis) verificado em 09/12/2026 — 3 sinalizações sem confirmação dos fornecedores (Arctic Wolf, DeepInstinct e SecureAge), típicas de app novo sem assinatura. A versão portátil: 2 de 67 (Arctic Wolf e SecureAge). Isto é um relatório público de análise, não uma certificação de segurança.</span><a href="https://www.virustotal.com/gui/file/ec5d5b5eb8ea38a93e4d110336c77b541bc67e338b1845be0c1e67dfeb1ad052" target="_blank" rel="noopener">Ver o relatório do instalador</a> <a href="https://www.virustotal.com/gui/file/69d843f9127f0beac924a85a05708144bfe28914fab59689d2c4ad041665b3f4" target="_blank" rel="noopener">Ver o relatório da portátil</a></div>
           <p class="vt-hash reveal">SHA-256 do instalador grátis (1.2.1): <code>ec5d5b5eb8ea38a93e4d110336c77b541bc67e338b1845be0c1e67dfeb1ad052</code> · versão portátil: <code>69d843f9127f0beac924a85a05708144bfe28914fab59689d2c4ad041665b3f4</code> — confira o hash do arquivo baixado antes de abrir.</p>
 
           <div class="tech reveal">
             <h3>Transparência técnica</h3>
             <p>Sem letra miúda: assim o app protege o seu Windows antes, durante e depois de aplicar.</p>
             <div class="tech-grid">
-              <article class="feat">
+              <article class="feat reveal">
                 <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M21 3v6h-6"/><path d="M12 8v4l3 2"/></svg></div>
                 <h3>Ponto de restauração automático</h3>
                 <p>Antes de aplicar qualquer ajuste, o app cria automaticamente um Ponto de Restauração do Windows — a opção já vem ativada por padrão no app. Se algo não sair como esperado, dá para voltar o sistema ao estado anterior.</p>
               </article>
-              <article class="feat">
+              <article class="feat reveal">
                 <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.6-3 7.7-7 9.2C8 18.7 5 15.6 5 11V6l7-3Z"/><path d="M9 11.8l2.2 2.2 4-4.4"/></svg></div>
                 <h3>Backup do registro antes de mexer</h3>
                 <p>Antes de aplicar, o app salva um backup das chaves de registro que serão alteradas — GameBar, GameConfigStore, GameDVR, GraphicsDrivers e MMCSS — numa pasta de backup, para nada ficar sem cópia.</p>
               </article>
-              <article class="feat">
+              <article class="feat reveal">
                 <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 9a8 8 0 0 1 14.5-3M20 15a8 8 0 0 1-14.5 3"/><path d="M18.5 2v4h-4M5.5 22v-4h4"/></svg></div>
                 <h3>Reverter desfaz em 1 clique</h3>
                 <p>O botão Reverter desfaz os ajustes reversíveis e restaura até o seu plano de energia original. A exceção são as duas limpezas definitivas de arquivos em disco — Limpar arquivos temporários e Limpar Prefetch antigo — que apagam arquivos de vez e não têm como desfazer. A limpeza de cache DNS é outra coisa: atua só na resolução de nomes de rede e não apaga arquivos.</p>
               </article>
-              <article class="feat">
+              <article class="feat reveal">
                 <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.2l2.4 2.4 4.6-5"/></svg></div>
                 <h3>Serviços essenciais intactos</h3>
                 <p>O app <strong>não</strong> desliga áudio, Bluetooth, Windows Update nem a Microsoft Store. Os únicos serviços que ele ajusta são o SysMain, a Busca do Windows e os serviços do Xbox — e todos são reversíveis pelo botão Reverter.</p>
@@ -1898,7 +1922,7 @@
               </ul></details>
               <a class="btn btn-lime" href="https://github.com/ghosttyboy/otimizerfps-site/releases/download/v1.2.1-gratis/OtimizerFPS-Setup.exe" rel="noopener">Baixar instalador grátis</a>
               <p class="dl-note">Prefere sem instalar? <a href="https://github.com/ghosttyboy/otimizerfps-site/releases/download/v1.2.1-gratis/OtimizerFPS.exe" rel="noopener">Baixar versão portátil (.exe)</a></p>
-              <a class="seal vt-mini" href="https://www.virustotal.com/gui/file/69d843f9127f0beac924a85a05708144bfe28914fab59689d2c4ad041665b3f4" target="_blank" rel="noopener" title="Ver o relatório no VirusTotal">VirusTotal: 2 de 67 detecções (verificado em 09/12/2026)</a>
+              <a class="seal vt-mini" href="https://www.virustotal.com/gui/file/ec5d5b5eb8ea38a93e4d110336c77b541bc67e338b1845be0c1e67dfeb1ad052" target="_blank" rel="noopener" title="Ver o relatório do instalador no VirusTotal">VirusTotal: 3 de 67 detecções — instalador (verificado em 09/12/2026)</a>
               <p class="dl-note">Requer Windows 10/11. O instalador baixa o .NET 8 Desktop Runtime oficial se faltar no PC — a versão portátil precisa dele já instalado.</p>
               <details class="dl-details"><summary>Detalhes de instalação</summary><p>O instalador (~8,5 MB) pede admin ao abrir, instala em C:\Program Files\OtimizerFPS e cria atalho no menu Iniciar e na área de trabalho. A versão portátil (~35 MB) roda sem instalar, mas precisa do .NET 8 Desktop Runtime. A versão completa paga também tem instalador próprio e versão portátil (~195 MB, com tudo embutido).</p></details>
               <p class="dl-note"><strong>O Windows pode mostrar o aviso de editor desconhecido (SmartScreen) ao abrir o instalador.</strong> É esperado em app novo sem assinatura: clique em “Mais informações” e depois em “Executar assim mesmo”. O aviso aparece só na instalação — depois de instalado, o app abre pelo menu Iniciar sem aviso. O aviso pode voltar a cada versão nova do instalador — é só repetir. O passo a passo e o relatório do VirusTotal estão na seção <a href="#seguranca">Segurança</a>.</p>
@@ -2317,9 +2341,25 @@
             <span class="kicker">Novidades</span>
             <h2>O que mudou</h2>
             <span class="ver-badge">Versão 1.2.1</span>
-            <span class="ver-meta">Atualizado em 08/12/2026 · as novidades agrupadas pelo que você ganha com cada uma:</span>
+            <span class="ver-meta">Atualizado em 09/12/2026 · as novidades agrupadas pelo que você ganha com cada uma:</span>
           </div>
           <div class="feat-grid">
+            <article class="feat reveal">
+              <h3>Aviso de vencimento da licença com 7 dias de antecedência</h3>
+              <p>O app agora avisa quando faltar 7 dias ou menos para a licença vencer — selo âmbar na Licença e botão para renovar — em vez de avisar só depois que expirou.</p>
+            </article>
+            <article class="feat reveal">
+              <h3>Monte seu PC mais honesto</h3>
+              <p>Com vídeo integrado, o Monte seu PC não inventa mais número de FPS — diz que não há estimativa e aponta o benchmark medido no app. E o conselho de upgrade agora segue o gargalo principal do conjunto (RAM e armazenamento inclusos), sem se contradizer.</p>
+            </article>
+            <article class="feat reveal">
+              <h3>Relato de erro sem vazar dados sensíveis</h3>
+              <p>O “Reportar erro” do site e do app agora remove CPF, senha e chave antes de enviar — e a IA do site responde sobre reembolso e se o seu PC roda CS2.</p>
+            </article>
+            <article class="feat reveal">
+              <h3>Herói em vídeo e presets com foto</h3>
+              <p>O fundo do herói agora é um vídeo curto de cada jogo (CS2, Valorant, Fortnite e FiveM) girando em ciclo — e cada card de preset mostra a imagem do jogo no topo.</p>
+            </article>
             <article class="feat reveal">
               <h3>Bateria dos periféricos, grátis pra todo mundo</h3>
               <p>O app mostra na bandeja a bateria do mouse, teclado, headset e controle — e avisa antes dela acabar, quando estiver abaixo de 20%. Só leitura, sem instalar nada; quem não reporta bateria aparece como “não reporta bateria”.</p>
@@ -2428,7 +2468,7 @@
           <details class="faq reveal"><summary>Roda no meu Windows?</summary><div class="a">Sim — Windows 10 e 11, 64 bits, aberto como administrador, porque os ajustes mexem no registro e no plano de energia. O que precisa instalar depende da versão: a Grátis tem instalador próprio (~8,5 MB) que baixa o .NET 8 Desktop Runtime (grátis, da Microsoft) se faltar no PC — e também tem versão portátil (~35 MB), que precisa do .NET 8 já instalado. A paga (.exe de ~195 MB) já vem com tudo dentro — não precisa instalar mais nada.</div></details>
           <details class="faq reveal"><summary>Como recebo o app depois de pagar?</summary><div class="a">Paga no checkout do Mercado Pago, com Pix ou cartão. Pagamento confirmado, a chave OFPS chega por e-mail e o download do .exe é liberado — nos planos pagos, Monitor e Drivers vão junto, com a mesma chave. Aí é baixar, abrir como administrador, ativar com a chave e escolher o preset. Na primeira abertura, a validação da licença pode demorar um pouquinho — espera sem fechar o app; as próximas são rápidas. Vale pros planos pagos — o Grátis baixa direto pelo botão do card Grátis, sem pagar.</div></details>
           <details class="faq reveal"><summary>E se eu ficar sem internet?</summary><div class="a">Sem internet, a licença continua valendo por até 7 dias desde a última validação online — depois disso, o app precisa validar de novo pra liberar as funções pagas. A validação acontece a cada abertura do app, quando há internet; a primeira validação pode demorar um pouquinho.</div></details>
-          <details class="faq reveal"><summary>O Windows mostrou um aviso do SmartScreen. É vírus?</summary><div class="a">Não. O OtimizerFPS é um app novo e ainda não tem certificado de assinatura — por isso, ao abrir o instalador, o Windows SmartScreen pode mostrar o aviso de editor desconhecido (e o antivírus, um alerta de precaução pra programas novos). Depois de instalado, o app abre pelo menu Iniciar sem esse aviso. Não é vírus: o arquivo foi verificado no VirusTotal em 09/12/2026 (2 de 67 detecções, sem confirmação dos fornecedores). Clica em ‘Mais informações’ e depois em ‘Executar assim mesmo’ — o passo a passo completo está na seção Segurança aqui da página. E baixa só pelos canais oficiais: o botão deste site ou a release oficial no GitHub (github.com/ghosttyboy/otimizerfps-site/releases) — a versão paga é liberada depois da confirmação do pagamento.</div></details>
+          <details class="faq reveal"><summary>O Windows mostrou um aviso do SmartScreen. É vírus?</summary><div class="a">Não. O OtimizerFPS é um app novo e ainda não tem certificado de assinatura — por isso, ao abrir o instalador, o Windows SmartScreen pode mostrar o aviso de editor desconhecido (e o antivírus, um alerta de precaução pra programas novos). Depois de instalado, o app abre pelo menu Iniciar sem esse aviso. Não é vírus: o instalador foi verificado no VirusTotal em 09/12/2026 (3 de 67 detecções, sem confirmação dos fornecedores). Clica em ‘Mais informações’ e depois em ‘Executar assim mesmo’ — o passo a passo completo está na seção Segurança aqui da página. E baixa só pelos canais oficiais: o botão deste site ou a release oficial no GitHub (github.com/ghosttyboy/otimizerfps-site/releases) — a versão paga é liberada depois da confirmação do pagamento.</div></details>
           <details class="faq reveal"><summary>Por que o Windows mostra um aviso ao abrir o app?</summary><div class="a">Porque o app ainda não tem assinatura digital, e o Windows SmartScreen avisa quando não reconhece o editor do programa — não é vírus. Clique em “Mais informações” e depois em “Executar assim mesmo” para abrir o instalador. O aviso aparece só na instalação — depois de instalado, o app abre pelo menu Iniciar sem aviso. O aviso pode voltar a cada versão nova, porque é um arquivo novo — aí é só repetir, ou clicar com o botão direito no instalador → Propriedades → Desbloquear. O pedido de administrador que vem depois é normal: o instalador pede admin ao abrir e o app precisa de admin para aplicar as otimizações.</div></details>
           </div>
 
@@ -2546,6 +2586,7 @@
               <a href="#seguranca">Segurança</a>
               <a href="#ia">Assistente IA e Monte seu PC</a>
               <a href="#novidades">O que mudou</a>
+              <a href="links.html">Página de links</a>
             </nav>
           </div>
           <div class="foot-col">
@@ -2703,11 +2744,21 @@
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-    <a class="mobile-dl-bar" href="https://github.com/ghosttyboy/otimizerfps-site/releases/download/v1.2.1-gratis/OtimizerFPS-Setup.exe" rel="noopener">Baixar Grátis — OtimizerFPS</a>
+    <button class="mobile-dl-bar" id="sendLinkBar" type="button">Enviar link para o PC — OtimizerFPS</button>
+
+    <div class="sendlink-sheet" id="sendLinkSheet" role="dialog" aria-label="Enviar o link para o PC">
+      <h3>Leve o link para o PC</h3>
+      <p>O OtimizerFPS é só para PC com Windows. Envie o link para você mesmo e abra no computador para baixar.</p>
+      <div class="sl-actions">
+        <button class="btn btn-lime" type="button" id="copySiteLink">Copiar link do site</button>
+        <a class="btn btn-ghost" href="https://wa.me/?text=OtimizerFPS%20%E2%80%94%20otimizador%20de%20PC%20gamer%3A%20https%3A%2F%2Fotimizerfps.com.br" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+        <button class="sl-close" type="button" id="sendLinkClose">Fechar</button>
+      </div>
+    </div>
 
     <script>
       (function(){
-        var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var reduce = false; /* Decisão do Bernardo 2026-12-09: anima para todo mundo — o site não respeita prefers-reduced-motion. */
 
         /* Contador de visitas — conta 1 visita por sessão no servidor de licenças.
            Fallback local: se o servidor não responder (ex.: dormindo), mostra o
@@ -2750,9 +2801,64 @@
           items.forEach(function(el){ io.observe(el); });
         } else { items.forEach(function(el){ el.classList.add("in"); }); }
 
+        /* Rodada visual 2026-12-09 — tilt, spotlight, botão magnético e voltar ao topo.
+           Tudo mouse-only: só ativa com (hover:hover) e (pointer:fine).
+           Decisão do Bernardo 2026-12-09: anima para todo mundo (prefers-reduced-motion ignorado). Sem dependência externa; CSS/JS puro. */
+        var fineMouse = window.matchMedia("(hover:hover) and (pointer:fine)").matches;
+        if (fineMouse && !reduce) {
+          /* Tilt sutil + spotlight azul nos 5 cards de presets */
+          var gameCards = document.querySelectorAll(".game");
+          gameCards.forEach(function(card){
+            card.classList.add("tilt", "spot");
+            card.addEventListener("mousemove", function(ev){
+              var r = card.getBoundingClientRect();
+              var px = (ev.clientX - r.left) / r.width;
+              var py = (ev.clientY - r.top) / r.height;
+              card.style.setProperty("--rx", ((0.5 - py) * 12).toFixed(2) + "deg");
+              card.style.setProperty("--ry", ((px - 0.5) * 12).toFixed(2) + "deg");
+              card.style.setProperty("--mx", (px * 100).toFixed(1) + "%");
+              card.style.setProperty("--my", (py * 100).toFixed(1) + "%");
+            });
+            card.addEventListener("mouseleave", function(){
+              card.style.setProperty("--rx", "0deg");
+              card.style.setProperty("--ry", "0deg");
+            });
+          });
+          /* Spotlight azul nos demais cards (sem tilt) */
+          var spotCards = document.querySelectorAll(".feat, .plan, .cat, .step, .support-card");
+          spotCards.forEach(function(card){
+            card.classList.add("spot");
+            card.addEventListener("mousemove", function(ev){
+              var r = card.getBoundingClientRect();
+              card.style.setProperty("--mx", (((ev.clientX - r.left) / r.width) * 100).toFixed(1) + "%");
+              card.style.setProperty("--my", (((ev.clientY - r.top) / r.height) * 100).toFixed(1) + "%");
+            });
+          });
+          /* Botão magnético no CTA principal do herói */
+          var cta = document.querySelector(".hero-ctas .btn-lime");
+          if (cta) {
+            cta.classList.add("magnetic");
+            cta.addEventListener("mousemove", function(ev){
+              var r = cta.getBoundingClientRect();
+              var dx = ((ev.clientX - (r.left + r.width / 2)) / r.width) * 16;
+              var dy = ((ev.clientY - (r.top + r.height / 2)) / r.height) * 12;
+              cta.style.transform = "translate(" + dx.toFixed(1) + "px," + dy.toFixed(1) + "px)";
+            });
+            cta.addEventListener("mouseleave", function(){ cta.style.transform = ""; });
+          }
+        }
+        /* Voltar ao topo — aparece após rolar 600px; funciona em qualquer dispositivo. */
+        var toTop = document.getElementById("toTop");
+        if (toTop) {
+          var onScrollTop = function(){ toTop.classList.toggle("show", window.scrollY > 600); };
+          window.addEventListener("scroll", onScrollTop, { passive: true });
+          onScrollTop();
+          toTop.addEventListener("click", function(){ window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" }); });
+        }
+
         /* Fundo do herói: ciclo de clipes dos jogos (CS2 → Valorant → Fortnite → FiveM), com fade de 1s.
            Cada clipe toca até ~1s antes do fim; o próximo entra com fade e o anterior pausa.
-           Com reduced-motion não há vídeo: os clipes ficam escondidos por CSS e o poster estático aparece.
+           Decisão do Bernardo 2026-12-09: os clipes sempre ciclam (prefers-reduced-motion ignorado).
            Se um clipe falhar, ele é pulado; se todos falharem, fica só o poster estático.
            Início de segurança: se o loadedmetadata não disparar em 2s, o ciclo inicia mesmo assim;
            o próximo clipe já fica com preload="auto" quando o atual começa (sem quadro preto no fade). */
@@ -3160,8 +3266,32 @@
             var a = e.target && e.target.closest ? e.target.closest('a[href*="releases/download/"]') : null;
             if (!a) return;
             e.preventDefault();
-            showToast("Só funciona no PC com Windows — abra o site no computador para baixar.");
+            showToast("Só funciona no PC com Windows — use a barra abaixo para enviar o link para o PC.");
           }, true);
+        })();
+
+        /* "Enviar link para o PC" (barra fixa no celular): abre o painel com copiar link e WhatsApp. */
+        (function(){
+          var bar = document.getElementById("sendLinkBar");
+          var sheet = document.getElementById("sendLinkSheet");
+          var copyBtn = document.getElementById("copySiteLink");
+          var closeBtn = document.getElementById("sendLinkClose");
+          if (!bar || !sheet) return;
+          bar.addEventListener("click", function(){ sheet.classList.add("show"); });
+          if (closeBtn) closeBtn.addEventListener("click", function(){ sheet.classList.remove("show"); });
+          if (copyBtn) copyBtn.addEventListener("click", function(){
+            var link = "https://otimizerfps.com.br";
+            function done(){ showToast("Link copiado — cole no PC para baixar."); sheet.classList.remove("show"); }
+            function fallback(){
+              var ta = document.createElement("textarea");
+              ta.value = link; document.body.appendChild(ta); ta.select();
+              try { document.execCommand("copy"); done(); } catch (e) { showToast(link); }
+              ta.remove();
+            }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(link).then(done, fallback);
+            } else { fallback(); }
+          });
         })();
 
         /* Copiar e-mail de suporte (B2) — copia sem abrir o cliente de e-mail. */
@@ -3356,10 +3486,9 @@
           document.body.appendChild(a); a.click(); a.remove();
         });
 
-        /* R4 — ticker: garante o loop (conteúdo duplicado >= 2x a faixa) e fallback estático com reduced-motion.
-           Diagnóstico: a animação CSS estava correta (2 cópias + translateX(-50%)); a causa mais provável
-           no PC do Bernardo é o prefers-reduced-motion ativo no Windows, que desliga a animação por CSS.
-           O guarda abaixo cobre os demais casos: conteúdo curto demais para o loop e animação que não inicia. */
+        /* R4 — ticker: garante o loop (conteúdo duplicado >= 2x a faixa).
+           Decisão do Bernardo 2026-12-09: anima para todo mundo (prefers-reduced-motion ignorado) — o
+           fallback estático abaixo ficou inativo. O guarda cobre conteúdo curto demais para o loop e animação que não inicia. */
         (function(){
           var track = document.querySelector(".marquee-track");
           var band = document.querySelector(".marquee");
@@ -3615,6 +3744,10 @@
             GAMES_FPS.forEach(function(g){
               var perf = (g.cw * parts.cpu.tier + g.gw * gpuFpsTier) / 100;
               var fps = Math.max(10, Math.round(g.ref * perf * ramFactor / 5) * 5);
+              /* Teto para GPU dedicada fraca: a fórmula linear superestima o FPS
+                 quando a GPU é fraca (ex.: GTX 1650, nível 34) — o teto é proporcional
+                 ao nível efetivo da GPU, então placa fraca não promete FPS alto. */
+              if (gpuFpsTier < 50) fps = Math.min(fps, Math.round(gpuFpsTier * 4));
               /* Faixa em vez de número único: a estimativa varia com configurações, drivers e temperatura */
               var lo = Math.max(10, Math.round(fps * 0.85 / 5) * 5);
               var hi = Math.round(fps * 1.15 / 5) * 5;
@@ -3626,13 +3759,17 @@
             });
           }
 
-          /* ===== Explicação em 3 pontos ===== */
+          /* Explicação em 3 pontos — segue o gargalo principal (4 peças), como o
+             "o que trocar" e o "Gargalo principal" acima: se a RAM ou o armazenamento
+             for o mais fraco, a explicação é sobre ele (ver os overrides abaixo).
+             A comparação CPU × GPU continua só no quadro próprio, com o veredicto
+             "(só na comparação CPU × GPU)". */
           var why1, why2, why3;
-          if (bnDir === "cpu") {
+          if (bottleneck === "cpu") {
             why1 = "<strong>Por que a CPU limita:</strong> em " + resCfg.label + ", sua placa de vídeo (" + parts.gpu.label + ", nível " + parts.gpu.tier + ") consegue montar quadros mais rápido do que o processador (" + parts.cpu.label + ", nível " + parts.cpu.tier + ") consegue preparar cada um deles — física, inteligência artificial e comandos de desenho passam pela CPU. Resultado: a GPU fica esperando, o FPS trava no teto do processador e o frametime fica irregular, com travadinhas mesmo com a placa de vídeo sobrando.";
             why2 = "<strong>O que valeria trocar:</strong> o processador. Um upgrade de CPU para a faixa de nível " + Math.round(gpuEff) + " ou acima libera o que a sua GPU já é capaz de entregar hoje. Trocar a placa de vídeo agora traria pouco resultado, porque ela já está esperando a CPU — e subir a resolução do monitor também alivia um pouco esse gargalo, pois joga mais trabalho para a GPU.";
             why3 = "<strong>O que o OtimizerFPS melhora no seu PC atual:</strong> ele não substitui o upgrade, mas tira peso de cima da CPU — desliga o Core Parking, aplica o plano de energia Alto Desempenho, desativa o SysMain e mostra o que inicia com o Windows disputando processamento. Isso pode deixar os quadros mais estáveis (frametime e 1% low) nos jogos que pesam no processador, sem promessa de número fixo de FPS.";
-          } else if (bnDir === "gpu") {
+          } else if (bottleneck === "gpu") {
             why1 = "<strong>Por que a GPU limita:</strong> em " + resCfg.label + ", seu processador (" + parts.cpu.label + ", nível " + parts.cpu.tier + ") prepara os quadros mais rápido do que a placa de vídeo (" + parts.gpu.label + ", nível " + parts.gpu.tier + ") consegue desenhá-los. Resultado: a CPU fica esperando a GPU, e a taxa de quadros e a qualidade gráfica batem no teto da placa de vídeo — efeito que aumenta em resoluções maiores, onde cada quadro custa mais para a GPU.";
             why2 = "<strong>O que valeria trocar:</strong> a placa de vídeo. Uma GPU na faixa de nível " + parts.cpu.tier + " casaria com o processador que você já tem, sem precisar trocar o resto do PC por causa desse gargalo. Trocar a CPU agora traria pouco: ela já está sobrando. Antes de comprar, confirme se a sua fonte aguenta a placa nova e se ela cabe no gabinete.";
             why3 = "<strong>O que o OtimizerFPS melhora no seu PC atual:</strong> ele não substitui o upgrade, mas ajuda a GPU a render o que consegue — ativa o HAGS, desliga a gravação em segundo plano (Game DVR), coloca a preferência de GPU em alto desempenho e prioriza o jogo na fila do Windows. Isso pode melhorar a estabilidade dos quadros e reduzir travamentos, sem promessa de número fixo de FPS.";
@@ -3647,6 +3784,14 @@
             why2 = "<strong>O que valeria trocar:</strong> a memória RAM primeiro — ela é o gargalo principal do conjunto (nível " + parts.ram.tier + "). Com pouca RAM, o Windows passa a usar o disco como memória e o jogo engasga. Trocar CPU ou placa de vídeo agora traria pouco, porque a RAM continuaria segurando o conjunto.";
           } else if (bottleneck === "storage") {
             why2 = "<strong>O que valeria trocar:</strong> o armazenamento — um SSD no lugar do HD. Ele é o gargalo principal do conjunto (nível " + parts.storage.tier + "): o HD pesa nos carregamentos e causa engasgos quando o jogo lê dados do disco. Trocar CPU ou placa de vídeo agora traria pouco, porque o disco continuaria segurando os carregamentos.";
+          }
+          /* O "por que" segue o mesmo gargalo principal (4 peças) do "o que trocar":
+             se a RAM ou o armazenamento for o mais fraco, a explicação é sobre ele —
+             senão o visitante lê "a GPU limita" no porquê e "troque a RAM" na troca. */
+          if (bottleneck === "ram") {
+            why1 = "<strong>Por que a memória RAM é o gargalo principal:</strong> ela é a peça mais fraca do conjunto (nível " + parts.ram.tier + "): com pouca RAM, o Windows passa a usar o disco como memória e o jogo engasga, com travadinhas mesmo com processador e placa de vídeo sobrando. Fechar programas e tirar peso do Windows ajuda na estabilidade enquanto um upgrade de RAM não vem.";
+          } else if (bottleneck === "storage") {
+            why1 = "<strong>Por que o armazenamento é o gargalo principal:</strong> ele é a peça mais fraca do conjunto (nível " + parts.storage.tier + "): o HD pesa nos carregamentos e causa engasgos quando o jogo lê dados do disco, mesmo com processador e placa de vídeo sobrando. Limpezas e tirar serviços que disputam o disco ajudam; o salto maior vem de um SSD, se ainda usa HD.";
           }
           whyEl.innerHTML = "";
           [why1, why2, why3].forEach(function(w){
@@ -3917,5 +4062,8 @@
         }
       })();
     </script>
+
+    <!-- Rodada visual 2026-12-09: voltar ao topo (JS no primeiro script) -->
+    <button type="button" class="to-top" id="toTop" aria-label="Voltar ao topo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   </body>
 </html>
