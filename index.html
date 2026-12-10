@@ -34,7 +34,7 @@
       "url": "https://otimizerfps.com.br/",
       "operatingSystem": "Windows 10, Windows 11",
       "applicationCategory": "UtilitiesApplication",
-      "dateModified": "2026-12-08",
+      "dateModified": "2026-12-09",
       "offers": [
         { "@type": "Offer", "name": "Grátis", "price": "0", "priceCurrency": "BRL" },
         { "@type": "Offer", "name": "30 Dias (Avulso)", "price": "10", "priceCurrency": "BRL" },
@@ -1210,6 +1210,34 @@
       /* Telas bem estreitas (<=360px): respiro extra ao texto da barra para o FAB não cobrir o fim de "Enviar link para o PC — OtimizerFPS". */
       @media (max-width:360px){ .mobile-dl-bar{ padding-right:64px; } }
       .fb-includes{ font-size:.85rem; color:var(--ink2); margin:10px 0 0; }
+
+      /* ---------- Avaliações (V1: estado vazio + formulário por e-mail, sem backend) ---------- */
+      #rvForm{ scroll-margin-top:96px; }
+      .rv-layout{ display:grid; grid-template-columns:1fr 1fr; gap:28px; align-items:start; }
+      @media (max-width:900px){ .rv-layout{ grid-template-columns:1fr; } }
+      .rv-card{ background:linear-gradient(165deg, rgba(255,255,255,.055), rgba(255,255,255,.02)); border:1px solid var(--line); border-radius:var(--radius); padding:26px; }
+      .rv-badge{ display:inline-flex; align-items:center; gap:8px; font-family:"Space Grotesk",sans-serif; font-weight:700; font-size:.8rem; letter-spacing:.08em; text-transform:uppercase; color:var(--lime-strong); background:var(--lime-soft); border:1px solid rgba(56,189,248,.45); border-radius:999px; padding:6px 12px; margin-bottom:14px; }
+      .rv-empty p{ color:var(--ink2); }
+      .rv-list{ display:grid; gap:14px; }
+      .rv-form{ display:grid; gap:14px; }
+      .rv-form h3{ margin:0; font-family:"Space Grotesk",sans-serif; }
+      .rv-form select{ width:100%; border:1px solid var(--line); border-radius:10px; padding:11px 12px; font:inherit; font-size:.95rem; background:#0B1226; color:var(--ink); }
+      .rv-form select:focus{ outline:2px solid var(--lime); outline-offset:1px; border-color:var(--lime); }
+      .rv-rate{ border:0; padding:0; margin:0; }
+      .rv-rate legend{ font-weight:600; font-size:.9rem; margin-bottom:6px; }
+      .rv-stars{ display:flex; flex-wrap:wrap; gap:8px; }
+      .rv-stars input{ position:absolute; opacity:0; width:1px; height:1px; }
+      .rv-stars label{ display:inline-flex; align-items:center; gap:6px; font-family:"Space Grotesk",sans-serif; font-weight:700; font-size:.95rem; border:1px solid var(--line); border-radius:999px; padding:8px 14px; cursor:pointer; color:var(--ink2); background:rgba(255,255,255,.02); }
+      .rv-stars label .st{ color:var(--lime-strong); font-size:1.05rem; line-height:1; }
+      .rv-stars label:hover{ border-color:var(--lime); }
+      .rv-stars input:checked + label{ border-color:var(--lime); background:var(--lime-soft); color:var(--ink); }
+      .rv-stars input:focus-visible + label{ outline:2px solid var(--lime); outline-offset:2px; }
+      .rv-check{ display:flex; gap:10px; align-items:flex-start; font-size:.9rem; color:var(--ink2); cursor:pointer; }
+      .rv-check input{ width:18px; height:18px; margin-top:2px; flex:none; accent-color:var(--lime); }
+      .rv-warn{ font-size:.88rem; color:#fca5a5; background:rgba(248,113,113,.08); border:1px solid rgba(248,113,113,.3); border-radius:10px; padding:10px 12px; margin:0; }
+      .rv-note{ font-size:.85rem; color:var(--ink2); margin:0; }
+      .rv-note a{ color:var(--lime-strong); }
+      @media (max-width:560px){ .rv-card{ padding:20px; } }
       .foot-copy{ background:none; border:0; padding:0; color:inherit; font:inherit; cursor:pointer; text-decoration:underline; display:block; margin-top:6px; text-align:left; }
       .support-card .btn + .btn{ margin-top:10px; }
       /* ---------- Rodada visual 2026-12-09: tilt, spotlight, botão magnético, voltar ao topo ---------- */
@@ -1374,7 +1402,7 @@
             <span class="seal"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.6-3 7.7-7 9.2C8 18.7 5 15.6 5 11V6l7-3Z"/><path d="M9 11.8l2.2 2.2 4-4.4"/></svg>Não mexe na BIOS</span>
             <span class="seal"><svg viewBox="0 0 24 24"><path d="M4 9a8 8 0 0 1 14.5-3M20 15a8 8 0 0 1-14.5 3"/><path d="M18.5 2v4h-4M5.5 22v-4h4"/></svg>Quase tudo reversível em 1 clique</span>
             <span class="seal"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.2l2.4 2.4 4.6-5"/></svg>Não toca no jogo</span>
-            <a class="seal" href="https://www.virustotal.com/gui/file/ff863f7f4de43e6410b0ab9f92cc3ce9f8532c50ff710e7d24d4e290c49bd464" target="_blank" rel="noopener" title="Ver o relatório do instalador no VirusTotal"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.6-3 7.7-7 9.2C8 18.7 5 15.6 5 11V6l7-3Z"/><path d="M9 11.8l2.2 2.2 4-4.4"/></svg>VirusTotal: 3 de 67 detecções — instalador (verificado em 09/12/2026)</a>
+            <a class="seal" href="https://www.virustotal.com/gui/file/300e6266c743e22845f8589c945f3e476322068fd8696474ff2662b3058fe90d" target="_blank" rel="noopener" title="Ver o relatório do instalador no VirusTotal"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.6-3 7.7-7 9.2C8 18.7 5 15.6 5 11V6l7-3Z"/><path d="M9 11.8l2.2 2.2 4-4.4"/></svg>VirusTotal: 3 de 67 detecções — instalador (verificado em 09/12/2026)</a>
           </div>
         </div>
       </div>
@@ -1814,8 +1842,8 @@
             </ol>
           </div>
 
-          <div class="vt-seal reveal"><b>VirusTotal: 3 de 67</b><span class="vt-date">Relatório do instalador (grátis) verificado em 09/12/2026 — 3 sinalizações sem confirmação dos fornecedores (Arctic Wolf, DeepInstinct e SecureAge), típicas de app novo sem assinatura. A versão portátil: 2 de 69 (Arctic Wolf e SecureAge). Isto é um relatório público de análise, não uma certificação de segurança.</span><a href="https://www.virustotal.com/gui/file/ff863f7f4de43e6410b0ab9f92cc3ce9f8532c50ff710e7d24d4e290c49bd464" target="_blank" rel="noopener">Ver o relatório do instalador</a> <a href="https://www.virustotal.com/gui/file/bc7f2dda37af063289df16d4b41e0d82dc30cee8edac4f2462852093d67f8f38" target="_blank" rel="noopener">Ver o relatório da portátil</a></div>
-          <p class="vt-hash reveal">SHA-256 do instalador grátis (1.2.1): <code>ff863f7f4de43e6410b0ab9f92cc3ce9f8532c50ff710e7d24d4e290c49bd464</code> · versão portátil: <code>bc7f2dda37af063289df16d4b41e0d82dc30cee8edac4f2462852093d67f8f38</code> — confira o hash do arquivo baixado antes de abrir.</p>
+          <div class="vt-seal reveal"><b>VirusTotal: 3 de 67</b><span class="vt-date">Relatório do instalador (grátis) verificado em 09/12/2026 — 3 sinalizações sem confirmação dos fornecedores (Arctic Wolf, DeepInstinct e SecureAge), típicas de app novo sem assinatura. A versão portátil: 2 de 69 (Arctic Wolf e SecureAge). Isto é um relatório público de análise, não uma certificação de segurança.</span><a href="https://www.virustotal.com/gui/file/300e6266c743e22845f8589c945f3e476322068fd8696474ff2662b3058fe90d" target="_blank" rel="noopener">Ver o relatório do instalador</a> <a href="https://www.virustotal.com/gui/file/88476f384d2b88d5b2d4567359a7498b9edce00fb254f6c861ac51e034b0dc96" target="_blank" rel="noopener">Ver o relatório da portátil</a></div>
+          <p class="vt-hash reveal">SHA-256 do instalador grátis (1.2.1): <code>300e6266c743e22845f8589c945f3e476322068fd8696474ff2662b3058fe90d</code> · versão portátil: <code>88476f384d2b88d5b2d4567359a7498b9edce00fb254f6c861ac51e034b0dc96</code> — confira o hash do arquivo baixado antes de abrir.</p>
 
           <div class="tech reveal">
             <h3>Transparência técnica</h3>
@@ -1940,7 +1968,7 @@
               </ul></details>
               <a class="btn btn-lime" href="https://github.com/ghosttyboy/otimizerfps-site/releases/download/v1.2.1-gratis/OtimizerFPS-Setup.exe" rel="noopener">Baixar instalador grátis</a>
               <p class="dl-note">Prefere sem instalar? <a href="https://github.com/ghosttyboy/otimizerfps-site/releases/download/v1.2.1-gratis/OtimizerFPS.exe" rel="noopener">Baixar versão portátil (.exe)</a></p>
-              <a class="seal vt-mini" href="https://www.virustotal.com/gui/file/ff863f7f4de43e6410b0ab9f92cc3ce9f8532c50ff710e7d24d4e290c49bd464" target="_blank" rel="noopener" title="Ver o relatório do instalador no VirusTotal">VirusTotal: 3 de 67 detecções — instalador (verificado em 09/12/2026)</a>
+              <a class="seal vt-mini" href="https://www.virustotal.com/gui/file/300e6266c743e22845f8589c945f3e476322068fd8696474ff2662b3058fe90d" target="_blank" rel="noopener" title="Ver o relatório do instalador no VirusTotal">VirusTotal: 3 de 67 detecções — instalador (verificado em 09/12/2026)</a>
               <p class="dl-note">Requer Windows 10/11. O instalador baixa o .NET 8 Desktop Runtime oficial se faltar no PC — a versão portátil precisa dele já instalado.</p>
               <details class="dl-details"><summary>Detalhes de instalação</summary><p>O instalador (~8,5 MB) pede admin ao abrir, instala em C:\Program Files\OtimizerFPS e cria atalho no menu Iniciar e na área de trabalho. A versão portátil (~35 MB) roda sem instalar, mas precisa do .NET 8 Desktop Runtime. A versão completa paga também tem instalador próprio e versão portátil (~195 MB, com tudo embutido).</p></details>
               <p class="dl-note"><strong>O Windows pode mostrar o aviso de editor desconhecido (SmartScreen) ao abrir o instalador.</strong> É esperado em app novo sem assinatura: clique em “Mais informações” e depois em “Executar assim mesmo”. O aviso aparece só na instalação — depois de instalado, o app abre pelo menu Iniciar sem aviso. O aviso pode voltar a cada versão nova do instalador — é só repetir. O passo a passo e o relatório do VirusTotal estão na seção <a href="#seguranca">Segurança</a>.</p>
@@ -2138,8 +2166,6 @@
                   <div class="ryzen-result" id="ryzenResult" role="status" aria-live="polite"></div>
                   <p class="ryzen-note">Decodificação do nome — uma estimativa a partir do nome do modelo, não uma medição do seu PC. Os valores de cache são os do modelo conhecido; para modelos fora da lista, o cache mostrado é o típico da linha.</p>
                 </div>
-                </div>
-                <div class="pc-panel" role="tabpanel" id="panelGpu" aria-labelledby="tabGpu" hidden>
                 </div>
                 <div class="pc-panel" role="tabpanel" id="panelGpu" aria-labelledby="tabGpu" hidden>
                 <div class="ia-field">
@@ -2443,6 +2469,84 @@
               <h3>Analisador de disco (análise grátis)</h3>
               <p>Encontra arquivos grandes sem uso há meses — a análise e a prévia são grátis; duplicados e exclusão são pagos. Você escolhe o que apagar e confirma o total; tudo vai pra Lixeira.</p>
             </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- AVALIAÇÕES -->
+      <section id="avaliacoes">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <span class="kicker">Avaliações</span>
+            <h2>Avaliações de quem utiliza o OtimizerFPS</h2>
+          </div>
+          <div class="rv-layout">
+            <div class="rv-card reveal">
+              <span class="rv-badge">Em fase inicial</span>
+              <div class="rv-empty">
+                <p>Ainda não há avaliações publicadas. Estamos começando a reunir opiniões de usuários reais. Quando as primeiras avaliações forem verificadas e autorizadas para publicação, elas aparecerão aqui. Não exibimos depoimentos fictícios nem notas estimadas.</p>
+              </div>
+              <div class="rv-list" id="rvList" aria-live="polite">
+                <!-- Avaliações aprovadas entram aqui: o BMO adiciona manualmente cada avaliação verificada e autorizada, neste container. Nenhuma avaliação inventada. -->
+              </div>
+              <p style="margin:18px 0 0"><a class="btn btn-ghost" href="#rvForm">Enviar minha avaliação</a></p>
+            </div>
+            <div class="rv-card reveal">
+              <form class="rv-form" id="rvForm" novalidate>
+                <h3>Enviar minha avaliação</h3>
+                <div class="field">
+                  <label for="rvNick">Apelido <span style="font-weight:400;color:var(--ink2)">(opcional)</span></label>
+                  <input id="rvNick" name="nickname" type="text" autocomplete="nickname" maxlength="40" placeholder="Ex.: Jogador123" />
+                </div>
+                <fieldset class="rv-rate">
+                  <legend>Sua nota <span aria-hidden="true">*</span></legend>
+                  <div class="rv-stars">
+                    <input type="radio" id="rvStar1" name="rvRating" value="1" required />
+                    <label for="rvStar1"><span class="st" aria-hidden="true">★</span> 1</label>
+                    <input type="radio" id="rvStar2" name="rvRating" value="2" required />
+                    <label for="rvStar2"><span class="st" aria-hidden="true">★</span> 2</label>
+                    <input type="radio" id="rvStar3" name="rvRating" value="3" required />
+                    <label for="rvStar3"><span class="st" aria-hidden="true">★</span> 3</label>
+                    <input type="radio" id="rvStar4" name="rvRating" value="4" required />
+                    <label for="rvStar4"><span class="st" aria-hidden="true">★</span> 4</label>
+                    <input type="radio" id="rvStar5" name="rvRating" value="5" required />
+                    <label for="rvStar5"><span class="st" aria-hidden="true">★</span> 5</label>
+                  </div>
+                </fieldset>
+                <div class="field">
+                  <label for="rvGame">Jogo que você joga <span style="font-weight:400;color:var(--ink2)">(opcional)</span></label>
+                  <select id="rvGame" name="game">
+                    <option value="">Prefiro não informar</option>
+                    <option value="CS2">CS2</option>
+                    <option value="Valorant">Valorant</option>
+                    <option value="Fortnite">Fortnite</option>
+                    <option value="FiveM">FiveM</option>
+                    <option value="Jogos AAA">Jogos AAA</option>
+                    <option value="Outro">Outro</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="rvPlan">Plano <span style="font-weight:400;color:var(--ink2)">(opcional)</span></label>
+                  <select id="rvPlan" name="plan">
+                    <option value="">Prefiro não informar</option>
+                    <option value="Grátis">Grátis</option>
+                    <option value="30 Dias">30 Dias</option>
+                    <option value="Vitalício">Vitalício</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="rvComment">Seu comentário <span aria-hidden="true">*</span> <span style="font-weight:400;color:var(--ink2)">(máximo de 500 caracteres)</span></label>
+                  <textarea id="rvComment" name="comment" rows="5" maxlength="500" placeholder="Ex.: uso no CS2 há duas semanas, o app deixou o jogo mais estável e o Reverter me deu confiança pra testar..."></textarea>
+                </div>
+                <label class="rv-check"><input type="checkbox" id="rvConsent" /> Autorizo o OtimizerFPS a publicar minha avaliação no site, com o nome ou apelido informado. Meu e-mail não será exibido publicamente. Posso pedir a retirada da publicação pelo e-mail de suporte.</label>
+                <p class="rv-warn">Não inclua CPF, senhas, chaves de licença ou dados de cartão.</p>
+                <p class="fb-includes">Serão enviados só: apelido (opcional), nota, jogo (opcional), plano (opcional) e comentário. Nada mais.</p>
+                <p class="field-error" id="rvError" role="alert"></p>
+                <p class="fb-ok" id="rvOk" role="status"></p>
+                <div><button class="btn btn-lime" type="submit">Enviar avaliação por e-mail</button></div>
+                <p class="rv-note">Sem cliente de e-mail no PC? Escreva direto para <a href="mailto:ghosttyboyy229@gmail.com">ghosttyboyy229@gmail.com</a> com o assunto “Avaliação OtimizerFPS” e os mesmos dados: apelido, nota de 1 a 5, jogo, plano e comentário. A avaliação só é publicada depois de verificada e autorizada.</p>
+              </form>
+            </div>
           </div>
         </div>
       </section>
@@ -3187,10 +3291,10 @@
         /* Sanitiza antes do preview e do envio: nunca sai chave, senha, CPF ou cartão. */
         function sanitizeReportText(s){
           s = String(s || "");
-          s = s.replace(/OFPS-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}/gi, "[chave removida]");
+          s = s.replace(/OFPS[\s-]?[A-Z0-9]{4}[\s-]?[A-Z0-9]{4}[\s-]?[A-Z0-9]{4}[\s-]?[A-Z0-9]{4}/gi, "[chave removida]");
           s = s.replace(/\b(?:\d[ -]?){12,18}\d\b/g, "[cartão removido]");
           s = s.replace(/\b\d{3}[\s.]?\d{3}[\s.]?\d{3}[\s-]?\d{2}\b/g, "[CPF removido]");
-          s = s.replace(/(senha|password)(?:\s*(?:[:=]|é|is\b)\s*\S+|\s+\S{3,})/gi, "$1: [removida]");
+          s = s.replace(/(senha|password)(?:\s*(?:[:=]|é|is\b)\s*\S+(?:\s+\S{3,})?|\s+\S{3,}(?:\s+\S{3,})?)/gi, "$1: [removida]");
           return s;
         }
 
@@ -3405,7 +3509,24 @@
           if (/\d{3}[\s.]\d{3}[\s.]\d{3}[\s.-]?\d{2}/.test(t)) return true;
           if (/\d{13,}/.test(t)) return true;
           var trimmed = t.trim();
-          if (/^\S+$/.test(trimmed) && trimmed.length >= 6 && /[a-z]/i.test(trimmed) && /\d/.test(trimmed)) return true;
+          /* Termo conhecido de hardware não é segredo: nome de placa/CPU
+             ("rtx3060", "ryzen5", "gtx1650"), número de modelo ("3600x",
+             "5800x3d", "12700k") ou medida ("120fps", "144hz"). Sem isso,
+             um token só como "rtx3060" ou "120fps" era bloqueado como senha. */
+          function isHardwareWord(w){
+            var lw = w.toLowerCase();
+            if (/^(rtx|gtx|rx|ryzen|geforce|radeon|nvidia|amd|intel|core|win|windows|cs2|ddr|ssd|nvme|hdd)/.test(lw)) return true;
+            if (/(fps|hz|gb|mb|ghz|mhz)$/.test(lw)) return true;
+            if (/^\d+[a-z]/.test(lw)) return true;
+            return false;
+          }
+          if (/^\S+$/.test(trimmed) && trimmed.length >= 6 && /[a-z]/i.test(trimmed) && /\d/.test(trimmed) && !isHardwareWord(trimmed)) return true;
+          /* Segredo de duas palavras colado sozinho ("abc123 def456"): cada palavra
+             parece fragmento de senha (letra+dígito, 6+ caracteres) e não há mais
+             nada na mensagem — bloquear como sensível. Palavras de hardware
+             ("ryzen5 3600x", "ryzen7 5800x3d") não contam como fragmento. */
+          var words = trimmed.split(/\s+/);
+          if (words.length >= 2 && words.length <= 4 && words.every(function(w){ return w.length >= 6 && /[a-z]/i.test(w) && /\d/.test(w) && !isHardwareWord(w); })) return true;
           if (/(minha|meu)\s+(senha|cpf|cartao|cartão)/i.test(t)) return true;
           if (/senha\s*[:=]/i.test(t)) return true;
           if (/chave\s*[:=]/i.test(t)) return true;
@@ -3767,26 +3888,38 @@
             { name: "FiveM (GTA RP)", ref: 240, cw: 0.60, gw: 0.40 }
           ];
           var gpuFpsTier = parts.gpu.tier / resCfg.fpsLoad;
-          var ramFactor = parts.ram.tier >= 72 ? 1 : (0.82 + 0.18 * (parts.ram.tier / 72));
+          /* RAM fraca pesa mais que antes: 4 GB (nível 9) quase não penalizava
+             (fator 0,84) e inflava o FPS de PC bem limitado. */
+          var ramFactor = parts.ram.tier >= 72 ? 1 : (0.55 + 0.45 * (parts.ram.tier / 72));
           fpsResEl.textContent = resCfg.label;
           fpsBodyEl.innerHTML = "";
-          /* Vídeo integrado: a fórmula linear superestima o FPS (ex.: CS2 85–115 com
-             integrada) — sem número inventado: sem estimativa por jogo aqui. */
-          if (/integrado/i.test(parts.gpu.label)) {
+          /* Sem número inventado: sem estimativa por jogo para vídeo integrado
+             (a fórmula linear superestima o FPS) nem para Score baixo (< 35,
+             "PC bem limitado") — nesses casos o FPS varia demais com as
+             configurações e o jogo; o número confiável é o benchmark medido no app. */
+          if (/integrado/i.test(parts.gpu.label) || score < 35) {
             var trI = document.createElement("tr");
             var tdI = document.createElement("td");
             tdI.colSpan = 2;
-            tdI.textContent = "Sem estimativa de FPS para vídeo integrado: o desempenho varia muito com o jogo e as configurações gráficas — o número confiável é o benchmark medido no app.";
+            tdI.textContent = /integrado/i.test(parts.gpu.label)
+              ? "Sem estimativa de FPS para vídeo integrado: o desempenho varia muito com o jogo e as configurações gráficas — o número confiável é o benchmark medido no app."
+              : "Sem estimativa de FPS para este Score (" + score + "/100 — PC bem limitado): o FPS varia demais com as configurações gráficas e o jogo — o número confiável é o benchmark medido no app.";
             trI.appendChild(tdI);
             fpsBodyEl.appendChild(trI);
           } else {
             GAMES_FPS.forEach(function(g){
               var perf = (g.cw * parts.cpu.tier + g.gw * gpuFpsTier) / 100;
               var fps = Math.max(10, Math.round(g.ref * perf * ramFactor / 5) * 5);
-              /* Teto para GPU dedicada fraca: a fórmula linear superestima o FPS
-                 quando a GPU é fraca (ex.: GTX 1650, nível 34) — o teto é proporcional
-                 ao nível efetivo da GPU, então placa fraca não promete FPS alto. */
-              if (gpuFpsTier < 50) fps = Math.min(fps, Math.round(gpuFpsTier * 4));
+              /* Teto pela peça mais fraca (CPU, GPU efetiva ou RAM — não só a GPU):
+                 a fórmula linear superestima o FPS quando qualquer peça é fraca
+                 (ex.: GTX 1650, nível 34, com 4 GB de RAM). O teto é proporcional
+                 ao nível da peça mais fraca e ao peso do jogo (ref/480, com CS2
+                 como referência), então jogos mais leves têm teto maior e CS2 não
+                 empata mais com Valorant. */
+              if (gpuFpsTier < 50) {
+                var weakestTier = Math.min(parts.cpu.tier, gpuFpsTier, parts.ram.tier);
+                fps = Math.min(fps, Math.round(weakestTier * 4 * (g.ref / 480)));
+              }
               /* Faixa em vez de número único: a estimativa varia com configurações, drivers e temperatura */
               var lo = Math.max(10, Math.round(fps * 0.85 / 5) * 5);
               var hi = Math.round(fps * 1.15 / 5) * 5;
@@ -4137,7 +4270,24 @@
           if (/\d{3}[\s.]\d{3}[\s.]\d{3}[\s.-]?\d{2}/.test(t)) return true;
           if (/\d{13,}/.test(t)) return true;
           var trimmed = t.trim();
-          if (/^\S+$/.test(trimmed) && trimmed.length >= 6 && /[a-z]/i.test(trimmed) && /\d/.test(trimmed)) return true;
+          /* Termo conhecido de hardware não é segredo: nome de placa/CPU
+             ("rtx3060", "ryzen5", "gtx1650"), número de modelo ("3600x",
+             "5800x3d", "12700k") ou medida ("120fps", "144hz"). Sem isso,
+             um token só como "rtx3060" ou "120fps" era bloqueado como senha. */
+          function isHardwareWord(w){
+            var lw = w.toLowerCase();
+            if (/^(rtx|gtx|rx|ryzen|geforce|radeon|nvidia|amd|intel|core|win|windows|cs2|ddr|ssd|nvme|hdd)/.test(lw)) return true;
+            if (/(fps|hz|gb|mb|ghz|mhz)$/.test(lw)) return true;
+            if (/^\d+[a-z]/.test(lw)) return true;
+            return false;
+          }
+          if (/^\S+$/.test(trimmed) && trimmed.length >= 6 && /[a-z]/i.test(trimmed) && /\d/.test(trimmed) && !isHardwareWord(trimmed)) return true;
+          /* Segredo de duas palavras colado sozinho ("abc123 def456"): cada palavra
+             parece fragmento de senha (letra+dígito, 6+ caracteres) e não há mais
+             nada na mensagem — bloquear como sensível. Palavras de hardware
+             ("ryzen5 3600x", "ryzen7 5800x3d") não contam como fragmento. */
+          var words = trimmed.split(/\s+/);
+          if (words.length >= 2 && words.length <= 4 && words.every(function(w){ return w.length >= 6 && /[a-z]/i.test(w) && /\d/.test(w) && !isHardwareWord(w); })) return true;
           if (/(minha|meu)\s+(senha|cpf|cartao|cartão)/i.test(t)) return true;
           if (/senha\s*[:=]/i.test(t)) return true;
           if (/chave\s*[:=]/i.test(t)) return true;
@@ -4159,8 +4309,6 @@
             return { text: "Não dá para saber só pelo nome do jogo: depende das peças do seu PC. Use o Monte seu PC aqui nesta seção — informe processador, placa de vídeo, RAM e armazenamento — que ele estima o Score e aponta o gargalo; o benchmark medido de verdade fica no app." };
           if (has(q, ["reembolso", "reembolsar", "devolucao", "estorno"]))
             return { text: "Reembolso total em até 7 dias depois da compra, sem perguntas: pede pelo chat do site, pelo e-mail ghosttyboyy229@gmail.com ou pelo WhatsApp +55 41 98712-3976. Depois de 7 dias, cada caso é avaliado separado. Quando o reembolso é aprovado, a chave é revogada e o acesso é bloqueado." };
-          if (has(q, ["cobranca", "problema", "erro", "nao funciona", "nao abre", "nao consigo", "suporte tecnico"]) && !has(q, ["ativar", "ativacao"]))
-            return { text: OUT };
           if (has(q, ["ativar", "ativacao", "ativei", "chave", "licenca", "codigo"]))
             return { text: "A ativação é assim: 1) você paga aqui no site; 2) recebe a sua chave OFPS por e-mail; 3) abre o OtimizerFPS como administrador; 4) vai na aba Ativação, cola a chave e clica em Ativar. A primeira validação pode demorar um pouquinho — aguarde sem fechar o app. Nunca digite a sua chave em chats ou para terceiros: ela é só sua." };
           if (has(q, ["gratis", "gratuito", "de graca", "sem pagar", "testar", "teste"]))
@@ -4171,8 +4319,10 @@
             return { text: "O OtimizerFPS Monitor é uma janelinha flutuante que mostra FPS, temperatura e uso de CPU e GPU em tempo real durante a partida, sem injetar nada no jogo — ele é liberado nos planos pagos. O OtimizerFPS Drivers verifica os drivers do PC, mostra versão e data de cada um e aponta os que vale atualizar: a verificação é grátis pra todo mundo; abrir a página oficial do fabricante é recurso pago. Os dois vêm embutidos no app principal e o Monitor está incluído nos dois planos pagos (30 Dias (Avulso) R$ 10 e Vitalício R$ 30)." };
           if (has(q, ["completo", "base", "diferenca entre"]))
             return { text: "Não tem mais essa divisão: agora os dois planos pagos incluem tudo — o app OtimizerFPS + o OtimizerFPS Monitor + o OtimizerFPS Drivers. 30 Dias (Avulso) R$ 10 (pagamento único, vale por 30 dias) ou Vitalício R$ 30 (pagamento único). E dá para começar no Grátis, por R$ 0." };
-          if (has(q, ["plano", "preco", "valor", "custa", "quanto", "mensal", "vitalicio", "assinatura", "pagar", "pagamento", "pix", "cartao", "mercado pago"]))
+          if (has(q, ["plano", "preco", "valor", "custa", "quanto", "mensal", "vitalicio", "assinatura", "pagar", "pagamento", "pix", "cartao", "mercado pago", "cobranca"]))
             return { text: "São 3 opções: Grátis R$ 0 (Benchmark e score do PC, análise de gargalo, 9 itens grátis e Reverter); 30 Dias (Avulso) R$ 10 (tudo incluso: app + Monitor + Drivers, vale por 30 dias); Vitalício R$ 30 (tudo incluso, pagamento único). O pagamento dos planos pagos é no checkout do Mercado Pago, com Pix ou cartão, pelos botões da seção Planos aqui do site." };
+          if (has(q, ["nao abre", "nao abriu", "erro ao abrir", "erro", "problema", "nao funciona", "nao consigo", "travando", "falha", "suporte tecnico", "da erro", "deu erro"]))
+            return { text: "Vamos por partes: 1) clique com o botão direito no .exe e escolha “Executar como administrador”; 2) confira se o Windows ou o antivírus não bloqueou o arquivo; 3) feche outros programas e tente de novo. Se já aplicou otimizações e algo piorou, use o botão Reverter do app para voltar ao ponto de restauração. Me diga em qual passo travou que eu te oriento daqui." };
           if (has(q, ["windows", "requisito", "roda no", "compativel", "64 bits", "administrador", "notebook"]))
             return { text: "O OtimizerFPS roda no Windows 10 e 11, 64 bits, e precisa ser aberto como administrador, porque as otimizações mexem em configurações do Windows. A versão Grátis é leve e exige o .NET 8 Desktop Runtime (grátis, da Microsoft); a versão completa paga (.exe ~195 MB) já traz tudo embutido. O app tem 28 otimizações e presets prontos para CS2, Valorant, Fortnite, FiveM e Jogos AAA." };
           if (has(q, ["fps", "ganho", "melhora", "input lag", "lag", "travamento"]))
@@ -4251,6 +4401,53 @@
             fbOk.textContent = "Abrimos o WhatsApp com o feedback pronto — é só revisar e enviar.";
             fbOk.classList.add("show");
             window.open("https://wa.me/5541987123976?text=" + encodeURIComponent("Feedback OtimizerFPS\n\n" + body), "_blank", "noopener");
+          });
+        }
+
+        /* Avaliações V1 — monta o mailto no cliente do usuário; nada é enviado automaticamente, nada é gravado.
+           Reusa a mesma guarda looksSensitive do chat, da IA e do feedback. */
+        var rvForm = document.getElementById("rvForm");
+        if (rvForm) {
+          var rvNick = document.getElementById("rvNick");
+          var rvGame = document.getElementById("rvGame");
+          var rvPlan = document.getElementById("rvPlan");
+          var rvComment = document.getElementById("rvComment");
+          var rvConsent = document.getElementById("rvConsent");
+          var rvError = document.getElementById("rvError");
+          var rvOk = document.getElementById("rvOk");
+          function rvRating(){ var c = rvForm.querySelector('input[name="rvRating"]:checked'); return c ? c.value : ""; }
+          function rvBuild(){
+            var nick = rvNick.value.trim();
+            var comment = rvComment.value.trim();
+            var rating = rvRating();
+            if (!rating) { rvError.textContent = "Escolha uma nota de 1 a 5 para a sua avaliação."; rvOk.classList.remove("show"); return null; }
+            if (comment.length < 4) { rvError.textContent = "Escreva seu comentário antes de enviar — conta o que achou do OtimizerFPS."; rvOk.classList.remove("show"); return null; }
+            if (comment.length > 500) { rvError.textContent = "O comentário tem no máximo 500 caracteres — encurte um pouco e envie de novo."; rvOk.classList.remove("show"); return null; }
+            if (!rvConsent.checked) { rvError.textContent = "Marque a autorização para publicar — sem ela, não podemos publicar a sua avaliação."; rvOk.classList.remove("show"); return null; }
+            if (looksSensitive(comment)) { rvError.textContent = "Por segurança, não inclua senha, CPF, dados de cartão ou a sua chave de licença na avaliação — o OtimizerFPS nunca pede esses dados. Apague essa parte e envie de novo."; rvOk.classList.remove("show"); return null; }
+            if (nick && looksSensitive(nick)) { rvError.textContent = "Por segurança, não coloque senha, CPF, dados de cartão ou a sua chave de licença no apelido — o OtimizerFPS nunca pede esses dados."; rvOk.classList.remove("show"); return null; }
+            rvError.textContent = "";
+            var lines = ["Avaliação OtimizerFPS", ""];
+            if (nick) lines.push("Apelido: " + nick);
+            lines.push("Nota: " + rating + " de 5");
+            if (rvGame.value) lines.push("Jogo: " + rvGame.value);
+            if (rvPlan.value) lines.push("Plano: " + rvPlan.value);
+            lines.push("", comment);
+            return lines.join("\n");
+          }
+          rvForm.addEventListener("submit", function(e){
+            e.preventDefault();
+            var body = rvBuild();
+            if (body === null) return;
+            var href = "mailto:ghosttyboyy229@gmail.com?subject=" + encodeURIComponent("Avaliação OtimizerFPS") + "&body=" + encodeURIComponent(body);
+            rvOk.textContent = "Abrimos o seu aplicativo de e-mail com a avaliação pronta — é só revisar e enviar. Ela só é publicada depois de verificada e autorizada.";
+            rvOk.classList.add("show");
+            var mailLink = document.createElement("a");
+            mailLink.href = href;
+            mailLink.rel = "noopener";
+            document.body.appendChild(mailLink);
+            mailLink.click();
+            mailLink.remove();
           });
         }
       })();
