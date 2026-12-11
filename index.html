@@ -3315,7 +3315,7 @@
         }
 
         /* ---------- Relato de erro ---------- */
-        var SITE_VERSION = "1.3.0";
+        var SITE_VERSION = "1.4.0";
         var REPORT_URL = "https://otimizerfps-licencas.onrender.com/relato-erro";
         var FEEDBACK_URL = "https://otimizerfps-licencas.onrender.com/feedback";
         var AVALIACAO_URL = "https://otimizerfps-licencas.onrender.com/avaliacao";
@@ -3736,6 +3736,11 @@
     <script>
       (function(){
         "use strict";
+        /* URLs do servidor de licenças (mesmos valores do primeiro script;
+           cada script tem escopo próprio, então precisam existir aqui também). */
+        var FEEDBACK_URL = "https://otimizerfps-licencas.onrender.com/feedback";
+        var AVALIACAO_URL = "https://otimizerfps-licencas.onrender.com/avaliacao";
+        var AVALIACOES_URL = "https://otimizerfps-licencas.onrender.com/avaliacoes";
         function norm(s){ return (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
         function has(q, words){ return words.some(function(w){ return q.indexOf(w) !== -1; }); }
         function clamp(v, lo, hi){ return Math.max(lo, Math.min(hi, v)); }
