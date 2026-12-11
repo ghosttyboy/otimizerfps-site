@@ -206,18 +206,10 @@
         },
         {
           "@type": "Question",
-          "name": "O Valorant vai exigir TPM 2.0 e Secure Boot? O app verifica isso?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "A partir de 11/12/2026, quem joga Valorant no Windows 10 no Ascendente ou acima precisa ter TPM 2.0 e Secure Boot ligados para jogar (patch 13.11 da Riot). No Windows 11 os dois já são obrigatórios, e a Riot diz que cerca de 90% dos jogadores já cumprem a exigência. Ao longo de 2027 a exigência vai se expandir para mais elos. O OtimizerFPS mostra essa prontidão na seção Meus jogos: o cartão \"Prontidão para o Valorant — Vanguard\" verifica TPM 2.0 e Secure Boot separadamente, sem alterar nada no PC, e avisa antes de aplicar o preset de Valorant se algo estiver desligado. Se algo estiver desligado, é preciso ligar na BIOS (Intel PTT ou AMD fTPM para o TPM; Secure Boot no menu de boot) — e se a BIOS estiver em modo Legacy, o disco precisa ser convertido de MBR para GPT antes, senão o Windows não inicia. Os guias oficiais da Riot estão no próprio cartão."
-          }
-        },
-        {
-          "@type": "Question",
           "name": "O Valorant pede TPM 2.0 e Secure Boot. O OtimizerFPS resolve?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Não — o app não liga o TPM 2.0 nem o Secure Boot: essas opções ficam na BIOS, e mexer errado pode impedir o Windows de iniciar. O que o app faz é conferir e mostrar os dois itens separados no preset do Valorant, antes de você aplicar. A partir de 11/12/2026, a Riot exige os dois ligados: no Windows 10, para Ascendente ou acima; no Windows 11, para todos. Os códigos do Vanguard são VAN 9001 (TPM 2.0 não detectado ou desligado), VAN 9003 (Secure Boot desligado) e VAN 9090 (TPM presente, mas não utilizável). Atenção: se a BIOS estiver em modo Legacy (disco MBR), o Secure Boot exige UEFI + disco GPT — converter é manual e avançado, e o app não faz isso. Conferir não garante que o Valorant vai abrir: se algo estiver desligado, é preciso ligar na BIOS."
+            "text": "A partir de 11/12/2026, quem joga Valorant no Windows 10 no Ascendente ou acima precisa ter TPM 2.0 e Secure Boot ligados (patch 13.11 da Riot); no Windows 11 os dois já são obrigatórios para todos, e a exigência se expande para mais elos ao longo de 2027. O app não liga essas opções por você — elas ficam na BIOS, e mexer errado pode impedir o Windows de iniciar. O que ele faz: o cartão \"Prontidão para o Valorant — Vanguard\", na seção Meus jogos, confere os dois itens separadamente, sem alterar nada no PC, e avisa antes de aplicar o preset de Valorant se algo estiver desligado, com os guias oficiais da Riot no próprio cartão. Os códigos do Vanguard são VAN 9001 (TPM 2.0 não detectado ou desligado), VAN 9003 (Secure Boot desligado) e VAN 9090 (TPM presente, mas não utilizável). Se algo estiver desligado, é preciso ligar na BIOS (Intel PTT ou AMD fTPM para o TPM; Secure Boot no menu de boot) — e se a BIOS estiver em modo Legacy (disco MBR), o Secure Boot exige UEFI + disco GPT: converter é manual e avançado, e o app não faz isso. Conferir não garante que o Valorant vai abrir."
           }
         },
         {
@@ -2539,7 +2531,7 @@
                 <h3>Enviar minha avaliação</h3>
                 <div class="field">
                   <label for="rvNick">Apelido <span style="font-weight:400;color:var(--ink2)">(opcional)</span></label>
-                  <input id="rvNick" name="nickname" type="text" autocomplete="nickname" maxlength="40" placeholder="Ex.: Jogador123" />
+                  <input id="rvNick" name="nickname" type="text" autocomplete="nickname" maxlength="40" placeholder="Ex.: Jogador 123" />
                 </div>
                 <fieldset class="rv-rate">
                   <legend>Sua nota <span aria-hidden="true">*</span></legend>
@@ -2659,8 +2651,7 @@
           <div class="faq-list">
           <details class="faq reveal"><summary>Funciona com anti-cheat? E com o Vanguard do Valorant?</summary><div class="a">Ele não interfere com anti-cheats. Não injeta DLL, não altera arquivo de jogo, não lê nem escreve na memória dos processos — só usa recurso nativo do Windows (registro, energia, serviços e rede). Por isso não interfere com Vanguard (Valorant), VAC (CS2), EAC e BattlEye — e se algum jogo reclamar, é só desfazer os ajustes com o botão Reverter e falar com o suporte. E no preset de Valorant o VBS / Integridade de memória nunca é desativado, porque o Vanguard exige essa proteção ativa. Mais detalhes na seção Segurança aqui da página.</div></details>
           <details class="faq reveal"><summary>O que é Integridade de Memória (HVCI)? O app desliga ela?</summary><div class="a">É uma proteção do Windows que isola partes importantes do sistema (o kernel) para dificultar ataques. Ligada, protege mais — mas em alguns jogos pode custar um pouco de frametime e 1% Low. Desligada, é o inverso. O app só mostra se ela está ligada ou desligada, na Análise Inteligente: ele nunca desliga sozinho nem muda nada. Se você quiser mudar, o caminho é Segurança do Windows → Segurança do dispositivo → Isolamento do núcleo → Integridade de Memória — e dá pra voltar atrás quando quiser. Atenção: no Valorant, o Vanguard exige ela ligada, e o preset de Valorant nunca desliga.</div></details>
-          <details class="faq reveal"><summary>O Valorant vai exigir TPM 2.0 e Secure Boot? O app verifica isso?</summary><div class="a">A partir de 11/12/2026, quem joga Valorant no Windows 10 no Ascendente ou acima precisa ter TPM 2.0 e Secure Boot ligados para jogar (patch 13.11 da Riot). No Windows 11 os dois já são obrigatórios, e a Riot diz que cerca de 90% dos jogadores já cumprem a exigência. Ao longo de 2027 a exigência vai se expandir para mais elos. O OtimizerFPS mostra essa prontidão na seção Meus jogos: o cartão "Prontidão para o Valorant — Vanguard" verifica TPM 2.0 e Secure Boot separadamente, sem alterar nada no PC, e avisa antes de aplicar o preset de Valorant se algo estiver desligado. Se algo estiver desligado, é preciso ligar na BIOS (Intel PTT ou AMD fTPM para o TPM; Secure Boot no menu de boot) — e se a BIOS estiver em modo Legacy, o disco precisa ser convertido de MBR para GPT antes, senão o Windows não inicia. Os guias oficiais da Riot estão no próprio cartão.</div></details>
-                    <details class="faq reveal"><summary>O Valorant pede TPM 2.0 e Secure Boot. O OtimizerFPS resolve?</summary><div class="a">Não — o app não liga o TPM 2.0 nem o Secure Boot: essas opções ficam na BIOS, e mexer errado pode impedir o Windows de iniciar. O que o app faz é conferir e mostrar os dois itens separados no preset do Valorant, antes de você aplicar. A partir de 11/12/2026, a Riot exige os dois ligados: no Windows 10, para Ascendente ou acima; no Windows 11, para todos. Os códigos do Vanguard são VAN 9001 (TPM 2.0 não detectado ou desligado), VAN 9003 (Secure Boot desligado) e VAN 9090 (TPM presente, mas não utilizável). Atenção: se a BIOS estiver em modo Legacy (disco MBR), o Secure Boot exige UEFI + disco GPT — converter é manual e avançado, e o app não faz isso. Conferir não garante que o Valorant vai abrir: se algo estiver desligado, é preciso ligar na BIOS.</div></details>
+          <details class="faq reveal"><summary>O Valorant pede TPM 2.0 e Secure Boot. O OtimizerFPS resolve?</summary><div class="a">A partir de 11/12/2026, quem joga Valorant no Windows 10 no Ascendente ou acima precisa ter TPM 2.0 e Secure Boot ligados (patch 13.11 da Riot); no Windows 11 os dois já são obrigatórios para todos, e a exigência se expande para mais elos ao longo de 2027. O app não liga essas opções por você — elas ficam na BIOS, e mexer errado pode impedir o Windows de iniciar. O que ele faz: o cartão "Prontidão para o Valorant — Vanguard", na seção Meus jogos, confere os dois itens separadamente, sem alterar nada no PC, e avisa antes de aplicar o preset de Valorant se algo estiver desligado, com os guias oficiais da Riot no próprio cartão. Os códigos do Vanguard são VAN 9001 (TPM 2.0 não detectado ou desligado), VAN 9003 (Secure Boot desligado) e VAN 9090 (TPM presente, mas não utilizável). Se algo estiver desligado, é preciso ligar na BIOS (Intel PTT ou AMD fTPM para o TPM; Secure Boot no menu de boot) — e se a BIOS estiver em modo Legacy (disco MBR), o Secure Boot exige UEFI + disco GPT: converter é manual e avançado, e o app não faz isso. Conferir não garante que o Valorant vai abrir.</div></details>
           <details class="faq reveal"><summary>Funciona com o meu jogo?</summary><div class="a">Tem preset pronto pra CS2, Valorant, Fortnite, FiveM (GTA RP) e Jogos AAA (preset próprio), além do Competitivo, que serve pra qualquer jogo. Como os ajustes são do Windows, vale pra biblioteca inteira.</div></details>
           </div>
 
@@ -2809,7 +2800,7 @@
         <div class="sum">
           <div class="row"><span>Produto</span><strong>OtimizerFPS — Windows 10/11</strong></div>
           <div class="row"><span>Plano</span><strong id="sumPlan">Vitalício</strong></div>
-          <div class="row total"><span>Total</span><span id="sumTotal">R$ 89,00</span></div>
+          <div class="row total"><span>Total</span><span id="sumTotal">R$ 89</span></div>
         </div>
         <ol class="flow">
           <li><span class="fn">1</span><span>Você paga no Mercado Pago<small>Pix ou cartão, no ambiente seguro do Mercado Pago.</small></span></li>
@@ -3258,7 +3249,7 @@
         };
         var plans = {
           "mensal":    { name: "Mensal — R$ 9,90/mês · assinatura", total: "R$ 9,90" },
-          "vitalicio": { name: "Vitalício — pagamento único", total: "R$ 89,00" }
+          "vitalicio": { name: "Vitalício — pagamento único", total: "R$ 89" }
         };
         var overlay = document.getElementById("overlay");
         var sumPlan = document.getElementById("sumPlan");
