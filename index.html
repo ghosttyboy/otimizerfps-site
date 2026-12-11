@@ -1251,14 +1251,20 @@
       @media (max-width:360px){ .mobile-dl-bar{ padding-right:64px; } }
       .fb-includes{ font-size:.85rem; color:var(--ink2); margin:10px 0 0; }
 
-      /* ---------- Avaliações (V1: estado vazio + formulário por e-mail, sem backend) ---------- */
+      /* ---------- Avaliações (V2: lista do servidor + envio pelo site) ---------- */
       #rvForm{ scroll-margin-top:96px; }
       .rv-layout{ display:grid; grid-template-columns:1fr 1fr; gap:28px; align-items:start; }
       @media (max-width:900px){ .rv-layout{ grid-template-columns:1fr; } }
       .rv-card{ background:linear-gradient(165deg, rgba(255,255,255,.055), rgba(255,255,255,.02)); border:1px solid var(--line); border-radius:var(--radius); padding:26px; }
       .rv-badge{ display:inline-flex; align-items:center; gap:8px; font-family:"Space Grotesk",sans-serif; font-weight:700; font-size:.8rem; letter-spacing:.08em; text-transform:uppercase; color:var(--lime-strong); background:var(--lime-soft); border:1px solid rgba(56,189,248,.45); border-radius:999px; padding:6px 12px; margin-bottom:14px; }
       .rv-empty p{ color:var(--ink2); }
+      .rv-avg{ font-family:"Space Grotesk",sans-serif; font-weight:700; font-size:.95rem; color:var(--lime-strong); margin:0 0 14px; }
       .rv-list{ display:grid; gap:14px; }
+      .rv-item{ border:1px solid var(--line); border-radius:14px; padding:16px 18px; background:rgba(255,255,255,.02); }
+      .rv-item .rv-item-stars{ color:var(--lime-strong); font-size:1.05rem; letter-spacing:2px; line-height:1; }
+      .rv-item .rv-item-name{ font-family:"Space Grotesk",sans-serif; font-weight:700; margin:8px 0 2px; }
+      .rv-item .rv-item-meta{ font-size:.85rem; color:var(--ink2); margin:0 0 8px; }
+      .rv-item .rv-item-text{ margin:0; color:var(--ink); }
       .rv-form{ display:grid; gap:14px; }
       .rv-form h3{ margin:0; font-family:"Space Grotesk",sans-serif; }
       .rv-form select{ width:100%; border:1px solid var(--line); border-radius:10px; padding:11px 12px; font:inherit; font-size:.95rem; background:#0B1226; color:var(--ink); }
@@ -2495,7 +2501,7 @@
             </article>
             <article class="feat reveal">
               <h3>Feedback direto do site e do app</h3>
-              <p>Conta o que achou e o que podia melhorar: o feedback vai pelo seu próprio aplicativo de e-mail, sem envio automático.</p>
+              <p>Conta o que achou e o que podia melhorar: o feedback é enviado pelo próprio site e guardado para o Bernardo ler — sem abrir o aplicativo de e-mail.</p>
             </article>
             <article class="feat reveal">
               <h3>Diagnóstico anônimo, só se você ligar</h3>
@@ -2519,11 +2525,12 @@
           <div class="rv-layout">
             <div class="rv-card reveal">
               <span class="rv-badge">Em fase inicial</span>
-              <div class="rv-empty">
+              <div class="rv-empty" id="rvEmpty">
                 <p>Ainda não há avaliações publicadas. Estamos começando a reunir opiniões de usuários reais. Quando as primeiras avaliações forem verificadas e autorizadas para publicação, elas aparecerão aqui. Não exibimos depoimentos fictícios nem notas estimadas.</p>
               </div>
+              <p class="rv-avg" id="rvAvg" role="status" hidden></p>
               <div class="rv-list" id="rvList" aria-live="polite">
-                <!-- Avaliações aprovadas entram aqui: o BMO adiciona manualmente cada avaliação verificada e autorizada, neste container. Nenhuma avaliação inventada. -->
+                <!-- Avaliações aprovadas entram aqui, carregadas do servidor. Nenhuma avaliação inventada. -->
               </div>
               <p style="margin:18px 0 0"><a class="btn btn-ghost" href="#rvForm">Enviar minha avaliação</a></p>
             </div>
@@ -2579,8 +2586,8 @@
                 <p class="fb-includes">Serão enviados só: apelido (opcional), nota, jogo (opcional), plano (opcional) e comentário. Nada mais.</p>
                 <p class="field-error" id="rvError" role="alert"></p>
                 <p class="fb-ok" id="rvOk" role="status"></p>
-                <div><button class="btn btn-lime" type="submit">Enviar avaliação por e-mail</button></div>
-                <p class="rv-note">Sem cliente de e-mail no PC? Escreva direto para <a href="mailto:ghosttyboyy229@gmail.com">ghosttyboyy229@gmail.com</a> com o assunto “Avaliação OtimizerFPS” e os mesmos dados: apelido, nota de 1 a 5, jogo, plano e comentário. A avaliação só é publicada depois de verificada e autorizada.</p>
+                <div><button class="btn btn-lime" type="submit">Enviar avaliação</button></div>
+                <p class="rv-note">A avaliação só aparece no site depois de verificada e aprovada. Prefere e-mail? Escreva para <a href="mailto:ghosttyboyy229@gmail.com">ghosttyboyy229@gmail.com</a> com o assunto “Avaliação OtimizerFPS” e os mesmos dados: apelido, nota de 1 a 5, jogo, plano e comentário.</p>
               </form>
             </div>
           </div>
@@ -2674,14 +2681,14 @@
           <div class="sec-head reveal">
             <span class="kicker">11 · Feedback</span>
             <h2>Deixe seu feedback</h2>
-            <p>Conta o que achou do OtimizerFPS, o que podia melhorar ou o que você quer ver na próxima versão. O feedback vai pelo seu próprio aplicativo de e-mail — nada é enviado automaticamente daqui.</p>
+            <p>Conta o que achou do OtimizerFPS, o que podia melhorar ou o que você quer ver na próxima versão. O feedback é enviado pelo próprio site e guardado para o Bernardo ler — não abre o seu aplicativo de e-mail nem é enviado automaticamente para outro lugar.</p>
           </div>
           <div class="fb-layout">
             <div class="fb-card reveal">
               <form class="fb-form" id="fbForm" novalidate>
                 <div class="field">
                   <label for="fbName">Seu nome <span style="font-weight:400;color:var(--ink2)">(opcional)</span></label>
-                  <input id="fbName" name="name" type="text" autocomplete="name" placeholder="Ex.: Bernardo Silva" />
+                  <input id="fbName" name="name" type="text" autocomplete="name" maxlength="60" placeholder="Ex.: Bernardo Silva" />
                 </div>
                 <fieldset class="fb-type">
                   <legend>Tipo de feedback</legend>
@@ -2695,21 +2702,21 @@
                 </fieldset>
                 <div class="field">
                   <label for="fbMsg">Sua mensagem</label>
-                  <textarea id="fbMsg" name="message" rows="5" placeholder="Ex.: seria legal ter um atalho pra abrir o Monitor direto da bandeja..."></textarea>
+                  <textarea id="fbMsg" name="message" rows="5" maxlength="2000" placeholder="Ex.: seria legal ter um atalho pra abrir o Monitor direto da bandeja..."></textarea>
                 </div>
-                <p class="fb-includes">Serão enviados só: tipo, nome (opcional) e mensagem. Nada mais.</p>
+                <p class="fb-includes">Serão enviados só: tipo, nome (opcional) e mensagem — guardados para o Bernardo ler. Nada mais.</p>
                 <p class="field-error" id="fbError" role="alert"></p>
                 <p class="fb-ok" id="fbOk" role="status"></p>
                 <div class="fb-actions">
-                  <button class="btn btn-lime" type="submit">Enviar feedback por e-mail</button>
+                  <button class="btn btn-lime" type="submit">Enviar feedback</button>
                 </div>
-                <p class="chat-note">Ao enviar, abrimos o seu aplicativo de e-mail com a mensagem já pronta — você revisa e envia. Nada é enviado automaticamente. Nunca inclua senha, CPF, dados de cartão ou a sua chave de licença: o OtimizerFPS nunca pede esses dados.</p>
+                <p class="chat-note">Ao enviar, o feedback vai direto pelo site e fica guardado para o Bernardo ler — não abre o seu aplicativo de e-mail nem é enviado para outro lugar. Nunca inclua senha, CPF, dados de cartão ou a sua chave de licença: o OtimizerFPS nunca pede esses dados.</p>
               </form>
             </div>
             <div class="fb-side">
               <article class="support-card reveal">
                 <h3>O que acontece depois?</h3>
-                <p>Seu feedback chega direto pra mim por e-mail. Eu leio tudo — sugestão boa vira item da próxima versão do app ou do site.</p>
+                <p>Seu feedback é enviado pelo site e fica guardado para eu ler. Eu leio tudo — sugestão boa vira item da próxima versão do app ou do site.</p>
               </article>
               <article class="support-card reveal">
                 <h3>Prefere falar com o suporte?</h3>
@@ -3319,6 +3326,9 @@
         /* ---------- Relato de erro ---------- */
         var SITE_VERSION = "1.3.0";
         var REPORT_URL = "https://otimizerfps-licencas.onrender.com/relato-erro";
+        var FEEDBACK_URL = "https://otimizerfps-licencas.onrender.com/feedback";
+        var AVALIACAO_URL = "https://otimizerfps-licencas.onrender.com/avaliacao";
+        var AVALIACOES_URL = "https://otimizerfps-licencas.onrender.com/avaliacoes";
         var recentErrors = [];
         var lastReportOfferAt = 0;
 
@@ -4398,7 +4408,7 @@
           b.addEventListener("click", function(){ iaSend(b.getAttribute("data-q")); });
         });
 
-        /* Feedback — monta o mailto no cliente do usuário; nada é enviado automaticamente.
+        /* Feedback — envia pelo site (POST /feedback no servidor de licenças); nada abre o e-mail.
            Reusa a mesma guarda looksSensitive do chat e da IA: bloqueia senha, CPF, cartão e chave de licença. */
         var fbForm = document.getElementById("fbForm");
         if (fbForm) {
@@ -4406,37 +4416,54 @@
           var fbMsg = document.getElementById("fbMsg");
           var fbError = document.getElementById("fbError");
           var fbOk = document.getElementById("fbOk");
+          var fbSubmit = fbForm.querySelector('button[type="submit"]');
           function fbType(){ var c = fbForm.querySelector('input[name="fbType"]:checked'); return c ? c.value : "Sugestão"; }
           function fbBuild(){
-            var name = fbName.value.trim();
-            var msg = fbMsg.value.trim();
+            var name = fbName.value.trim().slice(0, 60);
+            var msg = fbMsg.value.trim().slice(0, 2000);
             if (looksSensitive(msg)) { fbError.textContent = "Por segurança, não inclua senha, CPF, dados de cartão ou a sua chave de licença no feedback — o OtimizerFPS nunca pede esses dados. Apague essa parte e envie de novo."; fbOk.classList.remove("show"); return null; }
             if (looksSensitive(name)) { fbError.textContent = "Por segurança, não coloque senha, CPF, dados de cartão ou a sua chave de licença no nome — o OtimizerFPS nunca pede esses dados."; fbOk.classList.remove("show"); return null; }
             if (msg.length < 4) { fbError.textContent = "Escreva sua mensagem antes de enviar — conta o que achou ou o que podia melhorar."; fbOk.classList.remove("show"); return null; }
             fbError.textContent = "";
-            var lines = ["Tipo: " + fbType()];
-            if (name) lines.push("Nome: " + name);
-            lines.push("", msg);
-            return lines.join("\n");
+            var payload = { tipo: fbType(), mensagem: msg };
+            if (name) payload.nome = name;
+            return payload;
           }
           fbForm.addEventListener("submit", function(e){
             e.preventDefault();
-            var body = fbBuild();
-            if (body === null) return;
-            var href = "mailto:ghosttyboyy229@gmail.com?subject=" + encodeURIComponent("Feedback OtimizerFPS") + "&body=" + encodeURIComponent(body);
-            fbOk.textContent = "Abrimos o seu aplicativo de e-mail com o feedback pronto — é só revisar e enviar.";
-            fbOk.classList.add("show");
-            var mailLink = document.createElement("a");
-            mailLink.href = href;
-            mailLink.rel = "noopener";
-            document.body.appendChild(mailLink);
-            mailLink.click();
-            mailLink.remove();
+            var payload = fbBuild();
+            if (payload === null) return;
+            fbOk.classList.remove("show");
+            if (fbSubmit) { fbSubmit.disabled = true; fbSubmit.textContent = "Enviando..."; }
+            function fbResetBtn(){ if (fbSubmit) { fbSubmit.disabled = false; fbSubmit.textContent = "Enviar feedback"; } }
+            /* Timeout de 60 s: o servidor gratuito dorme e o 1º POST pode demorar. */
+            var fbController = new AbortController();
+            var fbTimeout = setTimeout(function(){ fbController.abort(); }, 60000);
+            fetch(FEEDBACK_URL, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(payload),
+              signal: fbController.signal
+            }).then(function(r){ clearTimeout(fbTimeout); return r.json().catch(function(){ return {}; }); }).then(function(data){
+              fbResetBtn();
+              if (data && data.ok) {
+                fbOk.textContent = "Recebido! Obrigado pelo feedback — eu leio tudo e sugestão boa vira item da próxima versão.";
+                fbOk.classList.add("show");
+                fbForm.reset();
+              } else {
+                fbError.textContent = (data && data.erro) ? data.erro : "Não foi possível enviar agora — tente de novo em instantes.";
+              }
+            }).catch(function(){
+              clearTimeout(fbTimeout);
+              fbResetBtn();
+              fbError.textContent = "Não foi possível enviar agora — tente de novo em instantes.";
+            });
           });
         }
 
-        /* Avaliações V1 — monta o mailto no cliente do usuário; nada é enviado automaticamente, nada é gravado.
-           Reusa a mesma guarda looksSensitive do chat, da IA e do feedback. */
+        /* Avaliações V2 — envia pelo site (POST /avaliacao no servidor de licenças); só aparece
+           no site depois de verificada e aprovada. Reusa a mesma guarda looksSensitive do chat,
+           da IA e do feedback. */
         var rvForm = document.getElementById("rvForm");
         if (rvForm) {
           var rvNick = document.getElementById("rvNick");
@@ -4446,9 +4473,10 @@
           var rvConsent = document.getElementById("rvConsent");
           var rvError = document.getElementById("rvError");
           var rvOk = document.getElementById("rvOk");
+          var rvSubmit = rvForm.querySelector('button[type="submit"]');
           function rvRating(){ var c = rvForm.querySelector('input[name="rvRating"]:checked'); return c ? c.value : ""; }
           function rvBuild(){
-            var nick = rvNick.value.trim();
+            var nick = rvNick.value.trim().slice(0, 60);
             var comment = rvComment.value.trim();
             var rating = rvRating();
             if (!rating) { rvError.textContent = "Escolha uma nota de 1 a 5 para a sua avaliação."; rvOk.classList.remove("show"); return null; }
@@ -4458,29 +4486,98 @@
             if (looksSensitive(comment)) { rvError.textContent = "Por segurança, não inclua senha, CPF, dados de cartão ou a sua chave de licença na avaliação — o OtimizerFPS nunca pede esses dados. Apague essa parte e envie de novo."; rvOk.classList.remove("show"); return null; }
             if (nick && looksSensitive(nick)) { rvError.textContent = "Por segurança, não coloque senha, CPF, dados de cartão ou a sua chave de licença no apelido — o OtimizerFPS nunca pede esses dados."; rvOk.classList.remove("show"); return null; }
             rvError.textContent = "";
-            var lines = ["Avaliação OtimizerFPS", ""];
-            if (nick) lines.push("Apelido: " + nick);
-            lines.push("Nota: " + rating + " de 5");
-            if (rvGame.value) lines.push("Jogo: " + rvGame.value);
-            if (rvPlan.value) lines.push("Plano: " + rvPlan.value);
-            lines.push("", comment);
-            return lines.join("\n");
+            var payload = { nota: parseInt(rating, 10), comentario: comment, consentimento: true };
+            if (nick) payload.nome = nick;
+            if (rvGame.value) payload.jogo = rvGame.value;
+            if (rvPlan.value) payload.plano = rvPlan.value;
+            return payload;
           }
           rvForm.addEventListener("submit", function(e){
             e.preventDefault();
-            var body = rvBuild();
-            if (body === null) return;
-            var href = "mailto:ghosttyboyy229@gmail.com?subject=" + encodeURIComponent("Avaliação OtimizerFPS") + "&body=" + encodeURIComponent(body);
-            rvOk.textContent = "Abrimos o seu aplicativo de e-mail com a avaliação pronta — é só revisar e enviar. Ela só é publicada depois de verificada e autorizada.";
-            rvOk.classList.add("show");
-            var mailLink = document.createElement("a");
-            mailLink.href = href;
-            mailLink.rel = "noopener";
-            document.body.appendChild(mailLink);
-            mailLink.click();
-            mailLink.remove();
+            var payload = rvBuild();
+            if (payload === null) return;
+            rvOk.classList.remove("show");
+            if (rvSubmit) { rvSubmit.disabled = true; rvSubmit.textContent = "Enviando..."; }
+            function rvResetBtn(){ if (rvSubmit) { rvSubmit.disabled = false; rvSubmit.textContent = "Enviar avaliação"; } }
+            /* Timeout de 60 s: o servidor gratuito dorme e o 1º POST pode demorar. */
+            var rvController = new AbortController();
+            var rvTimeout = setTimeout(function(){ rvController.abort(); }, 60000);
+            fetch(AVALIACAO_URL, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(payload),
+              signal: rvController.signal
+            }).then(function(r){ clearTimeout(rvTimeout); return r.json().catch(function(){ return {}; }); }).then(function(data){
+              rvResetBtn();
+              if (data && data.ok) {
+                rvOk.textContent = "Avaliação recebida! Ela só aparece no site depois de verificada e aprovada.";
+                rvOk.classList.add("show");
+                rvForm.reset();
+              } else {
+                rvError.textContent = (data && data.erro) ? data.erro : "Não foi possível enviar agora — tente de novo em instantes.";
+              }
+            }).catch(function(){
+              clearTimeout(rvTimeout);
+              rvResetBtn();
+              rvError.textContent = "Não foi possível enviar agora — tente de novo em instantes.";
+            });
           });
         }
+
+        /* Lista de avaliações aprovadas — GET /avaliacoes no carregamento da página.
+           Todo conteúdo vindo do servidor passa por esc() antes de entrar no HTML: nunca
+           injetar texto de usuário com innerHTML sem escapar. Se o fetch falhar, mantém o
+           estado vazio em silêncio — a seção não pode quebrar o resto da página. */
+        function esc(s){
+          return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+            return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+          });
+        }
+        function rvMonthYear(iso){
+          try {
+            var d = new Date(iso);
+            if (isNaN(d.getTime())) return "";
+            return d.toLocaleDateString("pt-BR", { month: "long", year: "numeric" });
+          } catch (e) { return ""; }
+        }
+        function rvCardHtml(a){
+          var nota = Math.max(1, Math.min(5, parseInt(a.nota, 10) || 0));
+          var stars = "";
+          for (var i = 0; i < nota; i++) stars += "★";
+          for (var j = nota; j < 5; j++) stars += "☆";
+          var meta = [];
+          if (a.jogo) meta.push(esc(a.jogo));
+          if (a.plano) meta.push(esc(a.plano));
+          var date = rvMonthYear(a.data);
+          if (date) meta.push(esc(date));
+          var html = '<article class="rv-item"><div class="rv-item-stars" aria-label="Nota ' + nota + ' de 5">' + stars + '</div>';
+          html += '<p class="rv-item-name">' + esc(a.nome ? a.nome : "Anônimo") + '</p>';
+          if (meta.length) html += '<p class="rv-item-meta">' + meta.join(" · ") + '</p>';
+          html += '<p class="rv-item-text">' + esc(a.comentario) + '</p></article>';
+          return html;
+        }
+        function rvLoad(){
+          var list = document.getElementById("rvList");
+          var empty = document.getElementById("rvEmpty");
+          var avg = document.getElementById("rvAvg");
+          if (!list) return;
+          fetch(AVALIACOES_URL).then(function(r){ return r.json(); }).then(function(data){
+            var items = (data && Array.isArray(data.avaliacoes)) ? data.avaliacoes : [];
+            if (!items.length) return; /* total=0: mantém o estado vazio honesto. */
+            if (empty) empty.style.display = "none";
+            if (avg && data.media != null) {
+              var media = Number(data.media);
+              if (!isNaN(media)) {
+                avg.textContent = "Média " + media.toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + " de 5 · " + data.total + " avaliações";
+                avg.hidden = false;
+              }
+            }
+            var html = "";
+            items.forEach(function(a){ html += rvCardHtml(a); });
+            list.innerHTML = html;
+          }).catch(function(){ /* Servidor fora ou sem rede: silêncio, estado vazio fica. */ });
+        }
+        rvLoad();
       })();
     </script>
   </body>
