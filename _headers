@@ -1,0 +1,31 @@
+# OtimizerFPS — headers Cloudflare Pages (preparado 13/12/2026, NÃO publicado)
+# Replica o header CSP hoje servido pelo Render + cache que hoje é config de dashboard.
+# Vai na RAIZ do repo do site (ghosttyboy/otimizerfps-site), junto do index.html.
+
+/*
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.googleapis.com https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src https://otimizerfps-licencas.onrender.com; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+
+# Mídia pesada: cache longo (igual ao Render hoje, 30 dias). Nome sem hash:
+# se um vídeo/imagem mudar mantendo o nome, visitante recorrente pode ver o velho
+# por até 30 dias — ao trocar mídia, trocar o nome do arquivo junto.
+/*.mp4
+  Cache-Control: public, max-age=2592000
+/*.webp
+  Cache-Control: public, max-age=2592000
+/*.jpg
+  Cache-Control: public, max-age=2592000
+/*.png
+  Cache-Control: public, max-age=2592000
+
+# JS/CSS sem hash no nome: 1 dia (igual ao Render hoje), correção não fica presa.
+/*.js
+  Cache-Control: public, max-age=86400
+/*.css
+  Cache-Control: public, max-age=86400
+
+# Não indexar o endereço de preview *.pages.dev (o oficial é otimizerfps.com.br).
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
