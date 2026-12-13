@@ -111,7 +111,8 @@
     var weakestKey = keys[0];
     keys.forEach(function(k){ if (parts[k].tier < parts[weakestKey].tier) weakestKey = k; });
     var weakestTier = parts[weakestKey].tier;
-    var bottleneck = weakestTier >= 75 ? "equilibrio" : weakestKey;
+    var empatados = keys.filter(function(k){ return parts[k].tier === weakestTier; });
+    var bottleneck = (weakestTier >= 75 || empatados.length > 1) ? "equilibrio" : weakestKey;
 
     var unknowns = keys.filter(function(k){ return parts[k].unknown; });
     analysis = { score: score, bottleneck: bottleneck, weakestKey: weakestKey, unknowns: unknowns };
@@ -166,7 +167,7 @@
     var resCfg = RES_CFG[resSelEl ? resSelEl.value : "1080"] || RES_CFG["1080"];
     var gpuEff = parts.gpu.tier / resCfg.gpuLoad;
     var gapCG = parts.cpu.tier - gpuEff; /* > 0: GPU limita · < 0: CPU limita */
-    var bnPct = clamp(Math.abs(gapCG) * 0.9, 0, 60);
+    var bnPct = 100 * (1 - Math.min(parts.cpu.tier, gpuEff) / Math.max(parts.cpu.tier, gpuEff, 1)); /* índice da diferença de níveis, não medição */
     var bnDir = bnPct < 10 ? "ok" : (gapCG < 0 ? "cpu" : "gpu");
 
     bnPctEl.textContent = bnPct.toFixed(1).replace(".", ",") + "%";
@@ -202,11 +203,13 @@
        (a fórmula linear superestima o FPS) nem para Score baixo (< 35,
        "PC bem limitado") — nesses casos o FPS varia demais com as
        configurações e o jogo; o número confiável é o benchmark medido no app. */
-    if (/integrado/i.test(parts.gpu.label) || score < 35) {
+    if (/integrado/i.test(parts.gpu.label) || score < 35 || unknowns.length) {
       var trI = document.createElement("tr");
       var tdI = document.createElement("td");
       tdI.colSpan = 2;
-      tdI.textContent = /integrado/i.test(parts.gpu.label)
+      tdI.textContent = unknowns.length
+        ? "Sem estimativa de FPS/gargalo enquanto houver peça em “Outro / não sei” — informe a peça ou use o benchmark medido no app."
+        : /integrado/i.test(parts.gpu.label)
         ? "Sem estimativa de FPS para vídeo integrado: o desempenho varia muito com o jogo e as configurações gráficas — o número confiável é o benchmark medido no app."
         : "Sem estimativa de FPS para este Score (" + score + "/100 — PC bem limitado): o FPS varia demais com as configurações gráficas e o jogo — o número confiável é o benchmark medido no app.";
       trI.appendChild(tdI);
@@ -221,10 +224,11 @@
            ao nível da peça mais fraca e ao peso do jogo (ref/480, com CS2
            como referência), então jogos mais leves têm teto maior e CS2 não
            empata mais com Valorant. */
-        if (gpuFpsTier < 50) {
-          var weakestTier = Math.min(parts.cpu.tier, gpuFpsTier, parts.ram.tier);
-          fps = Math.min(fps, Math.round(weakestTier * 4 * (g.ref / 480)));
-        }
+        /* Lote 3: teto suave sempre (harmônico), sem gate — contínuo
+           quando qualquer peça (CPU/GPU/RAM) é fraca, sem salto. */
+        var weakestTierFps = Math.min(parts.cpu.tier, gpuFpsTier, parts.ram.tier);
+        var capFps = Math.max(10, weakestTierFps * 4 * (g.ref / 480));
+        fps = Math.max(10, Math.round((fps * capFps) / (fps + capFps) * 2 / 5) * 5);
         /* Faixa em vez de número único: a estimativa varia com configurações, drivers e temperatura */
         var lo = Math.max(10, Math.round(fps * 0.85 / 5) * 5);
         var hi = Math.round(fps * 1.15 / 5) * 5;
@@ -244,7 +248,7 @@
     var why1, why2, why3;
     if (bottleneck === "cpu") {
       why1 = "<strong>Por que a CPU limita:</strong> em " + resCfg.label + ", sua placa de vídeo (" + parts.gpu.label + ", nível " + parts.gpu.tier + ") consegue montar quadros mais rápido do que o processador (" + parts.cpu.label + ", nível " + parts.cpu.tier + ") consegue preparar cada um deles — física, inteligência artificial e comandos de desenho passam pela CPU. Resultado: a GPU fica esperando, o FPS trava no teto do processador e o frametime fica irregular, com travadinhas mesmo com a placa de vídeo sobrando.";
-      why2 = "<strong>O que valeria trocar:</strong> o processador. Um upgrade de CPU para a faixa de nível " + Math.round(gpuEff) + " ou acima libera o que a sua GPU já é capaz de entregar hoje. Trocar a placa de vídeo agora traria pouco resultado, porque ela já está esperando a CPU — e subir a resolução do monitor também alivia um pouco esse gargalo, pois joga mais trabalho para a GPU.";
+      why2 = "<strong>O que valeria trocar:</strong> o processador. Um upgrade de CPU para a faixa de nível " + Math.max(parts.cpu.tier + 1, Math.round(gpuEff)) + " ou acima libera o que a sua GPU já é capaz de entregar hoje. Trocar a placa de vídeo agora traria pouco resultado, porque ela já está esperando a CPU — e subir a resolução do monitor também alivia um pouco esse gargalo, pois joga mais trabalho para a GPU.";
       why3 = "<strong>O que o OtimizerFPS melhora no seu PC atual:</strong> ele não substitui o upgrade, mas tira peso de cima da CPU — desliga o Core Parking, aplica o plano de energia Alto Desempenho, desativa o SysMain e mostra o que inicia com o Windows disputando processamento. Isso pode deixar os quadros mais estáveis (frametime e 1% low) nos jogos que pesam no processador, sem promessa de número fixo de FPS.";
     } else if (bottleneck === "gpu") {
       why1 = "<strong>Por que a GPU limita:</strong> em " + resCfg.label + ", seu processador (" + parts.cpu.label + ", nível " + parts.cpu.tier + ") prepara os quadros mais rápido do que a placa de vídeo (" + parts.gpu.label + ", nível " + parts.gpu.tier + ") consegue desenhá-los. Resultado: a CPU fica esperando a GPU, e a taxa de quadros e a qualidade gráfica batem no teto da placa de vídeo — efeito que aumenta em resoluções maiores, onde cada quadro custa mais para a GPU.";
@@ -266,8 +270,10 @@
        se a RAM ou o armazenamento for o mais fraco, a explicação é sobre ele —
        senão o visitante lê "a GPU limita" no porquê e "troque a RAM" na troca. */
     if (bottleneck === "ram") {
+      why3 = "<strong>O que o OtimizerFPS melhora no seu PC atual:</strong> tira peso de RAM e CPU — apps em segundo plano, Working Set e inicialização enxuta — sem promessa de FPS fixo.";
       why1 = "<strong>Por que a memória RAM é o gargalo principal:</strong> ela é a peça mais fraca do conjunto (nível " + parts.ram.tier + "): com pouca RAM, o Windows passa a usar o disco como memória e o jogo engasga, com travadinhas mesmo com processador e placa de vídeo sobrando. Fechar programas e tirar peso do Windows ajuda na estabilidade enquanto um upgrade de RAM não vem.";
     } else if (bottleneck === "storage") {
+      why3 = "<strong>O que o OtimizerFPS melhora no seu PC atual:</strong> limpezas e serviços que disputam o disco, para carregamentos menos travados — sem promessa de FPS fixo.";
       why1 = "<strong>Por que o armazenamento é o gargalo principal:</strong> ele é a peça mais fraca do conjunto (nível " + parts.storage.tier + "): o HD pesa nos carregamentos e causa engasgos quando o jogo lê dados do disco, mesmo com processador e placa de vídeo sobrando. Limpezas e tirar serviços que disputam o disco ajudam; o salto maior vem de um SSD, se ainda usa HD.";
     }
     whyEl.innerHTML = "";
@@ -338,7 +344,7 @@
     });
     html += "</ul>";
     html += '<p class="ia-honest">Recomendações a partir do gargalo <strong>estimado</strong> pelas peças que você informou (não de uma medição do seu PC). Elas usam o catálogo real do OtimizerFPS (27 otimizações, quase todas reversíveis em 1 clique). Nada aqui promete ganho fixo de FPS: o foco é estabilidade de quadros e menos travamentos — o resultado varia com o seu hardware e o jogo. No plano Grátis você já testa 9 itens sem pagar nada.</p>';
-    html += '<div class="u-flexwrap"><a class="btn btn-lime btn-sm" href="#planos">Ver planos</a><a class="btn btn-ghost btn-sm" href="https://github.com/ghosttyboy/otimizerfps-site/releases/download/v1.5.0-gratis/OtimizerFPS-Setup.exe" rel="noopener">Baixar o Grátis (R$ 0)</a></div>';
+    html += '<div class="u-flexwrap"><a class="btn btn-lime btn-sm" href="#planos">Ver planos</a><a class="btn btn-ghost btn-sm" href="https://github.com/ghosttyboy/otimizerfps-site/releases/download/v1.5.1-gratis/OtimizerFPS-Setup.exe" rel="noopener">Baixar o Grátis (R$ 0)</a></div>';
     recsBody.innerHTML = html;
   }
 
@@ -382,7 +388,7 @@
      cortado pela metade em relação ao normal da série (32 MB). */
   var RYZEN_CACHE_MB = {
     "5500": 16, "5700": 16, "5600G": 16, "5700G": 16, "5600GT": 16,
-    "8500G": 16, "8600G": 16, "8700G": 16,
+    "8400F": 16, "8700F": 16, "8500G": 16, "8600G": 16, "8700G": 16,
     "5600": 32, "5600X": 32, "5600T": 32, "5700X": 32, "5800X": 32, "5800XT": 32,
     "5900X": 64, "5950X": 64,
     "7600": 32, "7600X": 32, "7700": 32, "7700X": 32, "7900X": 64, "7950X": 64,
@@ -400,12 +406,16 @@
       return { ok: false, erro: "nao-ryzen" };
     }
     if (/RYZEN\s*AI\b/.test(s)) return { ok: false, erro: "ai" };
-    var m = s.match(/RYZEN\s*([3579])\s*(\d{4})\s*(X3D|XT|HX|HS|GE|GT|G|F|U|H|X|T)?/);
+    var m = s.match(/RYZEN\s*(?:PRO\s*)?([3579])\s*(?:PRO\s*)?(\d{4})\s*(X3D|XT|HX|HS|GE|GT|G|F|U|H|X|T)?(?![A-Z0-9])/);
     if (!m) {
       if (/RYZEN\s*(\d{4})/.test(s)) return { ok: false, erro: "sem-familia" };
       return { ok: false, erro: "sem-numero" };
     }
     var familia = m[1], numero = m[2], letra = m[3] || "";
+    /* Lote 3: whitelist de modelos reais (desktop+notebook comuns);
+       combinação inventada não é decodificada com confiança. */
+    var RYZEN_REAIS = {"3":["1200","1300X","2200G","3100","3200G","3300X","4100","4300G","5300G","5400U","5425U","7320U","7335U","7440U"],"5":["1400","1500X","1600","2400G","2600","3400G","3500X","3600","3600X","4500","4600G","5500","5500GT","5600","5600G","5600GT","5600T","5600U","5600X","5500X3D","5600X3D","5625U","6600H","6600U","7530U","7535HS","7540U","7545U","7500F","7600","7600X","8400F","8500G","8600G","8640HS","8645HS","9600","9600X","5600H","5625U","7535U","8540U","8640U"],"7":["1700","1800X","2700","3700X","3800X","4700G","4750G","4800H","5700","5700G","5700U","5700X","5700X3D","5750G","5800H","5800HS","5800U","5800X","5800X3D","5825U","6800H","6800HS","6800U","7730U","7735HS","7735U","7740HS","7740U","7840HS","7840U","7700","7700X","7800X3D","8700F","8700G","8840HS","8840U","8845HS","9700X","9800X3D","5825U","7735HS"],"9":["3900X","3950X","4900H","5900HX","5900HS","5900X","5945HX","5950X","5980HX","6900HX","6900HS","6980HX","7845HX","7900","7900X","7900X3D","7940HS","7945HX","7950X","7950X3D","8940HX","8945HX","9900X","9900X3D","9950X","9950X3D"]};
+    if (!(RYZEN_REAIS[familia] || []).includes(numero + letra)) return { ok: false, erro: "nao-ryzen" };
     var chave = numero + letra;
     var ger = RYZEN_GERACOES[numero.charAt(0)];
     var cacheMB = RYZEN_CACHE_MB[chave];
@@ -441,14 +451,14 @@
       recomendacao = "Com placa de vídeo, é uma boa base para jogos. Se for montar do zero e o foco for jogo, um X3D da mesma geração rende mais; se o foco for trabalho pesado, um Ryzen 9 vale mais.";
     }
     if (letra === "F") recomendacao += " Lembre: sem vídeo integrado, o PC só liga com placa de vídeo.";
-    var socketTexto = ger.socket === "notebook"
+    var socketTexto = isNotebook
       ? "Notebook (não usa soquete de mesa)"
       : ger.socket + " · memória " + ger.memoria;
     return {
       ok: true,
       nome: "Ryzen " + familia + " " + numero + letra,
       familia: RYZEN_FAMILIAS[familia],
-      geracao: "Série " + ger.serie + " · " + ger.zen + " · por volta de " + ger.ano,
+      geracao: "Série " + ger.serie + " · " + (isNotebook && numero.charAt(0) === "7" ? "Zen varia pelo modelo (2/3/3+/4)" : ger.zen) + " · por volta de " + ger.ano,
       socket: socketTexto,
       letra: RYZEN_LETRAS[letra],
       cache: cacheTexto + (cacheEstimado ? " (estimativa)" : ""),
@@ -548,7 +558,7 @@
   var iaLog = document.getElementById("iaLog");
   var iaForm = document.getElementById("iaForm");
   var iaInput = document.getElementById("iaInput");
-  var FREE_URL = "https://github.com/ghosttyboy/otimizerfps-site/releases/download/v1.5.0-gratis/OtimizerFPS-Setup.exe";
+  var FREE_URL = "https://github.com/ghosttyboy/otimizerfps-site/releases/download/v1.5.1-gratis/OtimizerFPS-Setup.exe";
 
   function iaAdd(text, who, link){
     var div = document.createElement("div");
