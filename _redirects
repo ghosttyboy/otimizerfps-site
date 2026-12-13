@@ -1,0 +1,4 @@
+# OtimizerFPS — redirects Cloudflare Pages (preparado 13/12/2026, NÃO publicado)
+# Vai na RAIZ do repo do site. www vira só entrada: tudo cai no domínio sem www,
+# que é o endereço divulgado nas redes, no app e no sitemap.
+https://www.otimizerfps.com.br/* https://otimizerfps.com.br/:splat 301
