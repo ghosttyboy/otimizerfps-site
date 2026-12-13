@@ -106,17 +106,40 @@
      Cada clipe toca até ~1s antes do fim; o próximo entra com fade e o anterior pausa.
      Decisão do Bernardo 2026-12-09: os clipes sempre ciclam (prefers-reduced-motion ignorado).
      Se um clipe falhar, ele é pulado; se todos falharem, fica só o poster estático.
-     Início de segurança: se o loadedmetadata não disparar em 2s, o ciclo inicia mesmo assim;
-     o próximo clipe já fica com preload="auto" quando o atual começa (sem quadro preto no fade). */
+     Banda (2026-12-13, Render a 98,4% do mês): o próximo clipe NÃO é pré-baixado —
+     ele só começa a baixar quando entra em cena (o poster dele cobre o fade) — e o
+     ciclo pausa inteiro com o herói fora da tela (IntersectionObserver), retomando
+     de onde parou ao voltar. Quem lê a página abaixo do herói não baixa os 5,1 MB
+     dos 4 clipes; quem fica no herói vê o mesmo ciclo de antes. */
   var heroClips = Array.prototype.slice.call(document.querySelectorAll(".hero-clip"));
   if (heroClips.length && !reduce && !(navigator.connection && navigator.connection.saveData)) {
-    var heroIdx = 0, heroTimer = null, heroStarted = false;
+    var heroIdx = 0, heroTimer = null, heroStarted = false, heroWanted = false;
+    var heroStallTimer = null;
+    /* Sem IntersectionObserver, assume visível (comportamento antigo). */
+    var heroVisible = !("IntersectionObserver" in window);
     var heroLoad = function(v){ var src = v.querySelector("source[data-src]"); if (src) { src.src = src.getAttribute("data-src"); src.removeAttribute("data-src"); v.load(); } };
-    var heroPlay = function(v, tries){ heroLoad(v); if (v.style.display === "none") return; var p = v.play(); if (p && p.catch) p.catch(function(){ if ((tries || 0) < 2) setTimeout(function(){ if (v.classList.contains("is-active")) heroPlay(v, (tries || 0) + 1); }, 800); }); };
+    var heroPlay = function(v, tries){ heroLoad(v); if (v.style.display === "none") return; var p = v.play(); if (p && p.catch) p.catch(function(){ if ((tries || 0) < 2) setTimeout(function(){ if (heroVisible && !document.hidden && v.classList.contains("is-active")) heroPlay(v, (tries || 0) + 1); }, 800); }); };
     var heroPosterEl = document.querySelector(".hero-poster");
     function heroPosterHide(){ if (heroPosterEl) heroPosterEl.classList.add("hero-poster-off"); }
     function heroPosterShow(){ if (heroPosterEl) heroPosterEl.classList.remove("hero-poster-off"); }
+    /* Agenda a troca para o próximo clipe. Sem pré-download, na 1ª vez de cada
+       clipe a duração ainda é desconhecida aqui (hold provisório de 5s); o
+       loadedmetadata abaixo reagenda com a duração real. Na retomada (volta
+       para a tela/aba), o hold é o tempo que falta do clipe, não o cheio. */
+    var heroArmTimer = function(cur, i){
+      var hold = 5000;
+      if (cur.duration && isFinite(cur.duration)) hold = Math.max(2500, (cur.duration - 1 - (cur.currentTime || 0)) * 1000);
+      clearTimeout(heroTimer);
+      heroTimer = setTimeout(function(){
+        var prev = cur;
+        heroShow((i + 1) % heroClips.length);
+        setTimeout(function(){ if (!prev.classList.contains("is-active")) prev.pause(); }, 1000);
+      }, hold);
+    };
     var heroShow = function(i){
+      /* Fora da tela ou aba escondida: não baixa nem toca clipe novo.
+         A retomada (IntersectionObserver/visibilitychange) chama de novo. */
+      if (!heroVisible || document.hidden) { clearTimeout(heroTimer); return; }
       var cur = heroClips[i];
       if (cur.style.display === "none") {
         var aliveNow = heroClips.filter(function(x){ return x.style.display !== "none"; });
@@ -126,24 +149,22 @@
         i = j; cur = heroClips[j];
       }
       heroIdx = i;
-      var next = heroClips[(i + 1) % heroClips.length];
-      if (next !== cur) setTimeout(function(){ if (!document.hidden) heroLoad(next); }, Math.max(0, ((cur.duration && isFinite(cur.duration)) ? (cur.duration - 3) * 1000 : 3000)));
       heroClips.forEach(function(v, j){
         if (j === i) { v.classList.add("is-active"); heroPlay(v); }
         else { v.classList.remove("is-active"); }
       });
       if (cur.readyState >= 2) heroPosterHide();
-      var hold = 5000;
-      if (cur.duration && isFinite(cur.duration)) hold = Math.max(2500, (cur.duration - 1) * 1000);
+      heroArmTimer(cur, i);
+    };
+    var heroPause = function(){
+      heroClips.forEach(function(v){ v.pause(); });
       clearTimeout(heroTimer);
-      heroTimer = setTimeout(function(){
-        var prev = cur;
-        heroShow((i + 1) % heroClips.length);
-        setTimeout(function(){ if (!prev.classList.contains("is-active")) prev.pause(); }, 1000);
-      }, hold);
+      clearTimeout(heroStallTimer); heroStallTimer = null;
     };
     var heroStart = function(){
       if (heroStarted) return;
+      heroWanted = true; /* se estiver fora da tela, o IntersectionObserver inicia ao voltar */
+      if (!heroVisible || document.hidden) return;
       heroStarted = true;
       clearTimeout(heroStartTimer);
       var first = 0;
@@ -159,14 +180,17 @@
       }, true);
     });
     /* Clipe ativo travado por buffering: espera 3s; se não recuperar, tenta
-       retomar e, se continuar travado, pula para o próximo clipe. */
-    var heroStallTimer = null;
+       retomar e, se continuar travado, pula para o próximo clipe. Sem
+       pré-download, esperar o 1º quadro em conexão lenta é normal: só pula
+       quem já tinha quadro (readyState >= 2) e travou no meio — pular quem
+       ainda está baixando faria baixar todos os clipes em sequência. */
     function heroStallCheck(v){
+      if (!heroVisible || document.hidden) return;
       if (!v.classList.contains("is-active") || v.style.display === "none") return;
       if (v.readyState >= 3 && !v.paused) return; /* recuperou sozinho */
       heroPlay(v);
       setTimeout(function(){
-        if (v.classList.contains("is-active") && v.style.display !== "none" && (v.paused || v.readyState < 3)) heroShow((heroIdx + 1) % heroClips.length);
+        if (heroVisible && !document.hidden && v.classList.contains("is-active") && v.style.display !== "none" && v.readyState >= 2 && (v.paused || v.readyState < 3)) heroShow((heroIdx + 1) % heroClips.length);
       }, 1500);
     }
     function onHeroStall(v){
@@ -179,14 +203,37 @@
       /* Começou a tocar (mesmo que readyState ainda fosse < 2 no heroShow):
          esconde o poster de CS2 para ele não vazar no fade. */
       v.addEventListener("playing", function(){ heroPosterHide(); });
+      /* Duração conhecida só agora (sem pré-download): reagenda a troca do
+         clipe ativo com o hold real, em vez do provisório de 5s. */
+      v.addEventListener("loadedmetadata", function(){
+        if (heroVisible && !document.hidden && v.classList.contains("is-active")) heroArmTimer(v, heroIdx);
+      });
     });
+    /* Herói fora da tela: pausa o ciclo inteiro (nenhum clipe novo baixa
+       enquanto o visitante lê o resto da página). Ao voltar, retoma o clipe
+       atual de onde parou; se o ciclo ainda não tinha começado (ex.: abriu
+       num link âncora abaixo do herói), começa só agora. */
+    if ("IntersectionObserver" in window) {
+      var heroSection = document.querySelector(".hero") || heroClips[0];
+      new IntersectionObserver(function(entries){
+        entries.forEach(function(e){
+          heroVisible = e.isIntersecting;
+          if (!heroVisible) { if (heroStarted) heroPause(); }
+          else if (!document.hidden) {
+            if (!heroStarted && heroWanted) heroStart();
+            else if (heroStarted) heroShow(heroIdx);
+          }
+        });
+      }, { threshold: 0 }).observe(heroSection);
+    }
     var heroStartTimer = setTimeout(heroStart, 6000);
     var heroKick = function(){ setTimeout(heroStart, 1200); };
     if (document.readyState === "complete") heroKick();
     else window.addEventListener("load", heroKick, { once: true });
     document.addEventListener("visibilitychange", function(){
-      if (document.hidden) { heroClips.forEach(function(v){ v.pause(); }); clearTimeout(heroTimer); }
-      else if (heroStarted) {
+      if (document.hidden) { if (heroStarted) heroPause(); }
+      else if (!heroStarted && heroWanted && heroVisible) heroStart();
+      else if (heroStarted && heroVisible) {
         /* Volta de aba: recomeça o clipe do zero para o hold cheio (~10s) valer
            o clipe inteiro — sem isso, o clipe parado no meio entra em loop no hold. */
         var cur = heroClips[heroIdx];
