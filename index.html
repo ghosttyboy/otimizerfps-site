@@ -262,7 +262,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <script src="/js-flag.js"></script>
-    <link rel="stylesheet" href="/site.css?v=1.5.2-polimento1412" />
+    <link rel="stylesheet" href="/site.css?v=1.5.2-mobile1412" />
   </head>
   <body>
 
@@ -495,14 +495,12 @@
           <div class="sec-head reveal">
             <span class="kicker">02 · Catálogo completo</span>
             <h2>As <span data-count="27">27</span> otimizações, sem mistério</h2>
-            <p>Clica em cada uma pra ver o que ela faz, o que desliga e o que você perde — tudo antes de aplicar. Filtra por categoria, por grátis ou pago, ou busca pelo nome. No Grátis são 9 itens: 8 otimizações (Modo de Jogo, Game DVR off, Limpar cache DNS, Limpar arquivos temporários, Plano de energia Alto Desempenho, Prioridade alta de CPU e GPU e Reduzir latência TCP/Nagle e Desativar Inicialização Rápida) + a lista de inicialização.</p>
+            <p>Clica em cada uma pra ver o que ela faz, o que desliga e o que você perde — tudo antes de aplicar. Filtra por categoria ou busca pelo nome.</p>
           </div>
           <div class="legend reveal">
             <span><span class="tagx tag-rev">Reversível</span> desfaz em 1 clique no botão Reverter</span>
             <span><span class="tagx tag-def">Definitiva</span> limpeza que apaga arquivos de vez</span>
             <span><span class="tagx tag-info">Você decide</span> mostra e deixa desativar, com backup</span>
-            <span><span class="tagx tag-gratis">Grátis</span> liberada no Modo Grátis</span>
-            <span><span class="tagx tag-pago"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3"/><rect x="5" y="11" width="14" height="9" rx="2"/></svg>Pago</span> planos pagos</span>
           </div>
           <div class="exp-filters reveal">
             <input id="expBusca" class="exp-busca" type="search" placeholder="Buscar otimização… ex.: Game DVR, USB, disco" aria-label="Buscar otimização" />
@@ -517,16 +515,11 @@
               <button type="button" class="exp-chip" data-cat="Rede" aria-pressed="false">Rede</button>
               <button type="button" class="exp-chip" data-cat="Inicialização" aria-pressed="false">Inicialização</button>
             </div>
-            <div class="exp-chips" id="expAcesso" role="group" aria-label="Filtrar por acesso">
-              <button type="button" class="exp-chip" data-acesso="todas" aria-pressed="true">Todas (27)</button>
-              <button type="button" class="exp-chip" data-acesso="gratis" aria-pressed="false">Só grátis (9)</button>
-              <button type="button" class="exp-chip" data-acesso="pagas" aria-pressed="false">Planos pagos (18)</button>
-            </div>
             <p class="exp-count" id="expCount" aria-live="polite">Mostrando 27 de 27 otimizações</p>
           </div>
           <div class="exp-grid" id="expGrid">
             <details class="exp-card reveal" data-cat="FPS e GPU" data-gratis="1" data-nome="ativar modo de jogo do windows">
-              <summary><span class="exp-sum"><span class="exp-nome">Ativar Modo de Jogo do Windows</span><span class="exp-tags"><span class="tagx tag-rev">Reversível</span><span class="tagx tag-gratis">Grátis</span></span><span class="exp-cat">FPS e GPU</span></span><span class="exp-seta" aria-hidden="true">›</span></summary>
+              <summary><span class="exp-sum"><span class="exp-nome">Ativar Modo de Jogo do Windows</span><span class="exp-tags"><span class="tagx tag-rev">Reversível</span></span><span class="exp-cat">FPS e GPU</span></span><span class="exp-seta" aria-hidden="true">›</span></summary>
               <div class="exp-detalhe">
                 <p><b>O que faz:</b> Dá prioridade ao jogo no agendador do Windows e pausa interrupções de tarefas em segundo plano, ajudando a manter o frametime estável, sem engasgos em troca de tiro.</p>
                 <p><b>O que muda:</b> Liga o Modo de Jogo do Windows.</p>
@@ -534,7 +527,7 @@
               </div>
             </details>
             <details class="exp-card reveal" data-cat="FPS e GPU" data-gratis="1" data-nome="desativar gravacao em segundo plano game dvr">
-              <summary><span class="exp-sum"><span class="exp-nome">Desativar gravação em segundo plano (Game DVR)</span><span class="exp-tags"><span class="tagx tag-rev">Reversível</span><span class="tagx tag-gratis">Grátis</span></span><span class="exp-cat">FPS e GPU</span></span><span class="exp-seta" aria-hidden="true">›</span></summary>
+              <summary><span class="exp-sum"><span class="exp-nome">Desativar gravação em segundo plano (Game DVR)</span><span class="exp-tags"><span class="tagx tag-rev">Reversível</span></span><span class="exp-cat">FPS e GPU</span></span><span class="exp-seta" aria-hidden="true">›</span></summary>
               <div class="exp-detalhe">
                 <p><b>O que faz:</b> Impede o Windows de gravar clipes o tempo todo em segundo plano, liberando VRAM e ciclos de encode da GPU — pode reduzir quedas no 1% Low e engasgos, mas o efeito varia conforme o hardware e o jogo.</p>
                 <p><b>O que muda:</b> Desliga a gravação em segundo plano (Game DVR).</p>
@@ -542,7 +535,7 @@
               </div>
             </details>
             <details class="exp-card reveal" data-cat="FPS e GPU" data-gratis="1" data-nome="prioridade alta de cpu e gpu para jogos mmcss">
-              <summary><span class="exp-sum"><span class="exp-nome">Prioridade alta de CPU e GPU para jogos (MMCSS)</span><span class="exp-tags"><span class="tagx tag-rev">Reversível</span><span class="tagx tag-gratis">Grátis</span></span><span class="exp-cat">FPS e GPU</span></span><span class="exp-seta" aria-hidden="true">›</span></summary>
+              <summary><span class="exp-sum"><span class="exp-nome">Prioridade alta de CPU e GPU para jogos (MMCSS)</span><span class="exp-tags"><span class="tagx tag-rev">Reversível</span></span><span class="exp-cat">FPS e GPU</span></span><span class="exp-seta" aria-hidden="true">›</span></summary>
               <div class="exp-detalhe">
                 <p><b>O que faz:</b> Configura o agendador de multimídia para dar prioridade de CPU e GPU ao jogo e reduzir a reserva do sistema para 10%. O objetivo é um frametime mais estável, não mais FPS.</p>
                 <p><b>O que muda:</b> Ajusta as prioridades da tarefa Games e a reserva do sistema.</p>
@@ -550,7 +543,7 @@
               </div>
             </details>
             <details class="exp-card reveal" data-cat="FPS e GPU" data-gratis="0" data-nome="agendamento de gpu acelerado por hardware hags">
-              <summary><span class="exp-sum"><span class="exp-nome">Agendamento de GPU acelerado por hardware (HAGS)</span><span class="exp-tags"><span class="tagx tag-rev">Reversível</span><span class="tagx tag-pago"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3"/><rect x="5" y="11" width="14" height="9" rx="2"/></svg>Pago</span></span><span class="exp-cat">FPS e GPU</span></span><span class="exp-seta" aria-hidden="true">›</span></summary>
+              <summary><span class="exp-sum"><span class="exp-nome">Agendamento de GPU acelerado por hardware (HAGS)</span><span class="exp-tags"><span class="tagx tag-rev">Reversível</span></span><span class="exp-cat">FPS e GPU</span></span><span class="exp-seta" aria-hidden="true">›</span></summary>
               <div class="exp-detalhe">
                 <p><b>O que faz:</b> Deixa a placa de vídeo gerenciar a própria fila de quadros, o que pode reduzir a latência de apresentação em GPUs recentes (recomendado para RTX 4000 / RX 7000+). O efeito varia por jogo.</p>
                 <p><b>O que muda:</b> Liga o agendamento de GPU acelerado por hardware (HAGS).</p>
@@ -558,7 +551,7 @@
               </div>
             </details>
             <details class="exp-card reveal" data-cat="FPS e GPU" data-gratis="0" data-nome="desativar barra de jogos xbox">
-              <summary><span class="exp-sum"><span class="exp-nome">Desativar Barra de Jogos Xbox</span><span class="exp-tags"><span class="tagx tag-rev">Reversível</span><span class="tagx tag-pago"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3"/><rect x="5" y="11" width="14" height="9" rx="2"/></svg>Pago</span></span><span class="exp-cat">FPS e GPU</span></span><span class="exp-seta" aria-hidden="true">›</span></summary>
+              <summary><span class="exp-sum"><span class="exp-nome">Desativar Barra de Jogos Xbox</span><span class="exp-tags"><span class="tagx tag-rev">Reversível</span></span><span class="exp-cat">FPS e GPU</span></span><span class="exp-seta" aria-hidden="true">›</span></summary>
               <div class="exp-detalhe">
                 <p><b>O que faz:</b> Desliga a Game Bar (Win+G) e seu processo em segundo plano, tirando uma fonte de interrupções durante o jogo.</p>
                 <p><b>O que muda:</b> Desliga o painel de inicialização da Game Bar.</p>
@@ -566,7 +559,7 @@
               </div>
             </details>
             <details class="exp-card reveal" data-cat="FPS e GPU" data-gratis="0" data-nome="preferencia de gpu alto desempenho">
-              <summary><span class="exp-sum"><span class="exp-nome">Preferência de GPU: Alto desempenho</span><span class="exp-tags"><span class="tagx tag-rev">Reversível</span><span class="tagx tag-pago"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3"/><rect x="5" y="11" width="14" height="9" rx="2"/></svg>Pago</span></span><span class="exp-cat">FPS e GPU</span></span><span class="exp-seta" aria-hidden="true">›</span></summary>
+              <summary><span class="exp-sum"><span class="exp-nome">Preferência de GPU: Alto desempenho</span><span class="exp-tags"><span class="tagx tag-rev">Reversível</span></span><span class="exp-cat">FPS e GPU</span></span><span class="exp-seta" aria-hidden="true">›</span></summary>
               <div class="exp-detalhe">
                 <p><b>O que faz:</b> Em notebook com duas placas, indica a placa dedicada para os jogos — rodar o jogo na placa integrada causa engasgos fortes. Em desktop, sem efeito.</p>
                 <p><b>O que muda:</b> Prepara a preferência de GPU por jogo; você escolhe o jogo em Configurações &gt; Jogos &gt; Gráficos.</p>
@@ -574,7 +567,7 @@
               </div>
             </details>
             <details class="exp-card reveal" data-cat="Input Lag" data-gratis="1" data-nome="plano de energia alto desempenho">
-              <summary><span class="exp-sum"><span class="exp-nome">Plano de energia Alto Desempenho</span><span class="exp-tags"><span class="tagx tag-rev">Reversível</span><span class="tagx tag-gratis">Grátis</span></span><span class="exp-cat">Input Lag</span></span><span class="exp-seta" aria-hidden="true">›</span></summary>
+              <summary><span class="exp-sum"><span class="exp-nome">Plano de energia Alto Desempenho</span><span class="exp-tags"><span class="tagx tag-rev">Reversível</span></span><span class="exp-cat">Input Lag</span></span><span class="exp-seta" aria-hidden="true">›</span></summary>
               <div class="exp-detalhe">
                 <p><b>O que faz:</b> Mantém CPU e PCIe em estado de prontidão entre quadros, evitando quedas de clock que aparecem como engasgos no frametime.</p>
                 <p><b>O que muda:</b> Ativa o plano de energia Alto Desempenho.</p>
@@ -582,7 +575,7 @@
               </div>
             </details>
             <details class="exp-card reveal" data-cat="Input Lag" data-gratis="0" data-nome="desativar suspensao seletiva usb mouse teclado headset">
-              <summary><span class="exp-sum"><span class="exp-nome">Desativar suspensão seletiva USB (mouse, teclado e headset)</span><span class="exp-tags"><span class="tagx tag-rev">Reversível</span><span class="tagx tag-pago"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3"/><rect x="5" y="11" width="14" height="9" rx="2"/></svg>Pago</span></span><span class="exp-cat">Input Lag</span></span><span class="exp-seta" aria-hidden="true">›</span></summary>
+              <summary><span class="exp-sum"><span class="exp-nome">Desativar suspensão seletiva USB (mouse, teclado e headset)</span><span class="exp-tags"><span class="tagx tag-rev">Reversível</span></span><span class="exp-cat">Input Lag</span></span><span class="exp-seta" aria-hidden="true">›</span></summary>
               <div class="exp-detalhe">
                 <p><b>O que faz:</b> Impede que o Windows corte a energia das portas USB em pausas curtas — busca reduzir micro-atrasos no mouse e no dongle wireless, com resposta mais consistente; o efeito varia conforme o hardware e o jogo.</p>
                 <p><b>O que muda:</b> Desliga a suspensão seletiva USB no plano de energia atual.</p>
@@ -590,7 +583,7 @@
               </div>
             </details>
             <details class="exp-card reveal" data-cat="Input Lag" data-gratis="1" data-nome="reduzir latencia de pacotes tcp desativar algoritmo de nagle">
-              <summary><span class="exp-sum"><span class="exp-nome">Reduzir latência de pacotes TCP (desativar Algoritmo de Nagle)</span><span class="exp-tags"><span class="tagx tag-rev">Reversível</span><span class="tagx tag-gratis">Grátis</span></span><span class="exp-cat">Input Lag</span></span><span class="exp-seta" aria-hidden="true">›</span></summary>
+              <summary><span class="exp-sum"><span class="exp-nome">Reduzir latência de pacotes TCP (desativar Algoritmo de Nagle)</span><span class="exp-tags"><span class="tagx tag-rev">Reversível</span></span><span class="exp-cat">Input Lag</span></span><span class="exp-seta" aria-hidden="true">›</span></summary>
               <div class="exp-detalhe">
                 <p><b>O que faz:</b> Envia pacotes pequenos imediatamente, sem esperar agrupamento. Pode reduzir a latência percebida em jogos online; o efeito depende da sua rede.</p>
                 <p><b>O que muda:</b> Ajusta o envio de pacotes TCP nas interfaces de rede ativas.</p>
@@ -598,7 +591,7 @@
               </div>
             </details>
             <details class="exp-card reveal" data-cat="Memória RAM" data-gratis="0" data-nome="bloquear apps uwp em segundo plano">
-              <summary><span class="exp-sum"><span class="exp-nome">Bloquear apps UWP em segundo plano</span><span class="exp-tags"><span class="tagx tag-rev">Reversível</span><span class="tagx tag-pago"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3"/><rect x="5" y="11" width="14" height="9" rx="2"/></svg>Pago</span></span><span class="exp-cat">Memória RAM</span></span><span class="exp-seta" aria-hidden="true">›</span></summary>
+              <summary><span class="exp-sum"><span class="exp-nome">Bloquear apps UWP em segundo plano</span><span class="exp-tags"><span class="tagx tag-rev">Reversível</span></span><span class="exp-cat">Memória RAM</span></span><span class="exp-seta" aria-hidden="true">›</span></summary>
               <div class="exp-detalhe">
                 <p><b>O que faz:</b> Impede que apps da Microsoft Store fiquem rodando em segundo plano consumindo RAM e CPU enquanto você joga — menos disputas por recursos e menos picos no frametime.</p>
                 <p><b>O que muda:</b> Bloqueia apps da Store em segundo plano.</p>
@@ -606,7 +599,7 @@
               </div>
             </details>
             <details class="exp-card reveal" data-cat="Memória RAM" data-gratis="0" data-nome="liberar working set de processos ociosos ram">
-              <summary><span class="exp-sum"><span class="exp-nome">Liberar Working Set de processos ociosos (RAM)</span><span class="exp-tags"><span class="tagx tag-rev">Reversível</span><span class="tagx tag-pago"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3"/><rect x="5" y="11" width="14" height="9" rx="2"/></svg>Pago</span></span><span class="exp-cat">Memória RAM</span></span><span class="exp-seta" aria-hidden="true">›</span></summary>
+              <summary><span class="exp-sum"><span class="exp-nome">Liberar Working Set de processos ociosos (RAM)</span><span class="exp-tags"><span class="tagx tag-rev">Reversível</span></span><span class="exp-cat">Memória RAM</span></span><span class="exp-seta" aria-hidden="true">›</span></summary>
               <div class="exp-detalhe">
                 <p><b>O que faz:</b> Pede ao Windows para mover páginas ociosas de apps em segundo plano para a lista de espera, liberando RAM física na hora — ajuda a evitar engasgos por falta de memória em PCs com pouca RAM.</p>
                 <p><b>O que muda:</b> Esvazia o Working Set dos processos ociosos (sob demanda).</p>
@@ -614,7 +607,7 @@
               </div>
             </details>
             <details class="exp-card reveal" data-cat="Memória RAM" data-gratis="0" data-nome="desligar compressao de memoria do windows">
-              <summary><span class="exp-sum"><span class="exp-nome">Desligar compressão de memória do Windows</span><span class="exp-tags"><span class="tagx tag-rev">Reversível</span><span class="tagx tag-pago"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3"/><rect x="5" y="11" width="14" height="9" rx="2"/></svg>Pago</span></span><span class="exp-cat">Memória RAM</span></span><span class="exp-seta" aria-hidden="true">›</span></summary>
+              <summary><span class="exp-sum"><span class="exp-nome">Desligar compressão de memória do Windows</span><span class="exp-tags"><span class="tagx tag-rev">Reversível</span></span><span class="exp-cat">Memória RAM</span></span><span class="exp-seta" aria-hidden="true">›</span></summary>
               <div class="exp-detalhe">
                 <p><b>O que faz:</b> Desliga a compressão de memória do Windows — o processador para de compactar a memória em segundo plano enquanto você joga. Só vale a pena em PCs com 16 GB de RAM ou mais.</p>
                 <p><b>O que muda:</b> A compressão de memória fica desligada (o padrão do Windows é ligada).</p>
@@ -622,7 +615,7 @@
               </div>
             </details>
             <details class="exp-card reveal" data-cat="Modo Turbo" data-gratis="0" data-nome="turbo desligar core parking todos os nucleos ativos">
-              <summary><span class="exp-sum"><span class="exp-nome">Turbo: desligar Core Parking (todos os núcleos ativos)</span><span class="exp-tags"><span class="tagx tag-rev">Reversível</span><span class="tagx tag-pago"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3"/><rect x="5" y="11" width="14" height="9" rx="2"/></svg>Pago</span></span><span class="exp-cat">Modo Turbo</span></span><span class="exp-seta" aria-hidden="true">›</span></summary>
+              <summary><span class="exp-sum"><span class="exp-nome">Turbo: desligar Core Parking (todos os núcleos ativos)</span><span class="exp-tags"><span class="tagx tag-rev">Reversível</span></span><span class="exp-cat">Modo Turbo</span></span><span class="exp-seta" aria-hidden="true">›</span></summary>
               <div class="exp-detalhe">
                 <p><b>O que faz:</b> Impede o Windows de “estacionar” núcleos da CPU em pausas curtas: todos os núcleos ficam prontos para o jogo, evitando atrasos de ativação que aparecem como engasgos no frametime.</p>
                 <p><b>O que muda:</b> Desliga o Core Parking no plano de energia atual.</p>
@@ -631,7 +624,7 @@
               </div>
             </details>
             <details class="exp-card reveal" data-cat="Modo Turbo" data-gratis="0" data-nome="turbo cpu sem economia em idle sem estrangulamento">
-              <summary><span class="exp-sum"><span class="exp-nome">Turbo: CPU sem economia em idle (sem estrangulamento)</span><span class="exp-tags"><span class="tagx tag-rev">Reversível</span><span class="tagx tag-pago"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3"/><rect x="5" y="11" width="14" height="9" rx="2"/></svg>Pago</span></span><span class="exp-cat">Modo Turbo</span></span><span class="exp-seta" aria-hidden="true">›</span></summary>
+              <summary><span class="exp-sum"><span class="exp-nome">Turbo: CPU sem economia em idle (sem estrangulamento)</span><span class="exp-tags"><span class="tagx tag-rev">Reversível</span></span><span class="exp-cat">Modo Turbo</span></span><span class="exp-seta" aria-hidden="true">›</span></summary>
               <div class="exp-detalhe">
                 <p><b>O que faz:</b> Desliga o estado de economia do processador em idle para o clock não cair entre quadros e o frametime não oscilar.</p>
                 <p><b>O que muda:</b> Desliga a economia de energia da CPU em idle.</p>
@@ -639,7 +632,7 @@
               </div>
             </details>
             <details class="exp-card reveal" data-cat="Modo Turbo" data-gratis="0" data-nome="turbo desligar economia de energia do pci express">
-              <summary><span class="exp-sum"><span class="exp-nome">Turbo: desligar economia de energia do PCI Express</span><span class="exp-tags"><span class="tagx tag-rev">Reversível</span><span class="tagx tag-pago"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3"/><rect x="5" y="11" width="14" height="9" rx="2"/></svg>Pago</span></span><span class="exp-cat">Modo Turbo</span></span><span class="exp-seta" aria-hidden="true">›</span></summary>
+              <summary><span class="exp-sum"><span class="exp-nome">Turbo: desligar economia de energia do PCI Express</span><span class="exp-tags"><span class="tagx tag-rev">Reversível</span></span><span class="exp-cat">Modo Turbo</span></span><span class="exp-seta" aria-hidden="true">›</span></summary>
               <div class="exp-detalhe">
                 <p><b>O que faz:</b> Desliga o gerenciamento de energia do link PCI Express para a placa de vídeo não reduzir o barramento em pausas curtas — o que pode gerar micro-engasgos ao retomar o link.</p>
                 <p><b>O que muda:</b> Desliga a economia de energia do PCI Express.</p>
@@ -647,7 +640,7 @@
               </div>
             </details>
             <details class="exp-card reveal" data-cat="Sistema" data-gratis="0" data-nome="ajustar efeitos visuais para desempenho">
-              <summary><span class="exp-sum"><span class="exp-nome">Ajustar efeitos visuais para desempenho</span><span class="exp-tags"><span class="tagx tag-rev">Reversível</span><span class="tagx tag-pago"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3"/><rect x="5" y="11" width="14" height="9" rx="2"/></svg>Pago</span></span><span class="exp-cat">Sistema</span></span><span class="exp-seta" aria-hidden="true">›</span></summary>
+              <summary><span class="exp-sum"><span class="exp-nome">Ajustar efeitos visuais para desempenho</span><span class="exp-tags"><span class="tagx tag-rev">Reversível</span></span><span class="exp-cat">Sistema</span></span><span class="exp-seta" aria-hidden="true">›</span></summary>
               <div class="exp-detalhe">
                 <p><b>O que faz:</b> Desliga animações e sombras do Windows, tirando trabalho da GPU do sistema durante o jogo.</p>
                 <p><b>O que muda:</b> Ajusta os efeitos visuais para desempenho.</p>
@@ -655,7 +648,7 @@
               </div>
             </details>
             <details class="exp-card reveal" data-cat="Sistema" data-gratis="0" data-nome="desativar animacoes do windows">
-              <summary><span class="exp-sum"><span class="exp-nome">Desativar animações do Windows</span><span class="exp-tags"><span class="tagx tag-rev">Reversível</span><span class="tagx tag-pago"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3"/><rect x="5" y="11" width="14" height="9" rx="2"/></svg>Pago</span></span><span class="exp-cat">Sistema</span></span><span class="exp-seta" aria-hidden="true">›</span></summary>
+              <summary><span class="exp-sum"><span class="exp-nome">Desativar animações do Windows</span><span class="exp-tags"><span class="tagx tag-rev">Reversível</span></span><span class="exp-cat">Sistema</span></span><span class="exp-seta" aria-hidden="true">›</span></summary>
               <div class="exp-detalhe">
                 <p><b>O que faz:</b> Menus e janelas respondem na hora, sem animação — sensação de resposta mais imediata no sistema.</p>
                 <p><b>O que muda:</b> Desliga a animação de janelas e zera o atraso dos menus.</p>
@@ -663,7 +656,7 @@
               </div>
             </details>
             <details class="exp-card reveal" data-cat="Sistema" data-gratis="0" data-nome="reduzir telemetria do windows">
-              <summary><span class="exp-sum"><span class="exp-nome">Reduzir telemetria do Windows</span><span class="exp-tags"><span class="tagx tag-rev">Reversível</span><span class="tagx tag-pago"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3"/><rect x="5" y="11" width="14" height="9" rx="2"/></svg>Pago</span></span><span class="exp-cat">Sistema</span></span><span class="exp-seta" aria-hidden="true">›</span></summary>
+              <summary><span class="exp-sum"><span class="exp-nome">Reduzir telemetria do Windows</span><span class="exp-tags"><span class="tagx tag-rev">Reversível</span></span><span class="exp-cat">Sistema</span></span><span class="exp-seta" aria-hidden="true">›</span></summary>
               <div class="exp-detalhe">
                 <p><b>O que faz:</b> Reduz o envio de dados de diagnóstico e o trabalho em segundo plano do Windows.</p>
                 <p><b>O que muda:</b> Reduz a telemetria do Windows.</p>
@@ -671,7 +664,7 @@
               </div>
             </details>
             <details class="exp-card reveal" data-cat="Sistema" data-gratis="0" data-nome="desativar sysmain superfetch">
-              <summary><span class="exp-sum"><span class="exp-nome">Desativar SysMain (Superfetch)</span><span class="exp-tags"><span class="tagx tag-rev">Reversível</span><span class="tagx tag-pago"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3"/><rect x="5" y="11" width="14" height="9" rx="2"/></svg>Pago</span></span><span class="exp-cat">Sistema</span></span><span class="exp-seta" aria-hidden="true">›</span></summary>
+              <summary><span class="exp-sum"><span class="exp-nome">Desativar SysMain (Superfetch)</span><span class="exp-tags"><span class="tagx tag-rev">Reversível</span></span><span class="exp-cat">Sistema</span></span><span class="exp-seta" aria-hidden="true">›</span></summary>
               <div class="exp-detalhe">
                 <p><b>O que faz:</b> Para o pré-carregamento de apps do SysMain. Em PC com HDD, reduz o uso do disco em segundo plano e os engasgos de carregamento; em SSD, o efeito é pequeno.</p>
                 <p><b>O que muda:</b> Para e desliga o serviço SysMain (Superfetch).</p>
@@ -679,7 +672,7 @@
               </div>
             </details>
             <details class="exp-card reveal" data-cat="Sistema" data-gratis="0" data-nome="deixar o windows search manual">
-              <summary><span class="exp-sum"><span class="exp-nome">Deixar o Windows Search manual</span><span class="exp-tags"><span class="tagx tag-rev">Reversível</span><span class="tagx tag-pago"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3"/><rect x="5" y="11" width="14" height="9" rx="2"/></svg>Pago</span></span><span class="exp-cat">Sistema</span></span><span class="exp-seta" aria-hidden="true">›</span></summary>
+              <summary><span class="exp-sum"><span class="exp-nome">Deixar o Windows Search manual</span><span class="exp-tags"><span class="tagx tag-rev">Reversível</span></span><span class="exp-cat">Sistema</span></span><span class="exp-seta" aria-hidden="true">›</span></summary>
               <div class="exp-detalhe">
                 <p><b>O que faz:</b> A indexação para de usar o disco em segundo plano — menos picos de uso de disco durante o jogo.</p>
                 <p><b>O que muda:</b> Deixa o Windows Search manual.</p>
@@ -687,7 +680,7 @@
               </div>
             </details>
             <details class="exp-card reveal" data-cat="Sistema" data-gratis="0" data-nome="desativar servicos xbox em segundo plano">
-              <summary><span class="exp-sum"><span class="exp-nome">Desativar serviços Xbox em segundo plano</span><span class="exp-tags"><span class="tagx tag-rev">Reversível</span><span class="tagx tag-pago"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3"/><rect x="5" y="11" width="14" height="9" rx="2"/></svg>Pago</span></span><span class="exp-cat">Sistema</span></span><span class="exp-seta" aria-hidden="true">›</span></summary>
+              <summary><span class="exp-sum"><span class="exp-nome">Desativar serviços Xbox em segundo plano</span><span class="exp-tags"><span class="tagx tag-rev">Reversível</span></span><span class="exp-cat">Sistema</span></span><span class="exp-seta" aria-hidden="true">›</span></summary>
               <div class="exp-detalhe">
                 <p><b>O que faz:</b> Desliga serviços do Xbox que ficam rodando em segundo plano, liberando um pouco de CPU e RAM.</p>
                 <p><b>O que muda:</b> Para e desliga os serviços Xbox em segundo plano.</p>
@@ -695,7 +688,7 @@
               </div>
             </details>
             <details class="exp-card reveal" data-cat="Sistema" data-gratis="1" data-nome="desativar inicializacao rapida">
-              <summary><span class="exp-sum"><span class="exp-nome">Desativar Inicialização Rápida</span><span class="exp-tags"><span class="tagx tag-rev">Reversível</span><span class="tagx tag-gratis">Grátis</span></span><span class="exp-cat">Sistema</span></span><span class="exp-seta" aria-hidden="true">›</span></summary>
+              <summary><span class="exp-sum"><span class="exp-nome">Desativar Inicialização Rápida</span><span class="exp-tags"><span class="tagx tag-rev">Reversível</span></span><span class="exp-cat">Sistema</span></span><span class="exp-seta" aria-hidden="true">›</span></summary>
               <div class="exp-detalhe">
                 <p><b>O que faz:</b> Desliga a Inicialização Rápida do Windows: o "Desligar" passa a ser um desligamento completo.</p>
                 <p><b>O que muda:</b> O tempo de atividade zera a cada desligamento e o PC liga "do zero", sem estado antigo carregado.</p>
@@ -703,7 +696,7 @@
               </div>
             </details>
             <details class="exp-card reveal" data-cat="Disco e SSD" data-gratis="0" data-nome="desativar hibernacao libera espaco">
-              <summary><span class="exp-sum"><span class="exp-nome">Desativar hibernação (libera espaço)</span><span class="exp-tags"><span class="tagx tag-rev">Reversível</span><span class="tagx tag-pago"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3"/><rect x="5" y="11" width="14" height="9" rx="2"/></svg>Pago</span></span><span class="exp-cat">Disco e SSD</span></span><span class="exp-seta" aria-hidden="true">›</span></summary>
+              <summary><span class="exp-sum"><span class="exp-nome">Desativar hibernação (libera espaço)</span><span class="exp-tags"><span class="tagx tag-rev">Reversível</span></span><span class="exp-cat">Disco e SSD</span></span><span class="exp-seta" aria-hidden="true">›</span></summary>
               <div class="exp-detalhe">
                 <p><b>O que faz:</b> Apaga o arquivo hiberfil.sys e libera espaço no disco.</p>
                 <p><b>O que muda:</b> Desliga a hibernação.</p>
@@ -711,7 +704,7 @@
               </div>
             </details>
             <details class="exp-card reveal" data-cat="Disco e SSD" data-gratis="1" data-nome="limpar arquivos temporarios">
-              <summary><span class="exp-sum"><span class="exp-nome">Limpar arquivos temporários</span><span class="exp-tags"><span class="tagx tag-def">Definitiva</span><span class="tagx tag-gratis">Grátis</span></span><span class="exp-cat">Disco e SSD</span></span><span class="exp-seta" aria-hidden="true">›</span></summary>
+              <summary><span class="exp-sum"><span class="exp-nome">Limpar arquivos temporários</span><span class="exp-tags"><span class="tagx tag-def">Definitiva</span></span><span class="exp-cat">Disco e SSD</span></span><span class="exp-seta" aria-hidden="true">›</span></summary>
               <div class="exp-detalhe">
                 <p><b>O que faz:</b> Apaga arquivos temporários do usuário e do Windows. Não apaga seus arquivos pessoais.</p>
                 <p><b>O que muda:</b> Limpa as pastas de arquivos temporários.</p>
@@ -719,7 +712,7 @@
               </div>
             </details>
             <details class="exp-card reveal" data-cat="Disco e SSD" data-gratis="0" data-nome="limpar prefetch antigo">
-              <summary><span class="exp-sum"><span class="exp-nome">Limpar Prefetch antigo</span><span class="exp-tags"><span class="tagx tag-def">Definitiva</span><span class="tagx tag-pago"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3"/><rect x="5" y="11" width="14" height="9" rx="2"/></svg>Pago</span></span><span class="exp-cat">Disco e SSD</span></span><span class="exp-seta" aria-hidden="true">›</span></summary>
+              <summary><span class="exp-sum"><span class="exp-nome">Limpar Prefetch antigo</span><span class="exp-tags"><span class="tagx tag-def">Definitiva</span></span><span class="exp-cat">Disco e SSD</span></span><span class="exp-seta" aria-hidden="true">›</span></summary>
               <div class="exp-detalhe">
                 <p><b>O que faz:</b> Limpa o cache de pré-carregamento antigo.</p>
                 <p><b>O que muda:</b> Apaga o conteúdo da pasta Prefetch.</p>
@@ -727,7 +720,7 @@
               </div>
             </details>
             <details class="exp-card reveal" data-cat="Rede" data-gratis="1" data-nome="limpar cache dns">
-              <summary><span class="exp-sum"><span class="exp-nome">Limpar cache DNS</span><span class="exp-tags"><span class="tagx tag-rev">Reversível</span><span class="tagx tag-gratis">Grátis</span></span><span class="exp-cat">Rede</span></span><span class="exp-seta" aria-hidden="true">›</span></summary>
+              <summary><span class="exp-sum"><span class="exp-nome">Limpar cache DNS</span><span class="exp-tags"><span class="tagx tag-rev">Reversível</span></span><span class="exp-cat">Rede</span></span><span class="exp-seta" aria-hidden="true">›</span></summary>
               <div class="exp-detalhe">
                 <p><b>O que faz:</b> Limpa o cache de DNS e pode resolver problemas de conexão em jogos online.</p>
                 <p><b>O que muda:</b> Limpa a resolução de nomes de rede.</p>
@@ -735,7 +728,7 @@
               </div>
             </details>
             <details class="exp-card reveal" data-cat="Inicialização" data-gratis="1" data-nome="mostrar o que inicia com o windows">
-              <summary><span class="exp-sum"><span class="exp-nome">Mostrar o que inicia com o Windows</span><span class="exp-tags"><span class="tagx tag-info">Você decide</span><span class="tagx tag-gratis">Grátis</span></span><span class="exp-cat">Inicialização</span></span><span class="exp-seta" aria-hidden="true">›</span></summary>
+              <summary><span class="exp-sum"><span class="exp-nome">Mostrar o que inicia com o Windows</span><span class="exp-tags"><span class="tagx tag-info">Você decide</span></span><span class="exp-cat">Inicialização</span></span><span class="exp-seta" aria-hidden="true">›</span></summary>
               <div class="exp-detalhe">
                 <p><b>O que faz:</b> Mostra os programas que abrem com o Windows — menos programas ao ligar o PC significa mais RAM e CPU livres para o jogo.</p>
                 <p><b>O que muda:</b> Apenas lista: você escolhe o que desativar nos interruptores do app, com backup.</p>
@@ -757,7 +750,7 @@
           </div>
           <div class="game-grid">
             <article class="game reveal">
-              <div class="game-cover"><picture><source srcset="preset-cs2.webp" type="image/webp" /><img class="game-img" src="preset-cs2.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async" width="768" height="384" /></picture><span class="gc-mono" aria-hidden="true">CS2</span><span class="gc-name" aria-hidden="true">COUNTER-STRIKE 2</span></div>
+              <div class="game-cover"><picture><source srcset="preset-cs2.webp" type="image/webp" /><img class="game-img" src="preset-cs2.jpg" alt="" aria-hidden="true" loading="eager" decoding="async" width="768" height="384" /></picture><span class="gc-mono" aria-hidden="true">CS2</span><span class="gc-name" aria-hidden="true">COUNTER-STRIKE 2</span></div>
               <span class="tag">FPS COMPETITIVO</span>
               <h3>CS2</h3>
               <p>Sem gravação em segundo plano e HAGS ligado — foco total em taxa de quadros estável.</p>
@@ -767,7 +760,7 @@
               <a class="btn btn-ghost btn-sm game-cta" href="#planos">Ver planos</a>
             </article>
             <article class="game reveal">
-              <div class="game-cover"><picture><source srcset="preset-valorant.webp" type="image/webp" /><img class="game-img" src="preset-valorant.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async" width="768" height="384" /></picture><span class="gc-mono" aria-hidden="true">V</span><span class="gc-name" aria-hidden="true">VALORANT</span><span class="gc-seal">VBS só em diagnóstico — nunca desativado</span></div>
+              <div class="game-cover"><picture><source srcset="preset-valorant.webp" type="image/webp" /><img class="game-img" src="preset-valorant.jpg" alt="" aria-hidden="true" loading="eager" decoding="async" width="768" height="384" /></picture><span class="gc-mono" aria-hidden="true">V</span><span class="gc-name" aria-hidden="true">VALORANT</span><span class="gc-seal">VBS só em diagnóstico — nunca desativado</span></div>
               <span class="tag">LATÊNCIA MÍNIMA</span>
               <h3>Valorant</h3>
               <p>Latência baixa, com o Windows íntegro para o Vanguard funcionar sem problema.</p>
@@ -777,7 +770,7 @@
               <a class="btn btn-ghost btn-sm game-cta" href="#planos">Ver planos</a>
             </article>
             <article class="game reveal">
-              <div class="game-cover"><picture><source srcset="preset-fortnite.webp" type="image/webp" /><img class="game-img" src="preset-fortnite.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async" width="768" height="384" /></picture><span class="gc-mono" aria-hidden="true">F</span><span class="gc-name" aria-hidden="true">FORTNITE</span></div>
+              <div class="game-cover"><picture><source srcset="preset-fortnite.webp" type="image/webp" /><img class="game-img" src="preset-fortnite.jpg" alt="" aria-hidden="true" loading="eager" decoding="async" width="768" height="384" /></picture><span class="gc-mono" aria-hidden="true">F</span><span class="gc-name" aria-hidden="true">FORTNITE</span></div>
               <span class="tag">MODO DESEMPENHO</span>
               <h3>Fortnite</h3>
               <p>Combina o modo Desempenho do jogo com as otimizações de GPU e energia do app.</p>
@@ -787,7 +780,7 @@
               <a class="btn btn-ghost btn-sm game-cta" href="#planos">Ver planos</a>
             </article>
             <article class="game reveal">
-              <div class="game-cover"><picture><source srcset="preset-fivem.webp" type="image/webp" /><img class="game-img" src="preset-fivem.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async" width="768" height="384" /></picture><span class="gc-mono" aria-hidden="true">5M</span><span class="gc-name" aria-hidden="true">FIVEM</span></div>
+              <div class="game-cover"><picture><source srcset="preset-fivem.webp" type="image/webp" /><img class="game-img" src="preset-fivem.jpg" alt="" aria-hidden="true" loading="eager" decoding="async" width="768" height="384" /></picture><span class="gc-mono" aria-hidden="true">5M</span><span class="gc-name" aria-hidden="true">FIVEM</span></div>
               <span class="tag">CPU E DISCO</span>
               <h3>FiveM · GTA RP</h3>
               <p>FiveM pesa na CPU e no carregamento: preset com CPU no máximo, disco limpo e nada gravando por trás.</p>
@@ -797,7 +790,7 @@
               <a class="btn btn-ghost btn-sm game-cta" href="#planos">Ver planos</a>
             </article>
             <article class="game reveal">
-              <div class="game-cover"><picture><source srcset="preset-aaa.webp" type="image/webp" /><img class="game-img" src="preset-aaa.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async" width="768" height="384" /></picture><span class="gc-mono" aria-hidden="true">AAA</span><span class="gc-name" aria-hidden="true">JOGOS AAA</span></div>
+              <div class="game-cover"><picture><source srcset="preset-aaa.webp" type="image/webp" /><img class="game-img" src="preset-aaa.jpg" alt="" aria-hidden="true" loading="eager" decoding="async" width="768" height="384" /></picture><span class="gc-mono" aria-hidden="true">AAA</span><span class="gc-name" aria-hidden="true">JOGOS AAA</span></div>
               <span class="tag">PRESET PRÓPRIO</span>
               <h3>Jogos AAA</h3>
               <p>Jogos AAA têm preset próprio no app: estabilidade de quadros e carregamentos mais leves, sem ajustes agressivos.</p>
@@ -911,7 +904,7 @@
       <section id="monitor">
         <div class="wrap mon-grid">
           <div class="reveal">
-            <span class="mon-badge">06 · Incluso nos planos pagos</span>
+            <span class="mon-badge">06 · Monitor ao vivo</span>
             <h2>OtimizerFPS Monitor — a janelinha que acompanha o seu jogo</h2>
             <p class="lead">Embutido no app principal, numa janelinha flutuante por cima do jogo, mostrando ao vivo como o PC tá se comportando na partida — sem sair do jogo pra conferir.</p>
             <ul class="mon-list">
@@ -920,7 +913,7 @@
               <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span><span><strong>FPS medido pelos eventos do próprio Windows</strong> — o mesmo princípio do PresentMon — sem hook em processo nenhum.</span></li>
               <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span><span><strong>Só leitura, sem overclock:</strong> o Monitor só lê os sensores do PC — não mexe em clock, voltagem nem em configuração nenhuma. Precisa abrir como administrador pra acessar os sensores.</span></li>
             </ul>
-            <div class="mon-note"><strong>Comparando:</strong> o app principal otimiza o Windows antes da partida; o Monitor acompanha o PC durante a partida, na mesma tela. O Monitor vem nos planos pagos (Mensal, R$ 9,90/mês, e Vitalício, R$ 89), junto com o Drivers — os dois planos incluem tudo: app + Monitor + Drivers. Os dois vêm embutidos no app principal e são liberados depois da confirmação do pagamento, com a mesma chave.</div>
+            <div class="mon-note"><strong>Comparando:</strong> o app principal otimiza o Windows antes da partida; o Monitor acompanha o PC durante a partida, na mesma tela. O Monitor vem junto com o Drivers, os dois embutidos no app principal, com a mesma chave.</div>
           </div>
 
           <div class="mon-stage reveal" role="img" aria-label="Ilustração da janelinha flutuante do OtimizerFPS Monitor sobre uma cena abstrata, com valores de exemplo: FPS ao vivo, CPU a 62 graus e 47 por cento de uso, GPU a 71 graus e 89 por cento de uso, clock da GPU de 2610 MHz, RAM de 11,2 de 16 GB e ventoinhas a 1450 RPM">
@@ -1458,7 +1451,7 @@
               <p>O fundo do herói agora é um vídeo curto de cada jogo (CS2, Valorant, Fortnite e FiveM) girando em ciclo — e cada card de preset mostra a imagem do jogo no topo.</p>
             </article>
             <article class="feat reveal">
-              <h3>Bateria dos periféricos, grátis pra todo mundo</h3>
+              <h3>Bateria dos periféricos</h3>
               <p>O app mostra na bandeja a bateria do mouse, teclado, headset e controle — e avisa antes dela acabar, quando estiver abaixo de 20%. Só leitura, sem instalar nada; quem não reporta bateria aparece como “não reporta bateria”.</p>
             </article>
             <article class="feat reveal">
@@ -1475,7 +1468,7 @@
             </article>
             <article class="feat reveal">
               <h3>Volume de cada app na ponta dos dedos</h3>
-              <p>Controle o volume de cada app direto da bandeja, com atalho e rodinha do mouse — grátis pra todo mundo.</p>
+              <p>Controle o volume de cada app direto da bandeja, com atalho e rodinha do mouse.</p>
             </article>
             <article class="feat reveal">
               <h3>Desfazer sem medo de travar</h3>
@@ -1506,8 +1499,8 @@
               <p>Novo recurso opt-in na Licença: desligado por padrão, mostra exatamente o que será enviado antes de qualquer envio.</p>
             </article>
             <article class="feat reveal">
-              <h3>Analisador de disco (análise grátis)</h3>
-              <p>Encontra arquivos grandes sem uso há meses — a análise e a prévia são grátis; duplicados e exclusão são pagos. Você escolhe o que apagar e confirma o total; tudo vai pra Lixeira.</p>
+              <h3>Analisador de disco</h3>
+              <p>Encontra arquivos grandes sem uso há meses e duplicados. Você escolhe o que apagar e confirma o total; tudo vai pra Lixeira.</p>
             </article>
           </div>
         </div>
@@ -1881,7 +1874,7 @@
     <!-- Rodada visual 2026-12-09: voltar ao topo — o botão fica ANTES do script, para o getElementById("toTop") encontrá-lo (antes estava depois dos scripts e o JS nunca ativava o botão). -->
     <button type="button" class="to-top" id="toTop" aria-label="Voltar ao topo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 
-    <script src="/app.js?v=1.5.2-polimento1412"></script>
+    <script src="/app.js?v=1.5.2-mobile1412"></script>
 
     <script src="/chat.js?v=1.5.2"></script>
   </body>
