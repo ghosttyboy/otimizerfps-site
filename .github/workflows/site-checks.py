@@ -316,6 +316,8 @@ def normalize_cloudflare(html):
     html = re.sub(r'<(?:link|img|iframe)\b[^>]*\/cdn-cgi\/[^>]*>', '', html, flags=re.I)
     # atributos data-cf-* injetados (beacon/rocket/mirage)
     html = re.sub(r'\sdata-cf-[a-z-]+="[^"]*"', '', html, flags=re.I)
+    # comentarios injetados (ex.: <!-- Cloudflare Pages Analytics -->)
+    html = re.sub(r'<!--[^>]*[Cc]loudflare[^>]*-->', '', html)
     # e-mail ofuscado: a Cloudflare troca mailto e e-mail em texto puro por
     # ancora/span __cf_email__ (com ou sem #hash no href); tudo vira o
     # mesmo placeholder, incluindo ancora local cujo texto e o e-mail
