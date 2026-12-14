@@ -118,10 +118,12 @@
      Banda (2026-12-13, Render a 98,4% do mês): o próximo clipe NÃO é pré-baixado —
      ele só começa a baixar quando entra em cena (o poster dele cobre o fade) — e o
      ciclo pausa inteiro com o herói fora da tela (IntersectionObserver), retomando
-     de onde parou ao voltar. Quem lê a página abaixo do herói não baixa os 5,1 MB
-     dos 4 clipes; quem fica no herói vê o mesmo ciclo de antes. */
+     de onde parou ao voltar. No celular (layout B, 14/12) nenhum clipe é baixado:
+     fica só a imagem protagonista do poster — os 4 clipes Full HD somam 25,7 MB e
+     eram a causa da lentidão e dos cards esperando imagem no mobile. O desktop
+     mantém o ciclo de vídeo exatamente como antes. */
   var heroClips = Array.prototype.slice.call(document.querySelectorAll(".hero-clip"));
-  if (heroClips.length && !reduce && !(navigator.connection && navigator.connection.saveData)) {
+  if (heroClips.length && !reduce && !window.matchMedia("(max-width: 640px)").matches && !(navigator.connection && navigator.connection.saveData)) {
     var heroIdx = 0, heroTimer = null, heroStarted = false, heroWanted = false;
     var heroStallTimer = null;
     /* Sem IntersectionObserver, assume visível (comportamento antigo). */
