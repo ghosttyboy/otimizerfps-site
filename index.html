@@ -299,7 +299,7 @@
         <a href="#feedback">Deixe seu feedback</a>
         <a href="#faq">Dúvidas</a>
         <a href="#planos">Ver planos</a>
-        <a class="btn btn-lime" href="https://github.com/ghosttyboy/otimizerfps-site/releases/download/v1.5.1-gratis/OtimizerFPS-Setup.exe" rel="noopener">Baixar grátis</a>
+        <a class="btn btn-lime" href="https://github.com/ghosttyboy/otimizerfps-site/releases/download/v1.5.2-gratis/OtimizerFPS-Setup.exe" rel="noopener">Baixar grátis</a>
       </nav>
     </header>
 
@@ -333,7 +333,7 @@
             <h1>Seu PC pronto para jogar melhor.</h1>
             <p class="sub">27 ajustes do Windows com preset pronto pro seu jogo — frametime mais estável, 1% Low mais alto e menos input lag, sem tocar no jogo.</p>
             <div class="hero-ctas">
-              <a class="btn btn-lime" href="https://github.com/ghosttyboy/otimizerfps-site/releases/download/v1.5.1-gratis/OtimizerFPS-Setup.exe" rel="noopener">Começar grátis — baixar o app</a>
+              <a class="btn btn-lime" href="https://github.com/ghosttyboy/otimizerfps-site/releases/download/v1.5.2-gratis/OtimizerFPS-Setup.exe" rel="noopener">Começar grátis — baixar o app</a>
               <a class="btn btn-ghost" href="#jogos">Ver presets</a>
             </div>
             <div class="hero-points" aria-label="Garantias do OtimizerFPS">
@@ -345,7 +345,7 @@
 
           <div class="mock-wrap">
             <div class="mock" role="img" aria-label="Exemplo da tela do aplicativo OtimizerFPS: Painel com score 79 de 100">
-              <div class="mock-bar"><span class="dot u1"></span><span class="dot u2"></span><span class="dot u3"></span><span class="t">OtimizerFPS — Painel</span><span class="mock-ver">v1.5.1</span></div>
+              <div class="mock-bar"><span class="dot u1"></span><span class="dot u2"></span><span class="dot u3"></span><span class="t">OtimizerFPS — Painel</span><span class="mock-ver">v1.5.2</span></div>
               <div class="mock-tag">Exemplo — valores ilustrativos · os números vão ser os do seu PC</div>
               <div class="mock-body">
               <div class="mock-panel">
@@ -980,8 +980,8 @@
                 <li class="locked"><span class="xmark" aria-hidden="true">✕</span>Demais otimizações + Modo Turbo — indisponível no Grátis</li>
                 <li class="locked"><span class="xmark" aria-hidden="true">✕</span>OtimizerFPS Monitor — indisponível no Grátis</li>
               </ul></details>
-              <a class="btn btn-lime" href="https://github.com/ghosttyboy/otimizerfps-site/releases/download/v1.5.1-gratis/OtimizerFPS-Setup.exe" rel="noopener">Baixar instalador grátis</a>
-              <p class="dl-note">Prefere sem instalar? <a href="https://github.com/ghosttyboy/otimizerfps-site/releases/download/v1.5.1-gratis/OtimizerFPS.exe" rel="noopener">Baixar versão portátil (.exe)</a></p>
+              <a class="btn btn-lime" href="https://github.com/ghosttyboy/otimizerfps-site/releases/download/v1.5.2-gratis/OtimizerFPS-Setup.exe" rel="noopener">Baixar instalador grátis</a>
+              <p class="dl-note">Prefere sem instalar? <a href="https://github.com/ghosttyboy/otimizerfps-site/releases/download/v1.5.2-gratis/OtimizerFPS.exe" rel="noopener">Baixar versão portátil (.exe)</a></p>
               <p class="dl-note">Requer Windows 10/11. O instalador baixa o .NET 8 Desktop Runtime oficial se faltar no PC — a versão portátil precisa dele já instalado.</p>
               <details class="dl-details"><summary>Detalhes de instalação</summary><p>O instalador (~8,5 MB) pede admin ao abrir, instala em C:\Program Files\OtimizerFPS e cria atalho no menu Iniciar e na área de trabalho. A versão portátil (~35 MB) roda sem instalar, mas precisa do .NET 8 Desktop Runtime. A versão completa paga também tem instalador próprio e versão portátil (~195 MB, com tudo embutido).</p></details>
               <p class="dl-note"><strong>O Windows pode mostrar o aviso de editor desconhecido (SmartScreen) ao abrir o instalador.</strong> É esperado em app novo sem assinatura: clique em “Mais informações” e depois em “Executar assim mesmo”. O aviso aparece só na instalação — depois de instalado, o app abre pelo menu Iniciar sem aviso. O aviso pode voltar a cada versão nova do instalador — é só repetir. O passo a passo está na seção <a href="#seguranca">Segurança</a>.</p>
@@ -1412,10 +1412,34 @@
           <div class="sec-head reveal">
             <span class="kicker">Novidades</span>
             <h2>O que mudou</h2>
-            <span class="ver-badge">Versão 1.5.1</span>
-            <span class="ver-meta">Atualizado em 13/12/2026 · as novidades agrupadas pelo que você ganha com cada uma:</span>
+            <span class="ver-badge">Versão 1.5.2</span>
+            <span class="ver-meta">Atualizado em 14/12/2026 · as novidades agrupadas pelo que você ganha com cada uma:</span>
           </div>
           <div class="feat-grid">
+            <article class="feat reveal">
+              <h3>Aplicar e reverter mais seguros</h3>
+              <p>O passo de administrador não usa mais arquivo gravável esperando a confirmação, e a reversão não apaga valor que ela não conseguiu ler antes.</p>
+            </article>
+            <article class="feat reveal">
+              <h3>Check-up mostra XMP/EXPO e Resizable BAR</h3>
+              <p>O Check-up de saúde agora mostra se XMP/EXPO e Resizable BAR parecem ligados — é leitura pelo Windows (“provável”); a confirmação continua sendo na BIOS, e o app não mexe nela.</p>
+            </article>
+            <article class="feat reveal">
+              <h3>Aviso do boost automático sem tirar o foco</h3>
+              <p>Quando o boost automático aplica as otimizações do jogo, aparece um aviso na tela — sem tirar o foco do jogo.</p>
+            </article>
+            <article class="feat reveal">
+              <h3>Miras do CS2 atualizadas nas Configs dos Pros</h3>
+              <p>Onde a mira nova não deu para verificar, o cartão fica sem código em vez de mostrar o código da mira antiga.</p>
+            </article>
+            <article class="feat reveal">
+              <h3>Interface mais limpa ao trocar de seção</h3>
+              <p>A troca de seção não tem mais o efeito fantasma de texto duplicado, e textos de resultado e detalhe não selecionam ao arrastar o mouse — chave de licença, código de mira e comandos continuam copiáveis.</p>
+            </article>
+            <article class="feat reveal">
+              <h3>Grátis sem aviso de atualização que não existe</h3>
+              <p>A versão grátis não recebe mais aviso de atualização inexistente: o app reconhece o próprio arquivo publicado.</p>
+            </article>
             <article class="feat reveal">
               <h3>Aviso de vencimento da licença com 7 dias de antecedência</h3>
               <p>O app agora avisa quando faltar 7 dias ou menos para a licença vencer — selo âmbar na Licença e botão para renovar — em vez de avisar só depois que expirou.</p>
