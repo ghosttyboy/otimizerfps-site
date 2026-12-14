@@ -7,6 +7,8 @@
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Frame-Options: DENY
 
 # Mídia pesada: cache longo (igual ao Render hoje, 30 dias). Nome sem hash:
 # se um vídeo/imagem mudar mantendo o nome, visitante recorrente pode ver o velho
