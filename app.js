@@ -9,6 +9,15 @@
     var el = document.getElementById("visitCounter");
     if (!el) return;
     var url = "https://otimizerfps-licencas.onrender.com/visitas";
+    /* Origem da visita (medição aprovada 14/12/2026): links das redes
+       chegam com ?de=instagram|tiktok|youtube|facebook. Só esses 4
+       rótulos são repassados ao contador, de forma agregada e sem
+       nenhum dado pessoal; qualquer outro valor é ignorado. */
+    var origem = "";
+    try {
+      var de = (new URLSearchParams(location.search).get("de") || "").toLowerCase();
+      if (["instagram", "tiktok", "youtube", "facebook"].indexOf(de) >= 0) origem = de;
+    } catch (e) {}
     function save(n){ try { localStorage.setItem("ofps-visitas", String(n)); } catch (e) {} }
     function show(n){ el.textContent = "Visitas: " + Number(n).toLocaleString("pt-BR"); save(n); }
     function fail(){
@@ -21,7 +30,7 @@
       if (sessionStorage.getItem("ofps-visita")) {
         fetch(url).then(function(r){ return r.json(); }).then(function(j){ if (j && j.total != null) show(j.total); }).catch(fail);
       } else {
-        fetch(url, { method: "POST" }).then(function(r){ return r.json(); }).then(function(j){ if (j && j.total != null) { show(j.total); sessionStorage.setItem("ofps-visita", "1"); } }).catch(fail);
+        fetch(origem ? url + "?de=" + origem : url, { method: "POST" }).then(function(r){ return r.json(); }).then(function(j){ if (j && j.total != null) { show(j.total); sessionStorage.setItem("ofps-visita", "1"); } }).catch(fail);
       }
     } catch (e) { fail(); }
   })();
