@@ -262,7 +262,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <script src="/js-flag.js"></script>
-    <link rel="stylesheet" href="/site.css?v=1.5.2-mobile1412" />
+    <link rel="stylesheet" href="/site.css?v=1.5.2-layoutb1412" />
   </head>
   <body>
 
@@ -283,7 +283,7 @@
           <a href="#como-funciona">Como funciona</a>
           <a href="#suporte">Suporte</a>
           <a href="#faq">Dúvidas</a>
-          <a class="btn btn-lime btn-sm" href="#planos">Ver planos</a>
+          <a class="btn btn-lime btn-sm" href="#planos"><span class="hide-mobile-inline">Ver&nbsp;</span>planos</a>
         </nav>
         <button class="nav-toggle" type="button" id="navToggle" aria-label="Abrir ou fechar o menu" aria-expanded="false" aria-controls="navPanel">
           <span></span><span></span><span></span>
@@ -297,6 +297,8 @@
         <a href="#ia">Assistente IA</a>
         <a href="#como-funciona">Como funciona</a>
         <a href="#suporte">Suporte</a>
+        <a class="nav-panel-mobile-only" href="#monitor">Monitor</a>
+        <a class="nav-panel-mobile-only" href="#novidades">O que mudou</a>
         <a href="#feedback">Deixe seu feedback</a>
         <a href="#faq">Dúvidas</a>
         <a href="#planos">Ver planos</a>
@@ -311,7 +313,7 @@
     <main id="topo">
       <!-- HERO -->
       <section class="hero">
-        <picture><source srcset="hero-cs2.webp" type="image/webp" /><img class="hero-poster" src="hero-cs2.jpg" alt="" aria-hidden="true" fetchpriority="high" /></picture>
+        <picture><source media="(max-width: 640px)" srcset="hero-valorant.webp" type="image/webp" /><source srcset="hero-cs2.webp" type="image/webp" /><img class="hero-poster" src="hero-cs2.jpg" alt="" aria-hidden="true" fetchpriority="high" /></picture>
         <video class="hero-clip is-active" muted loop playsinline preload="none" poster="hero-cs2.webp" data-game="CS2" aria-hidden="true" tabindex="-1">
           <source data-src="hero-cs2.mp4" type="video/mp4" />
         </video>
@@ -330,12 +332,12 @@
         <span class="orb orb-3" aria-hidden="true"></span>
         <div class="wrap">
           <div class="hero-center">
-            <span class="kicker">Otimizador de PC gamer · Windows&nbsp;10&nbsp;e&nbsp;11</span>
-            <h1>Seu PC pronto para jogar melhor.</h1>
+            <span class="kicker"><span class="kicker-product">Otimizador de PC gamer</span><span class="kicker-dot" aria-hidden="true">&nbsp;·&nbsp;</span><span class="kicker-windows">Windows&nbsp;10&nbsp;e&nbsp;11</span></span>
+            <h1>Seu PC pronto para jogar <span class="hero-title-accent">melhor.</span></h1>
             <p class="sub">27 ajustes do Windows com preset pronto pro seu jogo — frametime mais estável, 1% Low mais alto e menos input lag, sem tocar no jogo.</p>
             <div class="hero-ctas">
               <a class="btn btn-lime" href="https://github.com/ghosttyboy/otimizerfps-site/releases/download/v1.5.2-gratis/OtimizerFPS-Setup.exe" rel="noopener">Começar grátis — baixar o app</a>
-              <a class="btn btn-ghost" href="#jogos">Ver presets</a>
+              <a class="btn btn-ghost" href="#jogos">Ver presets<span class="mobile-only-inline">&nbsp;do seu jogo</span></a>
             </div>
             <div class="hero-points" aria-label="Garantias do OtimizerFPS">
               <span><b aria-hidden="true">✓</b> Não mexe na BIOS</span>
@@ -1860,7 +1862,7 @@
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-    <button class="mobile-dl-bar" id="sendLinkBar" type="button">Enviar link para o PC — OtimizerFPS</button>
+    <button class="mobile-dl-bar" id="sendLinkBar" type="button">Enviar link para o PC<span class="hide-mobile-inline">&nbsp;— OtimizerFPS</span></button>
 
     <div class="sendlink-sheet" id="sendLinkSheet" role="dialog" aria-label="Enviar o link para o PC">
       <h3>Leve o link para o PC</h3>
@@ -1874,7 +1876,7 @@
     <!-- Rodada visual 2026-12-09: voltar ao topo — o botão fica ANTES do script, para o getElementById("toTop") encontrá-lo (antes estava depois dos scripts e o JS nunca ativava o botão). -->
     <button type="button" class="to-top" id="toTop" aria-label="Voltar ao topo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 
-    <script src="/app.js?v=1.5.2-mobile1412"></script>
+    <script src="/app.js?v=1.5.2-layoutb1412"></script>
 
     <script src="/chat.js?v=1.5.2"></script>
   </body>
