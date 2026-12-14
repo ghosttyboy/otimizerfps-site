@@ -24,10 +24,28 @@ from pathlib import Path
 
 SITE = "https://otimizerfps.com.br"
 LICENSE = "https://otimizerfps-licencas.onrender.com"
-FREE_URL = "https://github.com/ghosttyboy/otimizerfps-site/releases/download/v1.0-gratis/OtimizerFPS.exe"
-FULL_URL = "https://github.com/ghosttyboy/otimizerfps-site/releases/download/v1.2.1/OtimizerFPS.exe"
-MENSAL = "https://mpago.la/19oU9pR"
-VITALICIO = "https://mpago.la/2gfFYFj"
+# Versao/downloads NAO sao hardcoded: derivam do link de download do
+# index.html (vX.Y.Z-gratis). Hardcode aqui apodrece a cada release
+# (foi o que quebrou o CI nas eras v1.0 e 1.5.0).
+FREE_URL = None
+FULL_URL = None
+SITE_VERSION = None
+
+
+def derive_downloads(root):
+    global FREE_URL, FULL_URL, SITE_VERSION
+    html = (root / "index.html").read_text(encoding="utf-8")
+    m = re.search(r"https://github\.com/ghosttyboy/otimizerfps-site/releases/download/"
+                  r"v(\d+\.\d+\.\d+)-gratis/OtimizerFPS-Setup\.exe", html)
+    if not m:
+        return False
+    SITE_VERSION = m.group(1)
+    FREE_URL = m.group(0)
+    FULL_URL = ("https://github.com/ghosttyboy/otimizerfps-site/releases/download/"
+                f"v{SITE_VERSION}/OtimizerFPS.exe")
+    return True
+MENSAL = "https://www.mercadopago.com.br/subscriptions/checkout?preapproval_plan_id=665f4385532f41f8895b60cbf5bfad74"
+VITALICIO = "https://www.mercadopago.com.br/checkout/v1/redirect?pref_id=281632717-0323d363-95fb-49a2-9ea3-243f7c0e190c"
 UA = {"User-Agent": "OtimizerFPS-site-tests/1.0 (+https://otimizerfps.com.br)"}
 
 FAILURES = []
@@ -87,42 +105,57 @@ def static_checks(root):
     print("== Checagens estaticas ==")
     index = root / "index.html"
     html = index.read_text(encoding="utf-8")
+    js_all = "".join((root / f).read_text(encoding="utf-8") for f in ("app.js", "chat.js"))
+    html_js = html + js_all
 
-    # --- selo VirusTotal: 4 mencoes, mesmo numero, mesma data em todas
-    seals = re.findall(r"(\d+) de (\d+) (?:detecç|antivírus)", html)
-    check("selo VirusTotal em 4 lugares", len(seals) == 4, f"encontrados: {len(seals)}")
-    check("selo VirusTotal consistente", len(set(seals)) <= 1 and len(seals) == 4,
-          f"valores: {sorted(set(seals))}")
-    dates = re.findall(r"VirusTotal[^<]{0,120}?(\d{2}/\d{2}/\d{4})", html)
-    check("selo com data em 4 lugares", len(dates) == 4, f"datas: {sorted(set(dates))}")
-    check("data do selo consistente", len(set(dates)) == 1, f"datas: {sorted(set(dates))}")
+    # --- VirusTotal: politica "so se perguntarem" -> nenhuma mencao visivel
+    check("sem mencao visivel a VirusTotal", "virustotal" not in html.lower())
+    check("sem card Desativar VBS", "desativar vbs" not in html.lower())
+    # --- Bernardo 12/12: WhatsApp fora de todo o produto
+    links_html = (root / "links.html").read_text(encoding="utf-8")
+    priv_html = (root / "privacidade.html").read_text(encoding="utf-8")
+    check("sem WhatsApp no site (index/links/privacidade)", all("whatsapp" not in x.lower() and "wa.me" not in x.lower() for x in (html, links_html, priv_html)))
+    # --- cruzamento 12/12: contagens velhas, anti-cheat absoluto, VBS manual
+    check("sem contagem velha 28 otimizacoes", "28 otimiza" not in html.lower())
+    check("sem contagem velha 19 pagas", "19 pagas" not in html.lower() and "19 pagos" not in html.lower())
+    check("sem anti-cheat absoluto (Vanguard exige)", "vanguard exige" not in html.lower())
+    check("VBS: caminho manual + msinfo32 no site", "msinfo32" in html and "Isolamento do núcleo" in html)
+    priv = (root / "privacidade.html").read_text(encoding="utf-8")
+    check("termos: reembolso so por e-mail de suporte",
+          "somente pelo e-mail" in priv and "ghosttyboyy229@gmail.com" in priv)
+    check("sem promessa de tela cheia", "tela cheia" not in html.lower())
+    check("sem formulario web de avaliacao", "rvForm" not in html and "/avaliacao\"" not in html)
 
     # --- planos: 3 planos, links certos, sem planos antigos
-    check("link Mensal R$ 10 (mpago.la/19oU9pR)", MENSAL in html)
-    check("link Vitalicio R$ 30 (mpago.la/2gfFYFj)", VITALICIO in html)
+    check("link Mensal assinatura R$ 9,90", MENSAL in html_js)
+    check("link Vitalicio R$ 89", VITALICIO in html_js)
     check("sem link antigo Mensal Completo (29YGwit)", "29YGwit" not in html)
     check("sem link antigo Vitalicio Completo (2UhdbBa)", "2UhdbBa" not in html)
     check("sem preco R$ 15", re.search(r"R\$ 15\b", html) is None)
     check("sem preco R$ 45", re.search(r"R\$ 45\b", html) is None)
-    check("preco R$ 10 presente", "R$ 10" in html)
-    check("preco R$ 30 presente", "R$ 30" in html)
+    check("sem preco antigo R$ 10", re.search(r"R\$ 10\b", html) is None)
+    check("preco R$ 9,90 presente", "R$ 9,90" in html)
+    check("preco R$ 89 presente", "R$ 89" in html)
 
-    # --- explorador: 26 otimizacoes, 5 gratis
+    # --- explorador: 27 otimizacoes, 9 gratis, 18 pagas (VBS fora)
     cards = len(re.findall(r'class="exp-card', html))
     free = len(re.findall(r'data-gratis="1"', html))
     paid = len(re.findall(r'data-gratis="0"', html))
-    check("explorador com 26 otimizacoes", cards == 26, f"encontradas: {cards}")
-    check("explorador com 5 itens gratis", free == 5, f"encontrados: {free}")
-    check("explorador com 21 itens pagos", paid == 21, f"encontrados: {paid}")
+    check("explorador com 27 otimizacoes", cards == 27, f"encontradas: {cards}")
+    check("explorador com 9 itens gratis", free == 9, f"encontrados: {free}")
+    check("explorador com 18 itens pagos", paid == 18, f"encontrados: {paid}")
 
     # --- marca: zero verde-limao, azul presente
     check("zero verde-limao #c6ff3d", "c6ff3d" not in html.lower())
     check("sem #c6ff3d em maiusculo", "C6FF3D" not in html)
 
-    # --- downloads
-    check("link download gratis (v1.0-gratis)", FREE_URL in html)
+    # --- downloads (versao derivada do proprio index)
+    check("link download gratis versionado no index", derive_downloads(root),
+          f"versao detectada: {SITE_VERSION}")
+    check("download gratis presente em index/app.js/chat.js",
+          FREE_URL is not None and FREE_URL in html_js)
     check("sem link de download para release inexistente",
-          "releases/download/v1.2.1/OtimizerFPS.exe" not in html or True)
+          "releases/download/v1.2.1/" not in html)
 
     # --- links internos existem; anchors existem
     parser = LinkCollector()
@@ -136,34 +169,89 @@ def static_checks(root):
             if value[1:] and value[1:] not in ids:
                 missing.append(f"anchor #{value[1:]}")
             continue
-        path = value.split("#")[0].split("?")[0]
-        if not path:
+        path, _, frag = value.partition("#")
+        path = path.split("?")[0]
+        if frag and path in ("", "/", "/index.html") and frag not in ids:
+            missing.append(f"anchor /#{frag}")
+        if not path or path == "/":
             continue
-        if not (root / path.lstrip("/")).exists():
+        # Cloudflare Pages serve URL limpa (/privacidade) a partir do
+        # arquivo .html; /privacidade.html responde 308 para a limpa.
+        rel = path.lstrip("/")
+        if not (root / rel).exists() and not (root / (rel + ".html")).exists():
             missing.append(f"{tag} {attr}={value}")
     check("links internos e anchors existem", not missing, "; ".join(missing[:5]))
 
-    # --- JSON-LD: 3 ofertas com precos 0/10/30
+    # --- JSON-LD: 3 ofertas com precos 0/9.90/89
     m = re.search(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
     ok_ld = False
     if m:
         try:
             data = json.loads(m.group(1))
             offers = data.get("offers", [])
-            prices = sorted(o.get("price") for o in offers)
-            ok_ld = prices == ["0", "10", "30"] and len(offers) == 3
+            prices = sorted((o.get("price") for o in offers), key=float)
+            ok_ld = prices == ["0", "9.90", "89"] and len(offers) == 3
         except Exception as e:
             print(f"    JSON-LD invalido: {e}")
-    check("JSON-LD com 3 ofertas (R$ 0/10/30)", ok_ld)
+    check("JSON-LD com 3 ofertas (R$ 0/9,90/89)", ok_ld)
 
     # --- arquivos do site
     check("robots.txt existe", (root / "robots.txt").exists())
     check("sitemap.xml existe", (root / "sitemap.xml").exists())
     check("links.html existe", (root / "links.html").exists())
     check("privacidade.html existe", (root / "privacidade.html").exists())
-    check("hero-bg.mp4 existe", (root / "hero-bg.mp4").exists())
+    hero_assets = [f"hero-{g}.{ext}" for g in ("cs2", "valorant", "fortnite", "fivem")
+                   for ext in ("mp4", "webp", "jpg")]
+    preset_assets = [f"preset-{g}.{ext}" for g in ("cs2", "valorant", "fortnite", "fivem", "aaa")
+                     for ext in ("webp", "jpg")]
+    outros_assets = ["favicon-64.png", "favicon-192.png", "logo.png"]
+    faltando = [a for a in hero_assets + preset_assets + outros_assets
+                if not (root / a).exists()]
+    check("assets hero/preset/favicon/logo existem", not faltando, "; ".join(faltando))
     sitemap = (root / "sitemap.xml").read_text(encoding="utf-8", errors="ignore")
     check("sitemap aponta para otimizerfps.com.br", "otimizerfps.com.br" in sitemap)
+    locs = re.findall(r"<loc>([^<]+)</loc>", sitemap)
+    check("sitemap so com URLs limpas (sem .html, que responde 308)",
+          bool(locs) and all(not u.endswith(".html") for u in locs), "; ".join(locs))
+    check("canonical privacidade limpo",
+          'rel="canonical" href="https://otimizerfps.com.br/privacidade"' in priv_html)
+    check("canonical links limpo",
+          'rel="canonical" href="https://otimizerfps.com.br/links"' in links_html)
+    # --- 404 proprio (sem ele o Cloudflare Pages devolve soft-404)
+    p404 = root / "404.html"
+    html404 = p404.read_text(encoding="utf-8") if p404.exists() else ""
+    check("404.html existe com noindex", bool(html404) and "noindex" in html404)
+    check("404.html sem script/style inline (CSP)",
+          "<script" not in html404 and "style=" not in html404)
+    check("404.css existe", (root / "404.css").exists())
+    # --- Cloudflare Pages: headers/redirects versionados no repo (13/12)
+    headers = (root / "_headers").read_text(encoding="utf-8") if (root / "_headers").exists() else ""
+    check("_headers com CSP sem unsafe-inline e frame-ancestors none",
+          "Content-Security-Policy:" in headers and "unsafe-inline" not in headers
+          and "frame-ancestors 'none'" in headers)
+    check("_headers com HSTS/X-Frame-Options/nosniff/Referrer-Policy",
+          "Strict-Transport-Security: max-age=31536000" in headers
+          and "X-Frame-Options: DENY" in headers
+          and "X-Content-Type-Options: nosniff" in headers
+          and "Referrer-Policy: strict-origin-when-cross-origin" in headers)
+    redirects = (root / "_redirects").read_text(encoding="utf-8") if (root / "_redirects").exists() else ""
+    check("_redirects www -> raiz 301",
+          "https://www.otimizerfps.com.br/* https://otimizerfps.com.br/:splat 301" in redirects)
+    # --- versao do download consistente em index/links/app.js/chat.js
+    versoes = set(re.findall(r"releases/download/v(\d+\.\d+\.\d+)-gratis/",
+                             html + links_html + js_all))
+    check("download gratis: uma unica versao em index/links/app.js/chat.js",
+          len(versoes) == 1, f"versoes: {sorted(versoes)}")
+    # --- privacidade cobre as coletas reais do site (auditoria 13-14/12)
+    for termo in ("Contador de visitas", "ofps-visita", "ofps-visitas",
+                  "Relato de erro", "feedback"):
+        check(f"privacidade menciona {termo!r}", termo.lower() in priv_html.lower())
+    check("privacidade sem hospedagem velha (Render do site)",
+          "Render, por meio da Cloudflare" not in priv_html
+          and "hospeda o site e o servidor" not in priv_html)
+    m_dm = re.search(r'"dateModified":\s*"(\d{4}-\d{2}-\d{2})"', html)
+    check("JSON-LD dateModified ISO presente", bool(m_dm),
+          m_dm.group(1) if m_dm else "ausente")
 
     # --- sem segredos no codigo do site (repo publico)
     secret_patterns = [
@@ -174,7 +262,7 @@ def static_checks(root):
         r"GH_BACKUP_TOKEN", r"re_[A-Za-z0-9]{20,}",
     ]
     hits = []
-    for f in ["index.html", "links.html", "privacidade.html", "robots.txt", "sitemap.xml"]:
+    for f in ["index.html", "links.html", "privacidade.html", "404.html", "robots.txt", "sitemap.xml", "app.js", "chat.js", "site.css"]:
         p = root / f
         if p.exists():
             text = p.read_text(encoding="utf-8", errors="ignore")
@@ -184,8 +272,9 @@ def static_checks(root):
     check("nenhum segredo no codigo do site", not hits, "; ".join(hits[:5]))
 
     # --- sintaxe do JS embutido (node --check em cada bloco <script>)
-    blocks = re.findall(r"<script>(.*?)</script>", html, re.S)
-    blocks = [b for b in blocks if b.strip()]
+    blocks = [(root / f).read_text(encoding="utf-8") for f in ("app.js", "chat.js")]
+    check("sem script inline executavel", "<script>\n" not in html and "unsafe-inline" not in html)
+    check("CSP meta script-src self", "script-src 'self'" in html)
     js_ok = True
     js_detail = f"{len(blocks)} blocos"
     for i, code in enumerate(blocks):
@@ -206,13 +295,13 @@ def static_checks(root):
             js_ok = False
             js_detail = str(e)[:200]
             break
-    check("JS embutido com sintaxe valida", js_ok, js_detail)
+    check("JS externo com sintaxe valida", js_ok, js_detail)
 
 
 # ---------------------------------------------------------------- live
 
 def wait_for_deploy_sync(root, timeout_s=600):
-    """Aguarda o site ao vivo servir o mesmo index.html do repo (pos-push/Render)."""
+    """Aguarda o site ao vivo servir o mesmo index.html do repo (pos-push/Cloudflare Pages)."""
     local_sha = hashlib.sha256((root / "index.html").read_bytes()).hexdigest()
     deadline = time.time() + timeout_s
     while True:
@@ -224,7 +313,7 @@ def wait_for_deploy_sync(root, timeout_s=600):
             pass
         if time.time() > deadline:
             return False
-        print("    aguardando deploy do Render (site ainda serve versao anterior)...", flush=True)
+        print("    aguardando deploy do Cloudflare Pages (site ainda serve versao anterior)...", flush=True)
         time.sleep(30)
 
 
@@ -247,7 +336,7 @@ def live_checks(root):
     event = os.environ.get("GITHUB_EVENT_NAME", "")
     if event != "pull_request":
         check("site ao vivo sincronizado com o repo (pos-deploy)",
-              wait_for_deploy_sync(root), "Render pode levar ~2 min apos o push")
+              wait_for_deploy_sync(root), "Cloudflare Pages pode levar ~2 min apos o push")
     else:
         print("    (pull_request: sem espera de deploy; testa o site como esta no ar)")
 
@@ -261,12 +350,9 @@ def live_checks(root):
         live = ""
 
     if live:
-        for needle in ["OtimizerFPS", "Grátis", "R$ 10", "R$ 30", "Monte seu PC"]:
+        for needle in ["OtimizerFPS", "Grátis", "R$ 9,90", "R$ 89", "27 otimizações", "Monte seu PC"]:
             check(f"site ao vivo contem {needle!r}", needle in live)
-        seals = re.findall(r"(\d+) de (\d+) (?:detecç|antivírus)", live)
-        check("selo ao vivo em 4 lugares", len(seals) == 4, f"encontrados: {len(seals)}")
-        check("selo ao vivo consistente", len(set(seals)) <= 1 and len(seals) == 4,
-              f"valores: {sorted(set(seals))}")
+        check("sem mencao visivel a VirusTotal ao vivo", "virustotal" not in live.lower())
 
     # --- headers de seguranca
     try:
@@ -278,18 +364,24 @@ def live_checks(root):
         check("CSP permite servidor de licencas (connect-src)",
               "connect-src https://otimizerfps-licencas.onrender.com" in csp)
         check("CSP bloqueia framing (frame-ancestors none)", "frame-ancestors 'none'" in csp)
+        check("CSP sem unsafe-inline", "unsafe-inline" not in csp, csp[:160])
         check("X-Frame-Options DENY", h.get("x-frame-options", "").upper() == "DENY",
               h.get("x-frame-options", ""))
-        check("HSTS max-age=63072000", "max-age=63072000" in h.get("strict-transport-security", ""))
+        m_hsts = re.search(r"max-age=(\d+)", h.get("strict-transport-security", ""))
+        check("HSTS max-age >= 31536000 (1 ano)",
+              bool(m_hsts) and int(m_hsts.group(1)) >= 31536000,
+              h.get("strict-transport-security", ""))
         check("X-Content-Type-Options nosniff",
               h.get("x-content-type-options", "").lower() == "nosniff")
-        check("Referrer-Policy no-referrer",
-              h.get("referrer-policy", "").lower() == "no-referrer")
+        check("Referrer-Policy restritiva",
+              h.get("referrer-policy", "").lower() in
+              ("no-referrer", "strict-origin-when-cross-origin", "same-origin"),
+              h.get("referrer-policy", ""))
     except Exception as e:
         check("headers de seguranca legiveis", False, str(e)[:150])
 
     # --- paginas e arquivos
-    for path in ["/links.html", "/privacidade.html", "/robots.txt", "/sitemap.xml"]:
+    for path in ["/links", "/privacidade", "/robots.txt", "/sitemap.xml"]:
         try:
             status, _ = fetch_bytes(SITE + path, timeout=30)
             check(f"{path} responde 200", status == 200, f"status {status}")
@@ -297,11 +389,16 @@ def live_checks(root):
             check(f"{path} responde 200", False, f"HTTP {e.code}")
         except Exception as e:
             check(f"{path} responde 200", False, str(e)[:120])
-    check("hero-bg.mp4 responde 200 (HEAD)", head_or_get(SITE + "/hero-bg.mp4") == 200)
+    check("hero-cs2.mp4 responde 200 (HEAD)", head_or_get(SITE + "/hero-cs2.mp4") == 200)
+    # soft-404: URL inexistente tem que responder 404 de verdade
+    check("URL inexistente responde 404 (sem soft-404)",
+          head_or_get(SITE + "/pagina-que-nao-existe-ci") == 404)
 
-    # --- downloads e links de pagamento
-    check("download gratis responde 200 (HEAD)", head_or_get(FREE_URL) == 200)
-    check("download completo responde 200 (HEAD)", head_or_get(FULL_URL) == 200)
+    # --- downloads e links de pagamento (versao derivada do index)
+    check("versao derivada do index p/ checks ao vivo", derive_downloads(root),
+          f"versao detectada: {SITE_VERSION}")
+    check("download gratis responde 200 (HEAD)", bool(FREE_URL) and head_or_get(FREE_URL) == 200)
+    check("download completo responde 200 (HEAD)", bool(FULL_URL) and head_or_get(FULL_URL) == 200)
     check("link Mensal (mpago.la) resolve", head_or_get(MENSAL) == 200)
     check("link Vitalicio (mpago.la) resolve", head_or_get(VITALICIO) == 200)
 
@@ -324,7 +421,9 @@ def live_checks(root):
               and bool(re.fullmatch(r"[0-9a-f]{64}", versao.get("build_full", ""))))
         check("/versao.url e o download completo",
               versao.get("url") == FULL_URL, versao.get("url", ""))
-        check("/versao e 1.2.1", versao.get("versao") == "1.2.1", versao.get("versao", ""))
+        check("/versao bate com a versao do index",
+              versao.get("versao") == SITE_VERSION,
+              f"servidor={versao.get('versao', '')} index={SITE_VERSION}")
     except Exception as e:
         check("/versao responde 200", False, str(e)[:150])
 
