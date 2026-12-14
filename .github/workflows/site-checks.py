@@ -316,10 +316,16 @@ def normalize_cloudflare(html):
     html = re.sub(r'<(?:link|img|iframe)\b[^>]*\/cdn-cgi\/[^>]*>', '', html, flags=re.I)
     # atributos data-cf-* injetados (beacon/rocket/mirage)
     html = re.sub(r'\sdata-cf-[a-z-]+="[^"]*"', '', html, flags=re.I)
-    # e-mail ofuscado: ancora/span viram o placeholder do e-mail original
-    html = re.sub(r'href="/cdn-cgi/l/email-protection#[0-9a-fA-F]+"', 'href="mailto:__EMAIL__"', html)
+    # e-mail ofuscado: a Cloudflare troca mailto e e-mail em texto puro por
+    # ancora/span __cf_email__ (com ou sem #hash no href); tudo vira o
+    # mesmo placeholder, incluindo ancora local cujo texto e o e-mail
+    html = re.sub(r'href="/cdn-cgi/l/email-protection(?:#[0-9a-fA-F]+)?"', 'href="mailto:__EMAIL__"', html)
     html = re.sub(r'<span\b[^>]*class="[^"]*__cf_email__[^"]*"[^>]*>.*?</span>', '__EMAIL__', html, flags=re.I | re.S)
     html = re.sub(r'[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}', '__EMAIL__', html)
+    html = re.sub(r'<a\b[^>]*href="mailto:__EMAIL__"[^>]*>\s*(?:__EMAIL__|\[email[^\]]*\])\s*</a>', '__EMAIL__', html, flags=re.I)
+    html = re.sub(r'\sdata-cfemail="[0-9a-fA-F]+"', '', html, flags=re.I)
+    html = re.sub(r'\s*__cf_email__', '', html)
+    html = re.sub(r'\sclass=""', '', html)
     # espacos: remocoes/injecoes nao podem quebrar a comparacao
     return re.sub(r'\s+', ' ', html).strip()
 
