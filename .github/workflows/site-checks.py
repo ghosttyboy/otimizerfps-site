@@ -300,15 +300,45 @@ def static_checks(root):
 
 # ---------------------------------------------------------------- live
 
+def normalize_cloudflare(html):
+    """Remove o que a Cloudflare injeta/reescreve no HTML servido.
+
+    Sem isso o index ao vivo NUNCA bate byte a byte com o do repo
+    (scripts email-decode/challenge-platform/beacon + e-mail ofuscado)
+    e o job ao vivo estoura o timeout mesmo com o deploy ja no ar
+    (run #168). Aplica a MESMA normalizacao nos dois lados.
+    """
+    # scripts injetados: email-decode, challenge-platform, Web Analytics
+    html = re.sub(r'<script\b[^>]*(?:/cdn-cgi/|static\.cloudflareinsights\.com)[^>]*>.*?</script>', '', html, flags=re.I | re.S)
+    # script inline do challenge-platform (__CF$cv$params)
+    html = re.sub(r'<script\b[^>]*>(?:(?!</script>).)*__CF\$cv\$params(?:(?!</script>).)*</script>', '', html, flags=re.I | re.S)
+    # outras tags injetadas apontando para /cdn-cgi/
+    html = re.sub(r'<(?:link|img|iframe)\b[^>]*\/cdn-cgi\/[^>]*>', '', html, flags=re.I)
+    # atributos data-cf-* injetados (beacon/rocket/mirage)
+    html = re.sub(r'\sdata-cf-[a-z-]+="[^"]*"', '', html, flags=re.I)
+    # e-mail ofuscado: ancora/span viram o placeholder do e-mail original
+    html = re.sub(r'href="/cdn-cgi/l/email-protection#[0-9a-fA-F]+"', 'href="mailto:__EMAIL__"', html)
+    html = re.sub(r'<span\b[^>]*class="[^"]*__cf_email__[^"]*"[^>]*>.*?</span>', '__EMAIL__', html, flags=re.I | re.S)
+    html = re.sub(r'[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}', '__EMAIL__', html)
+    # espacos: remocoes/injecoes nao podem quebrar a comparacao
+    return re.sub(r'\s+', ' ', html).strip()
+
+
 def wait_for_deploy_sync(root, timeout_s=600):
     """Aguarda o site ao vivo servir o mesmo index.html do repo (pos-push/Cloudflare Pages)."""
-    local_sha = hashlib.sha256((root / "index.html").read_bytes()).hexdigest()
+    local = normalize_cloudflare((root / "index.html").read_text(encoding="utf-8"))
     deadline = time.time() + timeout_s
+    reported = False
     while True:
         try:
             status, body = fetch_bytes(SITE + "/", timeout=30)
-            if status == 200 and hashlib.sha256(body).hexdigest() == local_sha:
+            live = normalize_cloudflare(body.decode("utf-8", errors="ignore"))
+            if status == 200 and live == local:
                 return True
+            if status == 200 and not reported:
+                reported = True
+                i = next((k for k in range(min(len(local), len(live))) if local[k] != live[k]), min(len(local), len(live)))
+                print(f"    sync: repo={len(local)} chars ao vivo={len(live)} chars, 1a diferenca em {i}: repo={local[max(0, i - 40):i + 80]!r} ao vivo={live[max(0, i - 40):i + 80]!r}", flush=True)
         except Exception:
             pass
         if time.time() > deadline:
