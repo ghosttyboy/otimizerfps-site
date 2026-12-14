@@ -285,17 +285,15 @@
     var busca = document.getElementById("expBusca");
     var count = document.getElementById("expCount");
     var vazio = document.getElementById("expVazio");
-    var catAtual = "todas", acessoAtual = "todas";
+    var catAtual = "todas";
     function norm(s){ return (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
     function aplicar(){
       var q = norm(busca.value.trim());
       var visiveis = 0;
       cards.forEach(function(c){
         var okCat = catAtual === "todas" || c.getAttribute("data-cat") === catAtual;
-        var gratis = c.getAttribute("data-gratis") === "1";
-        var okAcesso = acessoAtual === "todas" || (acessoAtual === "gratis" ? gratis : !gratis);
         var okBusca = !q || norm(c.getAttribute("data-nome") + " " + c.textContent).indexOf(q) !== -1;
-        var ok = okCat && okAcesso && okBusca;
+        var ok = okCat && okBusca;
         c.hidden = !ok;
         if (ok) visiveis++;
       });
@@ -306,13 +304,6 @@
       b.addEventListener("click", function(){
         catAtual = b.getAttribute("data-cat");
         document.querySelectorAll("#expCats .exp-chip").forEach(function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
-        aplicar();
-      });
-    });
-    document.querySelectorAll("#expAcesso .exp-chip").forEach(function(b){
-      b.addEventListener("click", function(){
-        acessoAtual = b.getAttribute("data-acesso");
-        document.querySelectorAll("#expAcesso .exp-chip").forEach(function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
         aplicar();
       });
     });
