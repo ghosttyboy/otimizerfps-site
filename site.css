@@ -303,6 +303,7 @@ main section[id]{ scroll-margin-top:140px; }
 .game-cover{ position:relative; overflow:hidden; margin:-24px -24px 0; padding:22px 22px 18px; min-height:138px; display:flex; flex-direction:column; justify-content:flex-end; background:linear-gradient(180deg, color-mix(in srgb, var(--gc) 88%, #ffffff 12%), color-mix(in srgb, var(--gc) 55%, #000000 45%)); border-bottom:1px solid color-mix(in srgb, var(--gc) 45%, transparent); }
 .game-cover::before{ content:""; position:absolute; inset:0; z-index:1; background:linear-gradient(180deg, rgba(4,8,20,.08) 0%, rgba(4,8,20,.38) 55%, rgba(4,8,20,.82) 100%), linear-gradient(115deg, transparent 52%, rgba(255,255,255,.13) 52%, rgba(255,255,255,.13) 66%, transparent 66%), radial-gradient(130px 130px at 88% 14%, rgba(255,255,255,.22), transparent 70%); }
 .game-cover::after{ content:""; position:absolute; width:150px; height:150px; border:2px solid rgba(255,255,255,.16); border-radius:50%; right:-42px; top:-62px; z-index:1; }
+.game-cover picture{ display:contents; }
 .game-img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0; pointer-events:none; }
 .gc-mono{ position:relative; z-index:2; font-family:"Space Grotesk",sans-serif; font-weight:700; font-size:3.4rem; line-height:.95; letter-spacing:-.02em; color:#fff; text-shadow:0 2px 14px rgba(0,0,0,.35); }
 .gc-name{ position:relative; z-index:2; font-family:"Space Grotesk",sans-serif; font-weight:600; font-size:.8rem; letter-spacing:.22em; color:rgba(255,255,255,.92); margin-top:6px; }
@@ -417,9 +418,6 @@ main section[id]{ scroll-margin-top:140px; }
 .exp-detalhe{ margin-top:14px; border-top:1px dashed var(--line); padding-top:12px; display:grid; gap:8px; font-size:.92rem; color:var(--ink2); }
 .exp-detalhe b{ color:var(--ink); }
 .exp-nota{ font-size:.86rem; background:var(--warn-bg); border:1px solid rgba(245,158,11,.3); border-radius:10px; padding:10px 12px; color:var(--ink); }
-.tag-gratis{ background:rgba(34,211,238,.14); color:var(--cyan-strong); border:1px solid rgba(34,211,238,.45); }
-.tag-pago{ display:inline-flex; align-items:center; gap:4px; background:rgba(139,92,246,.18); color:var(--violet-strong); border:1px solid rgba(167,139,250,.55); border-radius:6px; }
-.tag-pago svg{ width:10px; height:10px; stroke:currentColor; fill:none; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; flex:none; }
 .exp-vazio{ display:none; color:var(--ink2); font-size:.98rem; padding:18px 4px; }
 
 /* ---------- Segurança ---------- */
@@ -1071,3 +1069,14 @@ body.menu-locked{ overflow:hidden; }
 .u12{margin-top:12px}
 .u13{font-size:.85rem;font-weight:600;margin-bottom:8px}
 .u-flexwrap{display:flex;flex-wrap:wrap;gap:10px}
+
+/* Mobile (14/12): video do heroi em faixa 16:9 no topo, nao cover na hero inteira.
+   Em retrato o cover recortava so o meio do 1920x1080 e ampliava = qualidade
+   despencava no celular. A faixa usa o quadro inteiro, nitido, sem recomprimir. */
+@media (max-width:640px){
+  .hero-poster,.hero-clip{ inset:auto; top:0; left:0; right:0; width:100%; height:min(56.25vw,420px); object-fit:cover; object-position:center 38%;
+    -webkit-mask-image:linear-gradient(180deg,#000 68%,transparent 100%); mask-image:linear-gradient(180deg,#000 68%,transparent 100%); }
+  .hero-shade{ inset:auto; top:0; left:0; right:0; height:min(56.25vw,420px);
+    background:linear-gradient(180deg, rgba(7,11,20,.42) 0%, rgba(8,13,27,.30) 52%, rgba(9,15,32,.92) 100%); }
+  .orb{ opacity:.28; }
+}
