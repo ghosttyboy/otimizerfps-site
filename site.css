@@ -1070,13 +1070,81 @@ body.menu-locked{ overflow:hidden; }
 .u13{font-size:.85rem;font-weight:600;margin-bottom:8px}
 .u-flexwrap{display:flex;flex-wrap:wrap;gap:10px}
 
-/* Mobile (14/12): video do heroi em faixa 16:9 no topo, nao cover na hero inteira.
-   Em retrato o cover recortava so o meio do 1920x1080 e ampliava = qualidade
-   despencava no celular. A faixa usa o quadro inteiro, nitido, sem recomprimir. */
+/* Layout B mobile (escolhido pelo Bernardo em 14/12): imagem protagonista.
+   Uma barra só no topo sobre a imagem, título branco alinhado à esquerda com
+   "melhor." em azul, uma ação principal e a barra inferior flutuante com o
+   chat dentro dela. No celular não baixa vídeo do herói (app.js): só o poster
+   leve — era o vídeo Full HD que deixava a página lenta no mobile.
+   Desktop não muda: tudo aqui vive dentro de max-width:640px. */
+.mobile-only-inline{ display:none; }
+.nav-panel a.nav-panel-mobile-only{ display:none; }
 @media (max-width:640px){
-  .hero-poster,.hero-clip{ inset:auto; top:0; left:0; right:0; width:100%; height:min(56.25vw,420px); object-fit:cover; object-position:center 38%;
-    -webkit-mask-image:linear-gradient(180deg,#000 68%,transparent 100%); mask-image:linear-gradient(180deg,#000 68%,transparent 100%); }
-  .hero-shade{ inset:auto; top:0; left:0; right:0; height:min(56.25vw,420px);
-    background:linear-gradient(180deg, rgba(7,11,20,.42) 0%, rgba(8,13,27,.30) 52%, rgba(9,15,32,.92) 100%); }
-  .orb{ opacity:.28; }
+  body{ padding-bottom:88px; }
+  main section[id]{ scroll-margin-top:92px; }
+  .hide-mobile-inline{ display:none; }
+  .mobile-only-inline{ display:inline; }
+
+  /* Uma barra só: some a segunda barra de seções (links vão pro menu). */
+  .section-nav{ display:none; }
+  .nav{ padding:10px 0 0; }
+  .nav .wrap{ padding:0 16px; }
+  .nav-in{ gap:8px; padding:6px 2px; background:linear-gradient(180deg, rgba(5,10,26,.62), rgba(5,10,26,.16)); border-color:transparent; box-shadow:none; }
+  .brand{ font-size:1.08rem; text-shadow:0 1px 10px rgba(3,8,24,.65); }
+  .brand .pad{ width:36px; height:36px; background:rgba(8,15,34,.88); }
+  .nav-links{ margin-left:auto; }
+  .nav-links a.btn-lime{ min-height:40px; padding:8px 15px; border-radius:999px; background:rgba(13,28,60,.9); border:1px solid rgba(96,165,250,.65); box-shadow:none; text-transform:capitalize; }
+  .nav-links a.btn-lime::after{ display:none; }
+  .nav-toggle{ width:42px; height:42px; min-height:42px; background:transparent; border-color:transparent; }
+  .nav-panel{ margin:8px 14px 0; background:rgba(8,13,27,.98); }
+  .nav-panel.open a.nav-panel-mobile-only{ display:flex; }
+
+  /* Herói: imagem cheia atrás da barra, degradê escuro controlado. */
+  .hero{ margin-top:-62px; padding-top:clamp(252px,35svh,306px); }
+  .hero-poster{ inset:auto; top:0; left:0; right:0; width:100%; height:clamp(470px,62svh,560px); object-fit:cover; object-position:center 34%;
+    -webkit-mask-image:linear-gradient(180deg,#000 72%,transparent 100%); mask-image:linear-gradient(180deg,#000 72%,transparent 100%); }
+  .hero-clip{ display:none; }
+  .hero-shade{ inset:auto; top:0; left:0; right:0; height:clamp(470px,62svh,560px);
+    background:
+      linear-gradient(90deg, rgba(5,10,26,.42) 0%, rgba(5,10,26,0) 62%),
+      linear-gradient(180deg, rgba(5,10,26,.52) 0%, rgba(5,10,26,.08) 34%, rgba(5,10,26,.62) 72%, var(--bg) 100%); }
+  .orb{ opacity:.18; }
+  .hero > .wrap{ padding:0 18px; }
+  .hero-center{ text-align:left; margin:0; max-width:none; }
+  .hero .kicker{ background:rgba(5,10,26,.72); border:1px solid rgba(125,211,252,.65); border-radius:999px; padding:7px 12px; color:#a5dcff; font-size:.68rem; letter-spacing:.11em; }
+  .hero .kicker::before{ display:none; }
+  .hero .kicker-product, .hero .kicker-dot{ display:none; }
+  .hero .kicker-windows::after{ content:" · PC gamer"; }
+  .hero h1{ font-size:clamp(2.35rem,10.2vw,3rem); line-height:1.02; letter-spacing:-.035em; text-transform:none; color:#ffffff; background:none; -webkit-text-fill-color:#ffffff; margin:18px 0 16px; max-width:11ch; text-shadow:0 2px 18px rgba(3,8,24,.55); }
+  .hero-title-accent{ color:#38bdf8; -webkit-text-fill-color:#38bdf8; }
+  .hero .sub{ font-size:1.02rem; line-height:1.55; color:#c7d7f2; margin:0; max-width:34rem; text-shadow:0 1px 12px rgba(3,8,24,.6); }
+  .hero-ctas{ margin:26px 0 12px; max-width:none; gap:8px; }
+  .hero-ctas .btn-lime{ min-height:56px; border-radius:14px; font-size:1rem; }
+  .hero-ctas .btn-ghost{ min-height:44px; padding:8px 12px; color:#a5dcff; font-size:.96rem; text-underline-offset:4px; }
+  .hero-points{ justify-content:flex-start; gap:8px; margin-top:8px; }
+  .hero-points span{ background:rgba(13,26,56,.92); border:1px solid var(--line); border-radius:999px; padding:7px 11px; font-size:.8rem; }
+  .hero-points span:first-child{ display:none; }
+  .hero-points b{ color:#34d399; }
+  .mock-wrap{ margin-top:38px; }
+
+  /* Cards de jogos do herói: imagem de verdade (mesmos arquivos leves dos
+     presets, já em cache) em grade de 2 colunas — nada de card vazio gigante. */
+  .hero-games{ grid-template-columns:1fr 1fr; gap:10px; margin:36px 0 44px; }
+  .hgame{ min-height:112px; padding:14px; animation:none; background-size:cover; background-position:center; }
+  .hgame:nth-child(1){ background-image:linear-gradient(180deg, rgba(5,10,26,.08), rgba(5,10,26,.88) 78%), url("preset-cs2.webp"); }
+  .hgame:nth-child(2){ background-image:linear-gradient(180deg, rgba(5,10,26,.08), rgba(5,10,26,.88) 78%), url("preset-valorant.webp"); }
+  .hgame:nth-child(3){ background-image:linear-gradient(180deg, rgba(5,10,26,.08), rgba(5,10,26,.88) 78%), url("preset-fortnite.webp"); }
+  .hgame:nth-child(4){ background-image:linear-gradient(180deg, rgba(5,10,26,.08), rgba(5,10,26,.88) 78%), url("preset-fivem.webp"); }
+  .hgame:nth-child(5){ grid-column:1 / -1; min-height:104px; background-image:linear-gradient(180deg, rgba(5,10,26,.08), rgba(5,10,26,.88) 78%), url("preset-aaa.webp"); }
+  .hgame .hg-mark{ top:10px; right:12px; font-size:1.35rem; color:rgba(255,255,255,.55); text-shadow:0 1px 10px rgba(3,8,24,.7); }
+  .hgame .hg-name{ color:#ffffff; font-size:1.12rem; text-shadow:0 1px 10px rgba(3,8,24,.75); }
+  .hgame .hg-tag{ color:#dbeafe; font-size:.74rem; text-shadow:0 1px 8px rgba(3,8,24,.8); }
+
+  /* Barra inferior flutuante com o chat dentro, sem sobreposição. */
+  .mobile-dl-bar{ left:12px; right:12px; bottom:12px; min-height:56px; border-radius:18px; justify-content:flex-start; padding:0 68px 0 18px; background:rgba(13,28,60,.97); border:1px solid rgba(96,165,250,.55); box-shadow:0 14px 34px rgba(3,0,24,.55); font-size:.98rem; }
+  .chat-fab{ bottom:16px; right:18px; width:48px; height:48px; min-height:48px; background:#2563eb; border-color:rgba(147,197,253,.65); box-shadow:none; }
+  .sendlink-sheet{ bottom:80px; }
+  .chat-panel{ bottom:80px; }
+  .to-top{ right:14px; bottom:84px; }
+  .toast{ bottom:84px; }
+  footer{ padding-bottom:calc(104px + env(safe-area-inset-bottom, 0px)); }
 }
