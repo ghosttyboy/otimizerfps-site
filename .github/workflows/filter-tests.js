@@ -2,18 +2,18 @@
 /**
  * Testes do filtro looksSensitive do site OtimizerFPS.
  *
- * Extrai as DUAS definicoes de looksSensitive do index.html (chat de suporte
+ * Extrai as DUAS definicoes de looksSensitive de app.js/chat.js (chat de suporte
  * e IA) e roda a mesma tabela de casos contra as duas. O filtro NUNCA pode
  * deixar passar dado sensivel, e perguntas normais NUNCA podem ser bloqueadas.
  *
- * Uso: node filter-tests.js [caminho/para/index.html]
+ * Uso: node filter-tests.js [raiz-do-site]  (le app.js + chat.js da raiz)
  * Sem dependencias. Saida 0 = tudo certo; 1 = alguma falha.
  */
 const fs = require('fs');
 const path = require('path');
 
-const htmlPath = process.argv[2] || path.resolve(__dirname, '..', '..', 'index.html');
-const html = fs.readFileSync(htmlPath, 'utf8');
+const root = process.argv[2] || path.resolve(__dirname, '..', '..');
+const html = ['app.js','chat.js'].map(f => fs.readFileSync(path.join(root, f), 'utf8')).join('\n');
 
 function extractFunctions(src) {
   const marker = 'function looksSensitive(t){';
