@@ -300,7 +300,7 @@
         if (ok) visiveis++;
       });
       count.textContent = "Mostrando " + visiveis + " de " + cards.length + " otimizações";
-      vazio.style.display = visiveis === 0 ? "" : "none";
+      vazio.style.display = visiveis === 0 ? "block" : "none";
     }
     document.querySelectorAll("#expCats .exp-chip").forEach(function(b){
       b.addEventListener("click", function(){
@@ -413,8 +413,15 @@
     document.body.style.overflow = "";
     if (lastFocus) lastFocus.focus();
   }
+  /* Os CTA de compra são <a> para o checkout (funcionam sem JS); com JS o
+     clique normal abre o modal de resumo. Ctrl/Cmd/clique do meio seguem o
+     link direto, como qualquer link. */
   document.querySelectorAll("[data-buy]").forEach(function(btn){
-    btn.addEventListener("click", function(){ openModal(btn.getAttribute("data-buy")); });
+    btn.addEventListener("click", function(e){
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      e.preventDefault();
+      openModal(btn.getAttribute("data-buy"));
+    });
   });
   document.getElementById("closeModal").addEventListener("click", closeModal);
   document.getElementById("cancelModal").addEventListener("click", closeModal);
@@ -854,7 +861,7 @@
   document.getElementById("chatEmailBtn").addEventListener("click", function(){
     var body = "Nome: " + visitor.name + "\nE-mail: " + visitor.email + "\n\n" + transcript.join("\n\n");
     var a = document.createElement("a");
-    a.href = "mailto:?subject=" + encodeURIComponent("Suporte OtimizerFPS — " + visitor.name) + "&body=" + encodeURIComponent(body);
+    a.href = "mailto:ghosttyboyy229@gmail.com?subject=" + encodeURIComponent("Suporte OtimizerFPS — " + visitor.name) + "&body=" + encodeURIComponent(body);
     document.body.appendChild(a); a.click(); a.remove();
   });
 
