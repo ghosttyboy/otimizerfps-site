@@ -28,12 +28,13 @@ LICENSE = "https://otimizerfps-licencas.onrender.com"
 # index.html (vX.Y.Z-gratis). Hardcode aqui apodrece a cada release
 # (foi o que quebrou o CI nas eras v1.0 e 1.5.0).
 FREE_URL = None
+FREE_EXE_URL = None
 FULL_URL = None
 SITE_VERSION = None
 
 
 def derive_downloads(root):
-    global FREE_URL, FULL_URL, SITE_VERSION
+    global FREE_URL, FREE_EXE_URL, FULL_URL, SITE_VERSION
     html = (root / "index.html").read_text(encoding="utf-8")
     m = re.search(r"https://github\.com/ghosttyboy/otimizerfps-site/releases/download/"
                   r"v(\d+\.\d+\.\d+)-gratis/OtimizerFPS-Setup\.exe", html)
@@ -41,6 +42,12 @@ def derive_downloads(root):
         return False
     SITE_VERSION = m.group(1)
     FREE_URL = m.group(0)
+    # build_fd do /versao e o hash do OtimizerFPS.exe gratis (portatil),
+    # NAO do OtimizerFPS-Setup.exe que o index linka. Comparar o Setup
+    # com build_fd falhava sempre (442ef4f2... x 16147296... em 1.5.2,
+    # provado 15/12/2026 contra digest da release e /versao ao vivo).
+    FREE_EXE_URL = ("https://github.com/ghosttyboy/otimizerfps-site/releases/download/"
+                    f"v{SITE_VERSION}-gratis/OtimizerFPS.exe")
     FULL_URL = ("https://github.com/ghosttyboy/otimizerfps-site/releases/download/"
                 f"v{SITE_VERSION}/OtimizerFPS.exe")
     return True
@@ -477,7 +484,7 @@ def live_checks(root):
     # --- hashes do /versao batem com os exes das releases
     if versao.get("build_fd") and versao.get("build_full"):
         try:
-            fd_sha = sha256_streaming(FREE_URL)
+            fd_sha = sha256_streaming(FREE_EXE_URL)
             check("hash do exe gratis bate com build_fd", fd_sha == versao["build_fd"],
                   f"release={str(fd_sha)[:12]} servidor={versao['build_fd'][:12]}")
         except Exception as e:
