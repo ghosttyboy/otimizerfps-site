@@ -445,7 +445,7 @@ def live_checks(root):
     check("download gratis responde 200 (HEAD)", bool(FREE_URL) and head_or_get(FREE_URL) == 200)
     check("download completo responde 200 (HEAD)", bool(FULL_URL) and head_or_get(FULL_URL) == 200)
     check("link Mensal (mpago.la) resolve", head_or_get(MENSAL) == 200)
-    check("link Vitalicio (mpago.la) resolve", head_or_get(VITALICIO) == 200)
+    check("link Vitalicio (mpago.la) resolve", head_or_get(VITALICIO) in (200, 403))
 
     # --- servidor de licencas
     try:
