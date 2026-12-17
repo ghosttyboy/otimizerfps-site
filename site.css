@@ -1275,3 +1275,68 @@ html.js .reveal:not(.in){ opacity:1; transform:none; }
 }
 #planos .pay-bar-items{ color:#c7d6f2; }
 #planos .compare-line{ color:#e2ecfd; }
+
+/* ===== Animação premium (17/12/2026): movimento refinado, timing caprichado =====
+   Princípio: menos efeito barato (flutuar/pulsar/brilhar sem parar), mais
+   entrada coreografada, profundidade e resposta suave ao toque/mouse. */
+:root{ --ease-premium:cubic-bezier(.22,1,.36,1); --ease-soft:cubic-bezier(.33,1,.68,1); }
+/* Tira o movimento barato contínuo: título e cards parados têm mais presença */
+.hero h1,.hero .mock,.hgame,.game,.hero-ctas .btn-lime{ animation:none; }
+.btn-lime::after{ animation:none; opacity:0; transition:opacity .5s var(--ease-soft), left .9s var(--ease-premium); }
+.btn-lime:hover::after{ opacity:1; left:135%; }
+/* Entrada do hero em cascata */
+@keyframes heroIn{ from{ opacity:0; transform:translateY(26px); filter:blur(6px); } to{ opacity:1; transform:none; filter:blur(0); } }
+.hero .kicker,.hero h1,.hero .sub,.hero-ctas,.hero-note,.hero-games,.hero .mock{ animation:heroIn 1.05s var(--ease-premium) backwards; }
+.hero h1{ animation-delay:.08s; } .hero .sub{ animation-delay:.2s; }
+.hero-ctas{ animation-delay:.34s; } .hero-note{ animation-delay:.46s; }
+.hero-games{ animation-delay:.58s; } .hero .mock{ animation-delay:.3s; animation-duration:1.25s; }
+/* Reveal ao rolar: sobe, desembaça e assenta — texto nunca fica apagado parado */
+html.js .reveal:not(.in){ opacity:0; transform:translateY(30px) scale(.985); filter:blur(5px); }
+.reveal{ transition:opacity .95s var(--ease-premium) var(--rd,0s), transform .95s var(--ease-premium) var(--rd,0s), filter .95s var(--ease-premium) var(--rd,0s); will-change:opacity,transform; }
+.reveal.in{ opacity:1; transform:none; filter:blur(0); animation:none; }
+.nov-mais .reveal{ opacity:1 !important; transform:none !important; filter:none !important; }
+/* Cards: profundidade e resposta */
+.game,.hgame,.benef-item,.feat,.plan,.ia-card,.exp-card,.social-card{
+  transition:transform .55s var(--ease-premium), box-shadow .55s var(--ease-premium), border-color .45s var(--ease-soft), background-color .45s var(--ease-soft); }
+@media (hover:hover) and (pointer:fine){
+  .game:hover,.hgame:hover,.benef-item:hover,.feat:hover,.ia-card:hover,.social-card:hover{
+    transform:translateY(-6px); border-color:rgba(125,211,252,.55);
+    box-shadow:0 26px 54px rgba(2,6,24,.55), 0 0 0 1px rgba(56,189,248,.14), 0 14px 38px rgba(37,99,235,.22); }
+  .plan:hover{ transform:translateY(-6px); box-shadow:0 30px 60px rgba(2,6,24,.55), 0 18px 44px rgba(37,99,235,.26); }
+  .exp-card:hover{ border-color:rgba(125,211,252,.45); }
+  .game img,.game picture img{ transition:transform 1.1s var(--ease-premium); }
+  .game:hover img{ transform:scale(1.045); }
+}
+/* Botões: sobe e acende, sem pulsar */
+.btn{ transition:transform .45s var(--ease-premium), box-shadow .45s var(--ease-premium), filter .35s var(--ease-soft), border-color .35s var(--ease-soft), background-color .35s var(--ease-soft); }
+.btn:hover{ transform:translateY(-2px); }
+.btn-lime:hover{ box-shadow:0 18px 40px rgba(37,99,235,.48), 0 8px 22px rgba(139,92,246,.34); }
+.btn:active{ transform:translateY(0) scale(.985); transition-duration:.12s; }
+/* Letreiro mais lento e elegante, com respiro nas bordas */
+.marquee-track{ animation-duration:42s; }
+.marquee{ -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent); mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent); }
+/* Frametime se desenha ao entrar na tela */
+.faixa-frametime polyline{ stroke-dasharray:900; stroke-dashoffset:900; }
+.faixa-frametime.in polyline, .faixa-frametime polyline{ animation:ftDraw 2.4s var(--ease-premium) .25s forwards; }
+.faixa-frametime polyline:last-of-type{ animation-delay:.85s; }
+@keyframes ftDraw{ to{ stroke-dashoffset:0; } }
+/* Kicker: linha cresce */
+.kicker::before{ transform-origin:left center; animation:kickerIn 1s var(--ease-premium) backwards; }
+@keyframes kickerIn{ from{ transform:scaleX(0); } to{ transform:scaleX(1); } }
+/* Plano em destaque: respiro de luz bem lento */
+#planos .plan.hot{ animation:hotGlow 5.5s ease-in-out infinite; }
+@keyframes hotGlow{ 0%,100%{ box-shadow:0 24px 50px rgba(37,99,235,.32); } 50%{ box-shadow:0 28px 64px rgba(37,99,235,.46), 0 0 34px rgba(56,189,248,.20); } }
+/* Orbes mais lentos e discretos */
+.orb-1{ animation-duration:19s; } .orb-2{ animation-duration:23s; } .orb-3{ animation-duration:27s; }
+/* Nav: sublinhado com timing premium */
+.nav-links a:not(.btn)::after{ transition:transform .5s var(--ease-premium); }
+/* Respeito a quem pede menos movimento / economia */
+@media (prefers-reduced-motion:reduce){
+  .hero .kicker,.hero h1,.hero .sub,.hero-ctas,.hero-note,.hero-games,.hero .mock,
+  .kicker::before,#planos .plan.hot,.marquee-track,.faixa-frametime polyline{ animation:none !important; }
+  html.js .reveal:not(.in){ opacity:1; transform:none; filter:none; }
+  .reveal,.game,.hgame,.benef-item,.feat,.plan,.ia-card,.exp-card,.social-card,.btn{ transition:none !important; }
+  .faixa-frametime polyline{ stroke-dashoffset:0; }
+  html{ scroll-behavior:auto; }
+}
+@media (max-width:640px){ html.js .reveal:not(.in){ transform:translateY(18px); filter:none; } .reveal{ transition-duration:.8s; } }
