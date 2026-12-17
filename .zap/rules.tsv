@@ -83,3 +83,27 @@
 # nenhum JS lê location.search; o form só monta mailto/WhatsApp com
 # encodeURIComponent. Confirmado nas runs 47864493004 e 47871753073.
 10031	IGNORE	.*
+
+# --- Rodada 16/12/2026 (run 190): WARN restantes conferidos URL a URL ---
+# Nossas rotas (home, /privacidade, /links, /404, JS/CSS) ja servem CSP,
+# HSTS, nosniff e Permissions-Policy pelo _headers (conferido com curl).
+# Os avisos de header que sobram sao de recurso de terceiro que o site
+# carrega (Google Fonts, beacon do Cloudflare Web Analytics, script
+# email-decode que o proprio Cloudflare injeta em /cdn-cgi/) e do
+# redirect 301 www->raiz (sem header; o destino tem todos). Nao
+# controlamos header de terceiro. Escopo fechado por host: se um header
+# sumir das NOSSAS rotas, o ZAP volta a apitar (comportamento certo).
+# 10035 HSTS / 10038 CSP / 10021 nosniff / 10063 Permissions-Policy:
+10035	IGNORE	.*(www\.otimizerfps\.com\.br|fonts\.googleapis\.com|fonts\.gstatic\.com|static\.cloudflareinsights\.com|/cdn-cgi/).*
+10038	IGNORE	.*(www\.otimizerfps\.com\.br|fonts\.googleapis\.com|fonts\.gstatic\.com|static\.cloudflareinsights\.com|/cdn-cgi/).*
+10021	IGNORE	.*(www\.otimizerfps\.com\.br|fonts\.googleapis\.com|fonts\.gstatic\.com|static\.cloudflareinsights\.com|/cdn-cgi/).*
+10063	IGNORE	.*(www\.otimizerfps\.com\.br|fonts\.googleapis\.com|fonts\.gstatic\.com|static\.cloudflareinsights\.com|/cdn-cgi/).*
+# 10017 — JS de outro dominio: beacon do Cloudflare Web Analytics
+# (static.cloudflareinsights.com, unico script externo, permitido na CSP,
+# medicao agregada sem cookie) e email-decode injetado pelo Cloudflare.
+10017	IGNORE	.*(static\.cloudflareinsights\.com|/cdn-cgi/).*
+# 10098 — CORS aberto (ACAO *): nas nossas rotas foi fechado no _headers
+# (Access-Control-Allow-Origin so do proprio dominio). O que sobra e de
+# terceiro (Google Fonts e beacon servem ACAO * por desenho, e assim que
+# fonte/analytics cross-origin funcionam).
+10098	IGNORE	.*(fonts\.googleapis\.com|fonts\.gstatic\.com|static\.cloudflareinsights\.com).*
