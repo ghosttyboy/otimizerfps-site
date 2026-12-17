@@ -314,31 +314,6 @@
     aplicar();
   })();
 
-  /* Animated score ring + FPS counter in the app mock */
-  var scoreNum = document.getElementById("scoreNum");
-  var ring = document.getElementById("ringArc");
-  var targetScore = 79, circ = 283;
-  function animate(){
-    if (reduce) { scoreNum.textContent = targetScore; ring.style.strokeDashoffset = circ * (1 - targetScore/100); return; }
-    var start = null, dur = 1400;
-    function frame(ts){
-      if (!start) start = ts;
-      var p = Math.min((ts - start) / dur, 1);
-      var ease = 1 - Math.pow(1 - p, 3);
-      scoreNum.textContent = Math.round(targetScore * ease);
-      ring.style.strokeDashoffset = circ * (1 - (targetScore * ease) / 100);
-      if (p < 1) requestAnimationFrame(frame);
-    }
-    requestAnimationFrame(frame);
-  }
-  var hero = document.querySelector(".mock");
-  if ("IntersectionObserver" in window) {
-    var io2 = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){ if (e.isIntersecting) { animate(); io2.disconnect(); } });
-    }, { threshold: 0.3 });
-    io2.observe(hero);
-  } else { animate(); }
-
   /* Contadores animados: números de destaque (data-count) contam de 0 ao valor final ao entrar na tela */
   var counters = document.querySelectorAll("[data-count]");
   function runCounter(el){

@@ -1390,3 +1390,7 @@ html.js .reveal:not(.in){ opacity:0; transform:translateY(30px) scale(.985); fil
   .social-band{ padding:36px 0; }
   .sec-head{ margin-bottom:22px; }
 }
+
+/* foto real do app no topo (17/12) */
+.mock-wrap .prova-app{ margin-top:0; }
+.prova-app figcaption{ text-align:center; }
