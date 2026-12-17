@@ -118,17 +118,18 @@
      Banda (2026-12-13, Render a 98,4% do mês): o próximo clipe NÃO é pré-baixado —
      ele só começa a baixar quando entra em cena (o poster dele cobre o fade) — e o
      ciclo pausa inteiro com o herói fora da tela (IntersectionObserver), retomando
-     de onde parou ao voltar. No celular (layout B, 14/12) nenhum clipe é baixado:
-     fica só a imagem protagonista do poster — os 4 clipes Full HD somam 25,7 MB e
-     eram a causa da lentidão e dos cards esperando imagem no mobile. O desktop
-     mantém o ciclo de vídeo exatamente como antes. */
+     de onde parou ao voltar. No celular (decisão 16/12: mexe também, sem perder
+     qualidade) entram os clipes hero-*-mobile.mp4: recorte central 960x960 dos
+     originais (a área que o mobile realmente mostra), qualidade alta, ~3,3-4,1 MB
+     cada, baixados um por vez só quando entram em cena — nunca os 25,7 MB dos
+     Full HD de uma vez. Economia de dados (saveData) segue só no poster. */
   var heroClips = Array.prototype.slice.call(document.querySelectorAll(".hero-clip"));
-  if (heroClips.length && !reduce && !window.matchMedia("(max-width: 640px)").matches && !(navigator.connection && navigator.connection.saveData)) {
+  if (heroClips.length && !reduce && !(navigator.connection && navigator.connection.saveData)) {
     var heroIdx = 0, heroTimer = null, heroStarted = false, heroWanted = false;
     var heroStallTimer = null;
     /* Sem IntersectionObserver, assume visível (comportamento antigo). */
     var heroVisible = !("IntersectionObserver" in window);
-    var heroLoad = function(v){ var src = v.querySelector("source[data-src]"); if (src) { src.src = src.getAttribute("data-src"); src.removeAttribute("data-src"); v.load(); } };
+    var heroMobile = window.matchMedia("(max-width: 640px)").matches; var heroLoad = function(v){ var src = v.querySelector("source[data-src]"); if (src) { src.src = (heroMobile && src.getAttribute("data-src-mobile")) || src.getAttribute("data-src"); src.removeAttribute("data-src"); src.removeAttribute("data-src-mobile"); v.load(); } };
     var heroPlay = function(v, tries){ heroLoad(v); if (v.style.display === "none") return; var p = v.play(); if (p && p.catch) p.catch(function(){ if ((tries || 0) < 2) setTimeout(function(){ if (heroVisible && !document.hidden && v.classList.contains("is-active")) heroPlay(v, (tries || 0) + 1); }, 800); }); };
     var heroPosterEl = document.querySelector(".hero-poster");
     function heroPosterHide(){ if (heroPosterEl) heroPosterEl.classList.add("hero-poster-off"); }

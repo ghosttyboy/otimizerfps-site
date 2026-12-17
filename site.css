@@ -1088,7 +1088,7 @@ body.menu-locked{ overflow:hidden; }
   .section-nav{ display:none; }
   .nav{ padding:10px 0 0; }
   .nav .wrap{ padding:0 16px; }
-  .nav-in{ gap:8px; padding:6px 2px; background:linear-gradient(180deg, rgba(5,10,26,.62), rgba(5,10,26,.16)); border-color:transparent; box-shadow:none; }
+  .nav-in{ gap:8px; padding:6px 2px; background:rgba(8,13,27,.97); } /* fundo sólido: ao rolar, título/texto não embolam atrás do cabeçalho */
   .brand{ font-size:1.08rem; text-shadow:0 1px 10px rgba(3,8,24,.65); }
   .brand .pad{ width:36px; height:36px; background:rgba(8,15,34,.88); }
   .nav-links{ margin-left:auto; }
@@ -1102,7 +1102,8 @@ body.menu-locked{ overflow:hidden; }
   .hero{ margin-top:-62px; padding-top:clamp(252px,35svh,306px); }
   .hero-poster{ inset:auto; top:0; left:0; right:0; width:100%; height:clamp(470px,62svh,560px); object-fit:cover; object-position:center 34%;
     -webkit-mask-image:linear-gradient(180deg,#000 72%,transparent 100%); mask-image:linear-gradient(180deg,#000 72%,transparent 100%); }
-  .hero-clip{ display:none; }
+  .hero-clip{ inset:auto; top:0; left:0; right:0; width:100%; height:clamp(470px,62svh,560px); object-fit:cover; object-position:center 34%;
+    -webkit-mask-image:linear-gradient(180deg,#000 72%,transparent 100%); mask-image:linear-gradient(180deg,#000 72%,transparent 100%); }
   .hero-shade{ inset:auto; top:0; left:0; right:0; height:clamp(470px,62svh,560px);
     background:
       linear-gradient(90deg, rgba(5,10,26,.42) 0%, rgba(5,10,26,0) 62%),

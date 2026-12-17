@@ -262,7 +262,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <script src="/js-flag.js"></script>
-    <link rel="stylesheet" href="/site.css?v=1.6.1-1612c" />
+    <link rel="stylesheet" href="/site.css?v=1.6.1-1612d" />
   </head>
   <body>
 
@@ -315,16 +315,16 @@
       <section class="hero">
         <picture><source media="(max-width: 640px)" srcset="hero-valorant.webp" type="image/webp" /><source srcset="hero-cs2.webp" type="image/webp" /><img class="hero-poster" src="hero-cs2.jpg" alt="" aria-hidden="true" fetchpriority="high" /></picture>
         <video class="hero-clip is-active" muted loop playsinline preload="none" poster="hero-cs2.webp" data-game="CS2" aria-hidden="true" tabindex="-1">
-          <source data-src="hero-cs2.mp4" type="video/mp4" />
+          <source data-src="hero-cs2.mp4" data-src-mobile="hero-cs2-mobile.mp4" type="video/mp4" />
         </video>
         <video class="hero-clip" muted loop playsinline preload="none" poster="hero-valorant.webp" data-game="Valorant" aria-hidden="true" tabindex="-1">
-          <source data-src="hero-valorant.mp4" type="video/mp4" />
+          <source data-src="hero-valorant.mp4" data-src-mobile="hero-valorant-mobile.mp4" type="video/mp4" />
         </video>
         <video class="hero-clip" muted loop playsinline preload="none" poster="hero-fortnite.webp" data-game="Fortnite" aria-hidden="true" tabindex="-1">
-          <source data-src="hero-fortnite.mp4" type="video/mp4" />
+          <source data-src="hero-fortnite.mp4" data-src-mobile="hero-fortnite-mobile.mp4" type="video/mp4" />
         </video>
         <video class="hero-clip" muted loop playsinline preload="none" poster="hero-fivem.webp" data-game="FiveM" aria-hidden="true" tabindex="-1">
-          <source data-src="hero-fivem.mp4" type="video/mp4" />
+          <source data-src="hero-fivem.mp4" data-src-mobile="hero-fivem-mobile.mp4" type="video/mp4" />
         </video>
         <div class="hero-shade" aria-hidden="true"></div>
         <span class="orb orb-1" aria-hidden="true"></span>
@@ -1910,8 +1910,8 @@
     <!-- Rodada visual 2026-12-09: voltar ao topo — o botão fica ANTES do script, para o getElementById("toTop") encontrá-lo (antes estava depois dos scripts e o JS nunca ativava o botão). -->
     <button type="button" class="to-top" id="toTop" aria-label="Voltar ao topo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 
-    <script src="/app.js?v=1.6.1-1612c"></script>
+    <script src="/app.js?v=1.6.1-1612d"></script>
 
-    <script src="/chat.js?v=1.6.1-1612c"></script>
+    <script src="/chat.js?v=1.6.1-1612d"></script>
   </body>
 </html>
