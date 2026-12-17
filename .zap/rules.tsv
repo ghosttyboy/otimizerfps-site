@@ -114,3 +114,8 @@
 10017	OUTOFSCOPE	https://otimizerfps\.com\.br/?$
 10017	OUTOFSCOPE	https://otimizerfps\.com\.br/cdn-cgi/rum(\?.*)?$
 10017	OUTOFSCOPE	https://static\.cloudflareinsights\.com/.*
+# INFO (nao IGNORE): o alerta filtrado nas URLs acima conta 0 instancias
+# mas a regra sem nivel vira WARN-NEW x 0 e derruba o job. Com INFO ele
+# aparece no relatorio sem falhar; script externo fora do escopo segue
+# visivel como INFO, nao some.
+10017	INFO	(beacon Cloudflare Analytics, escopo OUTOFSCOPE acima)
