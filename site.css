@@ -1149,3 +1149,45 @@ body.menu-locked{ overflow:hidden; }
   .toast{ bottom:84px; }
   footer{ padding-bottom:calc(104px + env(safe-area-inset-bottom, 0px)); }
 }
+
+/* ===== Redesign Telemetria Azul híbrida (17/12/2026, aprovado) ===== */
+:root{ --bg:#050914; --bg2:#0a1226; --surface:#0a1226; --surface2:#101c38; --line:#1e2e52;
+  --grad-btn:linear-gradient(92deg,#2563eb,#0ea5e9); --grad-hot:linear-gradient(92deg,#2563eb,#38bdf8); }
+body{ background:linear-gradient(180deg,#0a1226 0%,var(--bg) 340px,var(--bg) 100%); background-color:var(--bg); }
+::selection{ background:#2563eb; color:#fff; }
+.kicker::before{ background:linear-gradient(90deg,#2563eb,#38bdf8); }
+#jogos .kicker,#planos .kicker,#nao-faz .kicker,#feedback .kicker{ color:var(--lime-strong); }
+.brand-logo{ width:38px;height:38px;border-radius:10px;flex:none; }
+.brand em{ background:linear-gradient(92deg,#7dd3fc,#38bdf8); -webkit-background-clip:text; background-clip:text; }
+.hero h1{ background:linear-gradient(94deg,#fff 30%,#7dd3fc 75%,#38bdf8); -webkit-background-clip:text; background-clip:text; }
+.hero-confianca{ font-family:ui-monospace,Consolas,monospace; font-size:.82rem; color:#9fb6d8; letter-spacing:.04em; margin-top:14px; }
+.prova-app{ position:relative;z-index:1;max-width:980px;margin:44px auto 0;text-align:left; }
+.prova-app img{ width:100%;height:auto;display:block;border-radius:16px;border:1px solid rgba(56,189,248,.35);box-shadow:0 30px 70px rgba(0,0,0,.6); }
+.prova-app figcaption{ font-family:ui-monospace,Consolas,monospace;font-size:.78rem;color:#9fb6d8;margin-top:10px;letter-spacing:.06em; }
+.faixa-frametime{ border-top:1px solid rgba(56,189,248,.16);border-bottom:1px solid rgba(56,189,248,.16);background:#0a1226;padding:26px 0; }
+.faixa-in{ display:grid;grid-template-columns:280px 1fr;gap:36px;align-items:center; }
+.faixa-in p{ font-size:.95rem;line-height:1.55;color:#b9c9e4; }
+.faixa-in p strong{ color:#fff; }
+.faixa-legenda{ display:flex;gap:26px;flex-wrap:wrap;font-family:ui-monospace,Consolas,monospace;font-size:.75rem;margin-top:8px; }
+.faixa-legenda .antes{ color:#f87171; } .faixa-legenda .depois{ color:#38bdf8; }
+@media(max-width:900px){ .faixa-in{ grid-template-columns:1fr;gap:16px; } }
+/* seções claras alternando: benefícios, segurança/transparência e planos */
+#beneficios,#seguranca,#planos{ background:#f4f7fc;color:#0b1526; }
+#beneficios .sec-head p,#seguranca .sec-head p,#planos .sec-head p{ color:#52627a; }
+#beneficios .kicker,#seguranca .kicker,#planos .kicker{ color:#2563eb; }
+#beneficios .feat,#seguranca .feat,#seguranca .sec-block,#seguranca .smart{ background:#fff;border:1px solid #d7e1f0;box-shadow:0 10px 30px rgba(11,21,38,.06); }
+#beneficios .feat p,#seguranca .feat p,#seguranca .sec-block p,#seguranca .smart p,#seguranca .smart ol small,#seguranca .tech>p{ color:#52627a; }
+#seguranca .tech h3,#beneficios h3,#seguranca h3{ color:#0b1526; }
+#planos .plan{ background:#fff;border:1px solid #d7e1f0;box-shadow:0 10px 30px rgba(11,21,38,.06);color:#0b1526; }
+#planos .plan.hot{ border:2px solid #2563eb;background:#fff;box-shadow:0 24px 50px rgba(37,99,235,.16); }
+#planos .plan .badge{ background:#2563eb; }
+#planos .plan h3{ color:#52627a; } #planos .plan.hot h3{ color:#2563eb; }
+#planos .plan .desc,#planos .plan .once,#planos .plan li.muted,#planos .plan li.locked,#planos .plan .dl-note,#planos .plan-rest,#planos .price-note{ color:#52627a; }
+#planos .plan .dl-note strong{ color:#0b1526; }
+#planos .plan ul{ border-top:1px solid #d7e1f0; }
+#planos .plan.hot .price .val{ background:none;-webkit-background-clip:initial;background-clip:initial;color:#0b1526; }
+#planos .plan-more summary{ color:#2563eb; }
+#beneficios .benef-item{ background:#fff;border:1px solid #d7e1f0; }
+#beneficios .benef-item p,#beneficios .legend{ color:#52627a; }
+#planos .pay-bar,#planos .compare-strip,#planos .refund-strip{ background:#fff;border:1px solid #d7e1f0;color:#0b1526; }
+#planos .pay-bar-items{ color:#52627a; }
