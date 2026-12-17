@@ -101,13 +101,16 @@
 # 10017 — JS de outro dominio: beacon do Cloudflare Web Analytics
 # (static.cloudflareinsights.com, unico script externo, permitido na CSP,
 # medicao agregada sem cookie) e email-decode injetado pelo Cloudflare.
-10017	IGNORE	.*(static\.cloudflareinsights\.com|/cdn-cgi/).*
 # 10098 — CORS aberto (ACAO *): nas nossas rotas foi fechado no _headers
 # (Access-Control-Allow-Origin so do proprio dominio). O que sobra e de
 # terceiro (Google Fonts e beacon servem ACAO * por desenho, e assim que
 # fonte/analytics cross-origin funcionam).
 10098	IGNORE	.*(fonts\.googleapis\.com|fonts\.gstatic\.com|static\.cloudflareinsights\.com).*
-# O alerta 10017 e registrado na pagina que inclui o script, nao no host
-# do script: por isso o escopo tambem cobre as nossas paginas. Os unicos
-# scripts externos sao o beacon do Cloudflare e o email-decode dele.
-10017	IGNORE	.*otimizerfps\.com\.br.*
+# O alerta 10017 e registrado na pagina que inclui o script. IGNORE no
+# ZAP vale pra regra inteira (a terceira coluna nao restringe URL), entao
+# o escopo estreito e via OUTOFSCOPE, que filtra por URL: so a home que
+# inclui o beacon, o endpoint /cdn-cgi/rum e o host do beacon. Script
+# externo diferente, em qualquer outra pagina, volta a apitar.
+10017	OUTOFSCOPE	https://otimizerfps\.com\.br/?$
+10017	OUTOFSCOPE	https://otimizerfps\.com\.br/cdn-cgi/rum(\?.*)?$
+10017	OUTOFSCOPE	https://static\.cloudflareinsights\.com/.*
