@@ -1235,3 +1235,6 @@ body{ background:linear-gradient(180deg,#0a1226 0%,var(--bg) 340px,var(--bg) 100
   .chat-fab{ bottom:13px; width:44px; height:44px; min-height:44px; }
   .to-top{ bottom:76px; }
 }
+/* Texto nunca apagado: sem fade que deixe subtítulo ilegível ao rolar */
+html.js .reveal:not(.in){ opacity:1; transform:none; }
+.reveal.in{ animation:none; }
