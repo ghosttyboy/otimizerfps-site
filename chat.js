@@ -144,13 +144,13 @@
     addRow("Como foi calculado", "GPU 35% · CPU 30% · RAM 20% · Armazenamento 15%");
 
     if (bottleneck === "ram") {
-      bneckEl.innerHTML = "<strong>Gargalo principal: memória RAM (" + parts.ram.label + " — " + parts.ram.tier + "/100).</strong> É a peça mais fraca do conjunto que você informou: quando a RAM lota, o Windows passa a usar o disco como memória e o jogo trava. Fechar programas e tirar peso do Windows pode melhorar a estabilidade enquanto um upgrade de RAM não vem.";
+      bneckEl.innerHTML = "<strong>Gargalo principal: memória RAM (" + esc(parts.ram.label) + " — " + parts.ram.tier + "/100).</strong> É a peça mais fraca do conjunto que você informou: quando a RAM lota, o Windows passa a usar o disco como memória e o jogo trava. Fechar programas e tirar peso do Windows pode melhorar a estabilidade enquanto um upgrade de RAM não vem.";
     } else if (bottleneck === "cpu") {
-      bneckEl.innerHTML = "<strong>Gargalo principal: processador (CPU) (" + parts.cpu.label + " — " + parts.cpu.tier + "/100).</strong> É a peça mais fraca do conjunto que você informou — ela tende a segurar o FPS e a causar travamentos em jogos que pesam no processador. Tirar serviços e economia de energia do caminho dela reduz travamentos.";
+      bneckEl.innerHTML = "<strong>Gargalo principal: processador (CPU) (" + esc(parts.cpu.label) + " — " + parts.cpu.tier + "/100).</strong> É a peça mais fraca do conjunto que você informou — ela tende a segurar o FPS e a causar travamentos em jogos que pesam no processador. Tirar serviços e economia de energia do caminho dela reduz travamentos.";
     } else if (bottleneck === "gpu") {
-      bneckEl.innerHTML = "<strong>Gargalo principal: placa de vídeo (GPU) (" + parts.gpu.label + " — " + parts.gpu.tier + "/100).</strong> É a peça mais fraca do conjunto que você informou — ela tende a limitar a taxa de quadros e a qualidade gráfica. No Windows, dá para ajudá-la com HAGS, preferência de GPU em alto desempenho e o fim da gravação em segundo plano.";
+      bneckEl.innerHTML = "<strong>Gargalo principal: placa de vídeo (GPU) (" + esc(parts.gpu.label) + " — " + parts.gpu.tier + "/100).</strong> É a peça mais fraca do conjunto que você informou — ela tende a limitar a taxa de quadros e a qualidade gráfica. No Windows, dá para ajudá-la com HAGS, preferência de GPU em alto desempenho e o fim da gravação em segundo plano.";
     } else if (bottleneck === "storage") {
-      bneckEl.innerHTML = "<strong>Gargalo principal: armazenamento (" + parts.storage.label + " — " + parts.storage.tier + "/100).</strong> É a peça mais fraca do conjunto que você informou — ela pesa nos carregamentos e pode causar engasgos quando o jogo lê dados do disco. Limpezas e tirar serviços que disputam o disco ajudam; o salto maior vem de um SSD, se ainda usa HD.";
+      bneckEl.innerHTML = "<strong>Gargalo principal: armazenamento (" + esc(parts.storage.label) + " — " + parts.storage.tier + "/100).</strong> É a peça mais fraca do conjunto que você informou — ela pesa nos carregamentos e pode causar engasgos quando o jogo lê dados do disco. Limpezas e tirar serviços que disputam o disco ajudam; o salto maior vem de um SSD, se ainda usa HD.";
     } else {
       bneckEl.innerHTML = "<strong>Nenhum gargalo grave nas peças informadas:</strong> a peça mais fraca é " + PART_LABEL[weakestKey] + " (" + parts[weakestKey].tier + "/100) e o conjunto está equilibrado. Nesse caso, o ganho vem de tirar peso do Windows — gravação em segundo plano, apps abertos e economia de energia — para os quadros ficarem mais estáveis.";
     }
@@ -796,7 +796,7 @@
     } catch (e) { return ""; }
   }
   function rvCardHtml(a){
-    var nota = Math.max(1, Math.min(5, parseInt(a.nota, 10) || 0));
+    var notaRaw = parseInt(a.nota, 10); var nota = isFinite(notaRaw) ? Math.max(0, Math.min(5, notaRaw)) : 0;
     var stars = "";
     for (var i = 0; i < nota; i++) stars += "★";
     for (var j = nota; j < 5; j++) stars += "☆";

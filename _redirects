@@ -2,3 +2,6 @@
 # Vai na RAIZ do repo do site. www vira só entrada: tudo cai no domínio sem www,
 # que é o endereço divulgado nas redes, no app e no sitemap.
 https://www.otimizerfps.com.br/* https://otimizerfps.com.br/:splat 301
+/favicon.ico /logo-azul.png 302
+/.github/* / 302
+/.zap/* / 302

@@ -19,18 +19,23 @@
       if (["instagram", "tiktok", "youtube", "facebook"].indexOf(de) >= 0) origem = de;
     } catch (e) {}
     function save(n){ try { localStorage.setItem("ofps-visitas", String(n)); } catch (e) {} }
-    function show(n){ el.textContent = "Visitas: " + Number(n).toLocaleString("pt-BR"); save(n); }
+    function show(n){
+      var total = Number(n);
+      if (!isFinite(total) || total < 0) { fail(); return; }
+      el.style.display = ""; el.textContent = "Visitas: " + total.toLocaleString("pt-BR"); save(total);
+    }
     function fail(){
       var saved = null;
       try { saved = localStorage.getItem("ofps-visitas"); } catch (e) {}
       if (saved != null && isFinite(Number(saved))) { el.textContent = "Visitas: " + Number(saved).toLocaleString("pt-BR"); }
       else { el.style.display = "none"; }
     }
+    fail(); /* mostra o ultimo total salvo ja, sem esperar o servidor acordar */
     try {
       if (sessionStorage.getItem("ofps-visita")) {
         fetch(url).then(function(r){ return r.json(); }).then(function(j){ if (j && j.total != null) show(j.total); }).catch(fail);
       } else {
-        fetch(origem ? url + "?de=" + origem : url, { method: "POST" }).then(function(r){ return r.json(); }).then(function(j){ if (j && j.total != null) { show(j.total); sessionStorage.setItem("ofps-visita", "1"); } }).catch(fail);
+        fetch(origem ? url + "?de=" + origem : url, { method: "POST" }).then(function(r){ return r.json(); }).then(function(j){ if (j && j.total != null) { show(j.total); try { sessionStorage.setItem("ofps-visita", "1"); } catch (e) {} } }).catch(fail);
       }
     } catch (e) { fail(); }
   })();
@@ -490,9 +495,9 @@
     var payload = {
       origem: "site",
       mensagem: desc || (last ? sanitizeReportText(last.message) : ""),
-      contexto: last ? sanitizeReportText(last.source + " @ " + last.time + " — erro: " + last.message) : location.href,
+      contexto: last ? sanitizeReportText(last.source + " @ " + last.time + " — erro: " + last.message) : location.origin + location.pathname,
       versao: SITE_VERSION,
-      ambiente: sanitizeReportText(navigator.userAgent + " | " + location.href),
+      ambiente: sanitizeReportText(navigator.userAgent + " | " + location.origin + location.pathname),
       timestamp: new Date().toISOString(),
       descricao: desc
     };
@@ -831,7 +836,7 @@
   function sendFollow(){
     var text = followInput.value.trim();
     if (!text) return;
-    if (looksSensitive(text) && !isSenhaIntent(text)) { addBubble("Por segurança, não envie senha, CPF, dados de cartão ou a sua chave de licença aqui — o OtimizerFPS nunca pede esses dados.", "bot"); return; }
+    if (looksSensitive(text) && !isSenhaIntent(text)) { followInput.value = ""; addBubble("Por segurança, não envie senha, CPF, dados de cartão ou a sua chave de licença aqui — o OtimizerFPS nunca pede esses dados.", "bot"); return; }
     followInput.value = "";
     addBubble(text, "user");
     botReply(text);
@@ -841,9 +846,15 @@
 
   document.getElementById("chatRestart").addEventListener("click", function(){
     chatMessages.innerHTML = ""; transcript = [];
+    visitor = { name: "", email: "" };
+    chatMetaText.textContent = "";
     chatConv.classList.remove("show");
     chatStart.style.display = "";
+    document.getElementById("chatName").value = "";
+    document.getElementById("chatEmail").value = "";
     document.getElementById("chatQuestion").value = "";
+    followInput.value = "";
+    chatError.textContent = "";
     document.getElementById("chatName").focus();
   });
 

@@ -466,7 +466,7 @@
             <span><span class="tagx tag-info">Você decide</span> mostra e deixa desativar, com backup</span>
           </div>
           <div class="exp-filters reveal">
-            <input id="expBusca" class="exp-busca" type="search" placeholder="Buscar otimização… ex.: Game DVR, USB, disco" aria-label="Buscar otimização" />
+            <input id="expBusca" class="exp-busca" type="search" maxlength="80" placeholder="Buscar otimização… ex.: Game DVR, USB, disco" aria-label="Buscar otimização" />
             <div class="exp-chips" id="expCats" role="group" aria-label="Filtrar por categoria">
               <button type="button" class="exp-chip" data-cat="todas" aria-pressed="true">Todas</button>
               <button type="button" class="exp-chip" data-cat="FPS e GPU" aria-pressed="false">FPS e GPU</button>
@@ -1084,7 +1084,7 @@
                   <p class="ryzen-intro">Digite o nome do Ryzen e eu decodifico.</p>
                   <div class="ia-field">
                     <label for="ryzenName">Nome do processador Ryzen</label>
-                    <input id="ryzenName" type="text" placeholder="Ex.: Ryzen 7 5700, Ryzen 5 5600, Ryzen 7 9800X3D" autocomplete="off" spellcheck="false">
+                    <input id="ryzenName" type="text" maxlength="60" placeholder="Ex.: Ryzen 7 5700, Ryzen 5 5600, Ryzen 7 9800X3D" autocomplete="off" spellcheck="false">
                   </div>
                   <button class="btn btn-lime btn-sm" type="button" id="ryzenDecodeBtn">Decodificar</button>
                   <div class="ryzen-result" id="ryzenResult" role="status" aria-live="polite"></div>
@@ -1289,7 +1289,7 @@
               </div>
               <div class="ia-chat-log" id="iaLog" aria-live="polite"></div>
               <form class="ia-compose" id="iaForm">
-                <input id="iaInput" type="text" placeholder="Ex.: quanto custa o Vitalício?" aria-label="Pergunte à IA sobre o OtimizerFPS" autocomplete="off" />
+                <input id="iaInput" type="text" maxlength="500" placeholder="Ex.: quanto custa o Vitalício?" aria-label="Pergunte à IA sobre o OtimizerFPS" autocomplete="off" />
                 <button class="btn btn-lime" type="submit">Enviar</button>
               </form>
               <p class="ia-note">Nunca envie senha, CPF, cartão ou chave aqui. Suporte e reembolso: ghosttyboyy229@gmail.com.</p>
@@ -1706,11 +1706,11 @@
         <p class="m-sub">Conta o que aconteceu — o relatório vai direto pra gente corrigir. Nada é enviado sem você clicar em “Enviar relatório”.</p>
         <div class="field">
           <label for="reportDesc">O que aconteceu?</label>
-          <textarea id="reportDesc" placeholder="Ex.: cliquei em Baixar grátis e nada aconteceu..."></textarea>
+          <textarea id="reportDesc" maxlength="2000" placeholder="Ex.: cliquei em Baixar grátis e nada aconteceu..."></textarea>
         </div>
         <div class="field u12">
           <label for="reportEmail">Seu e-mail (opcional, caso queira retorno)</label>
-          <input id="reportEmail" type="email" autocomplete="email" placeholder="voce@exemplo.com" />
+          <input id="reportEmail" type="email" maxlength="254" autocomplete="email" placeholder="voce@exemplo.com" />
         </div>
         <p class="field-error" id="reportError" role="alert"></p>
         <p class="report-note">Isto é exatamente o que será enviado:</p>
@@ -1744,15 +1744,15 @@
         <form class="chat-form" id="chatForm" novalidate>
           <div class="field">
             <label for="chatName">Seu nome</label>
-            <input id="chatName" name="name" type="text" autocomplete="name" placeholder="Ex.: Bernardo Silva" />
+            <input id="chatName" name="name" type="text" maxlength="60" autocomplete="name" placeholder="Ex.: Bernardo Silva" />
           </div>
           <div class="field">
             <label for="chatEmail">Seu e-mail</label>
-            <input id="chatEmail" name="email" type="email" autocomplete="email" placeholder="voce@exemplo.com" />
+            <input id="chatEmail" name="email" type="email" maxlength="254" autocomplete="email" placeholder="voce@exemplo.com" />
           </div>
           <div class="field">
             <label for="chatQuestion">Sua dúvida</label>
-            <textarea id="chatQuestion" name="question" placeholder="Ex.: Paguei pelo Mercado Pago, como recebo o download e a chave?"></textarea>
+            <textarea id="chatQuestion" name="question" maxlength="1000" placeholder="Ex.: Paguei pelo Mercado Pago, como recebo o download e a chave?"></textarea>
           </div>
           <p class="field-error" id="chatError" role="alert"></p>
           <div>
@@ -1780,7 +1780,7 @@
             <button type="button" data-q="O app não abriu, o que faço?">O app não abriu</button>
           </div>
           <div class="chat-compose-row">
-            <textarea id="chatFollowInput" rows="1" placeholder="Escreva outra dúvida..." aria-label="Escreva outra dúvida"></textarea>
+            <textarea id="chatFollowInput" rows="1" maxlength="1000" placeholder="Escreva outra dúvida..." aria-label="Escreva outra dúvida"></textarea>
             <button class="btn btn-lime" type="button" id="chatSendFollow">Enviar</button>
           </div>
           <div class="chat-actions">
@@ -1808,8 +1808,8 @@
     <!-- Rodada visual 2026-12-09: voltar ao topo — o botão fica ANTES do script, para o getElementById("toTop") encontrá-lo (antes estava depois dos scripts e o JS nunca ativava o botão). -->
     <button type="button" class="to-top" id="toTop" aria-label="Voltar ao topo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 
-    <script src="/app.js?v=1.6.1-polimento1712"></script>
+    <script src="/app.js?v=1.6.1-polimento1712b"></script>
 
-    <script src="/chat.js?v=1.6.1-redesign1712"></script>
+    <script src="/chat.js?v=1.6.1-polimento1712b"></script>
   </body>
 </html>
