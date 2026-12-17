@@ -1381,3 +1381,12 @@ html.js .reveal:not(.in){ opacity:0; transform:translateY(30px) scale(.985); fil
   .nav-in,.brand-logo,.nav-drop-menu,.nav-drop-btn::after,.plan.tilt,.to-top{ transition:none !important; }
   .cursor-ring{ display:none !important; }
 }
+
+/* Leve 17/12: menos rolagem no celular, preco logo apos o valor */
+@media (max-width:640px){
+  section{ padding:44px 0; }
+  .hero{ padding-top:96px; padding-bottom:40px; }
+  .faixa-frametime{ padding:26px 0; }
+  .social-band{ padding:36px 0; }
+  .sec-head{ margin-bottom:22px; }
+}
