@@ -107,3 +107,7 @@
 # terceiro (Google Fonts e beacon servem ACAO * por desenho, e assim que
 # fonte/analytics cross-origin funcionam).
 10098	IGNORE	.*(fonts\.googleapis\.com|fonts\.gstatic\.com|static\.cloudflareinsights\.com).*
+# O alerta 10017 e registrado na pagina que inclui o script, nao no host
+# do script: por isso o escopo tambem cobre as nossas paginas. Os unicos
+# scripts externos sao o beacon do Cloudflare e o email-decode dele.
+10017	IGNORE	.*otimizerfps\.com\.br.*
