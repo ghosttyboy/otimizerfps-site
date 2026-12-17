@@ -1191,3 +1191,47 @@ body{ background:linear-gradient(180deg,#0a1226 0%,var(--bg) 340px,var(--bg) 100
 #beneficios .benef-item p,#beneficios .legend{ color:#52627a; }
 #planos .pay-bar,#planos .compare-strip,#planos .refund-strip{ background:#fff;border:1px solid #d7e1f0;color:#0b1526; }
 #planos .pay-bar-items{ color:#52627a; }
+
+/* ===== Enxuto + tom suave (17/12/2026, pedido do Bernardo) ===== */
+/* Seções claras: azul acinzentado suave, sem branco estourado */
+#beneficios,#seguranca,#planos{ background:linear-gradient(180deg,#c7d7ec 0%,#d3e1f2 55%,#c9daee 100%); color:#0a1830; }
+#beneficios .sec-head p,#seguranca .sec-head p,#planos .sec-head p,
+#beneficios .benef-intro p{ color:#2e425e; font-weight:500; }
+#beneficios .kicker,#seguranca .kicker,#planos .kicker{ color:#1d4ed8; }
+#beneficios .feat,#seguranca .feat,#seguranca .sec-block,#seguranca .smart,
+#beneficios .benef-item{ background:#e9f1fa; border:1px solid #b9cde6; box-shadow:0 10px 28px rgba(10,24,48,.10); }
+#beneficios .feat p,#seguranca .feat p,#seguranca .sec-block p,#seguranca .smart p,
+#seguranca .smart ol small,#seguranca .tech>p,#beneficios .benef-item p,#beneficios .legend{ color:#33465f; }
+#seguranca .tech h3,#beneficios h3,#seguranca h3{ color:#0a1830; }
+#beneficios .chip-code{ background:#10264a; border-color:#2c4a7d; color:#dbeafe; }
+#planos .plan{ background:#eef4fb; border:1px solid #b9cde6; box-shadow:0 10px 28px rgba(10,24,48,.10); color:#0a1830; }
+#planos .plan.hot{ border:2px solid #2563eb; background:#f2f7fd; box-shadow:0 24px 50px rgba(37,99,235,.20); }
+#planos .plan h3{ color:#33465f; } #planos .plan.hot h3{ color:#1d4ed8; }
+#planos .plan .desc,#planos .plan .once,#planos .plan li.muted,#planos .plan li.locked,
+#planos .plan .dl-note,#planos .plan-rest,#planos .price-note{ color:#33465f; }
+#planos .plan .dl-note strong{ color:#0a1830; }
+#planos .plan ul{ border-top:1px solid #b9cde6; }
+#planos .plan.hot .price .val{ color:#0a1830; }
+#planos .pay-bar,#planos .compare-strip,#planos .refund-strip{ background:#e9f1fa; border:1px solid #b9cde6; color:#0a1830; }
+#planos .pay-bar-items{ color:#33465f; }
+#planos .compare-line{ color:#2e425e; font-weight:600; }
+/* Histórico recolhido */
+.nov-mais{ grid-column:1/-1; }
+.nov-mais summary{ cursor:pointer; font-family:"Space Grotesk",sans-serif; font-weight:700; color:#7dd3fc; padding:14px 4px; list-style:none; }
+.nov-mais summary::-webkit-details-marker{ display:none; }
+.nov-mais summary::after{ content:" ↓"; }
+.nov-mais[open ] summary::after{ content:" ↑"; }
+.nov-mais-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:8px; }
+@media (max-width:900px){ .nov-mais-grid{ grid-template-columns:repeat(2,1fr); } }
+@media (max-width:560px){ .nov-mais-grid{ grid-template-columns:1fr; } }
+.nov-mais .reveal{ opacity:1 !important; transform:none !important; animation:none !important; }
+/* Mobile: cabeçalho sólido de ponta a ponta, barra inferior discreta com respiro */
+@media (max-width:640px){
+  .nav{ background:linear-gradient(180deg,rgba(5,9,20,.98),rgba(5,9,20,.94)); padding:8px 0; box-shadow:0 10px 28px rgba(3,0,24,.45); }
+  .nav-in{ background:transparent; border-color:transparent; box-shadow:none; }
+  body{ padding-bottom:96px; }
+  main section{ scroll-margin-bottom:96px; }
+  .mobile-dl-bar{ min-height:50px; bottom:10px; font-size:.94rem; }
+  .chat-fab{ bottom:13px; width:44px; height:44px; min-height:44px; }
+  .to-top{ bottom:76px; }
+}
