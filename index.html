@@ -262,7 +262,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <script src="/js-flag.js"></script>
-    <link rel="stylesheet" href="/site.css?v=1.6.1-enxuto1712b" />
+    <link rel="stylesheet" href="/site.css?v=1.6.1-azul1712" />
   </head>
   <body>
 
@@ -536,7 +536,6 @@
               <summary><span class="exp-sum"><span class="exp-nome">Ativar Modo de Jogo do Windows</span><span class="exp-tags"><span class="tagx tag-rev">Reversível</span></span><span class="exp-cat">FPS e GPU</span></span><span class="exp-seta" aria-hidden="true">›</span></summary>
               <div class="exp-detalhe">
                 <p><b>O que faz:</b> Dá prioridade ao jogo no agendador do Windows e pausa interrupções de tarefas em segundo plano, ajudando a manter o frametime estável, sem engasgos em troca de tiro.</p>
-                <p><b>O que muda:</b> Liga o Modo de Jogo do Windows.</p>
                 <p><b>O que você perde:</b> Nada — o Modo de Jogo ligado é o padrão do Windows; reverter volta ao padrão.</p>
               </div>
             </details>
@@ -544,23 +543,20 @@
               <summary><span class="exp-sum"><span class="exp-nome">Desativar gravação em segundo plano (Game DVR)</span><span class="exp-tags"><span class="tagx tag-rev">Reversível</span></span><span class="exp-cat">FPS e GPU</span></span><span class="exp-seta" aria-hidden="true">›</span></summary>
               <div class="exp-detalhe">
                 <p><b>O que faz:</b> Impede o Windows de gravar clipes o tempo todo em segundo plano, liberando VRAM e ciclos de encode da GPU — pode reduzir quedas no 1% Low e engasgos, mas o efeito varia conforme o hardware e o jogo.</p>
-                <p><b>O que muda:</b> Desliga a gravação em segundo plano (Game DVR).</p>
                 <p><b>O que você perde:</b> Você perde a gravação automática de clipes. Dá pra religar quando quiser.</p>
               </div>
             </details>
             <details class="exp-card reveal" data-cat="FPS e GPU" data-gratis="1" data-nome="prioridade alta de cpu e gpu para jogos mmcss">
               <summary><span class="exp-sum"><span class="exp-nome">Prioridade alta de CPU e GPU para jogos (MMCSS)</span><span class="exp-tags"><span class="tagx tag-rev">Reversível</span></span><span class="exp-cat">FPS e GPU</span></span><span class="exp-seta" aria-hidden="true">›</span></summary>
               <div class="exp-detalhe">
-                <p><b>O que faz:</b> Configura o agendador de multimídia para dar prioridade de CPU e GPU ao jogo e reduzir a reserva do sistema para 10%. O objetivo é um frametime mais estável, não mais FPS.</p>
-                <p><b>O que muda:</b> Ajusta as prioridades da tarefa Games e a reserva do sistema.</p>
+                <p><b>O que faz:</b> Configura o agendador de multimídia para dar prioridade de CPU e GPU ao jogo e reduzir a reserva do sistema para 10%.</p>
                 <p><b>O que você perde:</b> Nada visível no dia a dia; o sistema fica com menos reserva durante o jogo.</p>
               </div>
             </details>
             <details class="exp-card reveal" data-cat="FPS e GPU" data-gratis="0" data-nome="agendamento de gpu acelerado por hardware hags">
               <summary><span class="exp-sum"><span class="exp-nome">Agendamento de GPU acelerado por hardware (HAGS)</span><span class="exp-tags"><span class="tagx tag-rev">Reversível</span></span><span class="exp-cat">FPS e GPU</span></span><span class="exp-seta" aria-hidden="true">›</span></summary>
               <div class="exp-detalhe">
-                <p><b>O que faz:</b> Deixa a placa de vídeo gerenciar a própria fila de quadros, o que pode reduzir a latência de apresentação em GPUs recentes (recomendado para RTX 4000 / RX 7000+). O efeito varia por jogo.</p>
-                <p><b>O que muda:</b> Liga o agendamento de GPU acelerado por hardware (HAGS).</p>
+                <p><b>O que faz:</b> Deixa a placa de vídeo gerenciar a própria fila de quadros, o que pode reduzir a latência de apresentação em GPUs recentes (recomendado para RTX 4000 / RX 7000+).</p>
                 <p><b>O que você perde:</b> Precisa reiniciar o PC para valer. Em GPU antiga, pode não fazer diferença.</p>
               </div>
             </details>
@@ -568,15 +564,13 @@
               <summary><span class="exp-sum"><span class="exp-nome">Desativar Barra de Jogos Xbox</span><span class="exp-tags"><span class="tagx tag-rev">Reversível</span></span><span class="exp-cat">FPS e GPU</span></span><span class="exp-seta" aria-hidden="true">›</span></summary>
               <div class="exp-detalhe">
                 <p><b>O que faz:</b> Desliga a Game Bar (Win+G) e seu processo em segundo plano, tirando uma fonte de interrupções durante o jogo.</p>
-                <p><b>O que muda:</b> Desliga o painel de inicialização da Game Bar.</p>
                 <p><b>O que você perde:</b> Você perde o atalho Win+G. Se usa a Game Bar, não marque esta.</p>
               </div>
             </details>
             <details class="exp-card reveal" data-cat="FPS e GPU" data-gratis="0" data-nome="preferencia de gpu alto desempenho">
               <summary><span class="exp-sum"><span class="exp-nome">Preferência de GPU: Alto desempenho</span><span class="exp-tags"><span class="tagx tag-rev">Reversível</span></span><span class="exp-cat">FPS e GPU</span></span><span class="exp-seta" aria-hidden="true">›</span></summary>
               <div class="exp-detalhe">
-                <p><b>O que faz:</b> Em notebook com duas placas, indica a placa dedicada para os jogos — rodar o jogo na placa integrada causa engasgos fortes. Em desktop, sem efeito.</p>
-                <p><b>O que muda:</b> Prepara a preferência de GPU por jogo; você escolhe o jogo em Configurações &gt; Jogos &gt; Gráficos.</p>
+                <p><b>O que faz:</b> Em notebook com duas placas, indica a placa dedicada para os jogos — rodar o jogo na placa integrada causa engasgos fortes.</p>
                 <p><b>O que você perde:</b> Exige um passo manual seu, por jogo.</p>
               </div>
             </details>
@@ -584,7 +578,6 @@
               <summary><span class="exp-sum"><span class="exp-nome">Plano de energia Alto Desempenho</span><span class="exp-tags"><span class="tagx tag-rev">Reversível</span></span><span class="exp-cat">Input Lag</span></span><span class="exp-seta" aria-hidden="true">›</span></summary>
               <div class="exp-detalhe">
                 <p><b>O que faz:</b> Mantém CPU e PCIe em estado de prontidão entre quadros, evitando quedas de clock que aparecem como engasgos no frametime.</p>
-                <p><b>O que muda:</b> Ativa o plano de energia Alto Desempenho.</p>
                 <p><b>O que você perde:</b> O PC consome mais energia. Em notebook, use com o carregador.</p>
               </div>
             </details>
@@ -592,15 +585,13 @@
               <summary><span class="exp-sum"><span class="exp-nome">Desativar suspensão seletiva USB (mouse, teclado e headset)</span><span class="exp-tags"><span class="tagx tag-rev">Reversível</span></span><span class="exp-cat">Input Lag</span></span><span class="exp-seta" aria-hidden="true">›</span></summary>
               <div class="exp-detalhe">
                 <p><b>O que faz:</b> Impede que o Windows corte a energia das portas USB em pausas curtas — busca reduzir micro-atrasos no mouse e no dongle wireless, com resposta mais consistente; o efeito varia conforme o hardware e o jogo.</p>
-                <p><b>O que muda:</b> Desliga a suspensão seletiva USB no plano de energia atual.</p>
                 <p><b>O que você perde:</b> As portas USB consomem um pouco mais de energia.</p>
               </div>
             </details>
             <details class="exp-card reveal" data-cat="Input Lag" data-gratis="1" data-nome="reduzir latencia de pacotes tcp desativar algoritmo de nagle">
               <summary><span class="exp-sum"><span class="exp-nome">Reduzir latência de pacotes TCP (desativar Algoritmo de Nagle)</span><span class="exp-tags"><span class="tagx tag-rev">Reversível</span></span><span class="exp-cat">Input Lag</span></span><span class="exp-seta" aria-hidden="true">›</span></summary>
               <div class="exp-detalhe">
-                <p><b>O que faz:</b> Envia pacotes pequenos imediatamente, sem esperar agrupamento. Pode reduzir a latência percebida em jogos online; o efeito depende da sua rede.</p>
-                <p><b>O que muda:</b> Ajusta o envio de pacotes TCP nas interfaces de rede ativas.</p>
+                <p><b>O que faz:</b> Envia pacotes pequenos imediatamente, sem esperar agrupamento.</p>
                 <p><b>O que você perde:</b> Em rede muito lenta pode aumentar um pouco o tráfego — o efeito varia.</p>
               </div>
             </details>
@@ -608,7 +599,6 @@
               <summary><span class="exp-sum"><span class="exp-nome">Bloquear apps UWP em segundo plano</span><span class="exp-tags"><span class="tagx tag-rev">Reversível</span></span><span class="exp-cat">Memória RAM</span></span><span class="exp-seta" aria-hidden="true">›</span></summary>
               <div class="exp-detalhe">
                 <p><b>O que faz:</b> Impede que apps da Microsoft Store fiquem rodando em segundo plano consumindo RAM e CPU enquanto você joga — menos disputas por recursos e menos picos no frametime.</p>
-                <p><b>O que muda:</b> Bloqueia apps da Store em segundo plano.</p>
                 <p><b>O que você perde:</b> Apps da Store param de atualizar em segundo plano — abrem do zero quando você clicar.</p>
               </div>
             </details>
@@ -616,15 +606,13 @@
               <summary><span class="exp-sum"><span class="exp-nome">Liberar Working Set de processos ociosos (RAM)</span><span class="exp-tags"><span class="tagx tag-rev">Reversível</span></span><span class="exp-cat">Memória RAM</span></span><span class="exp-seta" aria-hidden="true">›</span></summary>
               <div class="exp-detalhe">
                 <p><b>O que faz:</b> Pede ao Windows para mover páginas ociosas de apps em segundo plano para a lista de espera, liberando RAM física na hora — ajuda a evitar engasgos por falta de memória em PCs com pouca RAM.</p>
-                <p><b>O que muda:</b> Esvazia o Working Set dos processos ociosos (sob demanda).</p>
                 <p><b>O que você perde:</b> Nada permanente: o Windows realoca a memória sozinho conforme precisa.</p>
               </div>
             </details>
             <details class="exp-card reveal" data-cat="Memória RAM" data-gratis="0" data-nome="desligar compressao de memoria do windows">
               <summary><span class="exp-sum"><span class="exp-nome">Desligar compressão de memória do Windows</span><span class="exp-tags"><span class="tagx tag-rev">Reversível</span></span><span class="exp-cat">Memória RAM</span></span><span class="exp-seta" aria-hidden="true">›</span></summary>
               <div class="exp-detalhe">
-                <p><b>O que faz:</b> Desliga a compressão de memória do Windows — o processador para de compactar a memória em segundo plano enquanto você joga. Só vale a pena em PCs com 16 GB de RAM ou mais.</p>
-                <p><b>O que muda:</b> A compressão de memória fica desligada (o padrão do Windows é ligada).</p>
+                <p><b>O que faz:</b> Desliga a compressão de memória do Windows — o processador para de compactar a memória em segundo plano enquanto você joga.</p>
                 <p><b>O que você perde:</b> Com menos de 16 GB de RAM, a compressão ajuda mais do que atrapalha — sem ela, sob pressão de memória o Windows pode usar mais o disco como apoio. Precisa reiniciar o PC para valer.</p>
               </div>
             </details>
@@ -632,7 +620,6 @@
               <summary><span class="exp-sum"><span class="exp-nome">Turbo: desligar Core Parking (todos os núcleos ativos)</span><span class="exp-tags"><span class="tagx tag-rev">Reversível</span></span><span class="exp-cat">Modo Turbo</span></span><span class="exp-seta" aria-hidden="true">›</span></summary>
               <div class="exp-detalhe">
                 <p><b>O que faz:</b> Impede o Windows de “estacionar” núcleos da CPU em pausas curtas: todos os núcleos ficam prontos para o jogo, evitando atrasos de ativação que aparecem como engasgos no frametime.</p>
-                <p><b>O que muda:</b> Desliga o Core Parking no plano de energia atual.</p>
                 <p><b>O que você perde:</b> Não muda clock nem voltagem; pode aumentar o consumo de energia.</p>
                 <p class="exp-nota">O Modo Turbo <strong>não aumenta clock nem voltagem</strong> — não é overclock de hardware. Ele só impede o Windows de economizar energia no meio da partida.</p>
               </div>
@@ -641,7 +628,6 @@
               <summary><span class="exp-sum"><span class="exp-nome">Turbo: CPU sem economia em idle (sem estrangulamento)</span><span class="exp-tags"><span class="tagx tag-rev">Reversível</span></span><span class="exp-cat">Modo Turbo</span></span><span class="exp-seta" aria-hidden="true">›</span></summary>
               <div class="exp-detalhe">
                 <p><b>O que faz:</b> Desliga o estado de economia do processador em idle para o clock não cair entre quadros e o frametime não oscilar.</p>
-                <p><b>O que muda:</b> Desliga a economia de energia da CPU em idle.</p>
                 <p><b>O que você perde:</b> Não muda clock nem voltagem, mas o PC consome mais energia e esquenta mais. Não use em notebook sem carregador.</p>
               </div>
             </details>
@@ -649,7 +635,6 @@
               <summary><span class="exp-sum"><span class="exp-nome">Turbo: desligar economia de energia do PCI Express</span><span class="exp-tags"><span class="tagx tag-rev">Reversível</span></span><span class="exp-cat">Modo Turbo</span></span><span class="exp-seta" aria-hidden="true">›</span></summary>
               <div class="exp-detalhe">
                 <p><b>O que faz:</b> Desliga o gerenciamento de energia do link PCI Express para a placa de vídeo não reduzir o barramento em pausas curtas — o que pode gerar micro-engasgos ao retomar o link.</p>
-                <p><b>O que muda:</b> Desliga a economia de energia do PCI Express.</p>
                 <p><b>O que você perde:</b> Não muda clock nem voltagem; só o consumo do link.</p>
               </div>
             </details>
@@ -657,7 +642,6 @@
               <summary><span class="exp-sum"><span class="exp-nome">Ajustar efeitos visuais para desempenho</span><span class="exp-tags"><span class="tagx tag-rev">Reversível</span></span><span class="exp-cat">Sistema</span></span><span class="exp-seta" aria-hidden="true">›</span></summary>
               <div class="exp-detalhe">
                 <p><b>O que faz:</b> Desliga animações e sombras do Windows, tirando trabalho da GPU do sistema durante o jogo.</p>
-                <p><b>O que muda:</b> Ajusta os efeitos visuais para desempenho.</p>
                 <p><b>O que você perde:</b> O visual do Windows fica mais simples, sem animações.</p>
               </div>
             </details>
@@ -665,7 +649,6 @@
               <summary><span class="exp-sum"><span class="exp-nome">Desativar animações do Windows</span><span class="exp-tags"><span class="tagx tag-rev">Reversível</span></span><span class="exp-cat">Sistema</span></span><span class="exp-seta" aria-hidden="true">›</span></summary>
               <div class="exp-detalhe">
                 <p><b>O que faz:</b> Menus e janelas respondem na hora, sem animação — sensação de resposta mais imediata no sistema.</p>
-                <p><b>O que muda:</b> Desliga a animação de janelas e zera o atraso dos menus.</p>
                 <p><b>O que você perde:</b> O sistema perde as animações de abrir e minimizar janelas.</p>
               </div>
             </details>
@@ -673,15 +656,13 @@
               <summary><span class="exp-sum"><span class="exp-nome">Reduzir telemetria do Windows</span><span class="exp-tags"><span class="tagx tag-rev">Reversível</span></span><span class="exp-cat">Sistema</span></span><span class="exp-seta" aria-hidden="true">›</span></summary>
               <div class="exp-detalhe">
                 <p><b>O que faz:</b> Reduz o envio de dados de diagnóstico e o trabalho em segundo plano do Windows.</p>
-                <p><b>O que muda:</b> Reduz a telemetria do Windows.</p>
                 <p><b>O que você perde:</b> A Microsoft recebe menos dados de diagnóstico do seu PC. Não desliga o Windows Update.</p>
               </div>
             </details>
             <details class="exp-card reveal" data-cat="Sistema" data-gratis="0" data-nome="desativar sysmain superfetch">
               <summary><span class="exp-sum"><span class="exp-nome">Desativar SysMain (Superfetch)</span><span class="exp-tags"><span class="tagx tag-rev">Reversível</span></span><span class="exp-cat">Sistema</span></span><span class="exp-seta" aria-hidden="true">›</span></summary>
               <div class="exp-detalhe">
-                <p><b>O que faz:</b> Para o pré-carregamento de apps do SysMain. Em PC com HDD, reduz o uso do disco em segundo plano e os engasgos de carregamento; em SSD, o efeito é pequeno.</p>
-                <p><b>O que muda:</b> Para e desliga o serviço SysMain (Superfetch).</p>
+                <p><b>O que faz:</b> Para o pré-carregamento de apps do SysMain.</p>
                 <p><b>O que você perde:</b> Apps frequentes podem abrir um pouco mais devagar — em SSD, quase nada muda.</p>
               </div>
             </details>
@@ -689,7 +670,6 @@
               <summary><span class="exp-sum"><span class="exp-nome">Deixar o Windows Search manual</span><span class="exp-tags"><span class="tagx tag-rev">Reversível</span></span><span class="exp-cat">Sistema</span></span><span class="exp-seta" aria-hidden="true">›</span></summary>
               <div class="exp-detalhe">
                 <p><b>O que faz:</b> A indexação para de usar o disco em segundo plano — menos picos de uso de disco durante o jogo.</p>
-                <p><b>O que muda:</b> Deixa o Windows Search manual.</p>
                 <p><b>O que você perde:</b> A busca no menu Iniciar fica mais lenta.</p>
               </div>
             </details>
@@ -697,7 +677,6 @@
               <summary><span class="exp-sum"><span class="exp-nome">Desativar serviços Xbox em segundo plano</span><span class="exp-tags"><span class="tagx tag-rev">Reversível</span></span><span class="exp-cat">Sistema</span></span><span class="exp-seta" aria-hidden="true">›</span></summary>
               <div class="exp-detalhe">
                 <p><b>O que faz:</b> Desliga serviços do Xbox que ficam rodando em segundo plano, liberando um pouco de CPU e RAM.</p>
-                <p><b>O que muda:</b> Para e desliga os serviços Xbox em segundo plano.</p>
                 <p><b>O que você perde:</b> Não afeta jogos da Steam. Recursos do Xbox podem pedir para religar os serviços.</p>
               </div>
             </details>
@@ -705,7 +684,6 @@
               <summary><span class="exp-sum"><span class="exp-nome">Desativar Inicialização Rápida</span><span class="exp-tags"><span class="tagx tag-rev">Reversível</span></span><span class="exp-cat">Sistema</span></span><span class="exp-seta" aria-hidden="true">›</span></summary>
               <div class="exp-detalhe">
                 <p><b>O que faz:</b> Desliga a Inicialização Rápida do Windows: o "Desligar" passa a ser um desligamento completo.</p>
-                <p><b>O que muda:</b> O tempo de atividade zera a cada desligamento e o PC liga "do zero", sem estado antigo carregado.</p>
                 <p><b>O que você perde:</b> O boot pode ficar um pouco mais lento. Dá pra reverter em 1 clique no app.</p>
               </div>
             </details>
@@ -713,15 +691,13 @@
               <summary><span class="exp-sum"><span class="exp-nome">Desativar hibernação (libera espaço)</span><span class="exp-tags"><span class="tagx tag-rev">Reversível</span></span><span class="exp-cat">Disco e SSD</span></span><span class="exp-seta" aria-hidden="true">›</span></summary>
               <div class="exp-detalhe">
                 <p><b>O que faz:</b> Apaga o arquivo hiberfil.sys e libera espaço no disco.</p>
-                <p><b>O que muda:</b> Desliga a hibernação.</p>
                 <p><b>O que você perde:</b> Você perde a hibernação — o PC só desliga ou suspende.</p>
               </div>
             </details>
             <details class="exp-card reveal" data-cat="Disco e SSD" data-gratis="1" data-nome="limpar arquivos temporarios">
               <summary><span class="exp-sum"><span class="exp-nome">Limpar arquivos temporários</span><span class="exp-tags"><span class="tagx tag-def">Definitiva</span></span><span class="exp-cat">Disco e SSD</span></span><span class="exp-seta" aria-hidden="true">›</span></summary>
               <div class="exp-detalhe">
-                <p><b>O que faz:</b> Apaga arquivos temporários do usuário e do Windows. Não apaga seus arquivos pessoais.</p>
-                <p><b>O que muda:</b> Limpa as pastas de arquivos temporários.</p>
+                <p><b>O que faz:</b> Apaga arquivos temporários do usuário e do Windows.</p>
                 <p><b>O que você perde:</b> Os arquivos temporários somem de vez — feche os programas antes de aplicar para a limpeza ser completa. Os apps recriam os temporários que precisam.</p>
               </div>
             </details>
@@ -729,7 +705,6 @@
               <summary><span class="exp-sum"><span class="exp-nome">Limpar Prefetch antigo</span><span class="exp-tags"><span class="tagx tag-def">Definitiva</span></span><span class="exp-cat">Disco e SSD</span></span><span class="exp-seta" aria-hidden="true">›</span></summary>
               <div class="exp-detalhe">
                 <p><b>O que faz:</b> Limpa o cache de pré-carregamento antigo.</p>
-                <p><b>O que muda:</b> Apaga o conteúdo da pasta Prefetch.</p>
                 <p><b>O que você perde:</b> Os arquivos somem de vez — mas o Windows recria o que precisa.</p>
               </div>
             </details>
@@ -737,7 +712,6 @@
               <summary><span class="exp-sum"><span class="exp-nome">Limpar cache DNS</span><span class="exp-tags"><span class="tagx tag-rev">Reversível</span></span><span class="exp-cat">Rede</span></span><span class="exp-seta" aria-hidden="true">›</span></summary>
               <div class="exp-detalhe">
                 <p><b>O que faz:</b> Limpa o cache de DNS e pode resolver problemas de conexão em jogos online.</p>
-                <p><b>O que muda:</b> Limpa a resolução de nomes de rede.</p>
                 <p><b>O que você perde:</b> Nada: não muda sua rede nem melhora o ping por si só — e não apaga arquivos, diferente das limpezas de disco.</p>
               </div>
             </details>
@@ -745,7 +719,6 @@
               <summary><span class="exp-sum"><span class="exp-nome">Mostrar o que inicia com o Windows</span><span class="exp-tags"><span class="tagx tag-info">Você decide</span></span><span class="exp-cat">Inicialização</span></span><span class="exp-seta" aria-hidden="true">›</span></summary>
               <div class="exp-detalhe">
                 <p><b>O que faz:</b> Mostra os programas que abrem com o Windows — menos programas ao ligar o PC significa mais RAM e CPU livres para o jogo.</p>
-                <p><b>O que muda:</b> Apenas lista: você escolhe o que desativar nos interruptores do app, com backup.</p>
                 <p><b>O que você perde:</b> Nada — você decide item por item, e dá pra reativar quando quiser.</p>
               </div>
             </details>
@@ -828,69 +801,24 @@
           </div>
           <div class="sec-blocks">
             <article class="sec-block reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.6-3 7.7-7 9.2C8 18.7 5 15.6 5 11V6l7-3Z"/><path d="M9 11.8l2.2 2.2 4-4.4"/></svg></div><h3>É seguro?</h3><p>Sim: só recursos nativos do Windows, com ponto de restauração e backup antes de aplicar.</p></article>
-            <article class="sec-block reveal"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.2l2.4 2.4 4.6-5"/></svg></div><h3>Problema com anti-cheat?</h3><p>Ele é projetado para não interferir: não injeta nada no jogo nem altera arquivos ou memória — mas anti-cheat é de terceiro e pode mudar as regras, então não há garantia absoluta.</p></article>
+            <article class="sec-block reveal"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.2l2.4 2.4 4.6-5"/></svg></div><h3>Problema com anti-cheat?</h3><p>Não injeta nada nem altera arquivos ou memória. Anti-cheat é de terceiro: sem garantia absoluta.</p></article>
             <article class="sec-block reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 9a8 8 0 0 1 14.5-3M20 15a8 8 0 0 1-14.5 3"/><path d="M18.5 2v4h-4M5.5 22v-4h4"/></svg></div><h3>Posso desfazer?</h3><p>Sim: o botão Reverter desfaz os ajustes em 1 clique. Só as limpezas de arquivos não voltam.</p></article>
             <article class="sec-block reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg></div><h3>O que modifica?</h3><p>Registro, planos de energia, serviços e rede do Windows — os ajustes que você faria na mão.</p></article>
             <article class="sec-block reveal"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg></div><h3>O que não modifica?</h3><p>Arquivos de jogo, memória dos processos e BIOS ficam intocados.</p></article>
           </div>
-          <div class="feat-grid">
-            <article class="feat reveal">
-              <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.6-3 7.7-7 9.2C8 18.7 5 15.6 5 11V6l7-3Z"/><path d="M9 11.8l2.2 2.2 4-4.4"/></svg></div>
-              <h3>Só recursos nativos do Windows</h3>
-              <p>Registro, energia, serviços e rede — os ajustes que você faria na mão, automatizados e reversíveis (exceto limpezas rotuladas).</p>
-            </article>
-            <article class="feat reveal">
-              <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg></div>
-              <h3>Não altera arquivos nem memória</h3>
-              <p>Nenhum arquivo de jogo muda. O app não lê nem escreve na memória do jogo. Anti-cheat é de terceiro: sem garantia absoluta.</p>
-            </article>
-            <article class="feat reveal">
-              <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.2l2.4 2.4 4.6-5"/></svg></div>
-              <h3>Projetado para não interferir com anti-cheats</h3>
-              <p>Sem DLL, sem tocar na memória: feito pra não interferir com Vanguard, VAC, EAC e BattlEye — sem garantia absoluta. VBS/Integridade de memória: só leitura, nunca desativado. Se algo reclamar, Reverter desfaz.</p>
-            </article>
-          </div>
-
           <div class="smart reveal">
             <div>
               <h3>O Windows pode mostrar um aviso ao instalar o app</h3>
-              <p>O app ainda não tem assinatura digital, então o SmartScreen pode avisar “editor desconhecido”. Não é vírus: é precaução com programa novo. Baixe só pelo link oficial e confira cada script no botão “Ver scripts” antes de aplicar.</p>
+              <p>Sem assinatura digital ainda, o SmartScreen avisa “editor desconhecido”. Baixe só pelo link oficial.</p>
             </div>
             <ol>
-              <li><span class="fn">1</span><span>Na tela azul do SmartScreen, clique em <strong>“Mais informações”</strong>.<small>O Windows mostra então os detalhes do arquivo.</small></span></li>
-              <li><span class="fn">2</span><span>Depois clique em <strong>“Executar assim mesmo”</strong>.<small>O instalador abre normalmente — pode ser preciso repetir a cada versão nova.</small></span></li>
-              <li><span class="fn">3</span><span>Abra como administrador e ative com a sua chave.<small>Se o antivírus pedir uma decisão, permita apenas o arquivo baixado pelo link oficial.</small></span></li>
+              <li><span class="fn">1</span><span>Na tela azul do SmartScreen, clique em <strong>“Mais informações”</strong>.</span></li>
+              <li><span class="fn">2</span><span>Depois clique em <strong>“Executar assim mesmo”</strong>.</span></li>
+              <li><span class="fn">3</span><span>Abra como administrador e ative com a sua chave.</span></li>
             </ol>
           </div>
 
-          <div class="tech reveal">
-            <h3>Transparência técnica</h3>
-            <p>Como o app protege seu Windows:</p>
-            <div class="tech-grid">
-              <article class="feat reveal">
-                <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M21 3v6h-6"/><path d="M12 8v4l3 2"/></svg></div>
-                <h3>Ponto de restauração automático</h3>
-                <p>Criado automaticamente antes de aplicar. Dá pra voltar o sistema ao estado anterior.</p>
-              </article>
-              <article class="feat reveal">
-                <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.6-3 7.7-7 9.2C8 18.7 5 15.6 5 11V6l7-3Z"/><path d="M9 11.8l2.2 2.2 4-4.4"/></svg></div>
-                <h3>Backup do registro antes de mexer</h3>
-                <p>Backup das chaves que serão alteradas, antes de mexer.</p>
-              </article>
-              <article class="feat reveal">
-                <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 9a8 8 0 0 1 14.5-3M20 15a8 8 0 0 1-14.5 3"/><path d="M18.5 2v4h-4M5.5 22v-4h4"/></svg></div>
-                <h3>Reverter desfaz em 1 clique</h3>
-                <p>Desfaz os ajustes e restaura seu plano de energia. Exceção: as limpezas definitivas apagam arquivos de vez.</p>
-              </article>
-              <article class="feat reveal">
-                <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.2l2.4 2.4 4.6-5"/></svg></div>
-                <h3>Serviços essenciais intactos</h3>
-                <p><strong>Não</strong> desliga áudio, Bluetooth, Update nem Store. Só ajusta SysMain, Busca e Xbox — reversível.</p>
-              </article>
-            </div>
-          </div>
-        </div>
-      </section>
+          </div></section>
 
       <!-- O QUE O APP NÃO FAZ -->
       <section class="naofaz-sec" id="nao-faz">
@@ -918,10 +846,10 @@
             <h2>Monitor ao vivo, por cima do jogo</h2>
             <p class="lead">Janelinha flutuante com FPS, CPU, GPU e RAM ao vivo, sem sair da partida.</p>
             <ul class="mon-list">
-              <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span><span><strong>FPS do jogo, temperatura e uso da CPU e da GPU</strong>, clock da GPU, uso da RAM e velocidade das ventoinhas — tudo ao vivo, na mesma janelinha, sem sair da partida.</span></li>
-              <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span><span><strong>Não injeta nada e não desenha dentro do jogo:</strong> a janelinha fica por cima, como um widget. Por isso ele é projetado para não interferir com anti-cheats — Vanguard, EAC e outros — sem garantia absoluta, porque anti-cheat é de terceiro e pode mudar as regras.</span></li>
-              <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span><span><strong>FPS medido pelos eventos do próprio Windows</strong> — o mesmo princípio do PresentMon — sem hook em processo nenhum.</span></li>
-              <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span><span><strong>Só leitura, sem overclock:</strong> o Monitor só lê os sensores do PC — não mexe em clock, voltagem nem em configuração nenhuma. Precisa abrir como administrador pra acessar os sensores.</span></li>
+              <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span><span><strong>FPS, CPU, GPU e RAM</strong> ao vivo, sem sair da partida.</span></li>
+              <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span><span><strong>Não injeta nada:</strong> fica por cima do jogo, como widget.</span></li>
+              <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span><span><strong>FPS pelos eventos do Windows</strong>, sem hook em processo.</span></li>
+              <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span><span><strong>Só leitura:</strong> não mexe em clock nem voltagem. Abre como administrador.</span></li>
             </ul>
             <div class="mon-note">O app otimiza antes da partida. O Monitor acompanha durante. Mesma chave.</div>
           </div>
@@ -970,10 +898,10 @@
               <p class="once">Download imediato, sem pagamento.</p>
               <ul>
                 <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Score do PC (0–100), benchmark e análise de gargalo</li>
-                <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>9 itens grátis: 8 otimizações (Modo de Jogo, Game DVR off, Limpar cache DNS, Limpar arquivos temporários, Plano de energia Alto Desempenho, Prioridade alta de CPU e GPU e Reduzir latência TCP/Nagle e Desativar Inicialização Rápida) + a lista de inicialização (mostra e deixa desativar o que você quiser)</li>
+                <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>9 itens grátis + lista de inicialização</li>
                 <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Ponto de restauração + botão Reverter</li>
-                <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Analisador de disco e Limpeza de armazenamento — análise e prévia grátis (limpeza avançada e duplicados pagos)</li>
-                <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>OtimizerFPS Drivers — verificação grátis (links oficiais, exportação e ponto de restauração pagos)</li>
+                <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Analisador de disco — análise grátis</li>
+                <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Drivers — verificação grátis</li>
               </ul>
               <p class="plan-rest">Presets, resto das otimizações e Monitor: nos pagos.</p>
               <details class="plan-more"><summary>Ver tudo incluso</summary><ul>
@@ -996,15 +924,15 @@
               <p class="once">Cancele quando quiser, sem multa.</p>
               <ul>
                 <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Game Boost completo — presets automáticos por jogo</li>
-                <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>OtimizerFPS Monitor — métricas e sensores ao vivo, sem injeção no jogo</li>
+                <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Monitor ao vivo, sem injeção</li>
                 <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>27 otimizações + presets por jogo</li>
                 <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Modo Turbo</li>
                 <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Reversão em 1 clique</li>
               </ul>
               <details class="plan-more"><summary>Ver tudo incluso</summary><ul>
-                <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>OtimizerFPS Drivers — mostra versões e datas, destaca desatualizados e abre a página oficial do fabricante</li>
-                <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Analisador de disco — encontra arquivos duplicados e grandes sem uso; você escolhe o que apagar e tudo vai pra Lixeira</li>
-                <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Limpeza de armazenamento — libera espaço com limpeza segura, mostrando o total antes de apagar</li>
+                <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Drivers — versões e página oficial do fabricante</li>
+                <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Analisador de disco — duplicados e arquivos grandes, pra Lixeira</li>
+                <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Limpeza de armazenamento — total mostrado antes de apagar</li>
                 <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Atualizações enquanto o plano estiver ativo</li>
               </ul></details>
               <a class="btn btn-ghost" href="https://www.mercadopago.com.br/subscriptions/checkout?preapproval_plan_id=665f4385532f41f8895b60cbf5bfad74" target="_blank" rel="noopener" data-buy="mensal">Assinar o Mensal — R$ 9,90/mês</a>
@@ -1019,15 +947,15 @@
               <p class="once">Atualizações futuras incluídas. Sem mensalidade.</p>
               <ul>
                 <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Game Boost completo — presets automáticos por jogo</li>
-                <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>OtimizerFPS Monitor — métricas e sensores ao vivo, sem injeção no jogo</li>
+                <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Monitor ao vivo, sem injeção</li>
                 <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>27 otimizações + presets por jogo</li>
                 <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Modo Turbo</li>
                 <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Atualizações futuras de todos os apps incluídas</li>
               </ul>
               <details class="plan-more"><summary>Ver tudo incluso</summary><ul>
-                <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>OtimizerFPS Drivers — mostra versões e datas, destaca desatualizados e abre a página oficial do fabricante</li>
-                <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Analisador de disco — encontra arquivos duplicados e grandes sem uso; você escolhe o que apagar e tudo vai pra Lixeira</li>
-                <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Limpeza de armazenamento — libera espaço com limpeza segura, mostrando o total antes de apagar</li>
+                <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Drivers — versões e página oficial do fabricante</li>
+                <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Analisador de disco — duplicados e arquivos grandes, pra Lixeira</li>
+                <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Limpeza de armazenamento — total mostrado antes de apagar</li>
               </ul></details>
               <a class="btn btn-lime" href="https://www.mercadopago.com.br/checkout/v1/redirect?pref_id=281632717-0323d363-95fb-49a2-9ea3-243f7c0e190c" target="_blank" rel="noopener" data-buy="vitalicio">Quero o Vitalício</a>
               <p class="dl-note">Versão completa (.exe ~195 MB), tudo embutido.</p>
@@ -1309,7 +1237,7 @@
                 </div>
                 <button class="btn btn-lime u6" type="submit" id="iaRun">Calcular Score estimado</button>
                 <p class="ia-status" id="iaStatus" role="status" aria-live="polite"></p>
-                <p class="ia-weights">Como o Score é calculado: cada peça recebe um nível de 0 a 100 e o Score final pondera GPU (35%), CPU (30%), RAM (20%) e armazenamento (15%) — pesos parecidos com os do app. O gargalo é a peça com o menor nível.</p>
+                <p class="ia-weights">Score estimado pelas peças. Benchmark real, só no app.</p>
               </form>
 
               <div class="ia-results" id="iaResults">
@@ -1338,7 +1266,7 @@
                     <thead><tr><th scope="col">Jogo</th><th scope="col">FPS estimado</th></tr></thead>
                     <tbody id="iaFpsBody"></tbody>
                   </table>
-                  <p class="fps-note">Referência: configurações gráficas competitivas/médias, pensadas para taxa de quadros — não para qualidade máxima. Em qualidade alta/ultra, o FPS real tende a ser menor.</p>
+                  <p class="fps-note">Referência: configurações competitivas, não qualidade máxima.</p>
                 </div>
                 <div class="ia-why">
                   <h4>Por que esse resultado?</h4>
@@ -1362,7 +1290,7 @@
                   </select>
                 </div>
                 <div id="iaRecsBody">
-                  <p class="u8">As recomendações saem do gargalo das peças que você informar. Preencha o Monte seu PC acima e calcule o Score para eu indicar as otimizações certas do catálogo para o seu setup.</p>
+                  <p class="u8">Calcule o Score pra ver os ajustes indicados.</p>
                   <button class="btn btn-ghost btn-sm" type="button" id="iaRecsRun">Preencher o Monte seu PC</button>
                 </div>
               </div>
@@ -1385,7 +1313,7 @@
                 <input id="iaInput" type="text" placeholder="Ex.: quanto custa o Vitalício?" aria-label="Pergunte à IA sobre o OtimizerFPS" autocomplete="off" />
                 <button class="btn btn-lime" type="submit">Enviar</button>
               </form>
-              <p class="ia-note">Nunca envie senha, CPF, dados de cartão ou a sua chave de licença neste chat — o OtimizerFPS nunca pede esses dados. Para suporte técnico, pagamento ou reembolso, use o e-mail ghosttyboyy229@gmail.com — o chat de suporte do site (botão “Suporte”, no canto da página) é automático e não registra pedidos.</p>
+              <p class="ia-note">Nunca envie senha, CPF, cartão ou chave aqui. Suporte e reembolso: ghosttyboyy229@gmail.com.</p>
             </div>
 
           </div>
@@ -1400,11 +1328,11 @@
             <h2>Em menos de 2 minutos</h2>
           </div>
           <div class="steps">
-            <div class="step reveal"><div class="n">01</div><h3>Escolha o plano</h3><p class="lead-line">Grátis pra testar, pago pra liberar tudo.</p><p>Mensal ou Vitalício, os dois com app + Monitor + Drivers. Sem criar conta.</p></div>
-            <div class="step reveal"><div class="n">02</div><h3>Pague no Mercado Pago</h3><p class="lead-line">Pagamento só no Mercado Pago.</p><p>Checkout seguro — Vitalício no Pix ou cartão; Mensal é assinatura com cobrança automática. Nada de pagar por mensagem ou rede social.</p></div>
-            <div class="step reveal"><div class="n">03</div><h3>Liberado na hora</h3><p class="lead-line">Baixa, ativa e joga.</p><p>Download e chave liberados após a confirmação. Windows 10 e 11 (64 bits), como administrador.</p></div>
+            <div class="step reveal"><div class="n">01</div><h3>Escolha o plano</h3><p class="lead-line">Grátis pra testar, pago pra liberar tudo.</p></div>
+            <div class="step reveal"><div class="n">02</div><h3>Pague no Mercado Pago</h3><p class="lead-line">Pagamento só no Mercado Pago.</p></div>
+            <div class="step reveal"><div class="n">03</div><h3>Liberado na hora</h3><p class="lead-line">Baixa, ativa e joga.</p></div>
           </div>
-          <div class="license-note reveal" role="note"><strong>Aviso sobre a ativação:</strong> a primeira validação da licença pode demorar um pouquinho. Se isso acontecer, aguarde sem fechar o app — as validações seguintes são rápidas. Sem internet, a licença continua valendo por até 7 dias desde a última validação online. E cada chave vale em 1 PC — se trocar de PC, a transferência é grátis via suporte.</div>
+          <div class="license-note reveal" role="note">Primeira validação pode demorar um pouco. Offline, a licença vale por 7 dias. Cada chave: 1 PC, transferência grátis.</div>
         </div>
       </section>
 
@@ -1420,15 +1348,15 @@
           <div class="feat-grid">
             <article class="feat reveal">
               <h3>Correções de bugs e de segurança</h3>
-              <p>A 1.6.1 não muda otimizações, planos nem preços: ela corrige bugs e reforça a segurança do app.</p>
+              <p>Só bugs e segurança. Nada de plano ou preço novo.</p>
             </article>
             <article class="feat reveal">
               <h3>Texto mais honesto sobre reverter</h3>
-              <p>Onde dizia “tudo reversível”, agora diz a verdade completa: reversível, exceto limpezas definitivas rotuladas.</p>
+              <p>Reversível, exceto limpezas definitivas rotuladas.</p>
             </article>
             <article class="feat reveal">
               <h3>Atualização só com assinatura e endereço oficiais</h3>
-              <p>O botão de baixar atualização só libera com assinatura válida e endereço oficial — e desfazer só reverte o que foi fotografado antes de aplicar.</p>
+              <p>Atualização só com assinatura e endereço oficiais.</p>
             </article>
             <details class="nov-mais"><summary>Ver histórico completo</summary><div class="nov-mais-grid"><article class="feat reveal">
               <h3>Design novo nas 9 seções</h3>
@@ -1559,7 +1487,7 @@
         <div class="wrap">
           <div class="sec-head reveal">
             <span class="kicker">Avaliações</span>
-            <h2>Avaliações de quem utiliza o OtimizerFPS</h2>
+            <h2>Avaliações</h2>
           </div>
           <div class="rv-layout">
             <div class="rv-card reveal">
@@ -1572,13 +1500,7 @@
                 <!-- Avaliações aprovadas entram aqui, carregadas do servidor. Nenhuma avaliação inventada. -->
               </div>
             </div>
-            <div class="rv-card rv-info reveal">
-              <h3>Quer avaliar o OtimizerFPS?</h3>
-              <p class="rv-note">Avaliação só <strong>dentro do app</strong>, por quem já usou.</p>
-              <p class="rv-note">Aparece aqui depois de aprovada, com o nome que você autorizar.</p>
-              <p class="rv-note">Quer falar agora? Use o <a href="#feedback">feedback do site</a>.</p>
             </div>
-          </div>
         </div>
       </section>
 
@@ -1698,19 +1620,8 @@
                 <div class="fb-actions">
                   <button class="btn btn-lime" type="submit">Enviar feedback</button>
                 </div>
-                <p class="chat-note">Ao enviar, o feedback vai direto pelo site e fica guardado para o Bernardo ler — não abre o seu aplicativo de e-mail nem é enviado para outro lugar. Nunca inclua senha, CPF, dados de cartão ou a sua chave de licença: o OtimizerFPS nunca pede esses dados.</p>
+                <p class="chat-note">Nunca inclua senha, CPF, cartão ou chave.</p>
               </form>
-            </div>
-            <div class="fb-side">
-              <article class="support-card reveal">
-                <h3>O que acontece depois?</h3>
-                <p>Sugestão boa vira item da próxima versão.</p>
-              </article>
-              <article class="support-card reveal">
-                <h3>Prefere falar com o suporte?</h3>
-                <p>Compra ou reembolso: ghosttyboyy229@gmail.com.</p>
-                <a class="btn btn-ghost" href="#suporte">Ir para o suporte</a>
-              </article>
             </div>
           </div>
         </div>
@@ -1800,9 +1711,9 @@
           <div class="row total"><span>Total</span><span id="sumTotal">R$ 89</span></div>
         </div>
         <ol class="flow">
-          <li><span class="fn">1</span><span>Você paga no Mercado Pago<small>Vitalício: Pix ou cartão. Mensal: assinatura com cobrança automática. Tudo no ambiente seguro do Mercado Pago.</small></span></li>
-          <li><span class="fn">2</span><span>O pagamento é confirmado<small>No Vitalício, a confirmação do Pix costuma ser em segundos e a do cartão segue o prazo do Mercado Pago; no Mensal, vale a confirmação da cobrança automática da assinatura.</small></span></li>
-          <li><span class="fn">3</span><span>Download e chave liberados<small>Só depois da confirmação você recebe o download do .exe e a sua chave de ativação.</small></span></li>
+          <li><span class="fn">1</span><span>Você paga no Mercado Pago</span></li>
+          <li><span class="fn">2</span><span>O pagamento é confirmado</span></li>
+          <li><span class="fn">3</span><span>Download e chave liberados</span></li>
         </ol>
         <div class="actions">
           <a class="btn btn-lime" href="#" id="payBtn" rel="noopener">Pagar com Mercado Pago</a>
