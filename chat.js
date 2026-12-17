@@ -780,7 +780,7 @@
   }
 
   /* Lista de avaliações aprovadas — GET /avaliacoes no carregamento da página.
-     Todo conteúdo vindo do servidor passa por esc() antes de entrar no HTML: nunca
+     Qualquer conteúdo vindo do servidor passa por esc() antes de entrar no HTML: nunca
      injetar texto de usuário com innerHTML sem escapar. Se o fetch falhar, mantém o
      estado vazio em silêncio — a seção não pode quebrar o resto da página. */
   function esc(s){
