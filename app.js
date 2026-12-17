@@ -1,5 +1,5 @@
 (function(){
-  var reduce = false; /* Decisão do Bernardo 2026-12-09: anima para todo mundo — o site não respeita prefers-reduced-motion. */
+  var reduce = false; /* Decisão do Bernardo 2026-12-09: anima para todas as pessoas — o site não respeita prefers-reduced-motion. */
 
   /* Contador de visitas — conta 1 visita por sessão no servidor de licenças.
      Fallback local: se o servidor não responder (ex.: dormindo), mostra o
@@ -53,7 +53,7 @@
 
   /* Rodada visual 2026-12-09 — tilt, spotlight, botão magnético e voltar ao topo.
      Tudo mouse-only: só ativa com (hover:hover) e (pointer:fine).
-     Decisão do Bernardo 2026-12-09: anima para todo mundo (prefers-reduced-motion ignorado). Sem dependência externa; CSS/JS puro. */
+     Decisão do Bernardo 2026-12-09: anima para todas as pessoas (prefers-reduced-motion ignorado). Sem dependência externa; CSS/JS puro. */
   var fineMouse = window.matchMedia("(hover:hover) and (pointer:fine)").matches;
   if (fineMouse && !reduce) {
     /* Tilt sutil + spotlight azul nos 5 cards de presets */
@@ -859,7 +859,7 @@
   });
 
   /* R4 — ticker: garante o loop (conteúdo duplicado >= 2x a faixa).
-     Decisão do Bernardo 2026-12-09: anima para todo mundo (prefers-reduced-motion ignorado) — o
+     Decisão do Bernardo 2026-12-09: anima para todas as pessoas (prefers-reduced-motion ignorado) — o
      fallback estático abaixo ficou inativo. O guarda cobre conteúdo curto demais para o loop e animação que não inicia. */
   (function(){
     var track = document.querySelector(".marquee-track");
