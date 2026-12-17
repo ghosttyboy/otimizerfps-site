@@ -279,6 +279,11 @@
     if (navPanel.classList.contains("open") && !e.target.closest(".nav")) closeMenu();
   });
   document.addEventListener("keydown", function(e){ if (e.key === "Escape") closeMenu(); });
+  /* Saiu do mobile (resize/rotacao) com o menu aberto: fecha e destrava a rolagem. */
+  var menuMq = window.matchMedia("(max-width: 640px)");
+  var onMenuMq = function(){ if (!menuMq.matches) closeMenu(); };
+  if (menuMq.addEventListener) menuMq.addEventListener("change", onMenuMq);
+  else if (menuMq.addListener) menuMq.addListener(onMenuMq);
 
   /* Explorador de otimizações: filtros por categoria, por grátis/pago e busca por nome */
   (function(){
@@ -392,6 +397,21 @@
       openModal(btn.getAttribute("data-buy"));
     });
   });
+  /* Focus trap: com um modal aberto, Tab/Shift+Tab circulam so dentro dele. */
+  function trapTab(e, box){
+    var els = Array.prototype.slice.call(box.querySelectorAll('a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])'))
+      .filter(function(el){ return el.offsetParent !== null || el === document.activeElement; });
+    if (!els.length) return;
+    var first = els[0], last = els[els.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    else if (!box.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+  }
+  document.addEventListener("keydown", function(e){
+    if (e.key !== "Tab") return;
+    if (overlay.classList.contains("open")) trapTab(e, overlay);
+    else if (reportOverlay.classList.contains("open")) trapTab(e, reportOverlay);
+  });
   document.getElementById("closeModal").addEventListener("click", closeModal);
   document.getElementById("cancelModal").addEventListener("click", closeModal);
   overlay.addEventListener("click", function(e){ if (e.target === overlay) closeModal(); });
@@ -482,12 +502,18 @@
   function updateReportPreview(){
     reportPreview.textContent = JSON.stringify(buildReportPayload(), null, 2);
   }
+  var reportLastFocus = null;
   function openReport(){
     updateReportPreview();
+    reportLastFocus = document.activeElement;
     reportOverlay.classList.add("open");
+    document.body.style.overflow = "hidden";
+    reportDesc.focus();
   }
   function closeReport(){
     reportOverlay.classList.remove("open");
+    document.body.style.overflow = "";
+    if (reportLastFocus) reportLastFocus.focus();
   }
   document.querySelectorAll("[data-open-report]").forEach(function(btn){
     btn.addEventListener("click", openReport);
@@ -939,16 +965,18 @@
   ring.className = "cursor-ring"; ring.setAttribute("aria-hidden","true");
   document.body.appendChild(ring);
   var mx = -100, my = -100, rx = -100, ry = -100, shown = false;
+  var ringRaf = null;
+  function ringLoop(){
+    rx += (mx - rx) * 0.16; ry += (my - ry) * 0.16;
+    ring.style.transform = "translate(" + rx.toFixed(1) + "px," + ry.toFixed(1) + "px)";
+    ringRaf = shown ? requestAnimationFrame(ringLoop) : null;
+  }
   window.addEventListener("mousemove", function(ev){
     mx = ev.clientX; my = ev.clientY;
-    if (!shown) { shown = true; rx = mx; ry = my; ring.classList.add("on"); }
+    if (!shown) { shown = true; rx = mx; ry = my; ring.classList.add("on"); if (!ringRaf) ringRaf = requestAnimationFrame(ringLoop); }
     var t = ev.target;
     ring.classList.toggle("hot", !!(t.closest && t.closest("a,button,summary,.game,.plan")));
   }, { passive:true });
   document.addEventListener("mouseleave", function(){ ring.classList.remove("on"); shown = false; });
-  (function loop(){
-    rx += (mx - rx) * 0.16; ry += (my - ry) * 0.16;
-    ring.style.transform = "translate(" + rx.toFixed(1) + "px," + ry.toFixed(1) + "px)";
-    requestAnimationFrame(loop);
-  })();
+  /* O loop do anel comeca no primeiro mousemove e para ao sair da janela. */
 })();
