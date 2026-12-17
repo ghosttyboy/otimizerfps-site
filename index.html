@@ -262,17 +262,14 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <script src="/js-flag.js"></script>
-    <link rel="stylesheet" href="/site.css?v=1.6.1-1612d" />
+    <link rel="stylesheet" href="/site.css?v=1.6.1-redesign1712" />
   </head>
   <body>
 
     <header class="nav">
       <div class="wrap nav-in">
         <a class="brand" href="#topo" aria-label="OtimizerFPS — início">
-          <span class="pad" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 8h11a5 5 0 0 1 4.9 6.1l-.5 2.3a3 3 0 0 1-5.2 1.4L15.4 16H8.6l-1.3 1.8a3 3 0 0 1-5.2-1.4l-.5-2.3A5 5 0 0 1 6.5 8Z"/><path d="M7.5 11v4M5.5 13h4"/><circle cx="16" cy="11.6" r=".4" fill="#38bdf8"/><circle cx="18" cy="14" r=".4" fill="#38bdf8"/></svg>
-          </span>
-          Otimizer<em>FPS</em>
+          <img class="brand-logo" src="/logo-azul.png" alt="" width="38" height="38" /> Otimizer<em>FPS</em>
         </a>
         <nav class="nav-links" aria-label="Seções da página">
           <a href="#beneficios">O que muda</a>
@@ -283,7 +280,7 @@
           <a href="#como-funciona">Como funciona</a>
           <a href="#suporte">Suporte</a>
           <a href="#faq">Dúvidas</a>
-          <a class="btn btn-lime btn-sm" href="#planos"><span class="hide-mobile-inline">Ver&nbsp;</span>planos</a>
+          <a class="btn btn-lime btn-sm" href="https://github.com/ghosttyboy/otimizerfps-site/releases/download/v1.6.1-gratis/OtimizerFPS-Setup.exe" rel="noopener">Baixar grátis</a>
         </nav>
         <button class="nav-toggle" type="button" id="navToggle" aria-label="Abrir ou fechar o menu" aria-expanded="false" aria-controls="navPanel">
           <span></span><span></span><span></span>
@@ -333,12 +330,13 @@
         <div class="wrap">
           <div class="hero-center">
             <span class="kicker"><span class="kicker-product">Otimizador de PC gamer</span><span class="kicker-dot" aria-hidden="true">&nbsp;·&nbsp;</span><span class="kicker-windows">Windows&nbsp;10&nbsp;e&nbsp;11</span></span>
-            <h1>Seu PC pronto para jogar <span class="hero-title-accent">melhor.</span></h1>
-            <p class="sub">27 ajustes do Windows com preset pronto pro seu jogo — frametime mais estável, 1% Low mais alto e menos input lag, sem tocar no jogo.</p>
+            <h1>Quadros estáveis.<br /><span class="hero-title-accent">Menos input lag.</span></h1>
+            <p class="sub">27 otimizações pro seu PC de jogo, aplicadas em um clique e reversíveis. Sem promessa de FPS mágico: frametime, 1% Low e resposta do mouse.</p>
             <div class="hero-ctas">
-              <a class="btn btn-lime" href="https://github.com/ghosttyboy/otimizerfps-site/releases/download/v1.6.1-gratis/OtimizerFPS-Setup.exe" rel="noopener">Começar grátis — baixar o app</a>
+              <a class="btn btn-lime" href="https://github.com/ghosttyboy/otimizerfps-site/releases/download/v1.6.1-gratis/OtimizerFPS-Setup.exe" rel="noopener">Baixar grátis</a>
               <a class="btn btn-ghost" href="#jogos">Ver presets<span class="mobile-only-inline">&nbsp;do seu jogo</span></a>
             </div>
+            <p class="hero-confianca">grátis sem cartão · reversível · reembolso de 7 dias</p>
             <div class="hero-points" aria-label="Garantias do OtimizerFPS">
               <span><b aria-hidden="true">✓</b> Não mexe na BIOS</span>
               <span><b aria-hidden="true">✓</b> Sem conta para baixar</span>
@@ -393,6 +391,20 @@
         </div>
       </section>
 
+      <div class="faixa-frametime">
+        <div class="wrap faixa-in">
+          <p><strong>Frametime é o que você sente.</strong> Pico alto = engasgo, mesmo com FPS alto na tela. A gente ataca o pico, não o número bonito.</p>
+          <div>
+            <svg viewBox="0 0 720 92" width="100%" height="92" role="img" aria-label="Linha de frametime: antes com picos altos, depois com picos menores">
+              <polyline fill="none" stroke="#f87171" stroke-width="2.5" points="0,58 40,30 70,66 105,14 140,60 175,38 210,70 245,22 280,55 315,44 350,68"/>
+              <polyline fill="none" stroke="#38bdf8" stroke-width="2.5" points="365,52 400,44 435,56 470,40 505,54 540,46 575,57 610,43 645,53 680,47 715,52"/>
+              <line x1="357" y1="6" x2="357" y2="86" stroke="#33456b" stroke-dasharray="4 5"/>
+            </svg>
+            <div class="faixa-legenda"><span class="antes">— antes: picos de engasgo</span><span class="depois">— depois: picos menores, sem régua reta</span></div>
+          </div>
+        </div>
+      </div>
+
       <!-- SELOS DE CONFIANÇA -->
       <div class="trust-strip">
         <div class="wrap">
@@ -435,8 +447,8 @@
       <!-- LETREIRO -->
       <div class="marquee band" aria-hidden="true">
         <div class="marquee-track">
-          <span>Baixar grátis</span><i>✦</i><span class="alt">Sem conta obrigatória</span><i>✦</i><span>Reembolso em até 7 dias</span><i>✦</i><span class="alt">Suporte direto com o criador</span><i>✦</i><span>Mensal R$ 9,90/mês</span><i>✦</i><span class="alt">Vitalício R$ 89</span><i>✦</i>
-          <span>Baixar grátis</span><i>✦</i><span class="alt">Sem conta obrigatória</span><i>✦</i><span>Reembolso em até 7 dias</span><i>✦</i><span class="alt">Suporte direto com o criador</span><i>✦</i><span>Mensal R$ 9,90/mês</span><i>✦</i><span class="alt">Vitalício R$ 89</span><i>✦</i>
+          <span>Baixar grátis</span><i>✦</i><span class="alt">Sem conta obrigatória</span><i>✦</i><span>Reembolso em até 7 dias</span><i>✦</i><span class="alt">Suporte direto com o criador</span><i>✦</i><span>Preset pronto pro seu jogo</span><i>✦</i><span class="alt">Reversível em 1 clique</span><i>✦</i>
+          <span>Baixar grátis</span><i>✦</i><span class="alt">Sem conta obrigatória</span><i>✦</i><span>Reembolso em até 7 dias</span><i>✦</i><span class="alt">Suporte direto com o criador</span><i>✦</i><span>Preset pronto pro seu jogo</span><i>✦</i><span class="alt">Reversível em 1 clique</span><i>✦</i>
         </div>
       </div>
 
@@ -1910,8 +1922,8 @@
     <!-- Rodada visual 2026-12-09: voltar ao topo — o botão fica ANTES do script, para o getElementById("toTop") encontrá-lo (antes estava depois dos scripts e o JS nunca ativava o botão). -->
     <button type="button" class="to-top" id="toTop" aria-label="Voltar ao topo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 
-    <script src="/app.js?v=1.6.1-1612d"></script>
+    <script src="/app.js?v=1.6.1-redesign1712"></script>
 
-    <script src="/chat.js?v=1.6.1-1612d"></script>
+    <script src="/chat.js?v=1.6.1-redesign1712"></script>
   </body>
 </html>
