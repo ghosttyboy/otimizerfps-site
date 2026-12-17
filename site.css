@@ -1340,3 +1340,44 @@ html.js .reveal:not(.in){ opacity:0; transform:translateY(30px) scale(.985); fil
   html{ scroll-behavior:auto; }
 }
 @media (max-width:640px){ html.js .reveal:not(.in){ transform:translateY(18px); filter:none; } .reveal{ transition-duration:.8s; } }
+
+/* ===== Os 10 nomes (17/12/2026): refinamento premium ===== */
+/* 5 — sticky nav que diminui com vidro fosco */
+.nav-in{ transition:padding .55s var(--ease-premium), background-color .55s var(--ease-soft), box-shadow .55s var(--ease-premium), border-color .45s var(--ease-soft); }
+.nav.scrolled .nav-in{ padding-top:5px; padding-bottom:5px; background:rgba(8,13,27,.78); -webkit-backdrop-filter:blur(16px) saturate(1.4); backdrop-filter:blur(16px) saturate(1.4); box-shadow:0 18px 44px rgba(2,6,24,.55); border-color:rgba(125,211,252,.30); }
+.brand-logo{ transition:width .55s var(--ease-premium), height .55s var(--ease-premium); }
+.nav.scrolled .brand-logo{ width:32px; height:32px; }
+/* 7 — dropdown menu */
+.nav-drop{ position:relative; display:inline-flex; }
+.nav-drop-btn{ font:inherit; font-weight:500; font-size:.95rem; color:var(--ink2); background:none; border:0; cursor:pointer; padding:9px 12px; border-radius:9px; min-height:44px; transition:color .35s var(--ease-soft), background-color .35s var(--ease-soft); }
+.nav-drop-btn::after{ content:""; display:inline-block; width:7px; height:7px; margin-left:7px; border-right:2px solid currentColor; border-bottom:2px solid currentColor; transform:rotate(45deg) translateY(-2px); transition:transform .45s var(--ease-premium); }
+.nav-drop:hover .nav-drop-btn,.nav-drop.open .nav-drop-btn{ color:var(--ink); }
+.nav-drop.open .nav-drop-btn::after{ transform:rotate(225deg) translateY(-1px); }
+.nav-drop-menu{ position:absolute; top:calc(100% + 10px); right:0; min-width:190px; padding:8px; display:flex; flex-direction:column; gap:2px;
+  background:rgba(10,18,38,.88); -webkit-backdrop-filter:blur(18px) saturate(1.4); backdrop-filter:blur(18px) saturate(1.4);
+  border:1px solid rgba(125,211,252,.28); border-radius:16px; box-shadow:0 28px 60px rgba(2,6,24,.6);
+  opacity:0; visibility:hidden; transform:translateY(10px) scale(.98); transform-origin:top right;
+  transition:opacity .45s var(--ease-premium), transform .45s var(--ease-premium), visibility .45s; z-index:60; }
+.nav-drop:hover .nav-drop-menu,.nav-drop:focus-within .nav-drop-menu,.nav-drop.open .nav-drop-menu{ opacity:1; visibility:visible; transform:none; }
+.nav-drop-menu a{ padding:10px 12px; border-radius:10px; font-size:.93rem; }
+.nav-drop-menu a:hover{ background:rgba(56,189,248,.12); }
+@media (max-width:900px){ .nav-drop{ display:none; } }
+/* 3 — tilt também nos planos (suave) */
+.plan.tilt{ transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)); transition:transform .35s var(--ease-soft), box-shadow .55s var(--ease-premium), border-color .45s var(--ease-soft); }
+.plan.tilt:hover{ transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-6px); }
+/* 2 — spotlight mais refinado */
+.spot::after{ transition:opacity .55s var(--ease-soft); background:radial-gradient(300px 300px at var(--mx,50%) var(--my,50%), rgba(56,189,248,.14), rgba(139,92,246,.06) 45%, transparent 72%); }
+/* 1 — magnetic com retorno elástico suave */
+.hero-ctas .btn-lime.magnetic{ transition:transform .5s var(--ease-premium), box-shadow .45s var(--ease-premium), filter .35s var(--ease-soft); }
+/* 8 — custom cursor discreto (só desktop, JS cria; cursor nativo continua) */
+.cursor-ring{ position:fixed; left:0; top:0; width:34px; height:34px; margin:-17px 0 0 -17px; border:1.5px solid rgba(125,211,252,.65); border-radius:50%; pointer-events:none; z-index:999; opacity:0; transition:opacity .4s var(--ease-soft), width .35s var(--ease-premium), height .35s var(--ease-premium), margin .35s var(--ease-premium), border-color .35s var(--ease-soft), background-color .35s var(--ease-soft); }
+.cursor-ring.on{ opacity:1; }
+.cursor-ring.hot{ width:52px; height:52px; margin:-26px 0 0 -26px; border-color:rgba(125,211,252,.9); background:rgba(56,189,248,.08); }
+/* 10 — back to top refinado */
+.to-top{ transition:opacity .5s var(--ease-premium), transform .5s var(--ease-premium), visibility .5s, filter .35s var(--ease-soft); transform:translateY(14px) scale(.92); }
+.to-top.show{ transform:none; }
+.to-top:hover{ transform:translateY(-3px); }
+@media (prefers-reduced-motion:reduce){
+  .nav-in,.brand-logo,.nav-drop-menu,.nav-drop-btn::after,.plan.tilt,.to-top{ transition:none !important; }
+  .cursor-ring{ display:none !important; }
+}
