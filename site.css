@@ -1238,3 +1238,40 @@ body{ background:linear-gradient(180deg,#0a1226 0%,var(--bg) 340px,var(--bg) 100
 /* Texto nunca apagado: sem fade que deixe subtítulo ilegível ao rolar */
 html.js .reveal:not(.in){ opacity:1; transform:none; }
 .reveal.in{ animation:none; }
+
+/* ===== Sem branco: tom que mescla com o azul (17/12/2026, pedido do Bernardo) ===== */
+#beneficios,#seguranca,#planos{
+  background:linear-gradient(180deg,var(--bg) 0%,#0a1a3a 14%,#0d2249 50%,#0a1a3a 86%,var(--bg) 100%);
+  color:var(--ink);
+}
+#beneficios .sec-head p,#seguranca .sec-head p,#planos .sec-head p,
+#beneficios .benef-intro p{ color:#c7d6f2; }
+#beneficios .kicker,#seguranca .kicker,#planos .kicker{ color:#7dd3fc; }
+#beneficios .feat,#seguranca .feat,#seguranca .sec-block,#seguranca .smart,
+#beneficios .benef-item{
+  background:linear-gradient(180deg,rgba(56,189,248,.10),rgba(37,99,235,.06));
+  border:1px solid rgba(125,211,252,.28);
+  box-shadow:0 14px 34px rgba(0,0,0,.35);
+}
+#beneficios .feat p,#seguranca .feat p,#seguranca .sec-block p,#seguranca .smart p,
+#seguranca .smart ol small,#seguranca .tech>p,#beneficios .benef-item p,#beneficios .legend{ color:#c7d6f2; }
+#seguranca .tech h3,#beneficios h3,#seguranca h3{ color:#f8fafc; }
+#beneficios .chip-code{ background:#0a1a3a; border-color:rgba(125,211,252,.4); color:#dbeafe; }
+#planos .plan{
+  background:linear-gradient(180deg,rgba(56,189,248,.09),rgba(37,99,235,.05));
+  border:1px solid rgba(125,211,252,.28);
+  box-shadow:0 14px 34px rgba(0,0,0,.35); color:var(--ink);
+}
+#planos .plan.hot{ border:2px solid #38bdf8; background:linear-gradient(180deg,rgba(56,189,248,.16),rgba(37,99,235,.10)); box-shadow:0 24px 50px rgba(37,99,235,.35); }
+#planos .plan h3{ color:#c7d6f2; } #planos .plan.hot h3{ color:#7dd3fc; }
+#planos .plan .desc,#planos .plan .once,#planos .plan li.muted,#planos .plan li.locked,
+#planos .plan .dl-note,#planos .plan-rest,#planos .price-note{ color:#c7d6f2; }
+#planos .plan .dl-note strong{ color:#f8fafc; }
+#planos .plan ul{ border-top:1px solid rgba(125,211,252,.25); }
+#planos .plan.hot .price .val{ color:#f8fafc; }
+#planos .pay-bar,#planos .compare-strip,#planos .refund-strip{
+  background:linear-gradient(180deg,rgba(56,189,248,.10),rgba(37,99,235,.06));
+  border:1px solid rgba(125,211,252,.28); color:var(--ink);
+}
+#planos .pay-bar-items{ color:#c7d6f2; }
+#planos .compare-line{ color:#e2ecfd; }
