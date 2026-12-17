@@ -17,14 +17,10 @@
 # 2026-12-06 ~20:05 quando o header Permissions-Policy entrou no ar —
 # agora o próprio ZAP valida o header em vez de ignorá-lo).
 
-# 10055 — CSP com 'unsafe-inline' (script-src e style-src). REAL, porém
-# deliberado: o site é uma página estática de arquivo único com 2 blocos
-# <script> inline e estilos inline; não há nenhum <script src> externo.
-# default-src 'none' + frame-ancestors 'none' limitam o impacto, e o site
-# não tem sessões, cookies nem dados de usuário para roubar. Remover o
-# 'unsafe-inline' exige mover todo o JS/CSS inline para arquivos externos
-# com nonces — refactor futuro no artefato, não um bug.
-10055	IGNORE	.*
+# 10055 — CSP com 'unsafe-inline': REMOVIDA em 16/12/2026. O JS/CSS foi
+# externalizado e a CSP ao vivo (header e meta, conferido com curl) nao
+# tem mais 'unsafe-inline' em script-src nem style-src. Sem IGNORE, se o
+# 'unsafe-inline' voltar um dia o ZAP apita (comportamento certo).
 
 # 90003 — SRI ausente. O único recurso externo é o <link> do Google Fonts
 # (css2?family=...). A URL do Google Fonts serve CSS DIFERENTE por
@@ -84,38 +80,66 @@
 # encodeURIComponent. Confirmado nas runs 47864493004 e 47871753073.
 10031	IGNORE	.*
 
-# --- Rodada 16/12/2026 (run 190): WARN restantes conferidos URL a URL ---
-# Nossas rotas (home, /privacidade, /links, /404, JS/CSS) ja servem CSP,
-# HSTS, nosniff e Permissions-Policy pelo _headers (conferido com curl).
-# Os avisos de header que sobram sao de recurso de terceiro que o site
-# carrega (Google Fonts, beacon do Cloudflare Web Analytics, script
-# email-decode que o proprio Cloudflare injeta em /cdn-cgi/) e do
-# redirect 301 www->raiz (sem header; o destino tem todos). Nao
-# controlamos header de terceiro. Escopo fechado por host: se um header
-# sumir das NOSSAS rotas, o ZAP volta a apitar (comportamento certo).
+# --- Rodada 16/12/2026 (run 190): WARN conferidos URL a URL ---
+# Nossas rotas (home, /privacidade, /links, 404, JS/CSS) servem CSP,
+# HSTS, nosniff e Permissions-Policy pelo _headers (conferido com curl
+# em 16/12, de novo na rodada do aperto). Os avisos de header que sobram
+# sao de recurso de terceiro que o site carrega (Google Fonts, beacon
+# do Cloudflare Web Analytics, script email-decode que o proprio
+# Cloudflare injeta em /cdn-cgi/) e do redirect 301 www->raiz (sem
+# header; o destino tem todos). Nao controlamos header de terceiro.
+#
+# APERTO 16/12/2026 (run 200 verde): IGNORE no ZAP vale pra regra
+# inteira — o padrao de URL na terceira coluna NAO restringe nada, entao
+# as linhas IGNORE com regex de host escondiam a regra toda, inclusive
+# nas nossas rotas. Escopo de verdade e OUTOFSCOPE, que filtra por URL
+# (provado no 10017). Abaixo, cada regra de header/CORS de terceiro vira
+# OUTOFSCOPE so nos hosts/URLs de terceiro + nivel INFO (aparece no
+# relatorio, nao derruba o job, nao some). Se um header sumir das
+# NOSSAS rotas, ou CORS abrir nelas, o ZAP volta a apitar como WARN.
 # 10035 HSTS / 10038 CSP / 10021 nosniff / 10063 Permissions-Policy:
-10035	IGNORE	.*(www\.otimizerfps\.com\.br|fonts\.googleapis\.com|fonts\.gstatic\.com|static\.cloudflareinsights\.com|/cdn-cgi/).*
-10038	IGNORE	.*(www\.otimizerfps\.com\.br|fonts\.googleapis\.com|fonts\.gstatic\.com|static\.cloudflareinsights\.com|/cdn-cgi/).*
-10021	IGNORE	.*(www\.otimizerfps\.com\.br|fonts\.googleapis\.com|fonts\.gstatic\.com|static\.cloudflareinsights\.com|/cdn-cgi/).*
-10063	IGNORE	.*(www\.otimizerfps\.com\.br|fonts\.googleapis\.com|fonts\.gstatic\.com|static\.cloudflareinsights\.com|/cdn-cgi/).*
+10035	OUTOFSCOPE	https://www\.otimizerfps\.com\.br(/.*)?$
+10035	OUTOFSCOPE	https://fonts\.googleapis\.com/.*
+10035	OUTOFSCOPE	https://fonts\.gstatic\.com/.*
+10035	OUTOFSCOPE	https://static\.cloudflareinsights\.com/.*
+10035	OUTOFSCOPE	https://otimizerfps\.com\.br/cdn-cgi/.*
+10035	INFO	(header de terceiro/redirect www, escopo OUTOFSCOPE acima)
+10038	OUTOFSCOPE	https://www\.otimizerfps\.com\.br(/.*)?$
+10038	OUTOFSCOPE	https://fonts\.googleapis\.com/.*
+10038	OUTOFSCOPE	https://fonts\.gstatic\.com/.*
+10038	OUTOFSCOPE	https://static\.cloudflareinsights\.com/.*
+10038	OUTOFSCOPE	https://otimizerfps\.com\.br/cdn-cgi/.*
+10038	INFO	(header de terceiro/redirect www, escopo OUTOFSCOPE acima)
+10021	OUTOFSCOPE	https://www\.otimizerfps\.com\.br(/.*)?$
+10021	OUTOFSCOPE	https://fonts\.googleapis\.com/.*
+10021	OUTOFSCOPE	https://fonts\.gstatic\.com/.*
+10021	OUTOFSCOPE	https://static\.cloudflareinsights\.com/.*
+10021	OUTOFSCOPE	https://otimizerfps\.com\.br/cdn-cgi/.*
+10021	INFO	(header de terceiro/redirect www, escopo OUTOFSCOPE acima)
+10063	OUTOFSCOPE	https://www\.otimizerfps\.com\.br(/.*)?$
+10063	OUTOFSCOPE	https://fonts\.googleapis\.com/.*
+10063	OUTOFSCOPE	https://fonts\.gstatic\.com/.*
+10063	OUTOFSCOPE	https://static\.cloudflareinsights\.com/.*
+10063	OUTOFSCOPE	https://otimizerfps\.com\.br/cdn-cgi/.*
+10063	INFO	(header de terceiro/redirect www, escopo OUTOFSCOPE acima)
+# 10098 — CORS aberto (ACAO *): nas nossas rotas foi fechado no _headers
+# (Access-Control-Allow-Origin so do proprio dominio, conferido ao
+# vivo). O que sobra e de terceiro (Google Fonts e beacon servem ACAO *
+# por desenho; e assim que fonte/analytics cross-origin funcionam).
+10098	OUTOFSCOPE	https://fonts\.googleapis\.com/.*
+10098	OUTOFSCOPE	https://fonts\.gstatic\.com/.*
+10098	OUTOFSCOPE	https://static\.cloudflareinsights\.com/.*
+10098	INFO	(CORS de terceiro, escopo OUTOFSCOPE acima)
 # 10017 — JS de outro dominio: beacon do Cloudflare Web Analytics
 # (static.cloudflareinsights.com, unico script externo, permitido na CSP,
 # medicao agregada sem cookie) e email-decode injetado pelo Cloudflare.
-# 10098 — CORS aberto (ACAO *): nas nossas rotas foi fechado no _headers
-# (Access-Control-Allow-Origin so do proprio dominio). O que sobra e de
-# terceiro (Google Fonts e beacon servem ACAO * por desenho, e assim que
-# fonte/analytics cross-origin funcionam).
-10098	IGNORE	.*(fonts\.googleapis\.com|fonts\.gstatic\.com|static\.cloudflareinsights\.com).*
-# O alerta 10017 e registrado na pagina que inclui o script. IGNORE no
-# ZAP vale pra regra inteira (a terceira coluna nao restringe URL), entao
-# o escopo estreito e via OUTOFSCOPE, que filtra por URL: so a home que
-# inclui o beacon, o endpoint /cdn-cgi/rum e o host do beacon. Script
-# externo diferente, em qualquer outra pagina, volta a apitar.
+# O alerta e registrado na pagina que inclui o script; escopo estreito
+# via OUTOFSCOPE: so a home que inclui o beacon, o endpoint
+# /cdn-cgi/rum e o host do beacon. Script externo diferente, em
+# qualquer outra pagina, volta a apitar. INFO (nao IGNORE): o alerta
+# filtrado conta 0 instancias mas a regra sem nivel vira WARN-NEW x 0 e
+# derruba o job; com INFO ele aparece no relatorio sem falhar.
 10017	OUTOFSCOPE	https://otimizerfps\.com\.br/?$
 10017	OUTOFSCOPE	https://otimizerfps\.com\.br/cdn-cgi/rum(\?.*)?$
 10017	OUTOFSCOPE	https://static\.cloudflareinsights\.com/.*
-# INFO (nao IGNORE): o alerta filtrado nas URLs acima conta 0 instancias
-# mas a regra sem nivel vira WARN-NEW x 0 e derruba o job. Com INFO ele
-# aparece no relatorio sem falhar; script externo fora do escopo segue
-# visivel como INFO, nao some.
 10017	INFO	(beacon Cloudflare Analytics, escopo OUTOFSCOPE acima)
