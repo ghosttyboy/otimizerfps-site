@@ -451,7 +451,7 @@
   var recentErrors = [];
   var lastReportOfferAt = 0;
 
-  /* Sanitiza antes do preview e do envio: nunca sai chave, senha, CPF ou cartão. */
+  /* Sanitiza antes do preview e do envio: nunca sai chave, credencial, CPF ou cartão. */
   function sanitizeReportText(s){
     s = String(s || "");
     s = s.replace(/OFPS[\s-]?[A-Z0-9]{4}[\s-]?[A-Z0-9]{4}[\s-]?[A-Z0-9]{4}[\s-]?[A-Z0-9]{4}/gi, "[chave removida]");
@@ -697,8 +697,8 @@
     return false;
   }
 
-  /* Intenção "esqueci a senha/conta" passa da guarda (não existe conta/senha);
-     segredo colado de verdade (senha: valor, "minha senha é ...") continua bloqueado. */
+  /* Intencao de recuperar acesso passa da guarda (nao existe conta);
+     segredo colado de verdade continua bloqueado. */
   function isSenhaIntent(t){
     var q = norm(t);
     if (!has(q, ["esqueci minha senha","esqueci a senha","perdi minha senha","recuperar senha","recuperar a senha","minha conta","criar conta","tem conta","precisa de conta"])) return false;
