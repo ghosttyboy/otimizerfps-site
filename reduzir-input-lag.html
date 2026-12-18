@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#080B14" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.googleapis.com https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src https://otimizerfps-licencas.onrender.com 'self' https://cloudflareinsights.com; base-uri 'self'; form-action 'self'" />
+<meta name="referrer" content="no-referrer" />
+<link rel="icon" type="image/png" sizes="512x512" href="/logo-azul.png" />
+<title>Como reduzir input lag no PC — causas reais e mitos | OtimizerFPS</title>
+<meta name="description" content="O que é input lag, de onde ele vem (mouse, monitor, VSync, rede) e o que realmente ajuda a reduzir o atraso entre o clique e a tela, sem mito." />
+<link rel="canonical" href="https://otimizerfps.com.br/reduzir-input-lag" />
+<meta name="robots" content="index, follow" />
+<meta property="og:type" content="article" />
+<meta property="og:locale" content="pt_BR" />
+<meta property="og:url" content="https://otimizerfps.com.br/reduzir-input-lag" />
+<meta property="og:title" content="Como reduzir input lag no PC — causas reais e mitos | OtimizerFPS" />
+<meta property="og:description" content="O que é input lag, de onde ele vem (mouse, monitor, VSync, rede) e o que realmente ajuda a reduzir o atraso entre o clique e a tela, sem mito." />
+<meta property="og:image" content="https://otimizerfps.com.br/logo-azul.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Como reduzir input lag no PC — causas reais e mitos | OtimizerFPS" />
+<meta name="twitter:description" content="O que é input lag, de onde ele vem (mouse, monitor, VSync, rede) e o que realmente ajuda a reduzir o atraso entre o clique e a tela, sem mito." />
+<meta name="twitter:image" content="https://otimizerfps.com.br/logo-azul.png" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Input lag: de onde vem o atraso entre o clique e a tela", "description": "O que é input lag, de onde ele vem (mouse, monitor, VSync, rede) e o que realmente ajuda a reduzir o atraso entre o clique e a tela, sem mito.", "inLanguage": "pt-BR", "datePublished": "2026-12-17", "dateModified": "2026-12-17", "author": {"@type": "Organization", "name": "OtimizerFPS"}, "publisher": {"@type": "Organization", "name": "OtimizerFPS"}, "mainEntityOfPage": "https://otimizerfps.com.br/reduzir-input-lag"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Input lag e ping são a mesma coisa?", "acceptedAnswer": {"@type": "Answer", "text": "Não. Input lag é o atraso local entre seu comando e a tela. Ping é o tempo de ida e volta até o servidor do jogo. Os dois somam na sensação, mas se resolvem em lugares diferentes."}}, {"@type": "Question", "name": "VSync aumenta o input lag?", "acceptedAnswer": {"@type": "Answer", "text": "Pode aumentar, porque segura quadros para sincronizar com o monitor. Tecnologias adaptativas como G-Sync e FreeSync tentam equilibrar imagem sem corte e resposta rápida."}}, {"@type": "Question", "name": "Mouse sem fio tem mais input lag?", "acceptedAnswer": {"@type": "Answer", "text": "Mouse gamer sem fio moderno tem atraso comparável ao com fio quando o receptor está bem posicionado. Receptor longe, atrás do gabinete ou em hub lotado é o que costuma atrapalhar."}}]}]}</script>
+<link rel="stylesheet" href="/guia.css" />
+</head>
+<body>
+<header><a class="logo" href="/">OTIMIZER<span>FPS</span></a><nav class="guides" aria-label="Guias"><a href="/otimizar-pc-para-jogos">Otimizar PC</a><a href="/reduzir-input-lag">Input lag</a><a href="/otimizar-cs2-valorant">CS2 e Valorant</a></nav></header>
+<main>
+<p class="eyebrow">Guia · Responsividade</p>
+<h1>Input lag: de onde vem o atraso entre o clique e a tela</h1>
+<p class="lead">Input lag é o tempo entre você mexer o mouse ou apertar a tecla e a resposta aparecer na tela. Ele não vem de um lugar só — é a soma de vários atrasos pequenos. Entender a cadeia é o que separa ajuste útil de ritual.</p>
+<p class="meta">Guia honesto, sem promessa de FPS fixo. Atualizado em 17/12/2026.</p>
+
+<h2>A cadeia do atraso</h2>
+<ol>
+<li><strong>Periférico:</strong> mouse e teclado com taxa de polling baixa ou receptor sem fio longe/mal posicionado adicionam atraso antes mesmo de o PC saber do clique.</li>
+<li><strong>Sistema e jogo:</strong> filas de quadros prontos esperando exibição (pré-renderização) e sincronização vertical (VSync) seguram quadros para evitar corte de imagem, ao custo de resposta mais lenta.</li>
+<li><strong>Monitor:</strong> taxa de atualização baixa e processamento de imagem de TV/monitor (modos de “melhoria” de imagem) atrasam a exibição. Modo jogo do monitor existe justamente para cortar esse processamento.</li>
+<li><strong>Rede:</strong> em jogo online, ping alto e instável parece input lag, mas é outro problema: o servidor demora a confirmar sua ação.</li>
+</ol>
+<h2>O que ajuda de verdade</h2>
+<ul>
+<li><strong>Monitor na taxa máxima real</strong> e modo jogo ativado, com o cabo certo (DisplayPort ou HDMI compatível com a taxa).</li>
+<li><strong>VSync desligado ou tecnologia de sincronização adaptativa</strong> (G-Sync/FreeSync) quando o jogo e o monitor suportam, equilibrando corte de imagem e resposta.</li>
+<li><strong>Reduzir fila de quadros</strong> nas opções do jogo/driver quando disponíveis (modos de baixa latência), sem empilhar três ajustes que fazem a mesma coisa.</li>
+<li><strong>Mouse com polling adequado</strong> e receptor perto, sem hub lotado no caminho.</li>
+<li><strong>Cabo de rede</strong> e servidor perto: metade do “lag” em competitivo é rota, não PC.</li>
+</ul>
+<h2>Mitos comuns</h2>
+<table><tr><th>Mito</th><th>Realidade</th></tr>
+<tr><td>“Registro X zera o input lag”</td><td>Nenhum ajuste isolado zera uma cadeia inteira de atrasos. Desconfie de número milagroso sem medição.</td></tr>
+<tr><td>“FPS alto = sem input lag”</td><td>FPS ajuda, mas fila de quadros e monitor lento continuam atrasando a resposta mesmo com FPS alto.</td></tr>
+<tr><td>“Desligar tudo do Windows resolve”</td><td>Serviço desligado no escuro pode quebrar função do sistema e não tocar na causa real do atraso.</td></tr></table>
+<h2>Como saber se melhorou</h2>
+<p>Sensação importa, mas meça junto: frametime estável e 1% Low melhor costumam acompanhar resposta mais consistente. Mude uma coisa por vez e teste na mesma cena. Se piorar, desfaz — por isso reversibilidade importa tanto quanto o ajuste. O guia de <a href="/otimizar-pc-para-jogos">otimizar o PC para jogos</a> mostra esse fluxo completo.</p>
+
+<h2>Perguntas frequentes</h2>
+<details><summary>Input lag e ping são a mesma coisa?</summary><p>Não. Input lag é o atraso local entre seu comando e a tela. Ping é o tempo de ida e volta até o servidor do jogo. Os dois somam na sensação, mas se resolvem em lugares diferentes.</p></details><details><summary>VSync aumenta o input lag?</summary><p>Pode aumentar, porque segura quadros para sincronizar com o monitor. Tecnologias adaptativas como G-Sync e FreeSync tentam equilibrar imagem sem corte e resposta rápida.</p></details><details><summary>Mouse sem fio tem mais input lag?</summary><p>Mouse gamer sem fio moderno tem atraso comparável ao com fio quando o receptor está bem posicionado. Receptor longe, atrás do gabinete ou em hub lotado é o que costuma atrapalhar.</p></details>
+<div class="card"><h3>Quer aplicar sem caçar cada ajuste?</h3><p>O OtimizerFPS reúne 27 otimizações do Windows para jogos, presets por jogo e reversão em 1 clique. Comece pelo plano grátis e meça no seu PC antes de decidir qualquer coisa.</p><a class="cta" href="/#planos">Baixar grátis</a></div>
+</main>
+<footer><a href="/">Início</a><a href="/privacidade">Privacidade e Termos</a><a href="/links">Links</a><p>OtimizerFPS — otimizador de PC para jogos no Windows 10/11.</p></footer>
+</body>
+</html>
