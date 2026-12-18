@@ -1,0 +1,15 @@
+# OtimizerFPS
+> Otimizador de PC gamer para Windows 10/11 (64-bit): 27 otimizações reversíveis do Windows, presets por jogo (CS2, Valorant, Fortnite, FiveM, Jogos AAA), score/benchmark do PC e monitor ao vivo. Não promete FPS fixo; foco em frametime, 1% Low e input lag. Não injeta nada no jogo nem mexe na BIOS.
+
+## Planos
+- Grátis: R$ 0, sem cartão e sem conta — score do PC + 9 otimizações grátis.
+- Mensal: R$ 9,90/mês (assinatura, renova na mesma chave, cancele quando quiser) — tudo liberado.
+- Vitalício: R$ 89, pagamento único — tudo liberado, atualizações incluídas.
+- Reembolso total em até 7 dias, sem perguntas, pelo e-mail de suporte. 1 chave por PC, transferência grátis ao trocar/formatar.
+
+## Páginas
+- [Site e download](https://otimizerfps.com.br/)
+- [Guia: otimizar PC para jogos](https://otimizerfps.com.br/otimizar-pc-para-jogos)
+- [Guia: reduzir input lag](https://otimizerfps.com.br/reduzir-input-lag)
+- [Guia: CS2 e Valorant](https://otimizerfps.com.br/otimizar-cs2-valorant)
+- [Privacidade e Termos](https://otimizerfps.com.br/privacidade)
