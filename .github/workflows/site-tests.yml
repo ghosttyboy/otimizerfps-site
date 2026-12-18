@@ -50,7 +50,7 @@ jobs:
           python-version: '3.12'
 
       - name: Validar HTML
-        run: npx -y html-validate@9 --config .github/htmlvalidate.json index.html links.html privacidade.html 404.html
+        run: npx -y html-validate@9 --config .github/htmlvalidate.json index.html links.html privacidade.html 404.html otimizar-pc-para-jogos.html reduzir-input-lag.html otimizar-cs2-valorant.html
 
       - name: Checagens estaticas (fatos do site)
         run: python3 .github/workflows/site-checks.py --static
