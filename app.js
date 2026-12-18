@@ -817,8 +817,8 @@
     var name = document.getElementById("chatName").value.trim();
     var email = document.getElementById("chatEmail").value.trim();
     var question = document.getElementById("chatQuestion").value.trim();
-    if (looksSensitive(question) && !isSenhaIntent(question)) { chatError.textContent = "Por segurança, não envie senha, CPF, dados de cartão ou a sua chave de licença aqui — o OtimizerFPS nunca pede esses dados."; return; }
-    if (looksSensitive(name)) { chatError.textContent = "Por segurança, não coloque senha, CPF, dados de cartão ou a sua chave de licença no nome — o OtimizerFPS nunca pede esses dados."; return; }
+    if (looksSensitive(question) && !isSenhaIntent(question)) { document.getElementById("chatQuestion").value = ""; chatError.textContent = "Por segurança, não envie senha, CPF, dados de cartão ou a sua chave de licença aqui — o OtimizerFPS nunca pede esses dados. A mensagem foi apagada; reformule sem esses dados."; document.getElementById("chatQuestion").focus(); return; }
+    if (looksSensitive(name)) { document.getElementById("chatName").value = ""; chatError.textContent = "Por segurança, não coloque senha, CPF, dados de cartão ou a sua chave de licença no nome — o OtimizerFPS nunca pede esses dados."; document.getElementById("chatName").focus(); return; }
     if (name.length < 2) { chatError.textContent = "Escreva seu nome para começar a conversa."; return; }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { chatError.textContent = "Confira seu e-mail — ele precisa estar no formato nome@exemplo.com."; return; }
     if (question.length < 4) { chatError.textContent = "Escreva sua dúvida para eu responder aqui no chat."; return; }
