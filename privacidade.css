@@ -19,3 +19,6 @@
   tr:nth-child(even) td { background:var(--panel); }
   .back { display:inline-block; margin:26px 0 0; padding:12px 20px; background:linear-gradient(180deg,#38bdf8,#2563eb); color:#04122b; font-weight:700; text-decoration:none; border-radius:12px; }
   footer { max-width:860px; margin:0 auto; padding:0 20px 40px; color:var(--muted); font-size:.9rem; }
+
+/* Teclado: foco visível (polimento 19/12/2026). */
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid #7dd3fc;outline-offset:3px;border-radius:4px}

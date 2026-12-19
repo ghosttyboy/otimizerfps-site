@@ -31,3 +31,6 @@ details p{color:var(--muted)}
 footer{max-width:880px;margin:0 auto;padding:0 20px 44px;color:var(--muted);font-size:.92rem;border-top:1px solid var(--border);padding-top:22px}
 footer a{margin-right:16px}
 @media(max-width:560px){h1{font-size:1.7rem}table{font-size:.9rem}}
+
+/* Teclado: foco visível (polimento 19/12/2026). */
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid #7dd3fc;outline-offset:3px;border-radius:4px}

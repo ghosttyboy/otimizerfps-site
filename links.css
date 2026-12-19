@@ -36,3 +36,6 @@
   }
   .links a small { display: block; font-weight: 500; font-size: 13px; opacity: .75; margin-top: 2px; }
   footer { margin-top: auto; padding-top: 40px; color: #6b84a8; font-size: 13px; text-align: center; }
+
+/* Teclado: foco visível (polimento 19/12/2026). */
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid #7dd3fc;outline-offset:3px;border-radius:4px}
