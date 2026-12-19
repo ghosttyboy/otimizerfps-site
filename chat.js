@@ -769,7 +769,7 @@
           fbOk.classList.add("show");
           fbForm.reset();
         } else {
-          fbError.textContent = (data && data.erro) ? data.erro : "Não foi possível enviar agora — tente de novo em instantes.";
+          fbError.textContent = (data && (data.erro || data.error)) ? (data.erro || data.error) : "Não foi possível enviar agora — tente de novo em instantes.";
         }
       }).catch(function(){
         clearTimeout(fbTimeout);
