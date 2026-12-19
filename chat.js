@@ -2,8 +2,8 @@
   "use strict";
   /* URLs do servidor de licenças (mesmos valores do primeiro script;
      cada script tem escopo próprio, então precisam existir aqui também). */
-  var FEEDBACK_URL = "https://otimizerfps-licencas.onrender.com/feedback";
-  var AVALIACOES_URL = "https://otimizerfps-licencas.onrender.com/avaliacoes";
+  var FEEDBACK_URL = "https://licencas.otimizerfps.com.br/feedback";
+  var AVALIACOES_URL = "https://licencas.otimizerfps.com.br/avaliacoes";
   function norm(s){ return (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
   function has(q, words){ return words.some(function(w){ return q.indexOf(w) !== -1; }); }
   function clamp(v, lo, hi){ return Math.max(lo, Math.min(hi, v)); }
