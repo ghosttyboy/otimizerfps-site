@@ -561,7 +561,7 @@
         updateReportPreview();
         showToast("Relatório enviado. Obrigado por ajudar a corrigir!");
       } else {
-        showToast("Não foi possível enviar o relatório" + (data && data.erro ? ": " + data.erro : ". Tente novamente em instantes."));
+        showToast("Não foi possível enviar o relatório" + (data && (data.erro || data.error) ? ": " + (data.erro || data.error) : ". Tente novamente em instantes."));
       }
     }).catch(function(err){
       clearTimeout(reportTimeout);
