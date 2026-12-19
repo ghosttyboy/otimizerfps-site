@@ -1394,3 +1394,7 @@ html.js .reveal:not(.in){ opacity:0; transform:translateY(30px) scale(.985); fil
 /* foto real do app no topo (17/12) */
 .mock-wrap .prova-app{ margin-top:0; }
 .prova-app figcaption{ text-align:center; }
+
+/* Polimento 19/12/2026: link de pular para o conteúdo (teclado/leitor de tela) */
+.skip-link{ position:absolute; left:16px; top:-64px; z-index:100; padding:10px 16px; border-radius:10px; background:#0E1628; color:#F8FAFC; border:1px solid var(--lime); font-weight:600; text-decoration:none; transition:top .18s ease; }
+.skip-link:focus-visible{ top:12px; outline:2px solid var(--lime-strong); outline-offset:2px; }

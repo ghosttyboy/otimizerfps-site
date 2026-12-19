@@ -447,8 +447,6 @@
   /* ---------- Relato de erro ---------- */
   var SITE_VERSION = "1.7.0";
   var REPORT_URL = "https://licencas.otimizerfps.com.br/relato-erro";
-  var FEEDBACK_URL = "https://licencas.otimizerfps.com.br/feedback";
-  var AVALIACOES_URL = "https://licencas.otimizerfps.com.br/avaliacoes";
   var recentErrors = [];
   var lastReportOfferAt = 0;
 
@@ -543,9 +541,9 @@
       reportSend.disabled = false;
       reportSend.textContent = "Enviar relatório";
     }
-    /* Timeout de 20 s: o servidor gratuito dorme e o 1º POST pode levar ~50 s. */
+    /* Timeout de 60 s, igual ao feedback: rede lenta não cancela o relato à toa. */
     var reportController = new AbortController();
-    var reportTimeout = setTimeout(function(){ reportController.abort(); }, 20000);
+    var reportTimeout = setTimeout(function(){ reportController.abort(); }, 60000);
     fetch(REPORT_URL, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
