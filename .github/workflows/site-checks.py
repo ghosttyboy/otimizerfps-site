@@ -23,7 +23,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 SITE = "https://otimizerfps.com.br"
-LICENSE = "https://otimizerfps-licencas.onrender.com"
+LICENSE = "https://licencas.otimizerfps.com.br"
 # Versao/downloads NAO sao hardcoded: derivam do link de download do
 # index.html (vX.Y.Z-gratis). Hardcode aqui apodrece a cada release
 # (foi o que quebrou o CI nas eras v1.0 e 1.5.0).
@@ -407,7 +407,7 @@ def live_checks(root):
         csp = h.get("content-security-policy", "")
         check("CSP presente", bool(csp))
         check("CSP permite servidor de licencas (connect-src)",
-              "connect-src https://otimizerfps-licencas.onrender.com" in csp)
+              "connect-src https://licencas.otimizerfps.com.br" in csp)
         check("CSP bloqueia framing (frame-ancestors none)", "frame-ancestors 'none'" in csp)
         check("CSP sem unsafe-inline", "unsafe-inline" not in csp, csp[:160])
         check("X-Frame-Options DENY", h.get("x-frame-options", "").upper() == "DENY",
