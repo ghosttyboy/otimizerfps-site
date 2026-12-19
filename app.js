@@ -33,9 +33,9 @@
     fail(); /* mostra o ultimo total salvo ja, sem esperar o servidor acordar */
     try {
       if (sessionStorage.getItem("ofps-visita")) {
-        fetch(url).then(function(r){ return r.json(); }).then(function(j){ if (j && j.total != null) show(j.total); }).catch(fail);
+        fetch(url, { signal: AbortSignal.timeout ? AbortSignal.timeout(15000) : undefined }).then(function(r){ return r.json(); }).then(function(j){ if (j && j.total != null) show(j.total); }).catch(fail);
       } else {
-        fetch(origem ? url + "?de=" + origem : url, { method: "POST" }).then(function(r){ return r.json(); }).then(function(j){ if (j && j.total != null) { show(j.total); try { sessionStorage.setItem("ofps-visita", "1"); } catch (e) {} } }).catch(fail);
+        fetch(origem ? url + "?de=" + origem : url, { method: "POST", signal: AbortSignal.timeout ? AbortSignal.timeout(15000) : undefined }).then(function(r){ return r.json(); }).then(function(j){ if (j && j.total != null) { show(j.total); try { sessionStorage.setItem("ofps-visita", "1"); } catch (e) {} } }).catch(fail);
       }
     } catch (e) { fail(); }
   })();

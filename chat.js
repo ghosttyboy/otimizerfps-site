@@ -816,7 +816,7 @@
     var empty = document.getElementById("rvEmpty");
     var avg = document.getElementById("rvAvg");
     if (!list) return;
-    fetch(AVALIACOES_URL).then(function(r){ return r.json(); }).then(function(data){
+    fetch(AVALIACOES_URL, { signal: AbortSignal.timeout ? AbortSignal.timeout(15000) : undefined }).then(function(r){ return r.json(); }).then(function(data){
       var items = (data && Array.isArray(data.avaliacoes)) ? data.avaliacoes : [];
       if (!items.length) return; /* total=0: mantém o estado vazio honesto. */
       if (empty) empty.style.display = "none";

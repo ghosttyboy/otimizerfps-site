@@ -12,4 +12,5 @@
 - [Guia: otimizar PC para jogos](https://otimizerfps.com.br/otimizar-pc-para-jogos)
 - [Guia: reduzir input lag](https://otimizerfps.com.br/reduzir-input-lag)
 - [Guia: CS2 e Valorant](https://otimizerfps.com.br/otimizar-cs2-valorant)
+- [Links oficiais](https://otimizerfps.com.br/links)
 - [Privacidade e Termos](https://otimizerfps.com.br/privacidade)
