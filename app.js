@@ -8,7 +8,7 @@
   (function(){
     var el = document.getElementById("visitCounter");
     if (!el) return;
-    var url = "https://otimizerfps-licencas.onrender.com/visitas";
+    var url = "https://licencas.otimizerfps.com.br/visitas";
     /* Origem da visita (medição aprovada 14/12/2026): links das redes
        chegam com ?de=instagram|tiktok|youtube|facebook. Só esses 4
        rótulos são repassados ao contador, de forma agregada e sem
@@ -446,9 +446,9 @@
 
   /* ---------- Relato de erro ---------- */
   var SITE_VERSION = "1.6.1";
-  var REPORT_URL = "https://otimizerfps-licencas.onrender.com/relato-erro";
-  var FEEDBACK_URL = "https://otimizerfps-licencas.onrender.com/feedback";
-  var AVALIACOES_URL = "https://otimizerfps-licencas.onrender.com/avaliacoes";
+  var REPORT_URL = "https://licencas.otimizerfps.com.br/relato-erro";
+  var FEEDBACK_URL = "https://licencas.otimizerfps.com.br/feedback";
+  var AVALIACOES_URL = "https://licencas.otimizerfps.com.br/avaliacoes";
   var recentErrors = [];
   var lastReportOfferAt = 0;
 
