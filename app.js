@@ -919,7 +919,7 @@
 })();
 
 /* Os 10 nomes (17/12/2026): sticky shrink, dropdown, tilt nos planos,
-   spotlight extra e cursor discreto. Desktop fino apenas onde faz sentido;
+   spotlight extra. Desktop fino apenas onde faz sentido;
    reduced-motion desliga o movimento novo. */
 (function(){
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -969,23 +969,4 @@
       card.style.setProperty("--my", (((ev.clientY - r.top) / r.height) * 100).toFixed(1) + "%");
     });
   });
-  /* 8 — anel discreto seguindo o cursor com atraso suave (lerp) */
-  var ring = document.createElement("div");
-  ring.className = "cursor-ring"; ring.setAttribute("aria-hidden","true");
-  document.body.appendChild(ring);
-  var mx = -100, my = -100, rx = -100, ry = -100, shown = false;
-  var ringRaf = null;
-  function ringLoop(){
-    rx += (mx - rx) * 0.16; ry += (my - ry) * 0.16;
-    ring.style.transform = "translate(" + rx.toFixed(1) + "px," + ry.toFixed(1) + "px)";
-    ringRaf = shown ? requestAnimationFrame(ringLoop) : null;
-  }
-  window.addEventListener("mousemove", function(ev){
-    mx = ev.clientX; my = ev.clientY;
-    if (!shown) { shown = true; rx = mx; ry = my; ring.classList.add("on"); if (!ringRaf) ringRaf = requestAnimationFrame(ringLoop); }
-    var t = ev.target;
-    ring.classList.toggle("hot", !!(t.closest && t.closest("a,button,summary,.game,.plan")));
-  }, { passive:true });
-  document.addEventListener("mouseleave", function(){ ring.classList.remove("on"); shown = false; });
-  /* O loop do anel comeca no primeiro mousemove e para ao sair da janela. */
 })();

@@ -1370,17 +1370,12 @@ html.js .reveal:not(.in){ opacity:0; transform:translateY(30px) scale(.985); fil
 .spot::after{ transition:opacity .55s var(--ease-soft); background:radial-gradient(300px 300px at var(--mx,50%) var(--my,50%), rgba(56,189,248,.14), rgba(139,92,246,.06) 45%, transparent 72%); }
 /* 1 — magnetic com retorno elástico suave */
 .hero-ctas .btn-lime.magnetic{ transition:transform .5s var(--ease-premium), box-shadow .45s var(--ease-premium), filter .35s var(--ease-soft); }
-/* 8 — custom cursor discreto (só desktop, JS cria; cursor nativo continua) */
-.cursor-ring{ position:fixed; left:0; top:0; width:34px; height:34px; margin:-17px 0 0 -17px; border:1.5px solid rgba(125,211,252,.65); border-radius:50%; pointer-events:none; z-index:999; opacity:0; transition:opacity .4s var(--ease-soft), width .35s var(--ease-premium), height .35s var(--ease-premium), margin .35s var(--ease-premium), border-color .35s var(--ease-soft), background-color .35s var(--ease-soft); }
-.cursor-ring.on{ opacity:1; }
-.cursor-ring.hot{ width:52px; height:52px; margin:-26px 0 0 -26px; border-color:rgba(125,211,252,.9); background:rgba(56,189,248,.08); }
 /* 10 — back to top refinado */
 .to-top{ transition:opacity .5s var(--ease-premium), transform .5s var(--ease-premium), visibility .5s, filter .35s var(--ease-soft); transform:translateY(14px) scale(.92); }
 .to-top.show{ transform:none; }
 .to-top:hover{ transform:translateY(-3px); }
 @media (prefers-reduced-motion:reduce){
   .nav-in,.brand-logo,.nav-drop-menu,.nav-drop-btn::after,.plan.tilt,.to-top{ transition:none !important; }
-  .cursor-ring{ display:none !important; }
 }
 
 /* Leve 17/12: menos rolagem no celular, preco logo apos o valor */
