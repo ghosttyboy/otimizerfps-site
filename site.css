@@ -1297,14 +1297,13 @@ html.js .reveal:not(.in){ opacity:0; transform:translateY(30px) scale(.985); fil
 .reveal.in{ opacity:1; transform:none; filter:blur(0); animation:none; }
 .nov-mais .reveal{ opacity:1 !important; transform:none !important; filter:none !important; }
 /* Cards: profundidade e resposta */
-.game,.hgame,.benef-item,.feat,.plan,.ia-card,.exp-card,.social-card{
+.game,.hgame,.benef-item,.feat,.plan,.ia-card,.exp-card,.social-card,.cat,.step,.support-card,.rv-card,.fb-card,.faq{
   transition:transform .55s var(--ease-premium), box-shadow .55s var(--ease-premium), border-color .45s var(--ease-soft), background-color .45s var(--ease-soft); }
 @media (hover:hover) and (pointer:fine){
-  .game:hover,.hgame:hover,.benef-item:hover,.feat:hover,.ia-card:hover,.social-card:hover{
+  .game:hover,.hgame:hover,.benef-item:hover,.feat:hover,.ia-card:hover,.social-card:hover,.exp-card:hover,.cat:hover,.step:hover,.support-card:hover,.rv-card:hover,.fb-card:hover,.faq:hover{
     transform:translateY(-6px); border-color:rgba(125,211,252,.55);
     box-shadow:0 26px 54px rgba(2,6,24,.55), 0 0 0 1px rgba(56,189,248,.14), 0 14px 38px rgba(37,99,235,.22); }
   .plan:hover{ transform:translateY(-6px); box-shadow:0 30px 60px rgba(2,6,24,.55), 0 18px 44px rgba(37,99,235,.26); }
-  .exp-card:hover{ border-color:rgba(125,211,252,.45); }
   .game img,.game picture img{ transition:transform 1.1s var(--ease-premium); }
   .game:hover img{ transform:scale(1.045); }
 }

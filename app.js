@@ -85,7 +85,7 @@
       });
     });
     /* Spotlight azul nos demais cards (sem tilt) */
-    var spotCards = document.querySelectorAll(".feat, .plan, .cat, .step, .support-card");
+    var spotCards = document.querySelectorAll(".feat, .plan, .cat, .step, .support-card, .exp-card, .rv-card, .fb-card, .faq");
     spotCards.forEach(function(card){
       card.classList.add("spot");
       card.addEventListener("mousemove", function(ev){
