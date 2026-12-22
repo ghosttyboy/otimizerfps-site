@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
     <meta name="theme-color" content="#080B14" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src https://licencas.otimizerfps.com.br 'self' https://cloudflareinsights.com; base-uri 'self'; form-action 'self'" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src https://licencas.otimizerfps.com.br https://otimizerfps-funil.ghosttyboyy229.workers.dev 'self' https://cloudflareinsights.com; base-uri 'self'; form-action 'self'" />
     <meta name="referrer" content="no-referrer" />
     <link rel="icon" type="image/png" sizes="64x64" href="/favicon-azul-64.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="/favicon-azul-192.png" />
@@ -43,7 +43,7 @@
       "downloadUrl": "https://otimizerfps.com.br/",
       "author": { "@id": "https://otimizerfps.com.br/#organizacao" },
       "publisher": { "@id": "https://otimizerfps.com.br/#organizacao" },
-      "dateModified": "2026-12-21",
+      "dateModified": "2026-12-22",
       "offers": [
         { "@type": "Offer", "name": "Grátis", "price": "0", "priceCurrency": "BRL" },
         { "@type": "Offer", "name": "Mensal (assinatura)", "price": "9.90", "priceCurrency": "BRL", "availability": "https://schema.org/InStock", "url": "https://otimizerfps.com.br/", "priceSpecification": { "@type": "UnitPriceSpecification", "price": "9.90", "priceCurrency": "BRL", "billingDuration": "P1M", "unitText": "mês" } },
@@ -70,6 +70,18 @@
         "https://www.facebook.com/profile.php?id=61597293747463",
         "https://www.youtube.com/@OtimizerFPS"
       ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://otimizerfps.com.br/#site",
+      "url": "https://otimizerfps.com.br/",
+      "name": "OtimizerFPS",
+      "inLanguage": "pt-BR",
+      "publisher": { "@id": "https://otimizerfps.com.br/#organizacao" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [{ "@type": "ListItem", "position": 1, "name": "OtimizerFPS", "item": "https://otimizerfps.com.br/" }]
     },
     {
       "@type": "FAQPage",
@@ -273,6 +285,13 @@
             "@type": "Answer",
             "text": "O chat do site é automático e responde na hora. Pra falar com uma pessoa, usa o e-mail ghosttyboyy229@gmail.com — quem responde sou eu."
           }
+        }        ,{
+          "@type": "Question",
+          "name": "Meu monitor é 144 Hz, mas o Windows mostra 60 Hz. O que faço?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Confira em Configurações do Windows, Sistema, Tela, Tela avançada e escolha a maior taxa de atualização que o monitor oferece. Se 144 Hz nem aparecer, troque o cabo ou a porta: HDMI antigo ou cabo ligado na placa-mãe em vez da placa de vídeo pode limitar a 60 Hz. Depois confirme no menu do próprio monitor."
+          }
         }
       ]
     }
@@ -284,7 +303,9 @@
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <script src="/js-flag.js"></script>
     <link rel="stylesheet" href="/site.css?v=1.7.2-2212" />
-  </head>
+  <link rel="manifest" href="/manifest.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="OtimizerFPS — guias" href="/feed.xml">
+</head>
   <body>
     <a class="skip-link" href="#topo">Pular para o conteúdo</a>
 
@@ -1636,6 +1657,7 @@
           <div class="faq-list">
           <details class="faq reveal"><summary>O score é um benchmark?</summary><div class="a">Depende. O score do Monte seu PC aqui no site é uma estimativa: você informa as peças e o site calcula score (0 a 100) e gargalo pelos níveis delas — ele não mede o seu PC. Se marcar ‘Outro / não sei’ numa peça, o cálculo usa um nível conservador e o score pode ficar impreciso ali. O app tem benchmark de verdade: mede CPU, RAM, disco e renderização no seu PC e calcula o score pelo resultado medido.</div></details>
           <details class="faq reveal"><summary>Como evito golpes com o nome do OtimizerFPS?</summary><div class="a">O OtimizerFPS nunca pede senha, CPF ou dados do cartão por e-mail ou redes sociais. O pagamento é só pelos botões deste site, no checkout do Mercado Pago, e o download só aqui ou na release oficial do GitHub. Se alguém pedir esses dados em outro lugar, não manda — é golpe.</div></details>
+          <details class="faq reveal"><summary>Meu monitor é 144 Hz, mas o Windows mostra 60 Hz. O que faço?</summary><div class="a">Confira em Configurações do Windows → Sistema → Tela → Tela avançada e escolha a maior taxa de atualização que o monitor oferece. Se 144 Hz nem aparecer, troque o cabo ou a porta: HDMI antigo ou cabo ligado na placa-mãe em vez da placa de vídeo pode limitar a 60 Hz. Depois confirme no menu do próprio monitor.</div></details>
           <details class="faq reveal"><summary>Como falo com o suporte humano?</summary><div class="a">O chat do site é automático e responde na hora. Pra falar com uma pessoa, usa o e-mail ghosttyboyy229@gmail.com — quem responde sou eu.</div></details>
           </div>
           </div>
@@ -1712,7 +1734,7 @@
             </nav>
           </div>
           <div class="foot-col">
-            <h4>Produto</h4>
+            <p class="foot-col-title">Produto</p>
             <nav aria-label="Produto">
               <a href="#otimizacoes">Otimizações</a>
               <a href="#jogos">Presets por jogo</a>
@@ -1724,7 +1746,7 @@
             </nav>
           </div>
           <div class="foot-col">
-            <h4>Comprar</h4>
+            <p class="foot-col-title">Comprar</p>
             <nav aria-label="Comprar">
               <a href="#planos">Planos e preços</a>
               <a href="#como-funciona">Como funciona</a>
@@ -1732,7 +1754,7 @@
             </nav>
           </div>
           <div class="foot-col">
-            <h4>Ajuda</h4>
+            <p class="foot-col-title">Ajuda</p>
             <nav aria-label="Ajuda">
               <a href="#suporte">Suporte</a>
               <a href="#feedback">Deixe seu feedback</a>
@@ -1743,7 +1765,7 @@
             </nav>
           </div>
           <div class="foot-col">
-            <h4>Informações legais</h4>
+            <p class="foot-col-title">Informações legais</p>
             <nav aria-label="Informações legais">
               <a href="/otimizar-pc-para-jogos">Otimizar PC para jogos</a>
               <a href="/reduzir-input-lag">Reduzir input lag</a>
@@ -1810,7 +1832,7 @@
     </div>
 
     <!-- CHAT DE SUPORTE -->
-    <button class="chat-fab" type="button" id="chatFab" aria-haspopup="dialog" aria-controls="chatPanel" aria-expanded="false">
+    <button class="chat-fab" type="button" id="chatFab" aria-label="Abrir chat de suporte" aria-haspopup="dialog" aria-controls="chatPanel" aria-expanded="false">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.4 0-2.8-.34-4-1L3 20l1.1-4.1A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8 10h8M8 13.5h5"/></svg>
       <span>Suporte</span><span class="dot-live" aria-hidden="true"></span>
     </button>
@@ -1897,5 +1919,6 @@
     <script src="/app.js?v=1.7.2-2212"></script>
 
     <script src="/chat.js?v=1.7.2-2212"></script>
+    <script src="/funil.js?v=2212" defer></script>
   </body>
 </html>

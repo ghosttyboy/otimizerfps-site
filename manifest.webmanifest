@@ -1,0 +1,15 @@
+{
+  "name": "OtimizerFPS",
+  "short_name": "OtimizerFPS",
+  "description": "Otimizador de PC para jogos no Windows 10 e 11: 27 otimizações, presets por jogo e reversão em 1 clique (exceto as 2 limpezas definitivas rotuladas).",
+  "lang": "pt-BR",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#080B14",
+  "theme_color": "#080B14",
+  "icons": [
+    { "src": "/favicon-azul-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/logo-azul.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
