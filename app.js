@@ -353,10 +353,12 @@
      pedindo para tentar novamente, sem levar a nenhum endereço. */
   var PAYMENT_LINKS = {
     "mensal": "https://www.mercadopago.com.br/subscriptions/checkout?preapproval_plan_id=665f4385532f41f8895b60cbf5bfad74",
+    "mensal-pix": "https://www.mercadopago.com.br/checkout/v1/redirect?pref_id=281632717-98140607-4335-4f4c-ade1-a201e575a414",
     "vitalicio": "https://www.mercadopago.com.br/checkout/v1/redirect?pref_id=281632717-0323d363-95fb-49a2-9ea3-243f7c0e190c"
   };
   var plans = {
-    "mensal":    { name: "Mensal — R$ 9,90/mês · assinatura", total: "R$ 9,90" },
+    "mensal":    { name: "Mensal no cartão — R$ 9,90/mês · assinatura automática", total: "R$ 9,90", note: "Cartão: cobra automaticamente todo mês. Cancele quando quiser no Mercado Pago." },
+    "mensal-pix": { name: "Mensal no Pix — R$ 9,90 por 30 dias · renovação manual", total: "R$ 9,90", note: "Pix: pagamento único de 30 dias, sem cobrança automática. Pra renovar a mesma chave, pague de novo com o mesmo e-mail." },
     "vitalicio": { name: "Vitalício — pagamento único", total: "R$ 89" }
   };
   var overlay = document.getElementById("overlay");
@@ -364,6 +366,7 @@
   var sumTotal = document.getElementById("sumTotal");
   var payBtn = document.getElementById("payBtn");
   var payNotice = document.getElementById("payNotice");
+  var payPlanNote = document.getElementById("payPlanNote");
   var currentPlan = null;
   var lastFocus = null;
 
@@ -372,6 +375,7 @@
     currentPlan = key;
     sumPlan.textContent = p.name;
     sumTotal.textContent = p.total;
+    if (payPlanNote) payPlanNote.textContent = p.note || "";
     var link = PAYMENT_LINKS[key] || "";
     if (link) {
       payBtn.setAttribute("href", link);
@@ -720,9 +724,9 @@
     if (has(q, ["reembolso", "reembolsar", "devolucao", "estorno", "quero meu dinheiro de volta"]))
       return hi + "reembolso total em até 7 dias depois da compra, sem perguntas: pede pelo e-mail ghosttyboyy229@gmail.com (este chat é automático e não registra o pedido). Depois de 7 dias, cada caso é avaliado separado. Quando o reembolso é aprovado, a chave é revogada e o acesso é bloqueado.";
     if (has(q, ["cancelar", "cancela", "cancelamento"]))
-      return hi + "Você cancela a assinatura do Mensal direto no Mercado Pago, na área de assinaturas da sua conta — não precisa falar com a gente. Cancelando, não há cobrança nova e o acesso pago continua até o fim do período já pago; depois disso o app volta pro plano Grátis. Se um dia assinar de novo, é uma assinatura nova e gera chave nova.";
+      return hi + "No cartão, você cancela a assinatura do Mensal direto no Mercado Pago, na área de assinaturas da sua conta — não precisa falar com a gente. Cancelando, não há cobrança nova e o acesso pago continua até o fim do período já pago; depois disso o app volta pro plano Grátis. No Pix não há cancelamento: vale 30 dias e só renova pagando de novo com o mesmo e-mail, na mesma chave.";
     if (has(q, ["renova", "renovacao", "chave nova", "outra chave", "nova chave"]))
-      return hi + "Não precisa de chave nova. No Mensal, a chave é a mesma: todo mês o Mercado Pago cobra de novo, avisa nosso servidor e a validade da sua chave estende sozinha. Você só cola a chave uma vez, na primeira ativação. Chave nova só se você cancelar e assinar de novo depois, ou trocar de PC e pedir transferência pelo e-mail de suporte (ghosttyboyy229@gmail.com).";
+      return hi + "Não precisa de chave nova. No Mensal, a chave é a mesma: no cartão, todo mês o Mercado Pago cobra de novo e a validade estende; no Pix, você paga de novo com o mesmo e-mail e a mesma chave ganha mais 30 dias. Você só cola a chave uma vez, na primeira ativação.";
     if (has(q, ["troquei de pc", "trocar de pc", "troca de pc", "pc novo", "computador novo", "dois pcs", "2 pcs", "dois computadores", "outro pc", "outro computador", "transferir a licenca", "transferencia de licenca"]))
       return hi + "Cada chave vale para 1 PC. Se você trocou de computador, a gente transfere sua licença pro PC novo: manda um e-mail pra ghosttyboyy229@gmail.com do e-mail da compra contando a troca (nunca envie a chave). Usar a mesma chave em dois PCs ao mesmo tempo não funciona.";
     if (has(q, ["chave invalida", "invalida", "erro ao ativar", "nao ativa", "nao consigo ativar", "ativacao falhou", "chave nao funciona", "chave nao aceita"]))
@@ -750,7 +754,7 @@
     if (has(q, ["nota fiscal", "recibo", "comprovante"]))
       return hi + "O comprovante da compra fica no Mercado Pago, no e-mail e no histórico da sua conta. Se precisar de algo mais pra reembolso da empresa, chama no e-mail ghosttyboyy229@gmail.com que a gente vê o seu caso.";
     if (has(q, ["boleto", "parcela", "parcelar", "pix no mensal", "pix na assinatura", "mensal no pix"]))
-      return hi + "O pagamento é no checkout do Mercado Pago. O Vitalício (R$ 89, único) aceita Pix ou cartão — parcelamento, se aparecer, é condição do seu cartão no checkout. O Mensal é assinatura com cobrança automática no método cadastrado. Boleto não é aceito.";
+      return hi + "O pagamento é no checkout do Mercado Pago. O Vitalício (R$ 89, único) aceita Pix ou cartão — parcelamento, se aparecer, é condição do seu cartão no checkout. O Mensal no cartão é assinatura com cobrança automática. No Pix são 30 dias por pagamento, com renovação manual no site usando o mesmo e-mail. Boleto não é aceito.";
     if (has(q, ["como ativo o monitor", "ativar o monitor", "ligar o monitor", "monitor durante"]))
       return hi + "O Monitor é recurso dos planos pagos e fica dentro do próprio app: abre o OtimizerFPS, ativa o Monitor na seção dele e ele aparece como janelinha flutuante com FPS e hardware em tempo real, sem injetar nada no jogo.";
     if (has(q, ["roblox", "minecraft", "warzone", "preset pra", "preset para outro"]))
@@ -762,11 +766,11 @@
     if (has(q, ["anticheat","anti-cheat","anti cheat","vanguard","smartscreen","smart screen","assinatura digital"]))
       return hi + "o OtimizerFPS só usa recursos nativos do Windows (registro, energia, serviços e rede) — ele não altera arquivos de jogo nem a memória dos processos, por isso ele é projetado para não interferir com anti-cheats como o Vanguard (Valorant) e o do CS2 — sem garantia absoluta, porque anti-cheat é de terceiro e pode mudar as regras; se algum jogo reclamar, reverta os ajustes e fale com o suporte. O app nunca desativa o VBS / Integridade de memória — só mostra o estado dessa proteção (diagnóstico somente-leitura), justamente porque o Vanguard pode exigir ela ativa.\n\nSobre o aviso ao abrir o app: o .exe ainda não tem assinatura digital, então o SmartScreen pode pedir uma confirmação — e o aviso pode voltar a cada versão nova. Clique em “Mais informações” e depois em “Executar assim mesmo” — e baixe sempre pelo link oficial, liberado após o pagamento.";
     if (has(q, ["download","baixar","chave","ativacao","licenca","recebo o app","depois de pagar","comprei","paguei"]))
-      return hi + "depois que o pagamento é confirmado no Mercado Pago (Vitalício: Pix ou cartão; Mensal: cobrança automática da assinatura), o download do OtimizerFPS (.exe) e a sua chave de ativação são liberados — nos planos pagos, o Monitor e o Drivers são liberados junto, com a mesma chave. Aí é só baixar, abrir como administrador, ativar com a chave, escolher o preset do jogo e aplicar.\n\nSe você já pagou e não localizou, confira o e-mail usado na compra e a caixa de spam. Se continuar sem encontrar, manda e-mail pra ghosttyboyy229@gmail.com do e-mail da compra pedindo o reenvio — por segurança, a chave só é reenviada pro e-mail da compra.";
+      return hi + "depois que o pagamento é confirmado no Mercado Pago (Vitalício: Pix ou cartão; Mensal: cartão com cobrança automática ou Pix de 30 dias manual), o download do OtimizerFPS (.exe) e a sua chave de ativação são liberados — nos planos pagos, o Monitor e o Drivers são liberados junto, com a mesma chave. Aí é só baixar, abrir como administrador, ativar com a chave, escolher o preset do jogo e aplicar.\n\nSe você já pagou e não localizou, confira o e-mail usado na compra e a caixa de spam. Se continuar sem encontrar, manda e-mail pra ghosttyboyy229@gmail.com do e-mail da compra pedindo o reenvio — por segurança, a chave só é reenviada pro e-mail da compra.";
     if (has(q, ["seguro","desfazer","reverter","revers","restauracao","virus","risco","perigoso"]))
       return hi + "é seguro no sentido de ser reversível: o app só usa recursos nativos do Windows, cria um ponto de restauração antes de aplicar e faz backup das chaves de registro. Com o botão Reverter, os ajustes voltam — inclusive seu plano de energia original. A única exceção são as limpezas de temporários e Prefetch, que apagam arquivos de vez.";
     if (has(q, ["mensal","vitalicio","diferenca","plano","preco","valor","custa","assinatura"]))
-      return hi + "são 3 opções: Grátis (R$ 0, com Benchmark e score do PC, análise de gargalo e 9 itens grátis — 8 otimizações: Modo de Jogo, Game DVR off, Limpar cache DNS, Limpar arquivos temporários, Plano de energia Alto Desempenho, Prioridade alta de CPU e GPU e Reduzir latência TCP/Nagle e Desativar Inicialização Rápida, mais a lista de inicialização, que mostra o que inicia com o Windows e deixa você desativar o que quiser, com backup) e 2 planos pagos, os dois com tudo incluso — app OtimizerFPS + o OtimizerFPS Monitor (FPS e hardware em tempo real) + o OtimizerFPS Drivers (verificador de drivers): Mensal R$ 9,90/mês (assinatura, com cobrança automática mensal — cancele quando quiser) ou Vitalício R$ 89 (pagamento único, que se paga em 9 meses de Mensal). A versão grátis é baixada direto na seção Planos; os planos pagos já estão à venda lá também.";
+      return hi + "são 3 opções: Grátis (R$ 0, com Benchmark e score do PC, análise de gargalo e 9 itens grátis — 8 otimizações: Modo de Jogo, Game DVR off, Limpar cache DNS, Limpar arquivos temporários, Plano de energia Alto Desempenho, Prioridade alta de CPU e GPU e Reduzir latência TCP/Nagle e Desativar Inicialização Rápida, mais a lista de inicialização, que mostra o que inicia com o Windows e deixa você desativar o que quiser, com backup) e 2 planos pagos, os dois com tudo incluso — app OtimizerFPS + o OtimizerFPS Monitor (FPS e hardware em tempo real) + o OtimizerFPS Drivers (verificador de drivers): Mensal R$ 9,90 (cartão: assinatura automática mensal, cancele quando quiser; Pix: 30 dias, renovação manual com o mesmo e-mail) ou Vitalício R$ 89 (pagamento único, que se paga em 9 meses de Mensal). A versão grátis é baixada direto na seção Planos; os planos pagos já estão à venda lá também.";
     if (has(q, ["windows","roda no","compativel","requisito","64 bits","notebook","pc fraco"]))
       return hi + "o OtimizerFPS roda no Windows 10 e 11, 64 bits. Abra como administrador, porque as otimizações mexem no registro e no plano de energia. Sobre instalação: a versão Grátis tem instalador próprio (~8,5 MB) que baixa o .NET 8 Desktop Runtime (grátis, da Microsoft) se faltar no PC — e também tem versão portátil (~35 MB), que precisa do .NET 8 já instalado; a versão completa paga (.exe ~195 MB) já traz tudo embutido e não precisa instalar nada extra.";
     if (has(q, ["jogo","cs2","valorant","fortnite","fivem","gta","preset"]))
@@ -780,7 +784,7 @@
     if (has(q, ["ola","oi ","bom dia","boa tarde","boa noite"]) && q.length < 30)
       return "Olá, " + hi.replace(", ","") + "! Pode me escrever sua dúvida sobre planos, pagamento, download, chave, compatibilidade ou sobre um jogo específico — respondo aqui mesmo.";
     if (has(q, ["pagamento","pagar","pix","cartao","mercado pago","boleto","cobranca"]))
-      return hi + "o pagamento é no checkout do Mercado Pago, na seção Planos aqui do site. Mensal R$ 9,90/mês (assinatura, cobrança automática mensal) e Vitalício R$ 89 (pagamento único, Pix ou cartão) — os dois com app + Monitor + Drivers, já estão à venda. O download e a chave só são liberados depois que o pagamento é confirmado.";
+      return hi + "o pagamento é no checkout do Mercado Pago, na seção Planos aqui do site. Mensal R$ 9,90 (cartão: assinatura automática mensal; Pix: 30 dias manual) e Vitalício R$ 89 (pagamento único, Pix ou cartão) — os dois com app + Monitor + Drivers, já estão à venda. O download e a chave só são liberados depois que o pagamento é confirmado.";
     return hi + "obrigado pela pergunta! Pelo que você escreveu, a resposta mais próxima está nas dúvidas frequentes aqui da página — sobre pagamento e download, segurança e reversão, compatibilidade com Windows 10/11 e presets por jogo.\n\nPode detalhar um pouco mais? Por exemplo: é sobre a compra, a chave de ativação, o app não abrir, ou um jogo específico (CS2, Valorant, Fortnite, FiveM)? Assim respondo direto aqui no chat. Se preferir falar com a gente, o e-mail de suporte é ghosttyboyy229@gmail.com — este chat é automático e não registra pedidos.";
   }
 

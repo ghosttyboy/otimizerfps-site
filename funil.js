@@ -37,7 +37,7 @@
     if (!a) return;
     var href = a.getAttribute("href") || "";
     var buy = a.getAttribute("data-buy");
-    if (buy === "mensal" || buy === "vitalicio") { enviar("checkout", buy); return; }
+    if (buy === "mensal" || buy === "mensal-pix" || buy === "vitalicio") { enviar("checkout", buy === "mensal-pix" ? "mensal" : buy); return; }
     if (href.indexOf("/releases/download/") >= 0) {
       enviar("download", "gratis", href.indexOf("Setup") >= 0 ? "instalador" : "portatil");
       return;
