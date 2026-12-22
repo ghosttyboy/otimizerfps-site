@@ -303,7 +303,9 @@
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <script src="/js-flag.js"></script>
     <link rel="stylesheet" href="/site.css?v=1.7.2-2212" />
-  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preload" as="image" href="/hero-cs2-720.webp" type="image/webp" media="(max-width: 640px)" fetchpriority="high" />
+    <link rel="preload" as="image" href="/hero-cs2.webp" type="image/webp" media="(min-width: 641px)" fetchpriority="high" />
+    <link rel="manifest" href="/manifest.webmanifest">
 <link rel="alternate" type="application/rss+xml" title="OtimizerFPS — guias" href="/feed.xml">
 </head>
   <body>
@@ -312,7 +314,7 @@
     <header class="nav">
       <div class="wrap nav-in">
         <a class="brand" href="#topo" aria-label="OtimizerFPS — início">
-          <img class="brand-logo" src="/favicon-azul-192.png" alt="" width="38" height="38" /> Otimizer<em>FPS</em>
+          <img class="brand-logo" src="/logo-azul-76.webp" srcset="/logo-azul-76.webp 76w" sizes="38px" alt="" width="38" height="38" /> Otimizer<em>FPS</em>
         </a>
         <nav class="nav-links" aria-label="Seções da página">
           <a href="#beneficios">O que muda</a>
@@ -364,17 +366,17 @@
     <main id="topo">
       <!-- HERO -->
       <section class="hero">
-        <picture><source media="(max-width: 640px)" srcset="hero-cs2.webp" type="image/webp" /><source srcset="hero-cs2.webp" type="image/webp" /><img class="hero-poster" src="hero-cs2.jpg" width="1280" height="720" alt="" aria-hidden="true" fetchpriority="high" /></picture>
-        <video class="hero-clip is-active" muted loop playsinline preload="none" poster="hero-cs2.webp" data-game="CS2" aria-hidden="true" tabindex="-1">
+        <picture><source media="(max-width: 640px)" srcset="hero-cs2-720.webp" type="image/webp" /><source srcset="hero-cs2.webp" type="image/webp" /><img class="hero-poster" src="hero-cs2.jpg" width="1280" height="720" alt="" aria-hidden="true" fetchpriority="high" /></picture>
+        <video class="hero-clip is-active" muted loop playsinline preload="none" poster="hero-cs2-720.webp" data-game="CS2" aria-hidden="true" tabindex="-1">
           <source data-src="hero-cs2.mp4" data-src-mobile="hero-cs2-mobile.mp4" type="video/mp4" />
         </video>
-        <video class="hero-clip" muted loop playsinline preload="none" poster="hero-valorant.webp" data-game="Valorant" aria-hidden="true" tabindex="-1">
+        <video class="hero-clip" muted loop playsinline preload="none" poster="hero-valorant-720.webp" data-game="Valorant" aria-hidden="true" tabindex="-1">
           <source data-src="hero-valorant.mp4" data-src-mobile="hero-valorant-mobile.mp4" type="video/mp4" />
         </video>
-        <video class="hero-clip" muted loop playsinline preload="none" poster="hero-fortnite.webp" data-game="Fortnite" aria-hidden="true" tabindex="-1">
+        <video class="hero-clip" muted loop playsinline preload="none" poster="hero-fortnite-720.webp" data-game="Fortnite" aria-hidden="true" tabindex="-1">
           <source data-src="hero-fortnite.mp4" data-src-mobile="hero-fortnite-mobile.mp4" type="video/mp4" />
         </video>
-        <video class="hero-clip" muted loop playsinline preload="none" poster="hero-fivem.webp" data-game="FiveM" aria-hidden="true" tabindex="-1">
+        <video class="hero-clip" muted loop playsinline preload="none" poster="hero-fivem-720.webp" data-game="FiveM" aria-hidden="true" tabindex="-1">
           <source data-src="hero-fivem.mp4" data-src-mobile="hero-fivem-mobile.mp4" type="video/mp4" />
         </video>
         <div class="hero-shade" aria-hidden="true"></div>
@@ -728,7 +730,7 @@
           </div>
           <div class="game-grid">
             <article class="game reveal">
-              <div class="game-cover"><picture><source srcset="preset-cs2.webp" type="image/webp" /><img class="game-img" src="preset-cs2.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async" width="768" height="384" /></picture><span class="gc-mono" aria-hidden="true">CS2</span><span class="gc-name" aria-hidden="true">COUNTER-STRIKE 2</span></div>
+              <div class="game-cover"><picture><source srcset="preset-cs2-480.webp 480w, preset-cs2.webp 768w" sizes="(max-width: 640px) calc(100vw - 40px), 370px" type="image/webp" /><img class="game-img" src="preset-cs2.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async" width="768" height="384" /></picture><span class="gc-mono" aria-hidden="true">CS2</span><span class="gc-name" aria-hidden="true">COUNTER-STRIKE 2</span></div>
               <span class="tag">FPS COMPETITIVO</span>
               <h3>CS2</h3>
               <p>Quadros estáveis, sem gravação por trás.</p>
@@ -738,7 +740,7 @@
               <a class="btn btn-ghost btn-sm game-cta" href="#planos">Ver planos</a>
             </article>
             <article class="game reveal">
-              <div class="game-cover"><picture><source srcset="preset-valorant.webp" type="image/webp" /><img class="game-img" src="preset-valorant.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async" width="768" height="384" /></picture><span class="gc-mono" aria-hidden="true">V</span><span class="gc-name" aria-hidden="true">VALORANT</span><span class="gc-seal">VBS só em diagnóstico — nunca desativado</span></div>
+              <div class="game-cover"><picture><source srcset="preset-valorant-480.webp 480w, preset-valorant.webp 768w" sizes="(max-width: 640px) calc(100vw - 40px), 370px" type="image/webp" /><img class="game-img" src="preset-valorant.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async" width="768" height="384" /></picture><span class="gc-mono" aria-hidden="true">V</span><span class="gc-name" aria-hidden="true">VALORANT</span><span class="gc-seal">VBS só em diagnóstico — nunca desativado</span></div>
               <span class="tag">LATÊNCIA MÍNIMA</span>
               <h3>Valorant</h3>
               <p>Latência baixa, Windows íntegro pro Vanguard.</p>
@@ -748,7 +750,7 @@
               <a class="btn btn-ghost btn-sm game-cta" href="#planos">Ver planos</a>
             </article>
             <article class="game reveal">
-              <div class="game-cover"><picture><source srcset="preset-fortnite.webp" type="image/webp" /><img class="game-img" src="preset-fortnite.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async" width="768" height="384" /></picture><span class="gc-mono" aria-hidden="true">F</span><span class="gc-name" aria-hidden="true">FORTNITE</span></div>
+              <div class="game-cover"><picture><source srcset="preset-fortnite-480.webp 480w, preset-fortnite.webp 768w" sizes="(max-width: 640px) calc(100vw - 40px), 370px" type="image/webp" /><img class="game-img" src="preset-fortnite.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async" width="768" height="384" /></picture><span class="gc-mono" aria-hidden="true">F</span><span class="gc-name" aria-hidden="true">FORTNITE</span></div>
               <span class="tag">MODO DESEMPENHO</span>
               <h3>Fortnite</h3>
               <p>Modo Desempenho + GPU e energia no máximo.</p>
@@ -758,7 +760,7 @@
               <a class="btn btn-ghost btn-sm game-cta" href="#planos">Ver planos</a>
             </article>
             <article class="game reveal">
-              <div class="game-cover"><picture><source srcset="preset-fivem.webp" type="image/webp" /><img class="game-img" src="preset-fivem.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async" width="768" height="384" /></picture><span class="gc-mono" aria-hidden="true">5M</span><span class="gc-name" aria-hidden="true">FIVEM</span></div>
+              <div class="game-cover"><picture><source srcset="preset-fivem-480.webp 480w, preset-fivem.webp 768w" sizes="(max-width: 640px) calc(100vw - 40px), 370px" type="image/webp" /><img class="game-img" src="preset-fivem.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async" width="768" height="384" /></picture><span class="gc-mono" aria-hidden="true">5M</span><span class="gc-name" aria-hidden="true">FIVEM</span></div>
               <span class="tag">CPU E DISCO</span>
               <h3>FiveM · GTA RP</h3>
               <p>CPU no máximo e disco limpo pro carregamento.</p>
@@ -768,7 +770,7 @@
               <a class="btn btn-ghost btn-sm game-cta" href="#planos">Ver planos</a>
             </article>
             <article class="game reveal">
-              <div class="game-cover"><picture><source srcset="preset-aaa.webp" type="image/webp" /><img class="game-img" src="preset-aaa.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async" width="768" height="384" /></picture><span class="gc-mono" aria-hidden="true">AAA</span><span class="gc-name" aria-hidden="true">JOGOS AAA</span></div>
+              <div class="game-cover"><picture><source srcset="preset-aaa-480.webp 480w, preset-aaa.webp 768w" sizes="(max-width: 640px) calc(100vw - 40px), 370px" type="image/webp" /><img class="game-img" src="preset-aaa.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async" width="768" height="384" /></picture><span class="gc-mono" aria-hidden="true">AAA</span><span class="gc-name" aria-hidden="true">JOGOS AAA</span></div>
               <span class="tag">PRESET PRÓPRIO</span>
               <h3>Jogos AAA</h3>
               <p>Quadros estáveis, sem ajuste agressivo.</p>
@@ -1918,9 +1920,9 @@
     <!-- Rodada visual 2026-12-09: voltar ao topo — o botão fica ANTES do script, para o getElementById("toTop") encontrá-lo (antes estava depois dos scripts e o JS nunca ativava o botão). -->
     <button type="button" class="to-top" id="toTop" aria-label="Voltar ao topo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 
-    <script src="/app.js?v=1.7.2-pix2212"></script>
+    <script src="/app.js?v=1.7.2-lh2212" defer></script>
 
-    <script src="/chat.js?v=1.7.2-pix2212"></script>
+    <script src="/chat.js?v=1.7.2-lh2212" defer></script>
     <script src="/funil.js?v=2212pix" defer></script>
   </body>
 </html>
