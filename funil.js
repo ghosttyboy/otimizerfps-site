@@ -20,7 +20,7 @@
     try {
       var corpo = JSON.stringify({ evento: evento, origem: origem, pagina: pagina, plano: plano || "", tipo: tipo || "" });
       if (navigator.sendBeacon) {
-        navigator.sendBeacon(URL_EVENTO, new Blob([corpo], { type: "application/json" }));
+        navigator.sendBeacon(URL_EVENTO, new Blob([corpo], { type: "text/plain" }));
       } else {
         fetch(URL_EVENTO, { method: "POST", headers: { "Content-Type": "application/json" }, body: corpo, keepalive: true }).catch(function () {});
       }
