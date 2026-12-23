@@ -1542,3 +1542,13 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
   .hero-points{ margin-top:14px; }
   .hero-ctas .btn-ghost{ text-align:left; padding-left:0; justify-content:flex-start; }
 }
+
+/* Nav desktop sem estourar a pilula 23/12/2026 (conferencia alinhamento) */
+@media (min-width:901px){
+  .nav .wrap,.section-nav .wrap{ max-width:1240px; }
+  .nav-in{ gap:10px; padding-left:16px; }
+  .brand{ font-size:1.05rem; }
+  .nav-links{ gap:2px; }
+  .nav-links a{ padding:9px 7px; font-size:.88rem; }
+  .nav-drop-btn{ padding:9px 7px; font-size:.88rem; }
+}
