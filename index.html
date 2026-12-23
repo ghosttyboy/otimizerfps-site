@@ -302,9 +302,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <script src="/js-flag.js"></script>
-    <link rel="stylesheet" href="/site.css?v=1.7.2-2212" />
+    <link rel="stylesheet" href="/site.css?v=1.7.2-design123-2312" />
   <link rel="preload" as="image" href="/hero-cs2-720.webp" type="image/webp" media="(max-width: 640px)" fetchpriority="high" />
-    <link rel="preload" as="image" href="/hero-cs2.webp" type="image/webp" media="(min-width: 641px)" fetchpriority="high" />
+    <link rel="preload" as="image" href="/hero-cs2-1920.webp" type="image/webp" media="(min-width: 641px)" fetchpriority="high" />
     <link rel="manifest" href="/manifest.webmanifest">
 <link rel="alternate" type="application/rss+xml" title="OtimizerFPS — guias" href="/feed.xml">
 </head>
@@ -366,7 +366,7 @@
     <main id="topo">
       <!-- HERO -->
       <section class="hero">
-        <picture><source media="(max-width: 640px)" srcset="hero-cs2-720.webp" type="image/webp" /><source srcset="hero-cs2.webp" type="image/webp" /><img class="hero-poster" src="hero-cs2.jpg" width="1280" height="720" alt="" aria-hidden="true" fetchpriority="high" /></picture>
+        <picture><source media="(max-width: 640px)" srcset="hero-cs2-720.webp" type="image/webp" /><source srcset="hero-cs2-1920.webp" type="image/webp" /><img class="hero-poster" src="hero-cs2.jpg" width="1920" height="1080" alt="" aria-hidden="true" fetchpriority="high" /></picture>
         <video class="hero-clip is-active" muted loop playsinline preload="none" poster="hero-cs2-720.webp" data-game="CS2" aria-hidden="true" tabindex="-1">
           <source data-src="hero-cs2.mp4" data-src-mobile="hero-cs2-mobile.mp4" type="video/mp4" />
         </video>
@@ -384,7 +384,7 @@
         <span class="orb orb-2" aria-hidden="true"></span>
         <span class="orb orb-3" aria-hidden="true"></span>
         <div class="wrap">
-          <div class="hero-center">
+          <div class="hero-layout"><div class="hero-center">
             <span class="kicker"><span class="kicker-product">Otimizador de PC gamer</span><span class="kicker-dot" aria-hidden="true">&nbsp;·&nbsp;</span><span class="kicker-windows">Windows&nbsp;10&nbsp;e&nbsp;11</span></span>
             <h1>Quadros estáveis.<br /><span class="hero-title-accent">Menos input lag.</span></h1>
             <p class="sub">27 otimizações em um clique. Frametime estável, menos engasgo, resposta mais rápida.</p>
@@ -392,12 +392,14 @@
               <a class="btn btn-lime" href="https://github.com/ghosttyboy/otimizerfps-site/releases/download/v1.7.2-gratis/OtimizerFPS-Setup.exe" rel="noopener">Baixar grátis</a>
               <a class="btn btn-ghost" href="#planos">Ver planos</a>
             </div>
+            <p class="hero-dl-meta">v1.7.2 · instalador ~8,5 MB · Windows 10/11 64 bits · sem conta, sem cartão</p>
             <p class="hero-confianca">grátis sem cartão · quase tudo reversível · reembolso de 7 dias</p>
             <div class="hero-points" aria-label="Garantias do OtimizerFPS">
               <span><b aria-hidden="true">✓</b> Não mexe na BIOS</span>
               <span><b aria-hidden="true">✓</b> Sem conta para baixar</span>
               <span><b aria-hidden="true">✓</b> Reversão em 1 clique</span>
             </div>
+          </div>
           </div>
 
           <div class="hero-games" aria-label="Jogos com preset pronto no OtimizerFPS">
@@ -800,6 +802,31 @@
             <div class="cs-side"><strong>Pago · tudo liberado</strong><span>27 otimizações + presets + Monitor + Drivers</span></div>
           </div>
 
+                    <div class="dl-choice reveal" id="baixar">
+            <div class="dl-choice-head">
+              <span class="kicker">Download oficial · v1.7.2</span>
+              <h3>Baixar o OtimizerFPS grátis</h3>
+              <p>Windows 10/11 64 bits. Sem conta, sem cartão. Você escolhe como quer rodar:</p>
+            </div>
+            <div class="dl-grid">
+              <article class="dl-card dl-rec">
+                <span class="dl-tag">Recomendado</span>
+                <h4>Instalador</h4>
+                <p class="dl-size">~8,5 MB</p>
+                <p>Cria atalho e baixa o .NET 8 da Microsoft se faltar. Pede admin ao abrir.</p>
+                <a class="btn btn-lime" href="https://github.com/ghosttyboy/otimizerfps-site/releases/download/v1.7.2-gratis/OtimizerFPS-Setup.exe" rel="noopener">Baixar instalador</a>
+              </article>
+              <article class="dl-card">
+                <span class="dl-tag dl-tag-alt">Sem instalar</span>
+                <h4>Portátil (.exe)</h4>
+                <p class="dl-size">~35 MB</p>
+                <p>Roda sem instalar. Precisa do .NET 8 Desktop Runtime já no PC.</p>
+                <a class="btn btn-ghost dl-btn-alt" href="https://github.com/ghosttyboy/otimizerfps-site/releases/download/v1.7.2-gratis/OtimizerFPS.exe" rel="noopener">Baixar portátil</a>
+              </article>
+            </div>
+            <p class="dl-fine">App novo, ainda com poucos downloads — o Windows pode pedir uma confirmação ao abrir. Baixe só aqui, no site oficial.</p>
+          </div>
+
           <div class="price-grid">
             <article class="plan free reveal">
               <span class="badge-free">TESTE SEM CARTÃO</span>
@@ -807,6 +834,7 @@
               <p class="desc">Score do seu PC + 9 itens grátis. Sem cartão, sem conta.</p>
               <div class="price"><span class="cur">R$</span><span class="val" data-count="0">0</span><span class="per">para testar</span></div>
               <p class="once">Download imediato, sem pagamento.</p>
+              <p class="plan-limit">9 de 27 itens</p>
               <ul>
                 <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Score do PC (0–100), benchmark e análise de gargalo</li>
                 <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>9 itens grátis + lista de inicialização</li>
@@ -822,22 +850,24 @@
                 <li class="locked"><span class="xmark" aria-hidden="true">✕</span>OtimizerFPS Monitor — indisponível no Grátis</li>
               </ul></details>
               <a class="btn btn-lime" href="https://github.com/ghosttyboy/otimizerfps-site/releases/download/v1.7.2-gratis/OtimizerFPS-Setup.exe" rel="noopener">Baixar instalador grátis</a>
-              <p class="dl-note">Prefere sem instalar? <a href="https://github.com/ghosttyboy/otimizerfps-site/releases/download/v1.7.2-gratis/OtimizerFPS.exe" rel="noopener">Baixar versão portátil (.exe)</a></p>
-              <p class="dl-note">Windows 10/11. O instalador baixa o .NET 8 se faltar.</p>
-              <details class="dl-details"><summary>Detalhes de instalação</summary><p>O instalador (~8,5 MB) pede admin ao abrir, instala em C:\Program Files\OtimizerFPS e cria atalho no menu Iniciar e na área de trabalho. A versão portátil (~35 MB) roda sem instalar, mas precisa do .NET 8 Desktop Runtime. A versão completa paga também tem instalador próprio e versão portátil (~195 MB, com tudo embutido).</p></details>
-              <p class="dl-note"><strong>SmartScreen pode avisar.</strong> Clique em “Mais informações” → “Executar assim mesmo”. <a href="#seguranca">Detalhes</a>.</p>
+              <p class="dl-note">Instalador ou portátil: <a href="#baixar">ver tamanhos e detalhes</a>.</p>
             </article>
 
             <article class="plan reveal">
               <h3>Mensal</h3>
               <p class="desc">Tudo liberado. Cartão automático ou Pix manual.</p>
               <div class="price"><span class="cur">R$</span><span class="val">9,90</span><span class="per">cartão/mês ou Pix/30 dias</span></div>
-              <p class="once">Cartão: assinatura automática, cancele quando quiser. Pix: 30 dias, renovação manual com o mesmo e-mail.</p>
+              <p class="once">Mesma chave na renovação.</p>
+              <p class="plan-limit">27 de 27 + presets</p>
+              <div class="pay-choose" aria-label="Como pagar o Mensal">
+                <div><strong>Cartão</strong><span>assinatura automática · cancele quando quiser</span></div>
+                <div><strong>Pix</strong><span>30 dias · renovação manual, mesmo e-mail e mesma chave · sem cobrança automática</span></div>
+              </div>
               <ul>
+                <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Tudo do Grátis, e mais:</li>
                 <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Game Boost completo — presets automáticos por jogo</li>
+                <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>27 otimizações + presets + Modo Turbo</li>
                 <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Monitor ao vivo, sem injeção</li>
-                <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>27 otimizações + presets por jogo</li>
-                <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Modo Turbo</li>
                 <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Reversão em 1 clique</li>
               </ul>
               <details class="plan-more"><summary>Ver tudo incluso</summary><ul>
@@ -857,12 +887,12 @@
               <p class="desc">Tudo liberado, pra sempre. Um pagamento só.</p>
               <div class="price"><span class="cur">R$</span><span class="val" data-count="89">89</span><span class="per">pagamento único</span></div>
               <p class="once">Atualizações futuras incluídas. Sem mensalidade.</p>
+              <p class="plan-limit">27 de 27 + presets</p>
               <ul>
-                <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Game Boost completo — presets automáticos por jogo</li>
-                <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Monitor ao vivo, sem injeção</li>
-                <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>27 otimizações + presets por jogo</li>
-                <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Modo Turbo</li>
+                <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Tudo do Mensal, e mais:</li>
+                <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Sem mensalidade — um pagamento só</li>
                 <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Atualizações futuras de todos os apps incluídas</li>
+                <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Se paga em 9 meses de Mensal</li>
               </ul>
               <details class="plan-more"><summary>Ver tudo incluso</summary><ul>
                 <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Drivers — versões e página oficial do fabricante</li>
