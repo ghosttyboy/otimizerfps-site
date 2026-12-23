@@ -1466,3 +1466,31 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .pay-choose div{ background:linear-gradient(180deg,rgba(13,28,60,.85),rgba(7,14,32,.9)); border:1px solid rgba(125,211,252,.28); }
 .pay-choose strong{ color:#f8fafc; }
 .pay-choose span{ color:#c7d6f2; }
+
+/* Fix barra mobile 23/12/2026: hero compacto p/ meta nao cair atras da barra fixa */
+@media (max-width:640px){
+  html{ scroll-padding-bottom:calc(84px + env(safe-area-inset-bottom, 0px)); }
+  body{ padding-bottom:calc(84px + env(safe-area-inset-bottom, 0px)); }
+  .hero{ padding-top:clamp(198px,29svh,248px); padding-bottom:calc(92px + env(safe-area-inset-bottom, 0px)); }
+  .hero h1{ margin:14px 0 12px; }
+  .hero-ctas{ margin:20px 0 10px; }
+  .hero-dl-meta{ line-height:1.45; margin-bottom:4px; }
+  .hero-confianca{ margin-top:8px; line-height:1.45; }
+  .mobile-dl-bar{ bottom:calc(10px + env(safe-area-inset-bottom, 0px)); }
+  .chat-fab{ bottom:calc(13px + env(safe-area-inset-bottom, 0px)); }
+  .sendlink-sheet,.chat-panel{ bottom:calc(80px + env(safe-area-inset-bottom, 0px)); }
+}
+@media (max-width:640px) and (max-height:760px){
+  .hero{ padding-top:172px; }
+  .hero h1{ font-size:2.15rem; margin:12px 0 10px; }
+  .hero .sub{ font-size:.98rem; line-height:1.45; }
+  .hero-ctas{ margin:16px 0 8px; }
+  .hero-ctas .btn-lime{ min-height:52px; }
+}
+
+/* Download principal so instalador; portatil discreto embaixo (23/12/2026) */
+.dl-grid{ grid-template-columns:minmax(0,560px); justify-content:center; }
+.dl-fallback{ margin:26px auto 0; max-width:760px; text-align:center; padding:22px 20px; border:1px dashed rgba(125,211,252,.35); border-radius:16px; background:rgba(13,28,60,.55); }
+.dl-fallback h3{ font-family:"Space Grotesk",sans-serif; font-size:1.05rem; margin:0 0 8px; color:#dbeafe; }
+.dl-fallback p{ color:#9fb6d8; font-size:.92rem; line-height:1.55; margin:0 auto 14px; max-width:62ch; }
+.dl-fallback .btn{ min-height:44px; }
