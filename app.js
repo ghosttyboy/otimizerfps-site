@@ -1,4 +1,16 @@
 (function(){
+  /* Marcador de teste nosso (24/12/2026): abrir o site uma vez com
+     ?teste=1 grava neste navegador; visitas/relatos/feedback daqui
+     vão marcados e não aparecem no painel nem misturam com cliente
+     real. ?teste=0 desfaz. */
+  var ofpsTeste = false;
+  try {
+    var qTeste = new URLSearchParams(location.search).get("teste");
+    if (qTeste === "1") localStorage.setItem("ofps-teste", "1");
+    if (qTeste === "0") localStorage.removeItem("ofps-teste");
+    ofpsTeste = localStorage.getItem("ofps-teste") === "1";
+    if (ofpsTeste) window.__ofpsTeste = true;
+  } catch (e) {}
   var reduce = false; /* Decisão do Bernardo 2026-12-09: anima para todas as pessoas — o site não respeita prefers-reduced-motion. */
 
   /* Contador de visitas — conta 1 visita por sessão no servidor de licenças.
@@ -35,7 +47,7 @@
       if (sessionStorage.getItem("ofps-visita")) {
         fetch(url, { signal: AbortSignal.timeout ? AbortSignal.timeout(15000) : undefined }).then(function(r){ return r.json(); }).then(function(j){ if (j && j.total != null) show(j.total); }).catch(fail);
       } else {
-        fetch(origem ? url + "?de=" + origem : url, { method: "POST", signal: AbortSignal.timeout ? AbortSignal.timeout(15000) : undefined }).then(function(r){ return r.json(); }).then(function(j){ if (j && j.total != null) { show(j.total); try { sessionStorage.setItem("ofps-visita", "1"); } catch (e) {} } }).catch(fail);
+        fetch(origem ? url + "?de=" + origem : url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(ofpsTeste ? { teste: true } : {}), signal: AbortSignal.timeout ? AbortSignal.timeout(15000) : undefined }).then(function(r){ return r.json(); }).then(function(j){ if (j && j.total != null) { show(j.total); try { sessionStorage.setItem("ofps-visita", "1"); } catch (e) {} } }).catch(fail);
       }
     } catch (e) { fail(); }
   })();
@@ -504,6 +516,7 @@
       descricao: desc
     };
     if (email) payload.email = email;
+    if (ofpsTeste) payload.teste = true;
     return payload;
   }
   function updateReportPreview(){
