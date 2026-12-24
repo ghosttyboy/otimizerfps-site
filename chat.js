@@ -744,6 +744,7 @@
       if (msg.length < 4) { fbError.textContent = "Escreva sua mensagem antes de enviar — conta o que achou ou o que podia melhorar."; fbOk.classList.remove("show"); return null; }
       fbError.textContent = "";
       var payload = { tipo: fbType(), mensagem: msg };
+      try { if (window.__ofpsTeste || localStorage.getItem("ofps-teste") === "1") payload.teste = true; } catch (e) {}
       if (name) payload.nome = name;
       return payload;
     }
