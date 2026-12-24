@@ -112,7 +112,7 @@ def static_checks(root):
     print("== Checagens estaticas ==")
     index = root / "index.html"
     html = index.read_text(encoding="utf-8")
-    js_all = "".join((root / f).read_text(encoding="utf-8") for f in ("app.js", "chat.js"))
+    js_all = "".join((root / f).read_text(encoding="utf-8") for f in ("app.js", "explorador.js", "checkout.js", "suporte.js", "efeitos.js", "chat.js", "ia-feedback.js"))
     html_js = html + js_all
 
     # --- VirusTotal: politica "so se perguntarem" -> nenhuma mencao visivel
@@ -159,7 +159,7 @@ def static_checks(root):
     # --- downloads (versao derivada do proprio index)
     check("link download gratis versionado no index", derive_downloads(root),
           f"versao detectada: {SITE_VERSION}")
-    check("download gratis presente em index/app.js/chat.js",
+    check("download gratis presente em index/app.js/chat.js/ia-feedback.js",
           FREE_URL is not None and FREE_URL in html_js)
     check("sem link de download para release inexistente",
           "releases/download/v1.2.1/" not in html)
@@ -244,10 +244,10 @@ def static_checks(root):
     redirects = (root / "_redirects").read_text(encoding="utf-8") if (root / "_redirects").exists() else ""
     check("_redirects www -> raiz 301",
           "https://www.otimizerfps.com.br/* https://otimizerfps.com.br/:splat 301" in redirects)
-    # --- versao do download consistente em index/links/app.js/chat.js
+    # --- versao do download consistente em index/links/app.js/chat.js/ia-feedback.js
     versoes = set(re.findall(r"releases/download/v(\d+\.\d+\.\d+)-gratis/",
                              html + links_html + js_all))
-    check("download gratis: uma unica versao em index/links/app.js/chat.js",
+    check("download gratis: uma unica versao em index/links/app.js/chat.js/ia-feedback.js",
           len(versoes) == 1, f"versoes: {sorted(versoes)}")
     # --- privacidade cobre as coletas reais do site (auditoria 13-14/12)
     for termo in ("Contador de visitas", "ofps-visita", "ofps-visitas",
@@ -269,7 +269,7 @@ def static_checks(root):
         r"GH_BACKUP_TOKEN", r"re_[A-Za-z0-9]{20,}",
     ]
     hits = []
-    for f in ["index.html", "links.html", "privacidade.html", "404.html", "robots.txt", "sitemap.xml", "app.js", "chat.js", "site.css"]:
+    for f in ["index.html", "links.html", "privacidade.html", "404.html", "robots.txt", "sitemap.xml", "app.js", "explorador.js", "checkout.js", "suporte.js", "efeitos.js", "chat.js", "ia-feedback.js", "site.css", "site-secoes.css", "site-suporte.css", "site-rodadas.css", "site-redesign.css"]:
         p = root / f
         if p.exists():
             text = p.read_text(encoding="utf-8", errors="ignore")
@@ -279,7 +279,7 @@ def static_checks(root):
     check("nenhum segredo no codigo do site", not hits, "; ".join(hits[:5]))
 
     # --- sintaxe do JS embutido (node --check em cada bloco <script>)
-    blocks = [(root / f).read_text(encoding="utf-8") for f in ("app.js", "chat.js")]
+    blocks = [(root / f).read_text(encoding="utf-8") for f in ("app.js", "explorador.js", "checkout.js", "suporte.js", "efeitos.js", "chat.js", "ia-feedback.js")]
     check("sem script inline executavel", "<script>\n" not in html and "unsafe-inline" not in html)
     check("CSP meta script-src self", "script-src 'self'" in html)
     js_ok = True

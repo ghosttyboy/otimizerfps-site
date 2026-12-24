@@ -1,0 +1,360 @@
+/* ===== Rodada de design D28–D49 ===== */
+/* D41 — navegação por seções */
+.section-nav{ position:sticky; top:86px; z-index:39; margin-top:8px; }
+.section-nav-in{ display:flex; gap:6px; overflow-x:auto; scrollbar-width:none; background:rgba(8,13,27,.97); border:1px solid var(--line); border-radius:999px; padding:7px 10px; box-shadow:0 10px 26px rgba(3,0,24,.4); }
+.section-nav-in::-webkit-scrollbar{ display:none; }
+.section-nav a{ flex:none; text-decoration:none; font-family:"Space Grotesk",sans-serif; font-weight:600; font-size:.84rem; color:var(--ink2); padding:8px 13px; border-radius:999px; white-space:nowrap; min-height:38px; display:inline-flex; align-items:center; }
+.section-nav a:hover, .section-nav a:focus-visible{ color:var(--ink); background:rgba(255,255,255,.07); }
+.section-nav a.sn-cta{ background:var(--grad-btn); color:#fff; }
+@media (max-width:640px){ .section-nav{ top:86px; } .section-nav-in{ border-radius:16px; } }
+
+/* R1/R3/R5/R6/R8 — Fase 1 redesign clean (2026-12-08) */
+.hero-points b{ color:var(--lime-strong); font-weight:700; }
+.section-nav a.active{ color:#fff; background:rgba(255,255,255,.1); box-shadow:inset 0 0 0 1px rgba(125,211,252,.55); }
+.game-cta{ margin-top:auto; width:100%; }
+.plan>ul{ margin-bottom:12px; }
+.plan-rest{ font-size:.88rem; color:var(--ink2); margin:0 0 10px; }
+.plan-more{ margin:0 0 24px; }
+.plan-more summary{ cursor:pointer; font-family:"Space Grotesk",sans-serif; font-weight:600; font-size:.92rem; color:var(--lime-strong); list-style:none; }
+.plan-more summary::-webkit-details-marker{ display:none; }
+.plan-more summary::before{ content:"+ "; }
+.plan-more[open ] summary::before{ content:"\2013  "; }
+.plan-more ul{ margin:12px 0 0; padding:0; border-top:0; }
+.dl-details{ margin-top:10px; font-size:.85rem; color:var(--ink2); line-height:1.55; }
+.dl-details summary{ cursor:pointer; font-family:"Space Grotesk",sans-serif; font-weight:600; color:var(--lime-strong); }
+.dl-details p{ margin-top:8px; }
+
+/* D28/D29/D46 — hero: mockup protagonista, score grande */
+.mock-wrap{ max-width:820px; margin:52px auto 0; position:relative; padding-bottom:0; }
+.mock-hero-score{ text-align:center; padding:6px 0 2px; }
+.mock-hero-score .ring{ width:150px; height:150px; margin:0 auto; }
+.mock-hero-score .ring svg{ width:150px; height:150px; }
+.mock-hero-score .ring .num b{ font-size:3rem; }
+.mock-hero-score .ring .num small{ font-size:.74rem; }
+.mock-hero-title{ font-family:"Space Grotesk",sans-serif; font-weight:700; font-size:1.15rem; margin-top:12px; }
+.mock-bonus{ display:inline-flex; margin-top:8px; font-family:"Space Grotesk",sans-serif; font-size:.8rem; font-weight:700; color:#fff; background:rgba(7,11,20,.45); border:1px solid rgba(255,255,255,.35); border-radius:999px; padding:5px 12px; }
+.mock-bneck{ background:rgba(56,189,248,.1); border:1px solid rgba(56,189,248,.4); border-radius:12px; padding:13px 16px; font-size:.93rem; line-height:1.55; }
+.mock-bneck strong{ font-family:"Space Grotesk",sans-serif; }
+.mock-disclaimer{ font-size:.82rem; color:var(--on-dark2); border:1px dashed var(--line); border-radius:10px; padding:10px 14px; text-align:center; }
+/* C2 — mockup do Painel redesenhado: card-herói em gradiente + chips de hardware */
+.mock-panel{ display:grid; grid-template-columns:auto 1fr; gap:26px; align-items:center; background:linear-gradient(135deg,#1D4ED8 0%,#2563EB 28%,#0891B2 55%,#06B6D4 68%,#7C3AED 100%); border:1px solid rgba(255,255,255,.28); border-radius:16px; padding:24px 26px; box-shadow:0 18px 40px rgba(3,0,24,.45); }
+.mock-panel .mock-hero-score{ padding:0; }
+.mock-panel .mock-hero-title{ color:#fff; margin-top:0; }
+.mock-panel-side{ display:grid; gap:12px; align-content:center; }
+.mock-chips{ display:flex; flex-wrap:wrap; gap:8px; }
+.mock-chip{ display:grid; gap:1px; background:rgba(7,11,20,.38); border:1px solid rgba(255,255,255,.28); border-radius:10px; padding:8px 12px; min-width:104px; }
+.mock-chip b{ font-family:"Space Grotesk",sans-serif; font-size:.66rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:rgba(255,255,255,.75); }
+.mock-chip span{ font-size:.92rem; font-weight:600; color:#fff; }
+.mock-ver{ margin-left:auto; font-family:"Space Grotesk",sans-serif; font-size:.74rem; font-weight:600; color:var(--on-dark2); border:1px solid var(--line); border-radius:999px; padding:3px 10px; }
+/* C2 — chips flutuantes ao redor da moldura (Score, Gargalo, 1% Low) */
+.mock-floats{ position:static; display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:16px; pointer-events:none; }
+.mock-float{ position:static; display:grid; gap:1px; background:#0E172C; border:1px solid #293B5D; border-radius:12px; padding:9px 13px; box-shadow:0 14px 30px rgba(3,0,24,.55); text-align:left; }
+.mock-float b{ font-family:"Space Grotesk",sans-serif; font-size:.92rem; font-weight:700; color:var(--ink); }
+.mock-float i{ font-style:normal; font-size:.74rem; color:var(--ink2); }
+.mf-score b{ color:var(--cyan-strong); }
+.mf-low b{ color:var(--violet-strong); }
+@media (max-width:640px){
+  .mock-panel{ grid-template-columns:1fr; gap:18px; padding:20px; text-align:center; }
+  .mock-panel .mock-hero-score{ margin:0 auto; }
+  .mock-chips{ justify-content:center; }
+  .mock-panel-side{ justify-items:center; }
+}
+.hero .sub{ max-width:36rem; }
+@media (max-width:640px){
+  .hero{ padding-top:56px; }
+  .hero h1{ font-size:clamp(2.1rem,11.5vw,3rem); max-width:12ch; margin-left:auto; margin-right:auto; }
+  .hero-ctas{ flex-direction:column; align-items:stretch; max-width:340px; margin-left:auto; margin-right:auto; }
+  .hero-ctas .btn{ width:100%; }
+  .hero-ctas .btn-ghost{ background:transparent; border-color:transparent; text-decoration:underline; min-height:44px; }
+}
+
+/* D33 — "O que muda": grade uniforme de 6 cards */
+.benef-layout{ grid-template-columns:1fr; gap:28px; }
+.benef-intro{ position:static; max-width:640px; }
+.benef-list{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+@media (max-width:900px){ .benef-list{ grid-template-columns:repeat(2,1fr); } }
+@media (max-width:560px){ .benef-list{ grid-template-columns:1fr; } }
+.benef-item{ background:linear-gradient(165deg, rgba(255,255,255,.055), rgba(255,255,255,.02)); border:1px solid var(--line); border-radius:var(--radius); padding:24px; }
+.benef-item:first-child{ padding-top:24px; }
+.benef-item:last-child{ border-bottom:1px solid var(--line); }
+.benef-item .bic{ width:44px; height:44px; border-radius:11px; background:var(--lime-soft); border:1px solid rgba(56,189,248,.35); display:grid; place-items:center; margin-bottom:14px; }
+.benef-item .bic svg{ width:23px; height:23px; stroke:var(--lime-strong); fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.benef-item.is-rev{ border-color:rgba(56,189,248,.55); background:linear-gradient(165deg, rgba(56,189,248,.14), rgba(139,92,246,.08) 60%, rgba(255,255,255,.02)); }
+.benef-item.is-rev .bic{ background:linear-gradient(135deg,#0ea5e9,#8b5cf6); border-color:transparent; }
+.benef-item.is-rev .bic svg{ stroke:#fff; }
+
+/* D32 — presets: nota de escopo */
+.preset-note{ margin-top:18px; background:rgba(255,255,255,.04); border:1px dashed var(--line); border-radius:12px; padding:14px 18px; font-size:.93rem; color:var(--on-dark2); max-width:820px; }
+.preset-note strong{ color:var(--on-dark); font-family:"Space Grotesk",sans-serif; }
+.game h3{ font-size:1.45rem; letter-spacing:-.01em; }
+
+/* D35 — blocos visuais de segurança */
+.sec-blocks{ display:grid; grid-template-columns:repeat(5,1fr); gap:14px; margin-bottom:26px; }
+@media (max-width:980px){ .sec-blocks{ grid-template-columns:repeat(2,1fr); } }
+@media (max-width:520px){ .sec-blocks{ grid-template-columns:1fr; } }
+.sec-block{ background:linear-gradient(165deg, rgba(255,255,255,.055), rgba(255,255,255,.02)); border:1px solid var(--line); border-radius:var(--radius); padding:20px; }
+.sec-block .ic{ width:42px; height:42px; border-radius:11px; background:var(--lime-soft); border:1px solid rgba(56,189,248,.35); display:grid; place-items:center; margin-bottom:12px; }
+.sec-block .ic svg{ width:22px; height:22px; stroke:var(--lime-strong); fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.sec-block h3{ font-size:.98rem; margin-bottom:5px; }
+.sec-block p{ color:var(--ink2); font-size:.88rem; line-height:1.5; }
+
+/* D36 — Monitor: palco grande */
+.mon-stage{ min-height:420px; background:
+  radial-gradient(560px 300px at 18% 8%, rgba(219,39,119,.28), transparent 62%),
+  radial-gradient(520px 300px at 85% 90%, rgba(34,211,238,.24), transparent 62%),
+  radial-gradient(420px 260px at 60% 30%, rgba(139,92,246,.3), transparent 64%),
+  repeating-linear-gradient(0deg, transparent 0 34px, rgba(255,255,255,.045) 34px 35px),
+  repeating-linear-gradient(90deg, transparent 0 34px, rgba(255,255,255,.045) 34px 35px),
+  linear-gradient(160deg,#241657,#120b34); }
+.mon-caps{ position:absolute; left:20px; top:16px; display:flex; flex-wrap:wrap; gap:7px; max-width:55%; }
+.mon-caps span{ font-family:"Space Grotesk",sans-serif; font-size:.7rem; font-weight:700; letter-spacing:.07em; background:rgba(10,6,32,.72); border:1px solid rgba(125,211,252,.4); color:var(--lime-strong); border-radius:999px; padding:4px 10px; }
+.mon-illus{ position:absolute; left:20px; bottom:44px; font-size:.8rem; color:var(--on-dark2); }
+@media (max-width:640px){ .mon-caps{ max-width:100%; position:static; margin-bottom:14px; } .mon-stage{ min-height:0; } .mon-illus{ position:static; margin-top:14px; display:block; } .mon-stage .stage-tag{ position:static; display:block; margin-top:14px; } }
+
+/* D34 — planos: reembolso visível + detalhes expansíveis */
+.refund-strip{ max-width:820px; margin:0 auto 26px; display:flex; align-items:center; justify-content:center; gap:10px; text-align:center; background:rgba(56,189,248,.1); border:1px solid rgba(56,189,248,.45); border-radius:12px; padding:13px 18px; font-size:.95rem; }
+.refund-strip svg{ width:20px; height:20px; stroke:var(--lime-strong); fill:none; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; flex:none; }
+.plan .price .val{ font-size:4.4rem; }
+.plan details.plan-more{ margin:0 0 20px; border-top:1px dashed var(--line); padding-top:14px; }
+.plan details.plan-more summary{ cursor:pointer; font-family:"Space Grotesk",sans-serif; font-weight:600; font-size:.92rem; color:var(--lime-strong); list-style:none; min-height:44px; display:flex; align-items:center; }
+.plan details.plan-more summary::-webkit-details-marker{ display:none; }
+.plan details.plan-more ul{ border-top:0; margin:8px 0 4px; padding:0; }
+
+/* D39 — Como funciona: linha de conexão */
+.steps{ position:relative; }
+@media (min-width:821px){
+  .steps::before{ content:""; position:absolute; top:52px; left:16%; right:16%; height:2px; background:linear-gradient(90deg, rgba(56,189,248,.55), rgba(139,92,246,.55), rgba(244,114,182,.55)); z-index:0; }
+  .step{ z-index:1; }
+}
+@media (max-width:820px){
+  .steps{ gap:0; }
+  .step{ border-radius:0; border-bottom:0; }
+  .step:first-child{ border-radius:var(--radius) var(--radius) 0 0; }
+  .step:last-child{ border-radius:0 0 var(--radius) var(--radius); border-bottom:1px solid var(--line); }
+}
+.step .lead-line{ font-family:"Space Grotesk",sans-serif; font-weight:700; font-size:1.02rem; margin-bottom:4px; }
+
+/* D38 — O que mudou: selo de versão */
+.ver-badge{ display:inline-flex; align-items:center; gap:10px; background:var(--grad-btn); color:#fff; font-family:"Space Grotesk",sans-serif; font-weight:800; font-size:1.05rem; border-radius:12px; padding:10px 18px; box-shadow:0 10px 24px rgba(37,99,235,.35); }
+.ver-meta{ display:block; margin-top:8px; color:var(--ink2); font-size:.88rem; }
+
+/* D42 — O que o app NÃO faz: grade de cards */
+.naofaz-box{ display:grid; grid-template-columns:1fr 1fr; gap:12px; max-width:900px; background:transparent; border:0; padding:0; font-family:inherit; }
+@media (max-width:640px){ .naofaz-box{ grid-template-columns:1fr; } }
+.naofaz-box p{ background:#0A1128; border:1px solid rgba(248,113,113,.35); border-radius:12px; padding:16px 18px; }
+
+/* D40 — rodapé em colunas */
+.foot-grid{ grid-template-columns:1.4fr .8fr .8fr .8fr .9fr; }
+@media (max-width:980px){ .foot-grid{ grid-template-columns:1fr 1fr; } }
+@media (max-width:480px){ .foot-grid{ grid-template-columns:1fr; } }
+.foot-col a{ display:block; padding:6px 0; min-height:32px; }
+
+/* D30/D43 — IA: experiências distintas + resultado sem parede */
+.ia-card{ position:relative; }
+.ia-card .ia-kind{ display:inline-flex; font-family:"Space Grotesk",sans-serif; font-size:.72rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; border-radius:999px; padding:5px 11px; margin-bottom:12px; }
+.ia-card.hl .ia-kind{ background:rgba(139,92,246,.2); border:1px solid rgba(167,139,250,.5); color:var(--violet-strong); }
+.ia-card.chat .ia-kind{ background:rgba(56,189,248,.13); border:1px solid rgba(56,189,248,.45); color:var(--lime-strong); }
+.ia-rel{ font-size:.9rem; color:var(--ink2); border-left:3px solid rgba(56,189,248,.5); padding:2px 0 2px 12px; margin-bottom:16px; line-height:1.55; }
+.ia-score{ flex-direction:column; text-align:center; gap:8px; padding:22px 18px; }
+.ia-score .big{ font-size:3.6rem; }
+.ia-bneck{ font-size:1rem; padding:16px 18px; }
+.ia-recs ul li{ background:rgba(255,255,255,.04); border:1px solid var(--line); border-radius:12px; padding:12px 14px; }
+.ia-field select{ min-height:46px; }
+@media (max-width:640px){ .ia-card{ padding:20px; } .ia-field{ margin-bottom:12px; } }
+
+/* D37 — FAQ: categorias com ícone + accordion compacto no mobile */
+.faq-cat .fc-ic{ width:30px; height:30px; border-radius:9px; background:var(--lime-soft); border:1px solid rgba(56,189,248,.35); display:grid; place-items:center; flex:none; font-size:.95rem; }
+@media (max-width:640px){
+  details.faq summary{ padding:13px 16px; font-size:.95rem; min-height:48px; }
+  details.faq .a{ padding:0 16px 14px; font-size:.92rem; }
+  .faq-cat{ margin:22px 0 10px; font-size:1rem; }
+}
+
+/* D47/D49 — mobile: filtros com rolagem própria, ritmo entre seções */
+@media (max-width:640px){
+  .exp-chips{ flex-wrap:nowrap; overflow-x:auto; padding-bottom:6px; scrollbar-width:none; margin:0 -20px; padding-left:20px; padding-right:20px; }
+  .exp-chips::-webkit-scrollbar{ display:none; }
+  .exp-chip{ flex:none; }
+  section{ border-top:1px solid rgba(169,180,255,.07); }
+  section:first-of-type{ border-top:0; }
+}
+/* D48 — menu mobile: trava de rolagem */
+body.menu-locked{ overflow:hidden; }
+.nav-panel a{ font-size:1.05rem; padding:15px 12px; min-height:52px; }
+.nav-panel .btn{ margin-top:8px; width:100%; }
+
+/* Rodada auditoria 07/12 — barra mobile, selo VT no card Grátis, faixa comparativa, copiar e-mail */
+.hero-nocadastro{ text-align:center; color:var(--ink2); font-size:.95rem; font-weight:500; margin:-8px 0 0; }
+.vt-mini{ margin:12px auto 0; font-size:.82rem; padding:8px 14px; align-self:center; text-align:center; }
+.vt-hash{ font-size:.85rem; color:var(--ink2); margin-top:12px; }
+.vt-hash code{ font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.78rem; word-break:break-all; color:var(--ink); }
+.compare-strip{ display:flex; align-items:stretch; gap:14px; background:rgba(56,189,248,.08); border:1px solid rgba(56,189,248,.35); border-radius:16px; padding:18px 20px; margin:0 0 28px; }
+.compare-strip .cs-side{ flex:1; display:flex; flex-direction:column; gap:4px; }
+.compare-strip .cs-side strong{ font-family:"Space Grotesk",sans-serif; font-size:1.05rem; }
+.compare-strip .cs-side span{ color:var(--ink2); font-size:.93rem; }
+.compare-strip .cs-vs{ align-self:center; font-family:"Space Grotesk",sans-serif; font-weight:800; color:var(--lime-strong); }
+@media (max-width:640px){ .compare-strip{ flex-direction:column; gap:8px; } .compare-strip .cs-vs{ align-self:flex-start; } }
+.mobile-dl-bar{ display:none; }
+/* O painel "Enviar link para o PC" só existe no celular: escondido por padrão em qualquer largura (o display:none dele estava só dentro do media query de celular e o painel aparecia sem estilo no desktop). */
+.sendlink-sheet{ display:none; }
+@media (max-width:640px){
+  body{ padding-bottom:56px; }
+  .mobile-dl-bar{ display:flex; align-items:center; justify-content:center; position:fixed; left:0; right:0; bottom:0; z-index:60; min-height:52px; background:var(--grad-btn); color:#fff; font-family:"Space Grotesk",sans-serif; font-weight:700; font-size:1rem; text-decoration:none; box-shadow:0 -8px 24px rgba(3,0,24,.5); border:0; cursor:pointer; padding:0 64px 0 12px; }
+  /* "Enviar link para o PC" (mobile): o app é só para Windows, então a barra não tenta baixar — abre um painel com copiar link. */
+  .sendlink-sheet{ display:none; position:fixed; left:12px; right:12px; bottom:64px; z-index:70; background:#101830; border:1px solid var(--line); border-radius:16px; padding:16px; box-shadow:0 12px 40px rgba(0,0,0,.55); }
+  .sendlink-sheet.show{ display:block; }
+  .sendlink-sheet h3{ font-family:"Space Grotesk",sans-serif; font-size:1.05rem; margin:0 0 6px; }
+  .sendlink-sheet p{ color:var(--ink2); font-size:.92rem; margin:0 0 12px; }
+  .sendlink-sheet .sl-actions{ display:flex; flex-direction:column; gap:10px; }
+  .sendlink-sheet .btn{ text-align:center; }
+  .sendlink-sheet .sl-close{ background:none; border:0; color:var(--ink2); font:inherit; cursor:pointer; text-decoration:underline; margin-top:4px; }
+  /* Mobile: FAB acoplado à barra de download (faixa 0–52px, fixa e opaca) — fica sobre a barra e nunca cobre o conteúdo da página (botões "Ver planos", chips do catálogo, texto). Antes estava em bottom:66px, no meio do conteúdo rolado. */
+  .chat-fab{ bottom:4px; right:10px; width:44px; height:44px; min-height:44px; }
+  .chat-panel{ bottom:130px; }
+}
+/* Telas bem estreitas (<=360px): respiro extra ao texto da barra para o FAB não cobrir o fim de "Enviar link para o PC — OtimizerFPS". */
+@media (max-width:360px){ .mobile-dl-bar{ padding-right:64px; } }
+.fb-includes{ font-size:.85rem; color:var(--ink2); margin:10px 0 0; }
+
+/* ---------- Avaliações (vitrine das aprovadas; envio só pelo app) ---------- */
+.rv-layout{ display:grid; grid-template-columns:1fr 1fr; gap:28px; align-items:start; }
+@media (max-width:900px){ .rv-layout{ grid-template-columns:1fr; } }
+.rv-card{ background:linear-gradient(165deg, rgba(255,255,255,.055), rgba(255,255,255,.02)); border:1px solid var(--line); border-radius:var(--radius); padding:26px; }
+.rv-badge{ display:inline-flex; align-items:center; gap:8px; font-family:"Space Grotesk",sans-serif; font-weight:700; font-size:.8rem; letter-spacing:.08em; text-transform:uppercase; color:var(--lime-strong); background:var(--lime-soft); border:1px solid rgba(56,189,248,.45); border-radius:999px; padding:6px 12px; margin-bottom:14px; }
+.rv-empty p{ color:var(--ink2); }
+.rv-avg{ font-family:"Space Grotesk",sans-serif; font-weight:700; font-size:.95rem; color:var(--lime-strong); margin:0 0 14px; }
+.rv-list{ display:grid; gap:14px; }
+.rv-item{ border:1px solid var(--line); border-radius:14px; padding:16px 18px; background:rgba(255,255,255,.02); }
+.rv-item .rv-item-stars{ color:var(--lime-strong); font-size:1.05rem; letter-spacing:2px; line-height:1; }
+.rv-item .rv-item-name{ font-family:"Space Grotesk",sans-serif; font-weight:700; margin:8px 0 2px; }
+.rv-item .rv-item-meta{ font-size:.85rem; color:var(--ink2); margin:0 0 8px; }
+.rv-item .rv-item-text{ margin:0; color:var(--ink); }
+.rv-note{ font-size:.95rem; color:var(--ink2); margin:0 0 12px; }
+.rv-info h3{ margin:0 0 12px; font-family:"Space Grotesk",sans-serif; }
+.rv-note a{ color:var(--lime-strong); }
+@media (max-width:560px){ .rv-card{ padding:20px; } }
+.foot-copy{ background:none; border:0; padding:0; color:inherit; font:inherit; cursor:pointer; text-decoration:underline; display:block; margin-top:6px; text-align:left; }
+.support-card .btn + .btn{ margin-top:10px; }
+/* ---------- Rodada visual 2026-12-09: tilt, spotlight, botão magnético, voltar ao topo ---------- */
+/* Tudo aqui é mouse-only (hover:hover + pointer:fine).
+   Decisão do Bernardo 2026-12-09: anima para todo mundo — prefers-reduced-motion ignorado. */
+@media (hover:hover) and (pointer:fine){
+  /* Tilt nos cards de presets: a rotação vem de --rx/--ry (JS), máx. ~10°.
+     (Antes ~6°: o diagnóstico mediu escala 0,98× e deslocamento ~2,7px — o tilt existia, mas era imperceptível. 10° continua sutil e fica visível.)
+     O floatY usa a propriedade `translate` (não `transform`), então compõe com o tilt.
+     Regra depois de .reveal.in para prevalecer quando o card já revelou. */
+  .game.tilt{ transform:perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition:transform .12s ease-out, border-color .2s ease, box-shadow .2s ease; }
+  .game.tilt:hover{ transform:perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-3px); }
+  /* Spotlight azul nos cards: brilho radial que segue o cursor (--mx/--my, JS).
+     ::after fica abaixo do conteúdo (z-index) e só aparece no hover. */
+  .spot{ position:relative; }
+  .spot::after{ content:""; position:absolute; inset:0; z-index:0; border-radius:inherit; pointer-events:none; opacity:0; transition:opacity .25s ease; background:radial-gradient(240px 240px at var(--mx, 50%) var(--my, 50%), rgba(56,189,248,.16), transparent 70%); }
+  .spot:hover::after{ opacity:1; }
+  .spot > *{ position:relative; z-index:1; }
+  /* Botão magnético do herói: o JS move o botão com transform inline; a transição suaviza. */
+  .hero-ctas .btn-lime.magnetic{ transition:transform .18s ease-out, background .15s ease, border-color .15s ease, filter .15s ease; will-change:transform; }
+}
+/* Voltar ao topo — desktop: acima do FAB de chat; mobile: acima da barra fixa + FAB. */
+.to-top{ position:fixed; right:18px; bottom:84px; z-index:65; width:48px; height:48px; border-radius:50%; border:1px solid rgba(125,211,252,.5); background:linear-gradient(135deg,#2563eb,#1d4ed8); color:#fff; cursor:pointer; box-shadow:0 10px 26px rgba(37,99,235,.45); opacity:0; visibility:hidden; transform:translateY(8px); transition:opacity .25s ease, transform .25s ease, visibility .25s; display:flex; align-items:center; justify-content:center; padding:0; }
+.to-top svg{ width:22px; height:22px; }
+.to-top.show{ opacity:1; visibility:visible; transform:translateY(0); }
+.to-top:hover{ filter:brightness(1.12); }
+.to-top:focus-visible{ outline:2px solid #93c5fd; outline-offset:2px; }
+@media (max-width:640px){ .to-top{ right:12px; bottom:112px; width:44px; height:44px; } }
+
+/* Utilitarias (antes style= inline, externalizadas p/ CSP sem unsafe-inline) */
+.u1{background:#f87171}
+.u2{background:#fbbf24}
+.u3{background:#38bdf8}
+.u4{margin-left:auto;margin-right:auto;text-align:center}
+.u5{justify-content:center}
+.u6{width:100%}
+.u7{margin-bottom:12px}
+.u8{color:var(--ink2);font-size:.94rem;margin-bottom:14px}
+.u9{font-weight:400;color:var(--ink2)}
+.u10{font-size:1.08rem;padding:15px 30px}
+.u11{font-variant-numeric:tabular-nums}
+.u12{margin-top:12px}
+.u13{font-size:.85rem;font-weight:600;margin-bottom:8px}
+.u-flexwrap{display:flex;flex-wrap:wrap;gap:10px}
+
+/* Layout B mobile (escolhido pelo Bernardo em 14/12): imagem protagonista.
+   Uma barra só no topo sobre a imagem, título branco alinhado à esquerda com
+   "melhor." em azul, uma ação principal e a barra inferior flutuante com o
+   chat dentro dela. No celular não baixa vídeo do herói (app.js): só o poster
+   leve — era o vídeo Full HD que deixava a página lenta no mobile.
+   Desktop não muda: tudo aqui vive dentro de max-width:640px. */
+.mobile-only-inline{ display:none; }
+.nav-panel a.nav-panel-mobile-only{ display:none; }
+@media (max-width:640px){
+  body{ padding-bottom:88px; }
+  main section[id]{ scroll-margin-top:92px; }
+  .hide-mobile-inline{ display:none; }
+  .mobile-only-inline{ display:inline; }
+
+  /* Uma barra só: some a segunda barra de seções (links vão pro menu). */
+  .section-nav{ display:none; }
+  .nav{ padding:10px 0 0; }
+  .nav .wrap{ padding:0 16px; }
+  .nav-in{ gap:8px; padding:6px 2px; background:rgba(8,13,27,.97); } /* fundo sólido: ao rolar, título/texto não embolam atrás do cabeçalho */
+  .brand{ font-size:1.08rem; text-shadow:0 1px 10px rgba(3,8,24,.65); }
+  .brand .pad{ width:36px; height:36px; background:rgba(8,15,34,.88); }
+  .nav-links{ margin-left:auto; }
+  .nav-links a.btn-lime{ min-height:40px; padding:8px 15px; border-radius:999px; background:rgba(13,28,60,.9); border:1px solid rgba(96,165,250,.65); box-shadow:none; text-transform:capitalize; }
+  .nav-links a.btn-lime::after{ display:none; }
+  .nav-toggle{ width:42px; height:42px; min-height:42px; background:transparent; border-color:transparent; }
+  .nav-panel{ margin:8px 14px 0; background:rgba(8,13,27,.98); }
+  .nav-panel.open a.nav-panel-mobile-only{ display:flex; }
+
+  /* Herói: imagem cheia atrás da barra, degradê escuro controlado. */
+  .hero{ margin-top:-62px; padding-top:clamp(252px,35svh,306px); }
+  .hero-poster{ inset:auto; top:0; left:0; right:0; width:100%; height:clamp(470px,62svh,560px); object-fit:cover; object-position:center 34%;
+    -webkit-mask-image:linear-gradient(180deg,#000 72%,transparent 100%); mask-image:linear-gradient(180deg,#000 72%,transparent 100%); }
+  .hero-clip{ inset:auto; top:0; left:0; right:0; width:100%; height:clamp(470px,62svh,560px); object-fit:cover; object-position:center 34%;
+    -webkit-mask-image:linear-gradient(180deg,#000 72%,transparent 100%); mask-image:linear-gradient(180deg,#000 72%,transparent 100%); }
+  .hero-shade{ inset:auto; top:0; left:0; right:0; height:clamp(470px,62svh,560px);
+    background:
+      linear-gradient(90deg, rgba(5,10,26,.42) 0%, rgba(5,10,26,0) 62%),
+      linear-gradient(180deg, rgba(5,10,26,.52) 0%, rgba(5,10,26,.08) 34%, rgba(5,10,26,.62) 72%, var(--bg) 100%); }
+  .orb{ opacity:.18; }
+  .hero > .wrap{ padding:0 18px; }
+  .hero-center{ text-align:left; margin:0; max-width:none; }
+  .hero .kicker{ background:rgba(5,10,26,.72); border:1px solid rgba(125,211,252,.65); border-radius:999px; padding:7px 12px; color:#a5dcff; font-size:.68rem; letter-spacing:.11em; }
+  .hero .kicker::before{ display:none; }
+  .hero .kicker-product, .hero .kicker-dot{ display:none; }
+  .hero .kicker-windows::after{ content:" · PC gamer"; }
+  .hero h1{ font-size:clamp(2.35rem,10.2vw,3rem); line-height:1.02; letter-spacing:-.035em; text-transform:none; color:#ffffff; background:none; -webkit-text-fill-color:#ffffff; margin:18px 0 16px; max-width:11ch; text-shadow:0 2px 18px rgba(3,8,24,.55); }
+  .hero-title-accent{ color:#38bdf8; -webkit-text-fill-color:#38bdf8; }
+  .hero .sub{ font-size:1.02rem; line-height:1.55; color:#c7d7f2; margin:0; max-width:34rem; text-shadow:0 1px 12px rgba(3,8,24,.6); }
+  .hero-ctas{ margin:26px 0 12px; max-width:none; gap:8px; }
+  .hero-ctas .btn-lime{ min-height:56px; border-radius:14px; font-size:1rem; }
+  .hero-ctas .btn-ghost{ min-height:44px; padding:8px 12px; color:#a5dcff; font-size:.96rem; text-underline-offset:4px; }
+  .hero-points{ justify-content:flex-start; gap:8px; margin-top:8px; }
+  .hero-points span{ background:rgba(13,26,56,.92); border:1px solid var(--line); border-radius:999px; padding:7px 11px; font-size:.8rem; }
+  .hero-points span:first-child{ display:none; }
+  .hero-points b{ color:#34d399; }
+  .mock-wrap{ margin-top:38px; }
+
+  /* Cards de jogos do herói: imagem de verdade (mesmos arquivos leves dos
+     presets, já em cache) em grade de 2 colunas — nada de card vazio gigante. */
+  .hero-games{ grid-template-columns:1fr 1fr; gap:10px; margin:36px 0 44px; }
+  .hgame{ min-height:112px; padding:14px; animation:none; background-size:cover; background-position:center; }
+  .hgame:nth-child(1){ background-image:linear-gradient(180deg, rgba(5,10,26,.08), rgba(5,10,26,.88) 78%), url("preset-cs2.webp"); }
+  .hgame:nth-child(2){ background-image:linear-gradient(180deg, rgba(5,10,26,.08), rgba(5,10,26,.88) 78%), url("preset-valorant.webp"); }
+  .hgame:nth-child(3){ background-image:linear-gradient(180deg, rgba(5,10,26,.08), rgba(5,10,26,.88) 78%), url("preset-fortnite.webp"); }
+  .hgame:nth-child(4){ background-image:linear-gradient(180deg, rgba(5,10,26,.08), rgba(5,10,26,.88) 78%), url("preset-fivem.webp"); }
+  .hgame:nth-child(5){ grid-column:1 / -1; min-height:104px; background-image:linear-gradient(180deg, rgba(5,10,26,.08), rgba(5,10,26,.88) 78%), url("preset-aaa.webp"); }
+  .hgame .hg-mark{ top:10px; right:12px; font-size:1.35rem; color:rgba(255,255,255,.55); text-shadow:0 1px 10px rgba(3,8,24,.7); }
+  .hgame .hg-name{ color:#ffffff; font-size:1.12rem; text-shadow:0 1px 10px rgba(3,8,24,.75); }
+  .hgame .hg-tag{ color:#dbeafe; font-size:.74rem; text-shadow:0 1px 8px rgba(3,8,24,.8); }
+
+  /* Barra inferior flutuante com o chat dentro, sem sobreposição. */
+  .mobile-dl-bar{ left:12px; right:12px; bottom:12px; min-height:56px; border-radius:18px; justify-content:flex-start; padding:0 68px 0 18px; background:rgba(13,28,60,.97); border:1px solid rgba(96,165,250,.55); box-shadow:0 14px 34px rgba(3,0,24,.55); font-size:.98rem; }
+  .chat-fab{ bottom:16px; right:18px; width:48px; height:48px; min-height:48px; background:#2563eb; border-color:rgba(147,197,253,.65); box-shadow:none; }
+  .sendlink-sheet{ bottom:80px; }
+  .chat-panel{ bottom:80px; }
+  .to-top{ right:14px; bottom:84px; }
+  .toast{ bottom:84px; }
+  footer{ padding-bottom:calc(104px + env(safe-area-inset-bottom, 0px)); }
+}
+
