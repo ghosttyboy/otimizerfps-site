@@ -6,6 +6,8 @@
   /* Contadores animados: números de destaque (data-count) contam de 0 ao valor final ao entrar na tela */
   var counters = document.querySelectorAll("[data-count]");
   function runCounter(el){
+    // Preço em EN é US$ 20, não o data-count BR 89 (27/12 noite).
+    if (el.classList.contains("val") && window.OFPS_I18N && window.OFPS_I18N.lang === "en") return;
     var target = parseInt(el.getAttribute("data-count"), 10);
     if (!isFinite(target)) return;
     if (reduce) { el.textContent = target; return; }
