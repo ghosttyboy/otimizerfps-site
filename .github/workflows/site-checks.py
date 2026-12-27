@@ -132,6 +132,13 @@ def static_checks(root):
           "somente pelo e-mail" in priv and "ghosttyboyy229@gmail.com" in priv)
     check("sem promessa de tela cheia", "tela cheia" not in html.lower())
     check("sem formulario web de avaliacao", "rvForm" not in html and "/avaliacao\"" not in html)
+    # --- cacada 26/12: funil fora do teste nosso, Drivers atual, IA sem substring
+    funil = (root / "funil.js").read_text(encoding="utf-8")
+    check("funil respeita marcador de teste nosso", "ofps-teste" in funil and "__ofpsTeste" in funil)
+    check("Drivers: instalacao gerenciada (sem texto velho de pagina do fabricante)",
+          "página oficial do fabricante" not in html_js and "instalação gerenciada" in html)
+    check("IA: ban so como palavra (banco nao vira anti-cheat)", '"ban"]' not in js_all)
+    check("suporte: resposta sem loading falso (sem bolha digitando)", "Digitando a resposta" not in js_all)
 
     # --- planos: 3 planos, links certos, sem planos antigos
     check("link Mensal assinatura R$ 9,90", MENSAL in html_js)

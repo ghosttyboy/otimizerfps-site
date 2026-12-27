@@ -1,6 +1,6 @@
 /* ===== Redesign Telemetria Azul híbrida (17/12/2026, aprovado) ===== */
 :root{ --bg:#050914; --bg2:#0a1226; --surface:#0a1226; --surface2:#101c38; --line:#1e2e52;
-  --grad-btn:linear-gradient(92deg,#2563eb,#0ea5e9); --grad-hot:linear-gradient(92deg,#2563eb,#38bdf8); }
+  --grad-btn:#2563eb; --grad-hot:#1d4ed8; }
 body{ background:linear-gradient(180deg,#0a1226 0%,var(--bg) 340px,var(--bg) 100%); background-color:var(--bg); }
 ::selection{ background:#2563eb; color:#fff; }
 .kicker::before{ background:linear-gradient(90deg,#2563eb,#38bdf8); }
@@ -8,7 +8,6 @@ body{ background:linear-gradient(180deg,#0a1226 0%,var(--bg) 340px,var(--bg) 100
 .brand-logo{ width:38px;height:38px;border-radius:10px;flex:none; }
 .brand em{ background:linear-gradient(92deg,#7dd3fc,#38bdf8); -webkit-background-clip:text; background-clip:text; }
 .hero h1{ background:linear-gradient(94deg,#fff 30%,#7dd3fc 75%,#38bdf8); -webkit-background-clip:text; background-clip:text; }
-.hero-confianca{ font-family:ui-monospace,Consolas,monospace; font-size:.82rem; color:#9fb6d8; letter-spacing:.04em; margin-top:14px; }
 .prova-app{ position:relative;z-index:1;max-width:980px;margin:44px auto 0;text-align:left; }
 .prova-app img{ width:100%;height:auto;display:block;border-radius:16px;border:1px solid rgba(56,189,248,.35);box-shadow:0 30px 70px rgba(0,0,0,.6); }
 .prova-app figcaption{ font-family:ui-monospace,Consolas,monospace;font-size:.78rem;color:#9fb6d8;margin-top:10px;letter-spacing:.06em; }
@@ -130,7 +129,6 @@ html.js .reveal:not(.in){ opacity:1; transform:none; }
 :root{ --ease-premium:cubic-bezier(.22,1,.36,1); --ease-soft:cubic-bezier(.33,1,.68,1); }
 /* Tira o movimento barato contínuo: título e cards parados têm mais presença */
 .hero h1,.hero .mock,.hgame,.game,.hero-ctas .btn-lime{ animation:none; }
-.btn-lime::after{ animation:none; opacity:0; transition:opacity .5s var(--ease-soft), left .9s var(--ease-premium); }
 .btn-lime:hover::after{ opacity:1; left:135%; }
 /* Entrada do hero em cascata */
 @keyframes heroIn{ from{ opacity:0; transform:translateY(26px); filter:blur(6px); } to{ opacity:1; transform:none; filter:blur(0); } }
@@ -196,7 +194,7 @@ html.js .reveal:not(.in){ opacity:0; transform:translateY(30px) scale(.985); fil
 .nav.scrolled .brand-logo{ width:32px; height:32px; }
 /* 7 — dropdown menu */
 .nav-drop{ position:relative; display:inline-flex; }
-.nav-drop-btn{ font:inherit; font-weight:500; font-size:.95rem; color:var(--ink2); background:none; border:0; cursor:pointer; padding:9px 12px; border-radius:9px; min-height:44px; transition:color .35s var(--ease-soft), background-color .35s var(--ease-soft); }
+.nav-drop-btn{ white-space:nowrap; display:inline-flex; align-items:center; font:inherit; font-weight:500; font-size:.95rem; color:var(--ink2); background:none; border:0; cursor:pointer; padding:9px 12px; border-radius:9px; min-height:44px; transition:color .35s var(--ease-soft), background-color .35s var(--ease-soft); }
 .nav-drop-btn::after{ content:""; display:inline-block; width:7px; height:7px; margin-left:7px; border-right:2px solid currentColor; border-bottom:2px solid currentColor; transform:rotate(45deg) translateY(-2px); transition:transform .45s var(--ease-premium); }
 .nav-drop:hover .nav-drop-btn,.nav-drop.open .nav-drop-btn{ color:var(--ink); }
 .nav-drop.open .nav-drop-btn::after{ transform:rotate(225deg) translateY(-1px); }
@@ -322,7 +320,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
   .hero h1{ margin:14px 0 12px; }
   .hero-ctas{ margin:20px 0 10px; }
   .hero-dl-meta{ line-height:1.45; margin-bottom:4px; }
-  .hero-confianca{ margin-top:8px; line-height:1.45; }
   .mobile-dl-bar{ bottom:calc(10px + env(safe-area-inset-bottom, 0px)); }
   .chat-fab{ bottom:calc(13px + env(safe-area-inset-bottom, 0px)); }
   .sendlink-sheet,.chat-panel{ bottom:calc(80px + env(safe-area-inset-bottom, 0px)); }
@@ -383,9 +380,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 @media (max-width:640px){
   .hero-poster,.hero-clip,.hero-shade{ height:clamp(460px,58svh,530px); }
   .hero-poster,.hero-clip{ -webkit-mask-image:linear-gradient(180deg,#000 76%,transparent 100%); mask-image:linear-gradient(180deg,#000 76%,transparent 100%); }
-  .hero-dl-meta,.hero-confianca{ text-align:left; margin-left:0; margin-right:0; padding-left:0; padding-right:0; max-width:100%; overflow-wrap:break-word; }
+  .hero-dl-meta{ text-align:left; margin-left:0; margin-right:0; padding-left:0; padding-right:0; max-width:100%; overflow-wrap:break-word; }
   .hero-dl-meta{ margin-top:18px; }
-  .hero-confianca{ margin-top:8px; }
   .hero-points{ margin-top:14px; }
   .hero-ctas .btn-ghost{ text-align:left; padding-left:0; justify-content:flex-start; }
 }

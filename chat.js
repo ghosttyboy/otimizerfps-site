@@ -87,7 +87,7 @@
     else if (ramFreq.unknown) freqAdj = -3;
     parts.ram = {
       tier: clamp(ramCap.tier + freqAdj, 0, 100),
-      label: ramCap.label + (ramFreq.unknown ? "" : " · " + ramFreq.label),
+      label: ramCap.label + (ramFreq.unknown ? "" : ", " + ramFreq.label),
       unknown: ramCap.unknown || ramFreq.unknown,
       freqUnknownOnly: !ramCap.unknown && ramFreq.unknown
     };
@@ -130,12 +130,12 @@
     keys.forEach(function(k){
       var p = parts[k];
       if (k === "ram" && p.freqUnknownOnly) {
-        addRow(PART_LABEL[k] + " — " + p.label, p.tier + "/100 · " + levelName(p.tier) + " (frequência não informada — ajuste conservador)");
+        addRow(PART_LABEL[k] + " — " + p.label, p.tier + "/100, " + levelName(p.tier) + " (frequência não informada — ajuste conservador)");
       } else {
-        addRow(PART_LABEL[k] + " — " + p.label, p.unknown ? "35/100 (conservador — outro/não sei)" : (p.tier + "/100 · " + levelName(p.tier)));
+        addRow(PART_LABEL[k] + " — " + p.label, p.unknown ? "35/100 (conservador — outro/não sei)" : (p.tier + "/100, " + levelName(p.tier)));
       }
     });
-    addRow("Como foi calculado", "GPU 35% · CPU 30% · RAM 20% · Armazenamento 15%");
+    addRow("Como foi calculado", "GPU 35%, CPU 30%, RAM 20%, armazenamento 15%");
 
     if (bottleneck === "ram") {
       bneckEl.innerHTML = "<strong>Gargalo principal: memória RAM (" + esc(parts.ram.label) + " — " + parts.ram.tier + "/100).</strong> É a peça mais fraca do conjunto que você informou: quando a RAM lota, o Windows passa a usar o disco como memória e o jogo trava. Fechar programas e tirar peso do Windows pode melhorar a estabilidade enquanto um upgrade de RAM não vem.";
@@ -160,7 +160,7 @@
     var resSelEl = document.getElementById("pcRes");
     var resCfg = RES_CFG[resSelEl ? resSelEl.value : "1080"] || RES_CFG["1080"];
     var gpuEff = parts.gpu.tier / resCfg.gpuLoad;
-    var gapCG = parts.cpu.tier - gpuEff; /* > 0: GPU limita · < 0: CPU limita */
+    var gapCG = parts.cpu.tier - gpuEff; /* > 0: GPU limita; < 0: CPU limita */
     var bnPct = 100 * (1 - Math.min(parts.cpu.tier, gpuEff) / Math.max(parts.cpu.tier, gpuEff, 1)); /* índice da diferença de níveis, não medição */
     var bnDir = bnPct < 10 ? "ok" : (gapCG < 0 ? "cpu" : "gpu");
 
@@ -447,12 +447,12 @@
     if (letra === "F") recomendacao += " Lembre: sem vídeo integrado, o PC só liga com placa de vídeo.";
     var socketTexto = isNotebook
       ? "Notebook (não usa soquete de mesa)"
-      : ger.socket + " · memória " + ger.memoria;
+      : ger.socket + ", memória " + ger.memoria;
     return {
       ok: true,
       nome: "Ryzen " + familia + " " + numero + letra,
       familia: RYZEN_FAMILIAS[familia],
-      geracao: "Série " + ger.serie + " · " + (isNotebook && numero.charAt(0) === "7" ? "Zen varia pelo modelo (2/3/3+/4)" : ger.zen) + " · por volta de " + ger.ano,
+      geracao: "Série " + ger.serie + ", " + (isNotebook && numero.charAt(0) === "7" ? "Zen varia pelo modelo (2/3/3+/4)" : ger.zen) + ", por volta de " + ger.ano,
       socket: socketTexto,
       letra: RYZEN_LETRAS[letra],
       cache: cacheTexto + (cacheEstimado ? " (estimativa)" : ""),
@@ -484,7 +484,7 @@
     html += '<div class="ia-row"><span>Letra do final</span><b>' + ryzenEsc(r.letra) + "</b></div>";
     html += '<div class="ia-row"><span>Cache L3</span><b>' + ryzenEsc(r.cache) + "</b></div>";
     html += "</div>";
-    if (r.armadilha) html += '<div class="ryzen-trap"><strong>⚠️ Armadilha do nome</strong><br>' + ryzenEsc(r.armadilha) + "</div>";
+    if (r.armadilha) html += '<div class="ryzen-trap"><strong>Armadilha do nome</strong><br>' + ryzenEsc(r.armadilha) + "</div>";
     html += '<p class="ryzen-rec"><strong>Para que ele serve:</strong> ' + ryzenEsc(r.recomendacao) + "</p>";
     box.innerHTML = html;
   }

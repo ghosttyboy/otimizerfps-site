@@ -36,8 +36,8 @@
     "vitalicio": "https://www.mercadopago.com.br/checkout/v1/redirect?pref_id=281632717-0323d363-95fb-49a2-9ea3-243f7c0e190c"
   };
   var plans = {
-    "mensal":    { name: "Mensal no cartão — R$ 9,90/mês · assinatura automática", total: "R$ 9,90", note: "Cartão: cobra automaticamente todo mês. Cancele quando quiser no Mercado Pago." },
-    "mensal-pix": { name: "Mensal no Pix — R$ 9,90 por 30 dias · renovação manual", total: "R$ 9,90", note: "Pix: pagamento único de 30 dias, sem cobrança automática. Pra renovar a mesma chave, pague de novo com o mesmo e-mail." },
+    "mensal":    { name: "Mensal no cartão — R$ 9,90/mês, assinatura automática", total: "R$ 9,90", note: "Cartão: cobra automaticamente todo mês. Cancele quando quiser no Mercado Pago." },
+    "mensal-pix": { name: "Mensal no Pix — R$ 9,90 por 30 dias, renovação manual", total: "R$ 9,90", note: "Pix: pagamento único de 30 dias, sem cobrança automática. Pra renovar a mesma chave, pague de novo com o mesmo e-mail." },
     "vitalicio": { name: "Vitalício — pagamento único", total: "R$ 89" }
   };
   var overlay = document.getElementById("overlay");
@@ -136,8 +136,11 @@
   /* Sanitiza antes do preview e do envio: nunca sai chave, credencial, CPF ou cartão. */
   function sanitizeReportText(s){
     s = String(s || "");
-    s = s.replace(/OFPS[\s-]?[A-Z0-9]{4}[\s-]?[A-Z0-9]{4}[\s-]?[A-Z0-9]{4}[\s-]?[A-Z0-9]{4}/gi, "[chave removida]");
-    s = s.replace(/\b(?:\d[ -]?){12,18}\d\b/g, "[cartão removido]");
+    s = s.replace(/OFPS[\s.-]?[A-Z0-9]{4}[\s.-]?[A-Z0-9]{4}[\s.-]?[A-Z0-9]{4}[\s.-]?[A-Z0-9]{4}/gi, "[chave removida]");
+    s = s.replace(/\b[A-Z0-9]{4}[-. ][A-Z0-9]{4}[-. ][A-Z0-9]{4}[-. ][A-Z0-9]{4}\b/gi, "[chave removida]");
+    s = s.replace(/(chave|token)\s*[:=]\s*\S+/gi, "$1: [removida]");
+    s = s.replace(/\btoken\s+(?=\S*\d)(?=\S*[a-z])\S+/gi, "token: [removido]");
+    s = s.replace(/\b(?:\d[ .-]?){12,18}\d\b/g, "[cartão removido]");
     s = s.replace(/\b\d{3}[\s.]?\d{3}[\s.]?\d{3}[\s-]?\d{2}\b/g, "[CPF removido]");
     s = s.replace(/(senha|password)(?:\s*(?:[:=]|é|is\b)\s*\S+(?:\s+\S{3,})?|\s+\S{3,}(?:\s+\S{3,})?)/gi, "$1: [removida]");
     return s;
@@ -170,15 +173,16 @@
   var reportSend = document.getElementById("reportSend");
 
   function buildReportPayload(){
-    var desc = sanitizeReportText(reportDesc.value.trim());
-    var email = sanitizeReportText(reportEmail.value.trim());
+    var desc = sanitizeReportText(reportDesc.value.trim()).slice(0, 2000);
+    var emailRaw = reportEmail.value.trim();
+    var email = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailRaw) ? emailRaw : "";
     var last = recentErrors.length ? recentErrors[recentErrors.length - 1] : null;
     var payload = {
       origem: "site",
-      mensagem: desc || (last ? sanitizeReportText(last.message) : ""),
-      contexto: last ? sanitizeReportText(last.source + " @ " + last.time + " — erro: " + last.message) : location.origin + location.pathname,
+      mensagem: desc || (last ? sanitizeReportText(last.message).slice(0, 2000) : ""),
+      contexto: (last ? sanitizeReportText(last.source + " @ " + last.time + " — erro: " + last.message) : location.origin + location.pathname).slice(0, 1000),
       versao: SITE_VERSION,
-      ambiente: sanitizeReportText(navigator.userAgent + " | " + location.origin + location.pathname),
+      ambiente: sanitizeReportText(navigator.userAgent + " | " + location.origin + location.pathname).slice(0, 1000),
       timestamp: new Date().toISOString(),
       descricao: desc
     };

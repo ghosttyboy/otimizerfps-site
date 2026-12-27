@@ -37,6 +37,7 @@
     if (/\d{3}\.?\d{3}\.?\d{3}-?\d{2}/.test(t)) return true;
     if (/\d{3}[\s.]\d{3}[\s.]\d{3}[\s.-]?\d{2}/.test(t)) return true;
     if (/\d{13,}/.test(t)) return true;
+    if (/\b(?:\d[ .-]?){12,18}\d\b/.test(t)) return true; /* cartao com pontos/espacos, Amex */
     var trimmed = t.trim();
     /* Termo conhecido de hardware não é segredo: nome de placa/CPU
        ("rtx3060", "ryzen5", "gtx1650"), número de modelo ("3600x",
@@ -57,9 +58,9 @@
     var words = trimmed.split(/\s+/);
     if (words.length >= 2 && words.length <= 4 && words.every(function(w){ return w.length >= 6 && /[a-z]/i.test(w) && /\d/.test(w) && !isHardwareWord(w); })) return true;
     if (/(minha|meu)\s+(senha|cpf|cartao|cartão)/i.test(t)) return true;
-    if (/senha\s*[:=]/i.test(t)) return true;
-    if (/chave\s*[:=]/i.test(t)) return true;
+    if (/(senha|password|chave|token)\s*[:=]/i.test(t)) return true;
     if (/\bsenha\s+\S/i.test(t)) return true;
+    if (/\b(password|token)\s+(?=\S*\d)(?=\S*[a-z])\S{6,}/i.test(t)) return true;
     return false;
   }
 
@@ -70,6 +71,7 @@
     if (!has(q, ["esqueci minha senha","esqueci a senha","perdi minha senha","recuperar senha","recuperar a senha","minha conta","criar conta","tem conta","precisa de conta"])) return false;
     if (/[:=]/.test(t)) return false;
     if (/senha\s+(e|eh)\s+\S/i.test(t)) return false;
+    if (/\b(senha|password)\s+(?!e\b|eh\b|do\b|da\b|de\b|para\b|pro\b|nao\b)\S+/i.test(t)) return false;
     return true;
   }
 
@@ -122,9 +124,9 @@
       return { text: "É esperado: o .exe do OtimizerFPS ainda não tem assinatura digital, então o Windows SmartScreen pode mostrar um aviso ao abrir o instalador — e o aviso pode voltar a cada versão nova, porque é um arquivo novo. Clique em “Mais informações” e depois em “Executar assim mesmo” — o instalador abre normalmente e o aviso aparece só na instalação: depois de instalado, o app abre pelo menu Iniciar sem aviso. Se quiser tirar o aviso desse arquivo, clique com o botão direito no instalador → Propriedades → Desbloquear. O pedido de administrador depois é normal: o instalador pede admin ao abrir e o app precisa de admin para aplicar as otimizações. E baixe sempre pelos canais oficiais: aqui no site ou na release oficial do GitHub." };
     if (has(q, ["tpm", "secure boot", "van 9001", "van 9003", "van 9090"]))
       return { text: "O OtimizerFPS não liga o TPM 2.0 nem o Secure Boot — essas opções ficam na BIOS e mexer errado pode impedir o Windows de iniciar. O que o app faz é conferir e mostrar os dois itens separados no preset do Valorant, antes de você aplicar. A partir de 11/12/2026 a Riot exige os dois ligados: no Windows 10, para Ascendente ou acima; no Windows 11, para todos. Os códigos do Vanguard são VAN 9001 (TPM 2.0 não detectado ou desligado), VAN 9003 (Secure Boot desligado) e VAN 9090 (TPM presente, mas não utilizável). Atenção: se a BIOS estiver em modo Legacy (disco MBR), o Secure Boot exige UEFI + disco GPT — converter é manual e avançado, e o app não faz isso. Conferir não garante que o Valorant vai abrir: se algo estiver desligado, é preciso ligar na BIOS." };
-    if (has(q, ["anticheat", "anti-cheat", "anti cheat", "vanguard", "ban"]))
+    if (/\b(ban|banido|banida|banimento)\b/.test(q) || has(q, ["anticheat", "anti-cheat", "anti cheat", "vanguard"]))
       return { text: "O OtimizerFPS só usa recursos nativos do Windows — ele não altera arquivos de jogo nem mexe na memória dos processos, por isso ele é projetado para não interferir com anti-cheats como o Vanguard (Valorant) e o do CS2 — sem garantia absoluta, porque anti-cheat é de terceiro e pode mudar as regras; se algum jogo reclamar, reverta os ajustes e fale com o suporte. O app nunca desativa o VBS / Integridade de memória — só mostra o estado dessa proteção (diagnóstico somente-leitura), porque o Vanguard pode exigir ela ativa." };
-    if (has(q, ["validacao", "validar", "demora", "demorando", "demorou"]))
+    if (has(q, ["validacao", "validar"]) || (has(q, ["demora", "demorando", "demorou"]) && has(q, ["licenca", "ativar", "ativacao"])))
       return { text: "É normal na primeira vez: a primeira validação da licença pode demorar um pouquinho. Aguarde sem fechar o app — as validações seguintes são rápidas." };
     if (has(q, ["meu pc roda", "roda cs2", "roda valorant", "roda fortnite", "roda gta", "roda fivem", "roda no meu pc"]))
       return { text: "Não dá para saber só pelo nome do jogo: depende das peças do seu PC. Use o Monte seu PC aqui nesta seção — informe processador, placa de vídeo, RAM e armazenamento — que ele estima o Score e aponta o gargalo; o benchmark medido de verdade fica no app." };
@@ -135,7 +137,7 @@
     if (has(q, ["baixar", "download", "instalar", "instalacao", "recebo o app", "depois de pagar", "comprei", "paguei"]))
       return { text: "Nos planos pagos, assim que o pagamento é confirmado, você recebe por e-mail a chave OFPS e o acesso ao download do app — o Monitor e o Drivers vêm junto, com a mesma chave. A versão Grátis é baixada direto, sem pagamento:", link: { href: FREE_URL, label: "Baixar a versão grátis (.exe)" } };
     if (has(q, ["monitor", "drivers", "driver"]))
-      return { text: "O OtimizerFPS Monitor é uma janelinha flutuante que mostra FPS, temperatura e uso de CPU e GPU em tempo real durante a partida, sem injetar nada no jogo — ele é liberado nos planos pagos. O OtimizerFPS Drivers verifica os drivers do PC, mostra versão e data de cada um e aponta os que vale atualizar: a verificação é grátis pra todo mundo; abrir a página oficial do fabricante é recurso pago. Os dois vêm embutidos no app principal e o Monitor está incluído nos dois planos pagos (Mensal R$ 9,90 e Vitalício R$ 89)." };
+      return { text: "O OtimizerFPS Monitor é uma janelinha flutuante que mostra FPS, temperatura e uso de CPU e GPU em tempo real durante a partida, sem injetar nada no jogo — ele é liberado nos planos pagos. O OtimizerFPS Drivers verifica os drivers do PC, mostra versão e data de cada um e aponta os que vale atualizar: a verificação é grátis pra todo mundo; nos planos pagos, a instalação é gerenciada pelo app, com avisos e ponto de restauração antes — e o app nunca reinicia o PC sozinho. Os dois vêm embutidos no app principal e o Monitor está incluído nos dois planos pagos (Mensal R$ 9,90 e Vitalício R$ 89)." };
     if (has(q, ["completo", "base", "diferenca entre"]))
       return { text: "Não tem mais essa divisão: agora os dois planos pagos incluem tudo — o app OtimizerFPS + o OtimizerFPS Monitor + o OtimizerFPS Drivers. Mensal R$ 9,90 (cartão assinatura automática ou Pix 30 dias manual) ou Vitalício R$ 89 (pagamento único). E dá para começar no Grátis, por R$ 0." };
     if (has(q, ["plano", "preco", "valor", "custa", "quanto", "mensal", "vitalicio", "assinatura", "pagar", "pagamento", "pix", "cartao", "mercado pago", "cobranca"]))
@@ -152,12 +154,12 @@
       return { text: "Quase tudo é reversível: antes de aplicar, o app cria um ponto de restauração, e o botão Reverter desfaz os ajustes. As exceções são as limpezas (arquivos temporários e Prefetch), que apagam arquivos de vez. No plano Grátis, o Reverter também está incluído." };
     if (has(q, ["jogo", "cs2", "valorant", "fortnite", "fivem", "gta", "preset", "otimizac"]))
       return { text: "O app tem 27 otimizações e presets prontos para CS2, Valorant, Fortnite, FiveM e Jogos AAA, além de ajustes gerais que valem para qualquer jogo. Quer saber o que ele recomenda para o seu PC? Use o Monte seu PC aqui nesta seção: informe suas peças e ele estima o Score, aponta o gargalo e indica as otimizações certas do catálogo para o seu jogo." };
-    if (has(q, ["ola", "oi", "bom dia", "boa tarde", "boa noite"]) && q.length < 40)
-      return { text: "Olá! Posso ajudar com planos e preços, o que cada plano inclui, como baixar (inclusive o Grátis, R$ 0), como ativar a chave, requisitos e o que são o Monitor e o Drivers. O que você quer saber?" };
+    if (/^(ola|oi|bom dia|boa tarde|boa noite)\b/.test(q) && q.length < 40)
+      return { text: "Pergunta aí: planos e preços, download (inclusive o Grátis, R$ 0), ativação da chave, requisitos, Monitor e Drivers." };
     return { text: OUT };
   }
 
-  iaAdd("Oi! Eu sou a IA do OtimizerFPS e respondo dúvidas de compra com as informações oficiais do site: planos e preços, download, ativação, requisitos, Monitor e Drivers. Pergunte aí — e nunca envie senha, CPF, dados de cartão ou a sua chave de licença neste chat.", "bot");
+  iaAdd("Dúvida de compra? Pergunta aí. Nunca envie senha, CPF, cartão ou sua chave aqui.", "bot");
 
   function iaSend(text){
     var value = (text || "").trim();
@@ -190,15 +192,15 @@
     var fbSubmit = fbForm.querySelector('button[type="submit"]');
     function fbType(){ var c = fbForm.querySelector('input[name="fbType"]:checked'); return c ? c.value : "Sugestão"; }
     function fbBuild(){
-      var name = fbName.value.trim().slice(0, 60);
-      var msg = fbMsg.value.trim().slice(0, 2000);
+      var name = fbName.value.trim();
+      var msg = fbMsg.value.trim();
       if (looksSensitive(msg)) { fbError.textContent = "Por segurança, não inclua senha, CPF, dados de cartão ou a sua chave de licença no feedback — o OtimizerFPS nunca pede esses dados. Apague essa parte e envie de novo."; fbOk.classList.remove("show"); return null; }
       if (looksSensitive(name)) { fbError.textContent = "Por segurança, não coloque senha, CPF, dados de cartão ou a sua chave de licença no nome — o OtimizerFPS nunca pede esses dados."; fbOk.classList.remove("show"); return null; }
       if (msg.length < 4) { fbError.textContent = "Escreva sua mensagem antes de enviar — conta o que achou ou o que podia melhorar."; fbOk.classList.remove("show"); return null; }
       fbError.textContent = "";
-      var payload = { tipo: fbType(), mensagem: msg };
+      var payload = { tipo: fbType(), mensagem: msg.slice(0, 2000) };
       try { if (window.__ofpsTeste || localStorage.getItem("ofps-teste") === "1") payload.teste = true; } catch (e) {}
-      if (name) payload.nome = name;
+      if (name) payload.nome = name.slice(0, 60);
       return payload;
     }
     fbForm.addEventListener("submit", function(e){
@@ -250,6 +252,7 @@
     } catch (e) { return ""; }
   }
   function rvCardHtml(a){
+    if (!a || typeof a !== "object") return "";
     var notaRaw = parseInt(a.nota, 10); var nota = isFinite(notaRaw) ? Math.max(0, Math.min(5, notaRaw)) : 0;
     var stars = "";
     for (var i = 0; i < nota; i++) stars += "★";
@@ -261,7 +264,7 @@
     if (date) meta.push(esc(date));
     var html = '<article class="rv-item"><div class="rv-item-stars" aria-label="Nota ' + nota + ' de 5">' + stars + '</div>';
     html += '<p class="rv-item-name">' + esc(a.nome ? a.nome : "Anônimo") + '</p>';
-    if (meta.length) html += '<p class="rv-item-meta">' + meta.join(" · ") + '</p>';
+    if (meta.length) html += '<p class="rv-item-meta">' + meta.join(", ") + '</p>';
     html += '<p class="rv-item-text">' + esc(a.comentario) + '</p></article>';
     return html;
   }
@@ -276,8 +279,8 @@
       if (empty) empty.style.display = "none";
       if (avg && data.media != null) {
         var media = Number(data.media);
-        if (!isNaN(media)) {
-          avg.textContent = "Média " + media.toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + " de 5 · " + data.total + " avaliações";
+        if (isFinite(media) && isFinite(Number(data.total))) {
+          avg.textContent = "Média " + media.toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + " de 5, " + data.total + " avaliações";
           avg.hidden = false;
         }
       }

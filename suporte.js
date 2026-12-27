@@ -15,6 +15,7 @@
   var followInput = document.getElementById("chatFollowInput");
   var visitor = { name: "", email: "" };
   var transcript = [];
+  var chatGen = 0; /* contador de reinícios da conversa */
 
   function openChat(){
     chatPanel.classList.add("open");
@@ -45,6 +46,7 @@
     if (/\d{3}\.?\d{3}\.?\d{3}-?\d{2}/.test(t)) return true;
     if (/\d{3}[\s.]\d{3}[\s.]\d{3}[\s.-]?\d{2}/.test(t)) return true;
     if (/\d{13,}/.test(t)) return true;
+    if (/\b(?:\d[ .-]?){12,18}\d\b/.test(t)) return true; /* cartao com pontos/espacos, Amex */
     var trimmed = t.trim();
     /* Termo conhecido de hardware não é segredo: nome de placa/CPU
        ("rtx3060", "ryzen5", "gtx1650"), número de modelo ("3600x",
@@ -65,9 +67,9 @@
     var words = trimmed.split(/\s+/);
     if (words.length >= 2 && words.length <= 4 && words.every(function(w){ return w.length >= 6 && /[a-z]/i.test(w) && /\d/.test(w) && !isHardwareWord(w); })) return true;
     if (/(minha|meu)\s+(senha|cpf|cartao|cartão)/i.test(t)) return true;
-    if (/senha\s*[:=]/i.test(t)) return true;
-    if (/chave\s*[:=]/i.test(t)) return true;
+    if (/(senha|password|chave|token)\s*[:=]/i.test(t)) return true;
     if (/\bsenha\s+\S/i.test(t)) return true;
+    if (/\b(password|token)\s+(?=\S*\d)(?=\S*[a-z])\S{6,}/i.test(t)) return true;
     return false;
   }
 
@@ -78,6 +80,7 @@
     if (!has(q, ["esqueci minha senha","esqueci a senha","perdi minha senha","recuperar senha","recuperar a senha","minha conta","criar conta","tem conta","precisa de conta"])) return false;
     if (/[:=]/.test(t)) return false;
     if (/senha\s+(e|eh)\s+\S/i.test(t)) return false;
+    if (/\b(senha|password)\s+(?!e\b|eh\b|do\b|da\b|de\b|para\b|pro\b|nao\b)\S+/i.test(t)) return false;
     return true;
   }
 
@@ -124,7 +127,7 @@
       return hi + "O Monitor é recurso dos planos pagos e fica dentro do próprio app: abre o OtimizerFPS, ativa o Monitor na seção dele e ele aparece como janelinha flutuante com FPS e hardware em tempo real, sem injetar nada no jogo.";
     if (has(q, ["roblox", "minecraft", "warzone", "preset pra", "preset para outro"]))
       return hi + "Preset pronto tem pra CS2, Valorant, Fortnite, FiveM e Jogos AAA, mais o Competitivo, que serve pra qualquer jogo. Pro seu jogo, usa o Competitivo ou aplica as otimizações gerais — elas são do Windows, então valem pra biblioteca inteira.";
-    if (has(q, ["validacao","validar","demora","demorando","espera"]))
+    if (has(q, ["validacao","validar"]) || (has(q, ["demora","demorando"]) && has(q, ["licenca","ativar","ativacao"])))
       return hi + "isso é esperado na primeira vez: a primeira validação da licença pode demorar um pouquinho. Aguarde sem fechar o app — as validações seguintes são rápidas. Se demorar demais, feche e abra o app de novo e tente validar mais uma vez.";
     if (has(q, ["tpm", "secure boot", "van 9001", "van 9003", "van 9090", "9001", "9003", "9090"]))
       return hi + "o OtimizerFPS não liga o TPM 2.0 nem o Secure Boot — essas opções ficam na BIOS e mexer errado pode impedir o Windows de iniciar. O que o app faz é conferir e mostrar os dois itens separados no preset do Valorant, antes de você aplicar. A partir de 11/12/2026 a Riot exige os dois ligados: no Windows 10, para Ascendente ou acima; no Windows 11, para todos. Os códigos do Vanguard são VAN 9001 (TPM 2.0 não detectado ou desligado), VAN 9003 (Secure Boot desligado) e VAN 9090 (TPM presente, mas não utilizável). Atenção: se a BIOS estiver em modo Legacy (disco MBR), o Secure Boot exige UEFI + disco GPT — converter é manual e avançado, e o app não faz isso. Conferir não garante que o Valorant vai abrir: se algo estiver desligado, é preciso ligar na BIOS.";
@@ -147,7 +150,7 @@
     if (has(q, ["fps","ganho","melhora","quanto","input lag","ping","lag"]))
       return hi + "o foco é reduzir input lag e liberar FPS que o Windows segura: plano de energia em alto desempenho, Game DVR desligado, HAGS, Nagle desativado para o ping e menos apps em segundo plano. Não prometo um número fixo de ganho — ele varia com hardware, jogo e temperatura. O que melhora de forma consistente é a estabilidade dos quadros (1% low / frametime) e a resposta aos comandos; o app ainda mostra score e gargalo para você ver onde está o limite do seu setup.";
     if (has(q, ["ola","oi ","bom dia","boa tarde","boa noite"]) && q.length < 30)
-      return "Olá, " + hi.replace(", ","") + "! Pode me escrever sua dúvida sobre planos, pagamento, download, chave, compatibilidade ou sobre um jogo específico — respondo aqui mesmo.";
+      return "Manda a dúvida: planos, pagamento, download, chave, compatibilidade ou um jogo específico.";
     if (has(q, ["pagamento","pagar","pix","cartao","mercado pago","boleto","cobranca"]))
       return hi + "o pagamento é no checkout do Mercado Pago, na seção Planos aqui do site. Mensal R$ 9,90 (cartão: assinatura automática mensal; Pix: 30 dias manual) e Vitalício R$ 89 (pagamento único, Pix ou cartão) — os dois com app + Monitor + Drivers, já estão à venda. O download e a chave só são liberados depois que o pagamento é confirmado.";
     return hi + "obrigado pela pergunta! Pelo que você escreveu, a resposta mais próxima está nas dúvidas frequentes aqui da página — sobre pagamento e download, segurança e reversão, compatibilidade com Windows 10/11 e presets por jogo.\n\nPode detalhar um pouco mais? Por exemplo: é sobre a compra, a chave de ativação, o app não abrir, ou um jogo específico (CS2, Valorant, Fortnite, FiveM)? Assim respondo direto aqui no chat. Se preferir falar com a gente, o e-mail de suporte é ghosttyboyy229@gmail.com — este chat é automático e não registra pedidos.";
@@ -163,13 +166,8 @@
     return div;
   }
   function botReply(question){
-    var typing = addBubble("Digitando a resposta...", "bot typing");
-    transcript.pop();
-    var delay = reduce ? 60 : 650;
-    setTimeout(function(){
-      typing.remove();
-      addBubble(answerFor(question), "bot");
-    }, delay);
+    /* Resposta local e instantânea: sem bolha de "digitando" nem atraso artificial. */
+    addBubble(answerFor(question), "bot");
   }
 
   document.querySelectorAll("#quickStart button").forEach(function(b){
@@ -191,10 +189,10 @@
     if (question.length < 4) { chatError.textContent = "Escreva sua dúvida para eu responder aqui no chat."; return; }
     chatError.textContent = "";
     visitor.name = name; visitor.email = email;
-    chatMetaText.textContent = name.split(" ")[0] + " · " + email;
+    chatMetaText.textContent = name.split(" ")[0] + " (" + email + ")";
     chatStart.style.display = "none";
     chatConv.classList.add("show");
-    addBubble("Oi! Sou o suporte do OtimizerFPS. Vou responder sua dúvida aqui mesmo.", "bot");
+    addBubble("Suporte OtimizerFPS. Resposta logo abaixo.", "bot");
     addBubble(question, "user");
     botReply(question);
     setTimeout(function(){ followInput.focus(); }, 80);
@@ -212,7 +210,7 @@
   followInput.addEventListener("keydown", function(e){ if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendFollow(); } });
 
   document.getElementById("chatRestart").addEventListener("click", function(){
-    chatMessages.innerHTML = ""; transcript = [];
+    chatGen++; chatMessages.innerHTML = ""; transcript = [];
     visitor = { name: "", email: "" };
     chatMetaText.textContent = "";
     chatConv.classList.remove("show");

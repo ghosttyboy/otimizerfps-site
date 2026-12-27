@@ -1,6 +1,6 @@
   :root { --bg:#060b1c; --panel:#0d1730; --card:#12203f; --text:#e8eefc; --muted:#9fb0d0; --accent:#38bdf8; --accent2:#818cf8; --border:#1e3a5f; }
   * { box-sizing:border-box; margin:0; padding:0; }
-  body { background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; line-height:1.65; }
+  body { background:var(--bg); color:var(--text); font-family:"Archivo",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; line-height:1.65; }
   a { color:var(--accent); }
   header { max-width:860px; margin:0 auto; padding:28px 20px 8px; }
   header a.logo { font-size:1.5rem; font-weight:800; color:var(--text); text-decoration:none; letter-spacing:.5px; }
@@ -17,7 +17,7 @@
   th, td { border:1px solid var(--border); padding:10px 12px; text-align:left; vertical-align:top; }
   th { background:var(--panel); }
   tr:nth-child(even) td { background:var(--panel); }
-  .back { display:inline-block; margin:26px 0 0; padding:12px 20px; background:linear-gradient(180deg,#38bdf8,#2563eb); color:#04122b; font-weight:700; text-decoration:none; border-radius:12px; }
+  .back { display:inline-block; margin:26px 0 0; padding:12px 20px; background:#2563eb; color:#ffffff; font-weight:700; text-decoration:none; border-radius:12px; }
   footer { max-width:860px; margin:0 auto; padding:0 20px 40px; color:var(--muted); font-size:.9rem; }
 
 /* Teclado: foco visível (polimento 19/12/2026). */

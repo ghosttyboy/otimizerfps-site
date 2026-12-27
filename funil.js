@@ -6,7 +6,18 @@
   var URL_EVENTO = "https://otimizerfps-funil.ghosttyboyy229.workers.dev/evento";
   var ORIGENS = ["instagram", "tiktok", "youtube", "facebook", "google", "bing"];
   var PAGINAS = ["/", "/otimizar-pc-para-jogos", "/reduzir-input-lag", "/otimizar-cs2-valorant", "/links", "/privacidade"];
-  var pagina = PAGINAS.indexOf(location.pathname) >= 0 ? location.pathname : "/";
+  /* Teste nosso nao entra no funil (mesmo marcador do app.js; nas guias
+     o app.js nao carrega, entao o funil trata ?teste=1/0 ele mesmo). */
+  var qTeste = null;
+  try { qTeste = new URLSearchParams(location.search).get("teste"); } catch (e) {}
+  if (qTeste === "1") { try { localStorage.setItem("ofps-teste", "1"); } catch (e) {} return; }
+  try {
+    if (qTeste === "0") localStorage.removeItem("ofps-teste");
+    if (window.__ofpsTeste || localStorage.getItem("ofps-teste") === "1") return;
+  } catch (e) { if (window.__ofpsTeste) return; }
+  var caminho = (location.pathname || "/").replace(/\.html$/, "").replace(/\/$/, "") || "/";
+  if (caminho === "/index") caminho = "/";
+  var pagina = PAGINAS.indexOf(caminho) >= 0 ? caminho : "/";
   var origem = "";
   try {
     var q = new URLSearchParams(location.search);
@@ -32,7 +43,18 @@
       enviar("visita");
     }
   } catch (e) { enviar("visita"); }
-  document.addEventListener("click", function (ev) {
+  var planoContado = false;
+  function enviarPlano() {
+    if (planoContado) return;
+    try {
+      if (sessionStorage.getItem("ofps-funil-plano")) { planoContado = true; return; }
+      sessionStorage.setItem("ofps-funil-plano", "1");
+    } catch (e) {}
+    planoContado = true;
+    enviar("plano", "", "planos");
+  }
+  function aoClicar(ev) {
+    if (ev.type === "auxclick" && ev.button !== 1) return;
     var a = ev.target && ev.target.closest ? ev.target.closest("a") : null;
     if (!a) return;
     var href = a.getAttribute("href") || "";
@@ -42,14 +64,16 @@
       enviar("download", "gratis", href.indexOf("Setup") >= 0 ? "instalador" : "portatil");
       return;
     }
-    if (href === "#planos" || href === "/#planos") enviar("plano", "", "planos");
-  }, true);
+    if (href === "#planos" || href === "/#planos") enviarPlano();
+  }
+  document.addEventListener("click", aoClicar, true);
+  document.addEventListener("auxclick", aoClicar, true);
   var planos = document.getElementById("planos");
   if (planos && "IntersectionObserver" in window) {
     var visto = false;
     var io = new IntersectionObserver(function (es) {
       if (!visto && es.some(function (e) { return e.isIntersecting; })) {
-        visto = true; io.disconnect(); enviar("plano", "", "planos");
+        visto = true; io.disconnect(); enviarPlano();
       }
     }, { threshold: 0.25 });
     io.observe(planos);

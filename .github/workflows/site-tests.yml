@@ -58,6 +58,9 @@ jobs:
       - name: Testes do filtro looksSensitive
         run: node .github/workflows/filter-tests.js
 
+      - name: Contratos dos caminhos criticos
+        run: node .github/workflows/contratos-tests.js
+
   live:
     name: Ao vivo
     runs-on: ubuntu-latest

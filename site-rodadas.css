@@ -255,7 +255,7 @@ body.menu-locked{ overflow:hidden; }
   .hero-ctas .btn-lime.magnetic{ transition:transform .18s ease-out, background .15s ease, border-color .15s ease, filter .15s ease; will-change:transform; }
 }
 /* Voltar ao topo — desktop: acima do FAB de chat; mobile: acima da barra fixa + FAB. */
-.to-top{ position:fixed; right:18px; bottom:84px; z-index:65; width:48px; height:48px; border-radius:50%; border:1px solid rgba(125,211,252,.5); background:linear-gradient(135deg,#2563eb,#1d4ed8); color:#fff; cursor:pointer; box-shadow:0 10px 26px rgba(37,99,235,.45); opacity:0; visibility:hidden; transform:translateY(8px); transition:opacity .25s ease, transform .25s ease, visibility .25s; display:flex; align-items:center; justify-content:center; padding:0; }
+.to-top{ position:fixed; right:18px; bottom:84px; z-index:65; width:48px; height:48px; border-radius:50%; border:1px solid rgba(125,211,252,.5); background:#2563eb; color:#fff; cursor:pointer; box-shadow:0 10px 26px rgba(37,99,235,.45); opacity:0; visibility:hidden; transform:translateY(8px); transition:opacity .25s ease, transform .25s ease, visibility .25s; display:flex; align-items:center; justify-content:center; padding:0; }
 .to-top svg{ width:22px; height:22px; }
 .to-top.show{ opacity:1; visibility:visible; transform:translateY(0); }
 .to-top:hover{ filter:brightness(1.12); }
@@ -322,7 +322,7 @@ body.menu-locked{ overflow:hidden; }
   .hero .kicker{ background:rgba(5,10,26,.72); border:1px solid rgba(125,211,252,.65); border-radius:999px; padding:7px 12px; color:#a5dcff; font-size:.68rem; letter-spacing:.11em; }
   .hero .kicker::before{ display:none; }
   .hero .kicker-product, .hero .kicker-dot{ display:none; }
-  .hero .kicker-windows::after{ content:" · PC gamer"; }
+  .hero .kicker-windows::after{ content:", PC gamer"; }
   .hero h1{ font-size:clamp(2.35rem,10.2vw,3rem); line-height:1.02; letter-spacing:-.035em; text-transform:none; color:#ffffff; background:none; -webkit-text-fill-color:#ffffff; margin:18px 0 16px; max-width:11ch; text-shadow:0 2px 18px rgba(3,8,24,.55); }
   .hero-title-accent{ color:#38bdf8; -webkit-text-fill-color:#38bdf8; }
   .hero .sub{ font-size:1.02rem; line-height:1.55; color:#c7d7f2; margin:0; max-width:34rem; text-shadow:0 1px 12px rgba(3,8,24,.6); }

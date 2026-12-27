@@ -2,7 +2,7 @@
   body {
     background: #060a14;
     color: #e8f1ff;
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-family: "Archivo",system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
@@ -23,7 +23,7 @@
     font-weight: 700;
     font-size: 16px;
     color: #06121f;
-    background: linear-gradient(180deg, #4dd8ff, #00b3e6);
+    background: #38bdf8;
     box-shadow: 0 6px 0 #0077a3, 0 10px 24px rgba(0, 180, 255, .35);
     transition: transform .12s ease, box-shadow .12s ease;
   }

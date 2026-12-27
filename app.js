@@ -6,11 +6,11 @@
   var ofpsTeste = false;
   try {
     var qTeste = new URLSearchParams(location.search).get("teste");
-    if (qTeste === "1") localStorage.setItem("ofps-teste", "1");
+    if (qTeste === "1") { ofpsTeste = true; try { localStorage.setItem("ofps-teste", "1"); } catch (e2) {} }
     if (qTeste === "0") localStorage.removeItem("ofps-teste");
-    ofpsTeste = localStorage.getItem("ofps-teste") === "1";
+    if (!ofpsTeste) ofpsTeste = localStorage.getItem("ofps-teste") === "1";
     if (ofpsTeste) window.__ofpsTeste = true;
-  } catch (e) {}
+  } catch (e) { if (ofpsTeste) window.__ofpsTeste = true; }
   var reduce = false; /* Decisão do Bernardo 2026-12-09: anima para todas as pessoas — o site não respeita prefers-reduced-motion. */
 
   /* Contador de visitas — conta 1 visita por sessão no servidor de licenças.
