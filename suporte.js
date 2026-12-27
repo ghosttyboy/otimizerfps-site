@@ -39,8 +39,9 @@
   function has(q, words){ return words.some(function(w){ return q.indexOf(w) !== -1; }); }
   function looksSensitive(t){
     var digits = t.replace(/\D/g, "");
-    if (/ofps[-\s]?[a-z0-9]{3,}/i.test(t)) return true;
-    if (/\b[a-z0-9]{4}[- ][a-z0-9]{4}[- ][a-z0-9]{4}[- ][a-z0-9]{4}\b/i.test(t)) return true;
+    if (/ofps[-\s._]?[a-z0-9]{3,}/i.test(t)) return true;
+    if (/\b[a-z0-9]{4}[- ._][a-z0-9]{4}[- ._][a-z0-9]{4}[- ._][a-z0-9]{4}\b/i.test(t)) return true;
+    if (/\bbearer\s+\S{6,}/i.test(t)) return true;
     var m16 = t.match(/\b[a-z0-9]{16}\b/gi);
     if (m16 && m16.some(function(x){ return /[a-z]/i.test(x) && /\d/.test(x); })) return true;
     if (/\d{3}\.?\d{3}\.?\d{3}-?\d{2}/.test(t)) return true;
@@ -69,7 +70,7 @@
     if (/(minha|meu)\s+(senha|cpf|cartao|cartão)/i.test(t)) return true;
     if (/(senha|password|chave|token)\s*[:=]/i.test(t)) return true;
     if (/\bsenha\s+\S/i.test(t)) return true;
-    if (/\b(password|token)\s+(?=\S*\d)(?=\S*[a-z])\S{6,}/i.test(t)) return true;
+    if (/\b(password|token|chave)\s+(?=\S*\d)(?=\S*[a-z])\S{6,}/i.test(t)) return true;
     return false;
   }
 
@@ -80,6 +81,7 @@
     if (!has(q, ["esqueci minha senha","esqueci a senha","perdi minha senha","recuperar senha","recuperar a senha","minha conta","criar conta","tem conta","precisa de conta"])) return false;
     if (/[:=]/.test(t)) return false;
     if (/senha\s+(e|eh)\s+\S/i.test(t)) return false;
+    if (/senha[^a-z0-9]{0,3}\s*(ela\s+)?(era|antiga|atual)\b[^a-z0-9]{0,3}\s*\S+/i.test(t)) return false;
     if (/\b(senha|password)\s+(?!e\b|eh\b|do\b|da\b|de\b|para\b|pro\b|nao\b)\S+/i.test(t)) return false;
     return true;
   }
@@ -95,6 +97,8 @@
       return hi + "No cartão, você cancela a assinatura do Mensal direto no Mercado Pago, na área de assinaturas da sua conta — não precisa falar com a gente. Cancelando, não há cobrança nova e o acesso pago continua até o fim do período já pago; depois disso o app volta pro plano Grátis. No Pix não há cancelamento: vale 30 dias e só renova pagando de novo com o mesmo e-mail, na mesma chave.";
     if (has(q, ["renova", "renovacao", "chave nova", "outra chave", "nova chave"]))
       return hi + "Não precisa de chave nova. No Mensal, a chave é a mesma: no cartão, todo mês o Mercado Pago cobra de novo e a validade estende; no Pix, você paga de novo com o mesmo e-mail e a mesma chave ganha mais 30 dias. Você só cola a chave uma vez, na primeira ativação.";
+    if (has(q, ["formatar", "formatei", "formatacao", "reinstalei o windows", "reinstalar o windows", "troquei o ssd", "troquei de ssd", "troquei o hd"]))
+      return hi + "não perde a licença. Sua chave continua sua — o Vitalício segue vitalício e o Mensal segue valendo, com renovação na mesma chave. Como a formatação apaga o registro que identifica o PC, o app pode achar que é um computador novo e pedir transferência: manda um e-mail pra ghosttyboyy229@gmail.com do e-mail da compra contando que formatou, que a gente libera a mesma chave de novo, sem custo. Nunca envie a chave, senha ou dados do cartão.";
     if (has(q, ["troquei de pc", "trocar de pc", "troca de pc", "pc novo", "computador novo", "dois pcs", "2 pcs", "dois computadores", "outro pc", "outro computador", "transferir a licenca", "transferencia de licenca"]))
       return hi + "Cada chave vale para 1 PC. Se você trocou de computador, a gente transfere sua licença pro PC novo: manda um e-mail pra ghosttyboyy229@gmail.com do e-mail da compra contando a troca (nunca envie a chave). Usar a mesma chave em dois PCs ao mesmo tempo não funciona.";
     if (has(q, ["chave invalida", "invalida", "erro ao ativar", "nao ativa", "nao consigo ativar", "ativacao falhou", "chave nao funciona", "chave nao aceita"]))
@@ -107,6 +111,8 @@
       return hi + "Não: o OtimizerFPS não desativa VBS nem Integridade de memória. O app só mostra o estado dessas proteções (diagnóstico somente-leitura), porque desligar proteção por um ganho incerto não vale o risco — inclusive no Valorant, onde o Vanguard pode exigir essa proteção ativa. Se você quiser ver ou mudar por conta própria: Segurança do Windows → Segurança do dispositivo → Isolamento do núcleo → Integridade de Memória; e pra conferir o estado, aperte Win+R, digite msinfo32 e veja a linha “Segurança baseada em virtualização”.";
     if (has(q, ["offline", "sem internet", "precisa de internet"]))
       return hi + "O app valida a licença online quando abre. Se estiver sem internet, a versão paga continua funcionando por até 7 dias desde a última validação; depois disso volta pro Grátis até validar de novo. As otimizações em si não precisam de internet.";
+    if (has(q, ["drivers", "driver"]) || (has(q, ["monitor"]) && has(q, ["pago", "app", "otimizer", "flutuante", "durante", "fps"])))
+      return hi + "o OtimizerFPS Monitor é uma janelinha flutuante que mostra FPS, temperatura e uso de CPU e GPU em tempo real durante a partida, sem injetar nada no jogo — ele é liberado nos planos pagos. O OtimizerFPS Drivers verifica os drivers do PC, mostra versão e data de cada um e aponta os que vale atualizar: a verificação é grátis pra todo mundo; nos planos pagos, a instalação é gerenciada pelo app, com avisos e ponto de restauração antes — e o app nunca reinicia o PC sozinho. Os dois vêm embutidos no app principal e o Monitor está incluído nos dois planos pagos (Mensal R$ 9,90 e Vitalício R$ 89).";
     if (has(q, ["pago de novo", "versao nova", "como atualizo", "atualizar o app", "atualizacao do app"]))
       return hi + "Não paga de novo: no Mensal, enquanto a assinatura estiver ativa, e no Vitalício, pra sempre, as atualizações estão incluídas. Quando houver versão nova, o próprio app avisa e baixa a atualização.";
     if (has(q, ["desinstalar", "desinstalo", "remover o app"]))

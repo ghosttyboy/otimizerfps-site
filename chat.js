@@ -31,6 +31,14 @@
   var WEIGHTS = { cpu: 0.30, gpu: 0.35, ram: 0.20, storage: 0.15 };
   var PART_LABEL = { cpu: "Processador (CPU)", gpu: "Placa de vídeo (GPU)", ram: "Memória RAM", storage: "Armazenamento" };
 
+  /* Escapa texto antes de innerHTML (rótulo da peça no gargalo).
+     Faltava na partição: gargalo != equilíbrio lançava ReferenceError
+     e o resultado do Monte seu PC nunca aparecia. */
+  function esc(s){
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
   function readPart(id){
     var sel = document.getElementById(id);
     if (!sel || !sel.value) return null;

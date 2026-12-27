@@ -39,7 +39,7 @@
     function fail(){
       var saved = null;
       try { saved = localStorage.getItem("ofps-visitas"); } catch (e) {}
-      if (saved != null && isFinite(Number(saved))) { el.textContent = "Visitas: " + Number(saved).toLocaleString("pt-BR"); }
+      if (saved != null && saved.trim() !== "" && isFinite(Number(saved)) && Number(saved) >= 0) { el.textContent = "Visitas: " + Number(saved).toLocaleString("pt-BR"); }
       else { el.style.display = "none"; }
     }
     fail(); /* mostra o ultimo total salvo ja, sem esperar o servidor acordar */

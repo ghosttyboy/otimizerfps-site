@@ -136,10 +136,11 @@
   /* Sanitiza antes do preview e do envio: nunca sai chave, credencial, CPF ou cartão. */
   function sanitizeReportText(s){
     s = String(s || "");
-    s = s.replace(/OFPS[\s.-]?[A-Z0-9]{4}[\s.-]?[A-Z0-9]{4}[\s.-]?[A-Z0-9]{4}[\s.-]?[A-Z0-9]{4}/gi, "[chave removida]");
-    s = s.replace(/\b[A-Z0-9]{4}[-. ][A-Z0-9]{4}[-. ][A-Z0-9]{4}[-. ][A-Z0-9]{4}\b/gi, "[chave removida]");
-    s = s.replace(/(chave|token)\s*[:=]\s*\S+/gi, "$1: [removida]");
-    s = s.replace(/\btoken\s+(?=\S*\d)(?=\S*[a-z])\S+/gi, "token: [removido]");
+    s = s.replace(/OFPS[\s._-]?[A-Z0-9]{4}[\s._-]?[A-Z0-9]{4}[\s._-]?[A-Z0-9]{4}[\s._-]?[A-Z0-9]{4}/gi, "[chave removida]");
+    s = s.replace(/\b[A-Z0-9]{4}[-._ ][A-Z0-9]{4}[-._ ][A-Z0-9]{4}[-._ ][A-Z0-9]{4}\b/gi, "[chave removida]");
+    s = s.replace(/(chave|token|api[_-]?key)\s*[:=]\s*\S+/gi, "$1: [removida]");
+    s = s.replace(/\bbearer\s+\S+/gi, "Bearer [removido]");
+    s = s.replace(/\b(token|chave|api[_-]?key)(?:\s+de\s+acesso)?\s+(?=\S*\d)(?=\S*[a-z])\S{6,}/gi, "$1: [removida]");
     s = s.replace(/\b(?:\d[ .-]?){12,18}\d\b/g, "[cartão removido]");
     s = s.replace(/\b\d{3}[\s.]?\d{3}[\s.]?\d{3}[\s-]?\d{2}\b/g, "[CPF removido]");
     s = s.replace(/(senha|password)(?:\s*(?:[:=]|é|is\b)\s*\S+(?:\s+\S{3,})?|\s+\S{3,}(?:\s+\S{3,})?)/gi, "$1: [removida]");
@@ -284,7 +285,7 @@
       function fallback(){
         var ta = document.createElement("textarea");
         ta.value = link; document.body.appendChild(ta); ta.select();
-        try { document.execCommand("copy"); done(); } catch (e) { showToast(link); }
+        try { if (document.execCommand("copy")) done(); else showToast(link); } catch (e) { showToast(link); }
         ta.remove();
       }
       if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -301,7 +302,7 @@
       function fallback(){
         var ta = document.createElement("textarea");
         ta.value = email; document.body.appendChild(ta); ta.select();
-        try { document.execCommand("copy"); done(); } catch (e) { showToast(email); }
+        try { if (document.execCommand("copy")) done(); else showToast(email); } catch (e) { showToast(email); }
         ta.remove();
       }
       if (navigator.clipboard && navigator.clipboard.writeText) {

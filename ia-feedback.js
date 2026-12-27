@@ -30,8 +30,9 @@
 
   function looksSensitive(t){
     var digits = t.replace(/\D/g, "");
-    if (/ofps[-\s]?[a-z0-9]{3,}/i.test(t)) return true;
-    if (/\b[a-z0-9]{4}[- ][a-z0-9]{4}[- ][a-z0-9]{4}[- ][a-z0-9]{4}\b/i.test(t)) return true;
+    if (/ofps[-\s._]?[a-z0-9]{3,}/i.test(t)) return true;
+    if (/\b[a-z0-9]{4}[- ._][a-z0-9]{4}[- ._][a-z0-9]{4}[- ._][a-z0-9]{4}\b/i.test(t)) return true;
+    if (/\bbearer\s+\S{6,}/i.test(t)) return true;
     var m16 = t.match(/\b[a-z0-9]{16}\b/gi);
     if (m16 && m16.some(function(x){ return /[a-z]/i.test(x) && /\d/.test(x); })) return true;
     if (/\d{3}\.?\d{3}\.?\d{3}-?\d{2}/.test(t)) return true;
@@ -60,7 +61,7 @@
     if (/(minha|meu)\s+(senha|cpf|cartao|cartão)/i.test(t)) return true;
     if (/(senha|password|chave|token)\s*[:=]/i.test(t)) return true;
     if (/\bsenha\s+\S/i.test(t)) return true;
-    if (/\b(password|token)\s+(?=\S*\d)(?=\S*[a-z])\S{6,}/i.test(t)) return true;
+    if (/\b(password|token|chave)\s+(?=\S*\d)(?=\S*[a-z])\S{6,}/i.test(t)) return true;
     return false;
   }
 
@@ -71,6 +72,7 @@
     if (!has(q, ["esqueci minha senha","esqueci a senha","perdi minha senha","recuperar senha","recuperar a senha","minha conta","criar conta","tem conta","precisa de conta"])) return false;
     if (/[:=]/.test(t)) return false;
     if (/senha\s+(e|eh)\s+\S/i.test(t)) return false;
+    if (/senha[^a-z0-9]{0,3}\s*(ela\s+)?(era|antiga|atual)\b[^a-z0-9]{0,3}\s*\S+/i.test(t)) return false;
     if (/\b(senha|password)\s+(?!e\b|eh\b|do\b|da\b|de\b|para\b|pro\b|nao\b)\S+/i.test(t)) return false;
     return true;
   }
@@ -275,17 +277,18 @@
     if (!list) return;
     fetch(AVALIACOES_URL, { signal: AbortSignal.timeout ? AbortSignal.timeout(15000) : undefined }).then(function(r){ return r.json(); }).then(function(data){
       var items = (data && Array.isArray(data.avaliacoes)) ? data.avaliacoes : [];
-      if (!items.length) return; /* total=0: mantém o estado vazio honesto. */
+      var html = "";
+      items.forEach(function(a){ html += rvCardHtml(a); });
+      if (!html) return; /* sem item válido: mantém o estado vazio honesto. */
       if (empty) empty.style.display = "none";
       if (avg && data.media != null) {
         var media = Number(data.media);
-        if (isFinite(media) && isFinite(Number(data.total))) {
-          avg.textContent = "Média " + media.toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + " de 5, " + data.total + " avaliações";
+        var total = Number(data.total);
+        if (isFinite(media) && media >= 0 && media <= 5 && isFinite(total) && total >= 1) {
+          avg.textContent = "Média " + media.toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + " de 5, " + Math.round(total) + " avaliações";
           avg.hidden = false;
         }
       }
-      var html = "";
-      items.forEach(function(a){ html += rvCardHtml(a); });
       list.innerHTML = html;
     }).catch(function(){ /* Servidor fora ou sem rede: silêncio, estado vazio fica. */ });
   }

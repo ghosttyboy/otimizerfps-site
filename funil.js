@@ -15,7 +15,7 @@
     if (qTeste === "0") localStorage.removeItem("ofps-teste");
     if (window.__ofpsTeste || localStorage.getItem("ofps-teste") === "1") return;
   } catch (e) { if (window.__ofpsTeste) return; }
-  var caminho = (location.pathname || "/").replace(/\.html$/, "").replace(/\/$/, "") || "/";
+  var caminho = (location.pathname || "/").replace(/\/+$/, "").replace(/\.html$/, "") || "/";
   if (caminho === "/index") caminho = "/";
   var pagina = PAGINAS.indexOf(caminho) >= 0 ? caminho : "/";
   var origem = "";

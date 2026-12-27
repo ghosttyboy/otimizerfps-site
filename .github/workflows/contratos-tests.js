@@ -54,7 +54,9 @@ for (const file of ['suporte.js', 'ia-feedback.js']) {
   const gate = t => f.looksSensitive(t) && !f.isSenhaIntent(t);
   const block = ['esqueci minha senha abc123def', 'minha conta senha abc123', 'password: abc123', 'password abc123',
     '4111.1111.1111.1111', 'cartao 4111.1111.1111.1111', '3782 822463 10005', 'OFPS-ABCD-1234-EFGH-5678',
-    '123.456.789-00', 'senha: abc123', 'chave: ABCD-1234-EFGH-5678', 'token: abc123def456'];
+    '123.456.789-00', 'senha: abc123', 'chave: ABCD-1234-EFGH-5678', 'token: abc123def456',
+    'minha chave OFPS.ABCD.1234.EFGH.5678', 'OFPS_ABCD_1234_EFGH_5678', 'token Bearer abc123def456',
+    'esqueci minha senha, ela era abc123def', 'chave abc123def456'];
   const allow = ['esqueci minha senha', 'minha conta', 'precisa de conta?', 'qual o preço do mensal?',
     'meu PC é um Ryzen 5 5500X3D', 'rtx3060', 'quanto custa o vitalício?', 'como ativo com a chave?'];
   for (const t of block) check(file + ' bloqueia ' + JSON.stringify(t), gate(t));
@@ -70,6 +72,9 @@ for (const file of ['suporte.js', 'ia-feedback.js']) {
   check('suporte: banco nao vira anti-cheat', !/vanguard/i.test(f.answerFor('pago pelo banco?')));
   check('suporte: oito nao vira saudacao', !/^Olá/.test(f.answerFor('oito')));
   check('suporte: preco responde preco', /R\$ 9,90/.test(f.answerFor('quanto custa?')));
+  check('suporte: formatar nao vira pagamento', /format/i.test(f.answerFor('formatei o pc, perdi a licença?')) && !/Mercado Pago \(Vital/.test(f.answerFor('formatei o pc, perdi a licença?')), f.answerFor('formatei o pc, perdi a licença?').slice(0, 80));
+  check('suporte: drivers responde drivers', /driver/i.test(f.answerFor('o que o drivers faz?')), f.answerFor('o que o drivers faz?').slice(0, 80));
+  check('suporte: monitor pago responde monitor', /Monitor/.test(f.answerFor('o monitor é pago?')), f.answerFor('o monitor é pago?').slice(0, 80));
 }
 {
   const src = read('ia-feedback.js');
@@ -87,7 +92,9 @@ for (const file of ['suporte.js', 'ia-feedback.js']) {
   const f = loadFns(code, ['sanitizeReportText']);
   const s = f.sanitizeReportText;
   const secret = ['OFPS.ABCD.1234.EFGH.5678', 'OFPS-ABCD-1234-EFGH-5678', '4111.1111.1111.1111', '4111 1111 1111 1111',
-    '123.456.789-00', 'senha abc123', 'password: abc123', 'chave: ABCD-1234-EFGH-5678', 'token: abc123def456'];
+    '123.456.789-00', 'senha abc123', 'password: abc123', 'chave: ABCD-1234-EFGH-5678', 'token: abc123def456',
+    'Authorization: Bearer abc123def456', 'token de acesso abc123def456', 'chave ABCD1234EFGH5678',
+    'OFPS_ABCD_1234_EFGH_5678', 'api_key abc123def456', 'apikey: abc123def456'];
   for (const t of secret) check('relato remove segredo ' + JSON.stringify(t), !/ABCD|4111|123\.456|abc123/.test(s(t)), s(t));
   check('relato preserva e-mail com digitos', s('user12345678901234@exemplo.com quebrou').includes('user12345678901234@exemplo.com'));
   check('relato preserva texto normal', s('cliquei em baixar e nada aconteceu') === 'cliquei em baixar e nada aconteceu');
@@ -138,7 +145,35 @@ for (const file of ['suporte.js', 'ia-feedback.js']) {
   check('avaliacoes: nota clamp 0..5', (f.rvCardHtml({ nota: 99, nome: 'A', comentario: 'x' }).match(/★/g) || []).length === 5
     && (f.rvCardHtml({ nota: -3, nome: 'A', comentario: 'x' }).match(/★/g) || []).length === 0);
   check('avaliacoes: escapa HTML', !/<script>/.test(f.rvCardHtml({ nota: 5, nome: '<script>', comentario: '<b>x</b>' })));
+  /* rvLoad: lista so com item torto mantem estado vazio; media/total fora da faixa nao exibem */
+  let rvData = null;
+  const rvEls = { rvList: { innerHTML: '' }, rvEmpty: { style: {} }, rvAvg: { hidden: true, textContent: '' } };
+  const rf = loadFns(code, ['rvLoad'], {
+    AVALIACOES_URL: 'https://exemplo/avaliacoes', AbortSignal: {},
+    document: { getElementById: id => rvEls[id] || null },
+    fetch: () => Promise.resolve({ json: () => Promise.resolve(rvData) })
+  });
+  rvData = { avaliacoes: [null, 42], media: 5, total: 2 }; rf.rvLoad();
+  Promise.resolve().then(() => Promise.resolve()).then(() => {
+    check('avaliacoes: so item torto mantem estado vazio', rvEls.rvEmpty.style.display !== 'none' && rvEls.rvList.innerHTML === '');
+    rvData = { avaliacoes: [{ nota: 5, nome: 'A', comentario: 'bom' }], media: 99, total: -2 }; rf.rvLoad();
+    return Promise.resolve().then(() => Promise.resolve());
+  }).then(() => {
+    check('avaliacoes: item valido entra, media/total invalidos nao exibem', /bom/.test(rvEls.rvList.innerHTML) && rvEls.rvAvg.hidden === true);
+  });
 }
+
+/* ---------- monte seu pc: esc definido (gargalo nao quebra) ---------- */
+{
+  const src = read('chat.js');
+  let escFn = null;
+  try { escFn = loadFns(sliceFn(src, 'function esc', 'function readPart'), ['esc']).esc; } catch (e) {}
+  check('monte: esc definido e escapa HTML', !!escFn && escFn('<b>"x"</b>') === '&lt;b&gt;&quot;x&quot;&lt;/b&gt;');
+}
+
+/* ---------- copia/contador: fallback nao finge sucesso, salvo invalido nao exibe ---------- */
+check('copia: execCommand conferido nos 2 fallbacks', (checkout.match(/if \(document\.execCommand\("copy"\)\)/g) || []).length === 2);
+check('contador: total salvo negativo/vazio nao exibe', /Number\(saved\) >= 0/.test(read('app.js')) && /saved\.trim\(\) !== ""/.test(read('app.js')));
 
 /* ---------- funil: teste, origem, pagina, eventos ---------- */
 function runFunil(opts) {
@@ -185,6 +220,10 @@ function runFunil(opts) {
   check('funil: pagina guia com barra final', r.sent[0].pagina === '/reduzir-input-lag', r.sent[0].pagina);
   r = runFunil({ pathname: '/index.html' });
   check('funil: /index.html e home', r.sent[0].pagina === '/');
+  r = runFunil({ pathname: '/reduzir-input-lag.html/' });
+  check('funil: pagina guia .html com barra final', r.sent[0].pagina === '/reduzir-input-lag', r.sent[0].pagina);
+  r = runFunil({ pathname: '/index.html/' });
+  check('funil: /index.html/ e home', r.sent[0].pagina === '/');
   r = runFunil({});
   r.click({ 'data-buy': 'mensal-pix', href: 'x' });
   r.click({ href: 'https://github.com/x/releases/download/v1/OtimizerFPS-Setup.exe' });
@@ -202,5 +241,8 @@ function runFunil(opts) {
   check('funil: clique do meio no checkout conta', r.sent.some(e => e.evento === 'checkout' && e.plano === 'vitalicio'));
 }
 
-console.log('\n' + pass + ' contratos passaram, ' + fail + ' falharam.');
-process.exit(fail ? 1 : 0);
+/* Espera os contratos assincronos (rvLoad) antes de fechar a conta. */
+setTimeout(() => {
+  console.log('\n' + pass + ' contratos passaram, ' + fail + ' falharam.');
+  process.exit(fail ? 1 : 0);
+}, 50);
