@@ -112,6 +112,14 @@
     pt: null,
     en: 'OtimizerFPS — PC Optimizer for Games (CS2, Valorant, FiveM, Fortnite)'
   };
+  var GUIDE_LINKS = { '/otimizar-pc-para-jogos': '/en/optimize-pc-for-gaming', '/reduzir-input-lag': '/en/reduce-input-lag', '/otimizar-cs2-valorant': '/en/optimize-cs2-valorant' };
+  function applyGuideLinks() {
+    document.querySelectorAll('a[href]').forEach(function (a) {
+      var href = a.getAttribute('href');
+      if (!a.dataset.ptHref && GUIDE_LINKS[href]) a.dataset.ptHref = href;
+      if (a.dataset.ptHref) a.setAttribute('href', lang === 'en' ? GUIDE_LINKS[a.dataset.ptHref] : a.dataset.ptHref);
+    });
+  }
   function apply() {
     document.documentElement.lang = lang === 'en' ? 'en' : 'pt-BR';
     if (!TITLES.pt) TITLES.pt = document.title;
@@ -122,6 +130,7 @@
     }
     applyPricesAndCheckout();
     applyNode(document.body);
+    applyGuideLinks();
     applyPricesAndCheckout();
     var btn = document.getElementById('ofps-lang-btn');
     if (btn) btn.textContent = lang === 'en' ? 'PT' : 'EN';
