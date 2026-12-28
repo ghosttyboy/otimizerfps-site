@@ -235,8 +235,13 @@ def static_checks(root):
     p404 = root / "404.html"
     html404 = p404.read_text(encoding="utf-8") if p404.exists() else ""
     check("404.html existe com noindex", bool(html404) and "noindex" in html404)
+    # Script externo same-origin (i18n.js, 404 EN 28/12) e permitido pela
+    # CSP (script-src 'self'); o que a CSP sem unsafe-inline proibe e
+    # script/style/handler INLINE.
     check("404.html sem script/style inline (CSP)",
-          "<script" not in html404 and "style=" not in html404)
+          not re.search(r"<script(?![^>]*\bsrc=)", html404)
+          and "style=" not in html404
+          and not re.search(r"\son\w+=", html404))
     check("404.css existe", (root / "404.css").exists())
     # --- Cloudflare Pages: headers/redirects versionados no repo (13/12)
     headers = (root / "_headers").read_text(encoding="utf-8") if (root / "_headers").exists() else ""
