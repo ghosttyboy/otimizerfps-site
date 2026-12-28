@@ -131,7 +131,7 @@
   }
 
   /* ---------- Relato de erro ---------- */
-  var SITE_VERSION = "1.7.5";
+  var SITE_VERSION = "1.7.6";
   var REPORT_URL = "https://licencas.otimizerfps.com.br/relato-erro";
   var recentErrors = [];
   var lastReportOfferAt = 0;
