@@ -112,18 +112,7 @@
     [/^(.+) \(estimativa\)$/, function (m) {
       var hit = DICT[m[1]]; return hit ? hit + ' (estimate)' : m[0]; }],
     [/^Não foi possível enviar o relatório: (.+)$/, 'Couldn\'t send the report: $1'],
-    [/^E-mail de suporte copiado: (.+)$/, 'Support email copied: $1'],
-    /* Dinamico EN (28/12/2026): contador, filtro do catalogo e avaliacoes
-       sao montados por outros scripts e nao casam com o dicionario exato. */
-    [/^Visitas: ([\d.]+)$/, function (m) { return 'Visits: ' + m[1].replace(/\./g, ','); }],
-    [/^Mostrando (\d+) de (\d+) otimizações$/, 'Showing $1 of $2 optimizations'],
-    [/^Média ([\d,]+) de 5, (\d+) avaliações$/, function (m) {
-      return 'Average ' + m[1].replace(',', '.') + ' out of 5, ' + m[2] + ' reviews'; }],
-    [/^Média ([\d,]+) de 5, 1 avaliação$/, function (m) {
-      return 'Average ' + m[1].replace(',', '.') + ' out of 5, 1 review'; }],
-    [/^(janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro) de (\d{4})$/, function (m) {
-      var months = { janeiro: 'January', fevereiro: 'February', 'março': 'March', abril: 'April', maio: 'May', junho: 'June', julho: 'July', agosto: 'August', setembro: 'September', outubro: 'October', novembro: 'November', dezembro: 'December' };
-      return months[m[1]] + ' ' + m[2]; }]
+    [/^E-mail de suporte copiado: (.+)$/, 'Support email copied: $1']
   ];
   function tr(text) {
     var t = text.trim();
