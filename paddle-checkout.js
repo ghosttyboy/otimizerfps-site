@@ -1,5 +1,4 @@
-/* OtimizerFPS — checkout internacional Paddle (27/12/2026, cópia de
-   trabalho, NÃO publicado). Só a versão EN usa; PT segue Mercado Pago.
+/* OtimizerFPS — checkout internacional Paddle (27/12/2026, publicado). Só a versão EN usa; PT segue Mercado Pago.
 
    Produtos criados e ativos na Paddle em 27/12/2026 (imposto por cima):
      Monthly  US$ 3/mês recorrente — pri_01mawc1azenc15crmaqxpc966w
@@ -53,8 +52,12 @@
       Paddle.Initialize({
         token: CLIENT_TOKEN,
         eventCallback: function (ev) {
+          if (ev && ev.name === 'checkout.loaded') {
+            document.documentElement.classList.add('ofps-paddle-open');
+          }
           if (ev && (ev.name === 'checkout.closed' || ev.name === 'checkout.completed' || ev.name === 'checkout.error')) {
             opening = false;
+            document.documentElement.classList.remove('ofps-paddle-open');
           }
           // Sucesso no navegador NÃO libera a chave: quem libera é o
           // webhook no servidor, que manda a chave por e-mail.

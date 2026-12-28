@@ -280,9 +280,9 @@
     links.forEach(function(a){ map[a.getAttribute("href").slice(1)] = a; });
     var obs = new IntersectionObserver(function(entries){
       entries.forEach(function(e){
-        if (!e.isIntersecting) return;
-        links.forEach(function(a){ a.classList.remove("active"); });
         var a = map[e.target.id];
+        if (!e.isIntersecting) { if (a) a.classList.remove("active"); return; }
+        links.forEach(function(x){ x.classList.remove("active"); });
         if (a) a.classList.add("active");
       });
     }, { rootMargin: "-30% 0px -60% 0px" });

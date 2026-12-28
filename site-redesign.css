@@ -395,3 +395,28 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
   .nav-links a{ padding:9px 7px; font-size:.88rem; }
   .nav-drop-btn{ padding:9px 7px; font-size:.88rem; }
 }
+
+/* Bug vídeo 28/12/2026: CSP style-src sem unsafe-inline bloqueia os
+   estilos inline que o Paddle.js injeta no overlay — o iframe caía no
+   tamanho padrão 300x150 no fim da página (modal minúsculo/cortado e
+   salto pro rodapé). A folha nossa posiciona o iframe do checkout em
+   tela cheia sem enfraquecer a CSP. */
+iframe[src^="https://buy.paddle.com/"],iframe[src^="https://checkout.paddle.com/"]{ position:fixed !important; inset:0 !important; width:100% !important; height:100% !important; max-width:none !important; max-height:none !important; border:0 !important; z-index:100000 !important; }
+html.ofps-paddle-open,html.ofps-paddle-open body{ overflow:hidden !important; }
+/* PT/EN (bottom:86) caía exatamente sobre o voltar-ao-topo (bottom:84,
+   48px): sobe a pílula pra cima dele com folga, sem cobrir o Suporte. */
+#ofps-lang-btn{ bottom:142px !important; }
+@media (max-width:640px){ #ofps-lang-btn{ bottom:130px !important; } }
+/* Header/barra de seções sem fantasma: fundo quase sólido (era .68 com
+   blur e o texto rolado aparecia atrás) e barra só da largura dos links. */
+.nav-in,.section-nav-in{ background:rgba(8,13,27,.97); }
+.section-nav-in{ width:fit-content; max-width:100%; }
+/* Varredura 28/12: painel suporte acima de Support+PT/EN, âncoras sem
+   título cortado, "+ See" com espaço, chips do Monitor sem corte. */
+.chat-panel{ bottom:190px !important; max-height:min(640px, calc(100dvh - 210px)) !important; }
+@media (max-width:640px){ .chat-panel{ bottom:176px !important; max-height:min(640px, calc(100dvh - 196px)) !important; } }
+main section[id]{ scroll-margin-top:172px; }
+@media (max-width:640px){ main section[id]{ scroll-margin-top:124px; } }
+.plan-more summary::before{ margin-right:6px; }
+.gp-label b{ margin-right:5px; }
+.mon-caps{ flex-wrap:wrap; }
