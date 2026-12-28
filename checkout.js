@@ -82,6 +82,7 @@
      link direto, como qualquer link. */
   document.querySelectorAll("[data-buy]").forEach(function(btn){
     btn.addEventListener("click", function(e){
+      if (window.OFPS_I18N && window.OFPS_I18N.lang === "en") return; /* EN = Paddle (i18n.js) */
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
       e.preventDefault();
       openModal(btn.getAttribute("data-buy"));
