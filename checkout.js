@@ -49,6 +49,9 @@
   var payNotice = document.getElementById("payNotice");
   var payPlanNote = document.getElementById("payPlanNote");
   var currentPlan = null;
+  var payEmail = document.getElementById("payEmail");
+  var payEmailWrap = document.getElementById("payEmailWrap");
+  var payEmailError = document.getElementById("payEmailError");
   var lastFocus = null;
 
   function openModal(key){
@@ -67,10 +70,12 @@
       payBtn.removeAttribute("target");
       payNotice.classList.add("show");
     }
+    if (payEmailWrap) payEmailWrap.style.display = (key === "mensal") ? "none" : "";
+    if (payEmailError) payEmailError.classList.remove("show");
     lastFocus = document.activeElement;
     overlay.classList.add("open");
     document.body.style.overflow = "hidden";
-    document.getElementById("closeModal").focus();
+    (key === "mensal" ? document.getElementById("closeModal") : payEmail || document.getElementById("closeModal")).focus();
   }
   function closeModal(){
     overlay.classList.remove("open");
@@ -102,6 +107,31 @@
     if (e.key !== "Tab") return;
     if (overlay.classList.contains("open")) trapTab(e, overlay);
     else if (reportOverlay.classList.contains("open")) trapTab(e, reportOverlay);
+  });
+  /* Pix/Vitalício: captura o e-mail real antes do checkout. O Worker cria
+     a preferência ligada a esse e-mail; a máscara do pagador no Pix nunca
+     vira destinatário da chave. */
+  payBtn.addEventListener("click", function(e){
+    if (currentPlan !== "mensal-pix" && currentPlan !== "vitalicio") return;
+    e.preventDefault();
+    var email = payEmail ? payEmail.value.trim() : "";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+      if (payEmailError) { payEmailError.textContent = "Informe um e-mail válido: é nele que a chave chega."; payEmailError.classList.add("show"); }
+      if (payEmail) payEmail.focus();
+      return;
+    }
+    var win = window.open("", "_blank");
+    payBtn.setAttribute("aria-disabled", "true");
+    fetch("https://licencas.otimizerfps.com.br/checkout/mercadopago", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ plan: currentPlan, email: email })
+    }).then(function(r){ return r.json().then(function(j){ if (!r.ok || !j.url) throw new Error(j.error || "checkout"); return j.url; }); })
+      .then(function(url){ if (win) win.location = url; else window.location = url; })
+      .catch(function(){
+        if (win) win.close();
+        if (payEmailError) { payEmailError.textContent = "Não foi possível abrir o checkout agora. Tente de novo em instantes."; payEmailError.classList.add("show"); }
+      })
+      .finally(function(){ payBtn.removeAttribute("aria-disabled"); });
   });
   document.getElementById("closeModal").addEventListener("click", closeModal);
   document.getElementById("cancelModal").addEventListener("click", closeModal);

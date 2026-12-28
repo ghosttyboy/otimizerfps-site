@@ -420,3 +420,6 @@ main section[id]{ scroll-margin-top:172px; }
 .plan-more summary::before{ margin-right:6px; }
 .gp-label b{ margin-right:5px; }
 .mon-caps{ flex-wrap:wrap; }
+
+.pay-email{display:block;margin:14px 0 4px;font-weight:600}
+.pay-email input{display:block;width:100%;margin-top:6px;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:inherit;font:inherit;box-sizing:border-box}

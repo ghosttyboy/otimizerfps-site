@@ -310,7 +310,7 @@
     <link rel="stylesheet" href="/site-secoes.css?v=2612caraia" />
     <link rel="stylesheet" href="/site-suporte.css?v=2612caraia" />
     <link rel="stylesheet" href="/site-rodadas.css?v=2612caraia" />
-    <link rel="stylesheet" href="/site-redesign.css?v=2812bugfix" />
+    <link rel="stylesheet" href="/site-redesign.css?v=2812email" />
   <link rel="preload" as="image" href="/hero-cs2-720.webp" type="image/webp" media="(max-width: 640px)" fetchpriority="high" />
     <link rel="preload" as="image" href="/hero-cs2-1920.webp" type="image/webp" media="(min-width: 641px)" fetchpriority="high" />
     <link rel="manifest" href="/manifest.webmanifest">
@@ -1846,6 +1846,10 @@
           <li><span class="fn">2</span><span>O pagamento é confirmado</span></li>
           <li><span class="fn">3</span><span>Download e chave liberados</span></li>
         </ol>
+        <label class="field pay-email" id="payEmailWrap" for="payEmail">E-mail para receber a chave
+          <input id="payEmail" type="email" autocomplete="email" inputmode="email" placeholder="voce@email.com">
+        </label>
+        <p class="notice" id="payEmailError" role="alert"></p>
         <div class="actions">
           <a class="btn btn-lime" href="#" id="payBtn" rel="noopener">Pagar com Mercado Pago</a>
           <button class="btn btn-ghost" type="button" id="cancelModal">Voltar aos planos</button>
@@ -1967,7 +1971,7 @@
 
     <script src="/app.js?v=2712v175" defer></script>
     <script src="/explorador.js?v=1.7.3-lh2212" defer></script>
-    <script src="/checkout.js?v=2812enfix" defer></script>
+    <script src="/checkout.js?v=2812email" defer></script>
     <script src="/suporte.js?v=2812bugfix" defer></script>
     <script src="/efeitos.js?v=1.7.3-lh2212" defer></script>
 
