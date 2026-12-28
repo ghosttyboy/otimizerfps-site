@@ -113,21 +113,23 @@
     en: 'OtimizerFPS — PC Optimizer for Games (CS2, Valorant, FiveM, Fortnite)'
   };
   var GUIDE_LINKS = { '/otimizar-pc-para-jogos': '/en/optimize-pc-for-gaming', '/reduzir-input-lag': '/en/reduce-input-lag', '/otimizar-cs2-valorant': '/en/optimize-cs2-valorant' };
+  // Paginas sem versao EN separada: carregar o idioma na URL pra escolha
+  // nao se perder ao sair de uma pagina EN (404/guia) pra home/planos/etc.
+  var LANG_LINKS = { '/': '/?lang=en', '/#planos': '/?lang=en#planos', '/links': '/links?lang=en', '/privacidade': '/privacidade?lang=en' };
   function applyGuideLinks() {
     document.querySelectorAll('a[href]').forEach(function (a) {
       var href = a.getAttribute('href');
-      if (!a.dataset.ptHref && GUIDE_LINKS[href]) a.dataset.ptHref = href;
-      if (a.dataset.ptHref) a.setAttribute('href', lang === 'en' ? GUIDE_LINKS[a.dataset.ptHref] : a.dataset.ptHref);
+      var enHref = GUIDE_LINKS[href] || LANG_LINKS[href];
+      if (!a.dataset.ptHref && enHref) { a.dataset.ptHref = href; a.dataset.enHref = enHref; }
+      if (a.dataset.ptHref) a.setAttribute('href', lang === 'en' ? a.dataset.enHref : a.dataset.ptHref);
     });
   }
   function apply() {
     document.documentElement.lang = lang === 'en' ? 'en' : 'pt-BR';
     if (!TITLES.pt) TITLES.pt = document.title;
-    if (location.pathname.indexOf('privacidade') < 0) {
-      document.title = lang === 'en' ? TITLES.en : TITLES.pt;
-    } else {
-      document.title = lang === 'en' ? 'Privacy and Terms — OtimizerFPS' : TITLES.pt;
-    }
+    // Titulo EN vem do dicionario pela pagina atual (home/privacidade/404/
+    // links); pagina sem traducao de titulo mantem o original, nunca o da home.
+    document.title = lang === 'en' ? (DICT[TITLES.pt] || TITLES.pt) : TITLES.pt;
     applyPricesAndCheckout();
     applyNode(document.body);
     applyGuideLinks();
