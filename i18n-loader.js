@@ -19,6 +19,7 @@
   if (norm(qs)) { try { localStorage.setItem(KEY, decision); } catch (e) {} }
 
   var loading = false;
+  var loadFailed = false;
   var pendingLang = null;
   function load(thenLang) {
     if (window.OFPS_I18N) {
@@ -28,6 +29,7 @@
     if (thenLang) pendingLang = thenLang;
     if (loading) return;
     loading = true;
+    loadFailed = false;
     var s = document.createElement('script');
     s.src = SRC;
     s.defer = true;
@@ -36,7 +38,9 @@
       if (pendingLang && window.OFPS_I18N) window.OFPS_I18N.setLang(pendingLang, true);
       pendingLang = null;
     };
-    s.onerror = function () { loading = false; pendingLang = null; };
+    /* Erro de carga mantem pendingLang: quem escolheu EN nao cai no
+       checkout PT; o proximo clique (botao ou compra) tenta de novo. */
+    s.onerror = function () { loading = false; loadFailed = true; };
     document.head.appendChild(s);
   }
 
@@ -64,33 +68,44 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountButton);
   else mountButton();
 
+  /* Trava de compra enquanto o idioma ainda pode virar EN sem o
+     dicionário carregado: decisão EN, clique no botão EN (pendingLang)
+     ou país ainda resolvendo (navegador PT sem escolha). Sem isso o
+     clique cairia no checkout PT (Mercado Pago) em vez do Paddle, que
+     o i18n.js intercepta. País resolvido BR libera o clique PT. */
+  var countryPending = false;
+  document.addEventListener('click', function (ev) {
+    if (window.OFPS_I18N) return;
+    if (decision !== 'en' && pendingLang !== 'en' && !countryPending) return;
+    var a = ev.target && ev.target.closest ? ev.target.closest('a[data-buy]') : null;
+    if (!a) return;
+    ev.preventDefault();
+    ev.stopPropagation();
+    if (decision === 'en' || pendingLang === 'en' || (countryPending && loadFailed)) load(null);
+    var tries = 0;
+    (function retry() {
+      if (window.OFPS_I18N) { a.click(); return; }
+      if (decision !== 'en' && pendingLang !== 'en' && !countryPending) { a.click(); return; }
+      if (++tries < 100) setTimeout(retry, 100);
+    })();
+  }, true);
+
   if (decision === 'en') {
-    /* EN: baixa já. Enquanto o dicionário não chega, clique em compra
-       espera e redispara — sem isso cairia no checkout PT (Mercado Pago)
-       em vez do Paddle, que o i18n.js intercepta. */
-    document.addEventListener('click', function (ev) {
-      if (window.OFPS_I18N) return;
-      var a = ev.target && ev.target.closest ? ev.target.closest('a[data-buy]') : null;
-      if (!a) return;
-      ev.preventDefault();
-      ev.stopPropagation();
-      load(null);
-      var tries = 0;
-      (function retry() {
-        if (window.OFPS_I18N) { a.click(); return; }
-        if (++tries < 50) setTimeout(retry, 100);
-      })();
-    }, true);
     load(null);
   } else if (!manual && location.protocol.indexOf('http') === 0) {
     /* Navegador PT sem escolha: país decide (fora do BR = EN), igual
-       ao refinamento que o i18n.js fazia depois de baixar tudo. */
-    fetch('/cdn-cgi/trace', { credentials: 'omit' })
+       ao refinamento que o i18n.js fazia depois de baixar tudo.
+       Timeout de 3s: trace pendurado não trava a compra PT. */
+    countryPending = true;
+    var ac = window.AbortController ? new window.AbortController() : null;
+    if (ac) setTimeout(function () { ac.abort(); }, 3000);
+    fetch('/cdn-cgi/trace', { credentials: 'omit', signal: ac ? ac.signal : undefined })
       .then(function (r) { return r.ok ? r.text() : ''; })
       .then(function (t) {
         var m = t.match(/^loc=([A-Z]{2})/m);
         if (m && m[1] !== 'BR') load(null);
+        else countryPending = false;
       })
-      .catch(function () {});
+      .catch(function () { countryPending = false; });
   }
 })();
