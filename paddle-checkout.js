@@ -18,6 +18,7 @@
     vitalicio: 'pri_01mawc2tt82sj2zbxgdp08ejjr'
   };
   var loaded = null;
+  var opening = false; // clique duplo nao abre dois overlays
 
   function ready() { return /^live_[A-Za-z0-9]+$/.test(CLIENT_TOKEN); }
 
@@ -26,15 +27,35 @@
     loaded = new Promise(function (resolve, reject) {
       if (window.Paddle) return resolve(window.Paddle);
       var s = document.createElement('script');
+      var settled = false;
+      // Sem timeout, um CDN pendurado prendia o botao pra sempre; ao
+      // estourar, o proximo clique tenta de novo (se o script chegar
+      // atrasado, window.Paddle ja existe e resolve na hora).
+      var timer = setTimeout(function () {
+        if (settled) return;
+        settled = true;
+        reject(new Error('paddle_load_timeout'));
+      }, 15000);
+      function done(fn, arg) {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        fn(arg);
+      }
       s.src = 'https://cdn.paddle.com/paddle/v2/paddle.js';
       s.async = true;
-      s.onload = function () { window.Paddle ? resolve(window.Paddle) : reject(new Error('paddle_missing')); };
-      s.onerror = function () { loaded = null; reject(new Error('paddle_load_failed')); };
+      s.onload = function () {
+        window.Paddle ? done(resolve, window.Paddle) : done(reject, new Error('paddle_missing'));
+      };
+      s.onerror = function () { done(reject, new Error('paddle_load_failed')); };
       document.head.appendChild(s);
     }).then(function (Paddle) {
       Paddle.Initialize({
         token: CLIENT_TOKEN,
         eventCallback: function (ev) {
+          if (ev && (ev.name === 'checkout.closed' || ev.name === 'checkout.completed' || ev.name === 'checkout.error')) {
+            opening = false;
+          }
           // Sucesso no navegador NÃO libera a chave: quem libera é o
           // webhook no servidor, que manda a chave por e-mail.
           if (ev && ev.name === 'checkout.completed' && window.__ofpsShowToast) {
@@ -43,6 +64,11 @@
         }
       });
       return Paddle;
+    }).catch(function (err) {
+      // Falha de carga OU de Initialize nao pode ficar cacheada: sem
+      // limpar, todo clique seguinte reusava a promise rejeitada.
+      loaded = null;
+      throw err;
     });
     return loaded;
   }
@@ -53,6 +79,8 @@
   function open(plan, email) {
     var priceId = PRICES[plan];
     if (!priceId || !ready()) return Promise.resolve(false);
+    if (opening) return Promise.resolve(false);
+    opening = true;
     return loadPaddle().then(function (Paddle) {
       var opts = {
         items: [{ priceId: priceId, quantity: 1 }],
@@ -68,6 +96,7 @@
       Paddle.Checkout.open(opts);
       return true;
     }).catch(function () {
+      opening = false;
       if (window.__ofpsShowToast) {
         window.__ofpsShowToast('Could not open the international checkout. Please try again in a moment.');
       }
