@@ -6,7 +6,7 @@
     <atom:link href="https://otimizerfps.com.br/feed.xml" rel="self" type="application/rss+xml" />
     <description>Guias honestos de otimização de PC para jogos no Windows: frametime, 1% Low e input lag, sem promessa de FPS fixo.</description>
     <language>pt-BR</language>
-    <lastBuildDate>Tue, 22 Dec 2026 14:00:00 -0300</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 02:15:00 -0300</lastBuildDate>
     <item>
       <title>Como otimizar o PC para jogos no Windows — guia honesto</title>
       <link>https://otimizerfps.com.br/otimizar-pc-para-jogos</link>
@@ -27,6 +27,27 @@
       <guid isPermaLink="true">https://otimizerfps.com.br/otimizar-cs2-valorant</guid>
       <description>Como otimizar CS2 e Valorant no Windows com ajustes reversíveis, frametime estável e respeito ao anti-cheat: Vanguard, TPM e Secure Boot só em leitura.</description>
       <pubDate>Thu, 17 Dec 2026 12:00:00 -0300</pubDate>
+    </item>
+    <item>
+      <title>How to optimize your PC for gaming on Windows — an honest guide</title>
+      <link>https://otimizerfps.com.br/en/optimize-pc-for-gaming</link>
+      <guid isPermaLink="true">https://otimizerfps.com.br/en/optimize-pc-for-gaming</guid>
+      <description>What actually helps optimize a Windows PC for gaming: Game Mode, startup apps, power plan, frametime and 1% low, with no fixed-FPS promises.</description>
+      <pubDate>Sun, 27 Dec 2026 12:00:00 -0300</pubDate>
+    </item>
+    <item>
+      <title>How to reduce input lag on PC — real causes and myths</title>
+      <link>https://otimizerfps.com.br/en/reduce-input-lag</link>
+      <guid isPermaLink="true">https://otimizerfps.com.br/en/reduce-input-lag</guid>
+      <description>What input lag is, where it comes from (mouse, monitor, VSync, network) and what actually reduces click-to-screen delay, without myths.</description>
+      <pubDate>Sun, 27 Dec 2026 12:00:00 -0300</pubDate>
+    </item>
+    <item>
+      <title>Optimize CS2 and Valorant on Windows — presets without false promises</title>
+      <link>https://otimizerfps.com.br/en/optimize-cs2-valorant</link>
+      <guid isPermaLink="true">https://otimizerfps.com.br/en/optimize-cs2-valorant</guid>
+      <description>How to optimize CS2 and Valorant on Windows with reversible tweaks, stable frametime and respect for anti-cheat: Vanguard, TPM and Secure Boot read-only.</description>
+      <pubDate>Sun, 27 Dec 2026 12:00:00 -0300</pubDate>
     </item>
   </channel>
 </rss>
