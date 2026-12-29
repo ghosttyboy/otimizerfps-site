@@ -477,3 +477,22 @@ main section[id]{ scroll-margin-top:172px; }
   .nav-links a.btn-sm{ padding:8px 8px; font-size:.78rem; }
   .nav-in{ gap:6px; padding-left:10px; padding-right:6px; }
 }
+
+/* Sobreposicao 28/12/2026 (noite, medido headless 320-1920):
+   1) Pilula PT/EN nascia com z-index 9999 (inline do i18n-loader) e ficava
+      POR CIMA do modal de compra (overlay z80), cobrindo o botao Pagar em
+      390px e o campo de e-mail em 320px. Desce pra 72: abaixo do overlay
+      (80) e do painel do chat (75), acima da barra mobile (60), do
+      voltar-ao-topo (65) e do FAB do chat (70), com quem nao se cruza.
+   2) Menu mobile aberto (header z40) ficava atras da barra "Enviar link
+      para o PC" (60), do FAB do chat (70) e da pilula PT/EN: o "Baixar
+      gratis" do menu sumia atras da barra. Com o menu aberto
+      (body.menu-locked), os flutuantes somem.
+   3) Menu aberto passava da altura da tela (858px em viewport de 844) com
+      a rolagem do body travada: painel ganha teto e rolagem propria. */
+#ofps-lang-btn{ z-index:72 !important; }
+body.menu-locked .mobile-dl-bar,
+body.menu-locked .chat-fab,
+body.menu-locked .to-top,
+body.menu-locked #ofps-lang-btn{ display:none !important; }
+.nav-panel.open{ max-height:calc(100dvh - 96px); overflow-y:auto; }
