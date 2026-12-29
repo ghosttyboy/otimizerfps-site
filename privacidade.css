@@ -22,3 +22,10 @@
 
 /* Teclado: foco visível (polimento 19/12/2026). */
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid #7dd3fc;outline-offset:3px;border-radius:4px}
+
+/* Sobreposicao 28/12/2026 (noite): em 320px a tabela EN de planos estourava
+   3px pra fora da tela (docScrollW 323) por palavra longa sem quebra. */
+@media (max-width:480px){
+  table{ font-size:.88rem; }
+  th, td{ padding:8px; overflow-wrap:anywhere; }
+}
