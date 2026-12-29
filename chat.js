@@ -345,8 +345,8 @@
       html += "<li>" + TICK + "<span><strong>" + it[0] + "</strong> <span class='cat-count'>" + it[1] + "</span><small>" + it[2] + "</small></span></li>";
     });
     html += "</ul>";
-    html += '<p class="ia-honest">Recomendações a partir do gargalo <strong>estimado</strong> pelas peças que você informou (não de uma medição do seu PC). Elas usam o catálogo real do OtimizerFPS (27 otimizações, quase todas reversíveis em 1 clique). Nada aqui promete ganho fixo de FPS: o foco é estabilidade de quadros e menos travamentos — o resultado varia com o seu hardware e o jogo. No plano Grátis você já testa 9 itens sem pagar nada.</p>';
-    html += '<div class="u-flexwrap"><a class="btn btn-lime btn-sm" href="#planos">Ver planos</a><a class="btn btn-ghost btn-sm" href="https://downloads.otimizerfps.com.br/v1.7.8-gratis/OtimizerFPS-Setup.exe" rel="noopener">Baixar o Grátis (R$ 0)</a></div>';
+    html += '<p class="ia-honest">Recomendações a partir do gargalo <strong>estimado</strong> pelas peças que você informou (não de uma medição do seu PC). Elas usam o catálogo real do OtimizerFPS (28 otimizações, quase todas reversíveis em 1 clique). Nada aqui promete ganho fixo de FPS: o foco é estabilidade de quadros e menos travamentos — o resultado varia com o seu hardware e o jogo. No plano Grátis você já testa 9 itens sem pagar nada.</p>';
+    html += '<div class="u-flexwrap"><a class="btn btn-lime btn-sm" href="#planos">Ver planos</a><a class="btn btn-ghost btn-sm" href="https://downloads.otimizerfps.com.br/v1.7.9-gratis/OtimizerFPS-Setup.exe" rel="noopener">Baixar o Grátis (R$ 0)</a></div>';
     recsBody.innerHTML = html;
   }
 

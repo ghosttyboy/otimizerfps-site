@@ -37,11 +37,11 @@ check('checkout: todo data-buy tem plano conhecido', buys.every(m => plansObj[m[
 const ld = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
 check('preco: JSON-LD 0/9.90/89', JSON.stringify(ld.offers.map(o => o.price).sort()) === JSON.stringify(['0', '89', '9.90'].sort()));
 const cards = [...html.matchAll(/<details class="exp-card[^"]*" data-cat="([^"]+)" data-gratis="([01])" data-nome="([^"]+)"/g)];
-check('catalogo: 27 cards, nomes unicos', cards.length === 27 && new Set(cards.map(c => c[3])).size === 27, cards.length + '/' + new Set(cards.map(c => c[3])).size);
-check('catalogo: 9 gratis / 18 pagos', cards.filter(c => c[2] === '1').length === 9 && cards.filter(c => c[2] === '0').length === 18);
+check('catalogo: 28 cards, nomes unicos', cards.length === 28 && new Set(cards.map(c => c[3])).size === 28, cards.length + '/' + new Set(cards.map(c => c[3])).size);
+check('catalogo: 9 gratis / 19 pagos', cards.filter(c => c[2] === '1').length === 9 && cards.filter(c => c[2] === '0').length === 19);
 const chips = [...html.matchAll(/class="exp-chip" data-cat="([^"]+)"/g)].map(m => m[1]).filter(c => c !== 'todas');
 check('catalogo: toda categoria de card tem chip e vice-versa', JSON.stringify([...new Set(cards.map(c => c[1]))].sort()) === JSON.stringify(chips.sort()));
-check('catalogo: contador e data-count dizem 27', /Mostrando 27 de 27/.test(html) && /data-count="27"/.test(html));
+check('catalogo: contador e data-count dizem 28', /Mostrando 28 de 28/.test(html) && /data-count="28"/.test(html));
 check('catalogo: sem cpu-100/tela-cheia', !/cpu 100|tela cheia/i.test(cards.map(c => c[3]).join(' ')));
 
 /* ---------- suporte/IA: guarda de sensivel ---------- */

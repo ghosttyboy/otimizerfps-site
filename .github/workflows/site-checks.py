@@ -123,14 +123,14 @@ def static_checks(root):
     priv_html = (root / "privacidade.html").read_text(encoding="utf-8")
     check("sem WhatsApp no site (index/links/privacidade)", all("whatsapp" not in x.lower() and "wa.me" not in x.lower() for x in (html, links_html, priv_html)))
     # --- cruzamento 12/12: contagens velhas, anti-cheat absoluto, VBS manual
-    check("sem contagem velha 28 otimizacoes", "28 otimiza" not in html.lower())
-    check("sem contagem velha 19 pagas", "19 pagas" not in html.lower() and "19 pagos" not in html.lower())
+    check("contagem 28 atual (sem 27 no index, novidades 1.7.9)", html.lower().count("27 otimiza") == 0 and "28 otimiza" in html.lower() and "9 de 28 itens" in html)
+    check("sem contagem velha 18 pagos", "18 pagos" not in html.lower())
     check("sem anti-cheat absoluto (Vanguard exige)", "vanguard exige" not in html.lower())
     check("VBS: caminho manual + msinfo32 no site", "msinfo32" in html and "Isolamento do núcleo" in html)
     priv = (root / "privacidade.html").read_text(encoding="utf-8")
     check("termos: reembolso so por e-mail de suporte",
           "somente pelo e-mail" in priv and "ghosttyboyy229@gmail.com" in priv)
-    check("sem promessa de tela cheia", "tela cheia" not in html.lower())
+    check("item FSO presente sem promessa fixa", "desativar otimizações de tela inteira" in html.lower() and "sem garantia" in html.lower())
     check("sem formulario web de avaliacao", "rvForm" not in html and "/avaliacao\"" not in html)
     # --- cacada 26/12: funil fora do teste nosso, Drivers atual, IA sem substring
     funil = (root / "funil.js").read_text(encoding="utf-8")
@@ -151,13 +151,13 @@ def static_checks(root):
     check("preco R$ 9,90 presente", "R$ 9,90" in html)
     check("preco R$ 89 presente", "R$ 89" in html)
 
-    # --- explorador: 27 otimizacoes, 9 gratis, 18 pagas (VBS fora)
+    # --- explorador: 28 otimizacoes, 9 gratis, 19 pagas (VBS fora)
     cards = len(re.findall(r'class="exp-card', html))
     free = len(re.findall(r'data-gratis="1"', html))
     paid = len(re.findall(r'data-gratis="0"', html))
-    check("explorador com 27 otimizacoes", cards == 27, f"encontradas: {cards}")
+    check("explorador com 28 otimizacoes", cards == 28, f"encontradas: {cards}")
     check("explorador com 9 itens gratis", free == 9, f"encontrados: {free}")
-    check("explorador com 18 itens pagos", paid == 18, f"encontrados: {paid}")
+    check("explorador com 19 itens pagos", paid == 19, f"encontrados: {paid}")
 
     # --- marca: zero verde-limao, azul presente
     check("zero verde-limao #c6ff3d", "c6ff3d" not in html.lower())
@@ -407,7 +407,7 @@ def live_checks(root):
         live = ""
 
     if live:
-        for needle in ["OtimizerFPS", "Grátis", "R$ 9,90", "R$ 89", "27 otimizações", "Monte seu PC"]:
+        for needle in ["OtimizerFPS", "Grátis", "R$ 9,90", "R$ 89", "28 otimizações", "Monte seu PC"]:
             check(f"site ao vivo contem {needle!r}", needle in live)
         check("sem mencao visivel a VirusTotal ao vivo", "virustotal" not in live.lower())
 

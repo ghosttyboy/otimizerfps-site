@@ -11,7 +11,7 @@
   var iaLog = document.getElementById("iaLog");
   var iaForm = document.getElementById("iaForm");
   var iaInput = document.getElementById("iaInput");
-  var FREE_URL = "https://downloads.otimizerfps.com.br/v1.7.8-gratis/OtimizerFPS-Setup.exe";
+  var FREE_URL = "https://downloads.otimizerfps.com.br/v1.7.9-gratis/OtimizerFPS-Setup.exe";
 
   function iaAdd(text, who, link){
     var div = document.createElement("div");
@@ -147,15 +147,15 @@
     if (has(q, ["nao abre", "nao abriu", "erro ao abrir", "erro", "problema", "nao funciona", "nao consigo", "travando", "falha", "suporte tecnico", "da erro", "deu erro", "won't open", "doesn't open", "didn't open", "error", "problem", "not working", "crash", "technical support"]))
       return { text: "Vamos por partes: 1) clique com o botão direito no .exe e escolha “Executar como administrador”; 2) confira se o Windows ou o antivírus não bloqueou o arquivo; 3) feche outros programas e tente de novo. Se já aplicou otimizações e algo piorou, use o botão Reverter do app para voltar ao ponto de restauração. Me diga em qual passo travou que eu te oriento daqui." };
     if (has(q, ["windows", "requisito", "roda no", "compativel", "64 bits", "administrador", "notebook", "requirements", "compatible", "administrator", "laptop", "does it run"]))
-      return { text: "O OtimizerFPS roda no Windows 10 e 11, 64 bits, e precisa ser aberto como administrador, porque as otimizações mexem em configurações do Windows. A versão Grátis é leve e exige o .NET 8 Desktop Runtime (grátis, da Microsoft); a versão completa paga (.exe ~195 MB) já traz tudo embutido. O app tem 27 otimizações e presets prontos para CS2, Valorant, Fortnite, FiveM e Jogos AAA." };
+      return { text: "O OtimizerFPS roda no Windows 10 e 11, 64 bits, e precisa ser aberto como administrador, porque as otimizações mexem em configurações do Windows. A versão Grátis é leve e exige o .NET 8 Desktop Runtime (grátis, da Microsoft); a versão completa paga (.exe ~195 MB) já traz tudo embutido. O app tem 28 otimizações e presets prontos para CS2, Valorant, Fortnite, FiveM e Jogos AAA." };
     if (has(q, ["fps", "ganho", "melhora", "input lag", "lag", "travamento", "gain", "improve", "stutter"]))
-      return { text: "Sem promessa de número fixo: nenhum otimizador honesto garante “+X FPS”, porque o resultado varia com o seu hardware, o jogo e a temperatura. O que as 27 otimizações fazem é tirar peso do Windows — isso pode melhorar a estabilidade dos quadros e reduzir travamentos e input lag. Use o Monte seu PC aqui da seção: informe suas peças e veja o Score estimado e o gargalo do seu setup." };
+      return { text: "Sem promessa de número fixo: nenhum otimizador honesto garante “+X FPS”, porque o resultado varia com o seu hardware, o jogo e a temperatura. O que as 28 otimizações fazem é tirar peso do Windows — isso pode melhorar a estabilidade dos quadros e reduzir travamentos e input lag. Use o Monte seu PC aqui da seção: informe suas peças e veja o Score estimado e o gargalo do seu setup." };
     if (has(q, ["seguro", "golpe", "confiavel", "senha", "cpf", "safe", "scam", "legit", "trustworthy", "password"]))
       return { text: "Pontos oficiais: o pagamento é só pelos botões deste site, no checkout do Mercado Pago; o download é só aqui ou na release oficial do GitHub; e o OtimizerFPS nunca pede senha, CPF ou dados de cartão — nem no app, nem por chat, e-mail ou rede social. Se alguém pedir isso em nome do OtimizerFPS, é golpe." };
     if (has(q, ["reverter", "desfazer", "reversivel", "restauracao", "revert", "undo", "reversible", "restore point"]))
       return { text: "Quase tudo é reversível: antes de aplicar, o app cria um ponto de restauração, e o botão Reverter desfaz os ajustes. As exceções são as limpezas (arquivos temporários e Prefetch), que apagam arquivos de vez. No plano Grátis, o Reverter também está incluído." };
     if (has(q, ["jogo", "cs2", "valorant", "fortnite", "fivem", "gta", "preset", "otimizac", "game", "optimiz"]))
-      return { text: "O app tem 27 otimizações e presets prontos para CS2, Valorant, Fortnite, FiveM e Jogos AAA, além de ajustes gerais que valem para qualquer jogo. Quer saber o que ele recomenda para o seu PC? Use o Monte seu PC aqui nesta seção: informe suas peças e ele estima o Score, aponta o gargalo e indica as otimizações certas do catálogo para o seu jogo." };
+      return { text: "O app tem 28 otimizações e presets prontos para CS2, Valorant, Fortnite, FiveM e Jogos AAA, além de ajustes gerais que valem para qualquer jogo. Quer saber o que ele recomenda para o seu PC? Use o Monte seu PC aqui nesta seção: informe suas peças e ele estima o Score, aponta o gargalo e indica as otimizações certas do catálogo para o seu jogo." };
     if (/^(ola|oi|bom dia|boa tarde|boa noite|hello|hi|hey|good morning|good afternoon)\b/.test(q) && q.length < 40)
       return { text: "Pergunta aí: planos e preços, download (inclusive o Grátis, R$ 0), ativação da chave, requisitos, Monitor e Drivers." };
     return { text: OUT };
