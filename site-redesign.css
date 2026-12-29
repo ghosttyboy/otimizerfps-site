@@ -496,3 +496,9 @@ body.menu-locked .chat-fab,
 body.menu-locked .to-top,
 body.menu-locked #ofps-lang-btn{ display:none !important; }
 .nav-panel.open{ max-height:calc(100dvh - 96px); overflow-y:auto; }
+/* Menu mobile cabendo sem rolar em tela comum (844px): itens um pouco
+   mais compactos so no celular; a rolagem do painel segue de reserva
+   pra telas baixas. */
+@media (max-width:640px){
+  .nav-panel a{ padding:11px 12px; min-height:48px; }
+}
