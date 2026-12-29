@@ -11,7 +11,7 @@
   var iaLog = document.getElementById("iaLog");
   var iaForm = document.getElementById("iaForm");
   var iaInput = document.getElementById("iaInput");
-  var FREE_URL = "https://github.com/ghosttyboy/otimizerfps-downloads/releases/download/v1.7.6-gratis/OtimizerFPS-Setup.exe";
+  var FREE_URL = "https://github.com/ghosttyboy/otimizerfps-downloads/releases/download/v1.7.7-gratis/OtimizerFPS-Setup.exe";
 
   function iaAdd(text, who, link){
     var div = document.createElement("div");
