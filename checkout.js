@@ -38,9 +38,9 @@
     "vitalicio": "https://www.mercadopago.com.br/checkout/v1/redirect?pref_id=281632717-0323d363-95fb-49a2-9ea3-243f7c0e190c"
   };
   var plans = {
-    "mensal":    { name: "Mensal no cartão — R$ 9,90/mês, assinatura automática", total: "R$ 9,90", note: "Cartão: cobra automaticamente todo mês. Cancele quando quiser no Mercado Pago." },
+    "mensal":    { name: "Mensal — escolha cartão ou Pix", total: "R$ 9,90", note: "Cartão: assinatura automática, cobra todo mês. Pix: 30 dias, renovação manual na mesma chave." },
     "mensal-pix": { name: "Mensal no Pix — R$ 9,90 por 30 dias, renovação manual", total: "R$ 9,90", note: "Pix: pagamento único de 30 dias, sem cobrança automática. Pra renovar a mesma chave, pague de novo com o mesmo e-mail." },
-    "vitalicio": { name: "Vitalício — pagamento único", total: "R$ 89" }
+    "vitalicio": { name: "Vitalício — Pix ou cartão, pagamento único", total: "R$ 89", note: "Pix ou cartão no Mercado Pago. A chave chega no e-mail informado aqui." }
   };
   var overlay = document.getElementById("overlay");
   var sumPlan = document.getElementById("sumPlan");
@@ -53,6 +53,17 @@
   var payEmailWrap = document.getElementById("payEmailWrap");
   var payEmailError = document.getElementById("payEmailError");
   var lastFocus = null;
+  /* Escolha Mensal cartão x Pix dentro do modal (29/12/2026): a
+     assinatura do Mercado Pago não oferece Pix, então quem clica
+     "Mensal" escolhe antes de sair pro checkout. */
+  var payBtnPix = document.createElement("a");
+  payBtnPix.className = "btn btn-ghost";
+  payBtnPix.href = "#";
+  payBtnPix.id = "payBtnPix";
+  payBtnPix.textContent = "Pix — 30 dias, renovação manual";
+  payBtnPix.style.display = "none";
+  payBtn.parentNode.insertBefore(payBtnPix, payBtn.nextSibling);
+  payBtnPix.addEventListener("click", function(e){ e.preventDefault(); openModal("mensal-pix"); });
 
   function openModal(key){
     var p = plans[key]; if (!p) return;
@@ -71,6 +82,10 @@
       payNotice.classList.add("show");
     }
     if (payEmailWrap) payEmailWrap.style.display = (key === "mensal") ? "none" : "";
+    payBtn.textContent = key === "mensal" ? "Cartão — assinatura automática"
+      : key === "mensal-pix" ? "Pagar no Pix com Mercado Pago"
+      : "Pagar com Pix ou cartão";
+    payBtnPix.style.display = (key === "mensal" && !(window.OFPS_I18N && window.OFPS_I18N.lang === "en")) ? "" : "none";
     if (payEmailError) payEmailError.classList.remove("show");
     lastFocus = document.activeElement;
     overlay.classList.add("open");
@@ -133,12 +148,14 @@
       })
       .finally(function(){ payBtn.removeAttribute("aria-disabled"); });
   });
-  /* Deep-link do app: ?comprar=mensal-pix abre o modal Pix (só PT;
-     EN segue Paddle). O e-mail é capturado no modal antes do checkout. */
+  /* Deep-link do app: ?comprar=mensal (escolha cartão/Pix),
+     mensal-pix ou vitalicio abrem o modal direto (só PT; EN segue
+     Paddle). Pix/Vitalício capturam o e-mail antes do checkout. */
   try {
     var comprar = new URLSearchParams(window.location.search).get("comprar");
-    if (comprar === "mensal-pix" && !(window.OFPS_I18N && window.OFPS_I18N.lang === "en")) {
-      openModal("mensal-pix");
+    if ((comprar === "mensal" || comprar === "mensal-pix" || comprar === "vitalicio") &&
+        !(window.OFPS_I18N && window.OFPS_I18N.lang === "en")) {
+      openModal(comprar);
     }
   } catch (e) { /* sem deep-link, página normal */ }
   document.getElementById("closeModal").addEventListener("click", closeModal);
