@@ -321,7 +321,7 @@
     var isMobile = !/Windows NT/i.test(navigator.userAgent) && (/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 0 && Math.min(screen.width, screen.height) < 820));
     if (!isMobile) return;
     document.addEventListener("click", function(e){
-      var a = e.target && e.target.closest ? e.target.closest('a[href*="releases/download/"]') : null;
+      var a = e.target && e.target.closest ? e.target.closest('a[href*="downloads.otimizerfps.com.br/"],a[href*="releases/download/"]') : null;
       if (!a) return;
       e.preventDefault();
       showToast("Só funciona no PC com Windows — use a barra abaixo para enviar o link para o PC.");

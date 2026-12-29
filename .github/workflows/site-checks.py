@@ -36,7 +36,7 @@ SITE_VERSION = None
 def derive_downloads(root):
     global FREE_URL, FREE_EXE_URL, FULL_URL, SITE_VERSION
     html = (root / "index.html").read_text(encoding="utf-8")
-    m = re.search(r"https://github\.com/ghosttyboy/otimizerfps-downloads/releases/download/"
+    m = re.search(r"https://downloads\.otimizerfps\.com\.br/"
                   r"v(\d+\.\d+\.\d+)-gratis/OtimizerFPS-Setup\.exe", html)
     if not m:
         return False
@@ -46,9 +46,9 @@ def derive_downloads(root):
     # NAO do OtimizerFPS-Setup.exe que o index linka. Comparar o Setup
     # com build_fd falhava sempre (442ef4f2... x 16147296... em 1.5.2,
     # provado 15/12/2026 contra digest da release e /versao ao vivo).
-    FREE_EXE_URL = ("https://github.com/ghosttyboy/otimizerfps-downloads/releases/download/"
+    FREE_EXE_URL = ("https://downloads.otimizerfps.com.br/"
                     f"v{SITE_VERSION}-gratis/OtimizerFPS.exe")
-    FULL_URL = ("https://github.com/ghosttyboy/otimizerfps-downloads/releases/download/"
+    FULL_URL = ("https://downloads.otimizerfps.com.br/"
                 f"v{SITE_VERSION}/OtimizerFPS.exe")
     return True
 MENSAL = "https://www.mercadopago.com.br/subscriptions/checkout?preapproval_plan_id=665f4385532f41f8895b60cbf5bfad74"
@@ -257,7 +257,7 @@ def static_checks(root):
     check("_redirects www -> raiz 301",
           "https://www.otimizerfps.com.br/* https://otimizerfps.com.br/:splat 301" in redirects)
     # --- versao do download consistente em index/links/app.js/chat.js/ia-feedback.js
-    versoes = set(re.findall(r"releases/download/v(\d+\.\d+\.\d+)-gratis/",
+    versoes = set(re.findall(r"downloads\.otimizerfps\.com\.br/v(\d+\.\d+\.\d+)-gratis/",
                              html + links_html + js_all))
     check("download gratis: uma unica versao em index/links/app.js/chat.js/ia-feedback.js",
           len(versoes) == 1, f"versoes: {sorted(versoes)}")
