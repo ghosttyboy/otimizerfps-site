@@ -133,6 +133,14 @@
       })
       .finally(function(){ payBtn.removeAttribute("aria-disabled"); });
   });
+  /* Deep-link do app: ?comprar=mensal-pix abre o modal Pix (só PT;
+     EN segue Paddle). O e-mail é capturado no modal antes do checkout. */
+  try {
+    var comprar = new URLSearchParams(window.location.search).get("comprar");
+    if (comprar === "mensal-pix" && !(window.OFPS_I18N && window.OFPS_I18N.lang === "en")) {
+      openModal("mensal-pix");
+    }
+  } catch (e) { /* sem deep-link, página normal */ }
   document.getElementById("closeModal").addEventListener("click", closeModal);
   document.getElementById("cancelModal").addEventListener("click", closeModal);
   overlay.addEventListener("click", function(e){ if (e.target === overlay) closeModal(); });
@@ -161,7 +169,7 @@
   }
 
   /* ---------- Relato de erro ---------- */
-  var SITE_VERSION = "1.7.6";
+  var SITE_VERSION = "1.7.7";
   var REPORT_URL = "https://licencas.otimizerfps.com.br/relato-erro";
   var recentErrors = [];
   var lastReportOfferAt = 0;
