@@ -78,4 +78,22 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://otimizerfps.com.br/desativar-otimizacoes-tela-inteira</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://otimizerfps.com.br/desativar-otimizacoes-tela-inteira" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://otimizerfps.com.br/en/disable-fullscreen-optimizations" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://otimizerfps.com.br/desativar-otimizacoes-tela-inteira" />
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://otimizerfps.com.br/en/disable-fullscreen-optimizations</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://otimizerfps.com.br/desativar-otimizacoes-tela-inteira" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://otimizerfps.com.br/en/disable-fullscreen-optimizations" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://otimizerfps.com.br/desativar-otimizacoes-tela-inteira" />
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>
