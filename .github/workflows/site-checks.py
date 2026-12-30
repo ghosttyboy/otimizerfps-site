@@ -123,7 +123,7 @@ def static_checks(root):
     priv_html = (root / "privacidade.html").read_text(encoding="utf-8")
     check("sem WhatsApp no site (index/links/privacidade)", all("whatsapp" not in x.lower() and "wa.me" not in x.lower() for x in (html, links_html, priv_html)))
     # --- cruzamento 12/12: contagens velhas, anti-cheat absoluto, VBS manual
-    check("contagem 28 atual (sem 27 no index, novidades 1.7.10)", html.lower().count("27 otimiza") == 0 and "28 otimiza" in html.lower() and "9 de 28 itens" in html)
+    check("contagem 28 atual (sem 27 no index, novidades 1.7.11)", html.lower().count("27 otimiza") == 0 and "28 otimiza" in html.lower() and "9 de 28 itens" in html)
     check("sem contagem velha 18 pagos", "18 pagos" not in html.lower())
     check("sem anti-cheat absoluto (Vanguard exige)", "vanguard exige" not in html.lower())
     check("VBS: caminho manual + msinfo32 no site", "msinfo32" in html and "Isolamento do núcleo" in html)
