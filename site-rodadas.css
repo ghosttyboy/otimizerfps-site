@@ -358,3 +358,9 @@ body.menu-locked{ overflow:hidden; }
   footer{ padding-bottom:calc(104px + env(safe-area-inset-bottom, 0px)); }
 }
 
+
+/* Perfeccionismo 29/12: linha dos steps atrás dos cards, sem riscar título */
+.step{ background:#0A1428; }
+@media (min-width:1200px){ .game-grid{ grid-template-columns:repeat(5,1fr); } }
+@media (min-width:981px) and (max-width:1199px){ .game-grid{ grid-template-columns:repeat(3,1fr); } }
+.social-card .social-handle{ word-break:normal; white-space:nowrap; font-size:.82rem; }
