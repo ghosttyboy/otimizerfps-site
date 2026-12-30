@@ -7,7 +7,7 @@
 (function () {
   'use strict';
   var KEY = 'ofps-lang';
-  var SRC = '/i18n.js?v=2912perf';
+  var SRC = '/i18n.js?v=3012menu';
   function norm(v) { return v === 'en' || v === 'pt' ? v : null; }
   var saved = null;
   try { saved = localStorage.getItem(KEY); } catch (e) {}

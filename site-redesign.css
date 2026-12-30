@@ -502,3 +502,8 @@ body.menu-locked #ofps-lang-btn{ display:none !important; }
 @media (max-width:640px){
   .nav-panel a{ padding:11px 12px; min-height:48px; }
 }
+
+/* 30/12/2026 — destaque leve no Ver planos do topo (pedido Bernardo) */
+.nav-links a.nav-planos{ color:var(--ink); font-weight:700; background:rgba(56,189,248,.14); border:1px solid rgba(125,211,252,.45); border-radius:999px; }
+.nav-links a.nav-planos:hover,.nav-links a.nav-planos:focus-visible{ background:rgba(56,189,248,.24); border-color:rgba(125,211,252,.7); }
+.nav-links a.nav-planos::after{ display:none; }
