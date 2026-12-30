@@ -36,9 +36,9 @@
     var m16 = t.match(/\b[a-z0-9]{16}\b/gi);
     if (m16 && m16.some(function(x){ return /[a-z]/i.test(x) && /\d/.test(x); })) return true;
     if (/\d{3}\.?\d{3}\.?\d{3}-?\d{2}/.test(t)) return true;
-    if (/\d{3}[\s.]\d{3}[\s.]\d{3}[\s.-]?\d{2}/.test(t)) return true;
+    if (/\d{3}[\s./]\d{3}[\s./]\d{3}[\s./-]?\d{2}/.test(t)) return true;
     if (/\d{13,}/.test(t)) return true;
-    if (/\b(?:\d[ .-]?){12,18}\d\b/.test(t)) return true; /* cartao com pontos/espacos, Amex */
+    if (/\b(?:\d[ .,/-]?){12,18}\d\b/.test(t)) return true; /* cartao com pontos/espacos/barras, Amex */
     var trimmed = t.trim();
     /* Termo conhecido de hardware não é segredo: nome de placa/CPU
        ("rtx3060", "ryzen5", "gtx1650"), número de modelo ("3600x",
@@ -62,6 +62,12 @@
     if (/(senha|password|chave|token)\s*[:=]/i.test(t)) return true;
     if (/\bsenha\s+\S/i.test(t)) return true;
     if (/\b(password|token|chave)\s+(?=\S*\d)(?=\S*[a-z])\S{6,}/i.test(t)) return true;
+    /* Rotulo + "is/e/eh/:/=" + valor com cara de segredo (letra+digito, 6+):
+       "password is abc12345", "chave e ABCD1234", "api key is sk-abc123",
+       "segredo: abc12345" passavam (so "senha <valor>" e "rotulo: valor"
+       de senha/password/chave/token eram pegos). Valor precisa parecer
+       segredo pra nao bloquear "chave e vitalicia ou mensal?". */
+    if (/\b(senha|password|chave|token|secret|segredo|api[\s_-]?key)\s*(?:[:=]\s*|(?:é|eh|is)\s+)(?=\S*\d)(?=\S*[a-z])\S{6,}/i.test(t)) return true;
     return false;
   }
 

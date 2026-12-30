@@ -78,6 +78,15 @@ const CASES = [
   ['meu cartão 4111111111111111', true, '"meu cartao" + numeros'],
   ['meu cartao 4111111111111111', true, '"meu cartao" sem acento'],
   ['1234567890123', true, '13 digitos seguidos'],
+  ['my password is hunter2x', true, '"password is" + valor (EN)'],
+  ['password is abc12345', true, '"password is" + valor'],
+  ['chave é abc12345', true, '"chave é" + valor'],
+  ['token is abc12345xyz', true, '"token is" + valor'],
+  ['api key is sk-abc123', true, '"api key is" + valor'],
+  ['segredo: abc12345', true, '"segredo:" + valor'],
+  ['123/456/789-00', true, 'CPF com barras'],
+  ['4111/1111/1111/1111', true, 'cartao com barras'],
+  ['4111,1111,1111,1111', true, 'cartao com virgulas'],
   // --- deve PERMITIR (pergunta normal) ---
   ['responsabilidade', false, 'palavra longa so de letras (16) sem digito'],
   ['qual o preço do mensal?', false, 'pergunta de preco'],
@@ -91,6 +100,10 @@ const CASES = [
   ['como ativo com a chave?', false, '"chave" sozinha, sem valor'],
   ['senha', false, '"senha" sozinha, sem valor'],
   ['o que é o Vanguard?', false, 'pergunta de anti-cheat'],
+  ['chave é vitalícia ou mensal?', false, '"chave é" + pergunta normal'],
+  ['minha chave não funciona', false, '"minha chave" sem valor'],
+  ['forgot my password', false, 'recuperar senha (EN), sem valor'],
+  ['o app roda em 30/12/2026?', false, 'data com barras nao e CPF/cartao'],
 ];
 
 let failures = 0;

@@ -1729,7 +1729,7 @@
               <form class="fb-form" id="fbForm" novalidate>
                 <div class="field">
                   <label for="fbName">Seu nome <span class="u9">(opcional)</span></label>
-                  <input id="fbName" type="text" autocomplete="name" maxlength="60" placeholder="Ex.: Bernardo Silva" />
+                  <input id="fbName" type="text" autocomplete="name" maxlength="60" placeholder="Ex.: Bernardo Silva" aria-describedby="fbError" />
                 </div>
                 <fieldset class="fb-type">
                   <legend>Tipo de feedback</legend>
@@ -1743,7 +1743,7 @@
                 </fieldset>
                 <div class="field">
                   <label for="fbMsg">Sua mensagem</label>
-                  <textarea id="fbMsg" rows="5" maxlength="2000" placeholder="Ex.: seria legal ter um atalho pra abrir o Monitor direto da bandeja..."></textarea>
+                  <textarea id="fbMsg" rows="5" maxlength="2000" aria-describedby="fbError" placeholder="Ex.: seria legal ter um atalho pra abrir o Monitor direto da bandeja..."></textarea>
                 </div>
                 <p class="fb-includes">Serão enviados só: tipo, nome (opcional) e mensagem — guardados para o Bernardo ler. Nada mais.</p>
                 <p class="field-error" id="fbError" role="alert"></p>
@@ -1851,7 +1851,7 @@
           <li><span class="fn">3</span><span>Download e chave liberados</span></li>
         </ol>
         <label class="field pay-email" id="payEmailWrap" for="payEmail">E-mail para receber a chave
-          <input id="payEmail" type="email" autocomplete="email" inputmode="email" placeholder="voce@email.com">
+          <input id="payEmail" type="email" autocomplete="email" inputmode="email" maxlength="254" spellcheck="false" aria-describedby="payEmailError" placeholder="voce@email.com">
         </label>
         <p class="notice" id="payEmailError" role="alert"></p>
         <div class="actions">
@@ -1871,11 +1871,11 @@
         <p class="m-sub">Conta o que aconteceu — o relatório vai direto pra gente corrigir. Nada é enviado sem você clicar em “Enviar relatório”.</p>
         <div class="field">
           <label for="reportDesc">O que aconteceu?</label>
-          <textarea id="reportDesc" maxlength="2000" placeholder="Ex.: cliquei em Baixar grátis e nada aconteceu..."></textarea>
+          <textarea id="reportDesc" maxlength="2000" aria-describedby="reportError" placeholder="Ex.: cliquei em Baixar grátis e nada aconteceu..."></textarea>
         </div>
         <div class="field u12">
           <label for="reportEmail">Seu e-mail (opcional, caso queira retorno)</label>
-          <input id="reportEmail" type="email" maxlength="254" autocomplete="email" placeholder="voce@exemplo.com" />
+          <input id="reportEmail" type="email" maxlength="254" autocomplete="email" inputmode="email" spellcheck="false" aria-describedby="reportError" placeholder="voce@exemplo.com" />
         </div>
         <p class="field-error" id="reportError" role="alert"></p>
         <p class="report-note">Isto é exatamente o que será enviado:</p>
@@ -1909,15 +1909,15 @@
         <form class="chat-form" id="chatForm" novalidate>
           <div class="field">
             <label for="chatName">Seu nome</label>
-            <input id="chatName" type="text" maxlength="60" autocomplete="name" placeholder="Ex.: Bernardo Silva" />
+            <input id="chatName" type="text" maxlength="60" autocomplete="name" aria-describedby="chatError" placeholder="Ex.: Bernardo Silva" />
           </div>
           <div class="field">
             <label for="chatEmail">Seu e-mail</label>
-            <input id="chatEmail" type="email" maxlength="254" autocomplete="email" placeholder="voce@exemplo.com" />
+            <input id="chatEmail" type="email" maxlength="254" autocomplete="email" inputmode="email" spellcheck="false" aria-describedby="chatError" placeholder="voce@exemplo.com" />
           </div>
           <div class="field">
             <label for="chatQuestion">Sua dúvida</label>
-            <textarea id="chatQuestion" maxlength="1000" placeholder="Ex.: Paguei pelo Mercado Pago, como recebo o download e a chave?"></textarea>
+            <textarea id="chatQuestion" maxlength="1000" aria-describedby="chatError" placeholder="Ex.: Paguei pelo Mercado Pago, como recebo o download e a chave?"></textarea>
           </div>
           <p class="field-error" id="chatError" role="alert"></p>
           <div>
@@ -1976,11 +1976,11 @@
     <script src="/app.js?v=2712v175" defer></script>
     <script src="/explorador.js?v=1.7.3-lh2212" defer></script>
     <script src="/checkout.js?v=2912pixescolha" defer></script>
-    <script src="/suporte.js?v=2812bugfix" defer></script>
+    <script src="/suporte.js?v=3012melhorias" defer></script>
     <script src="/efeitos.js?v=1.7.3-lh2212" defer></script>
 
     <script src="/chat.js?v=2712v175" defer></script>
-    <script src="/ia-feedback.js?v=2812enfix" defer></script>
+    <script src="/ia-feedback.js?v=3012melhorias" defer></script>
     <script src="/funil.js?v=2712v175" defer></script>
       <script src="/paddle-checkout.js?v=2812bugfix" defer></script>
       <script src="/i18n-loader.js?v=3012menu" defer></script>
