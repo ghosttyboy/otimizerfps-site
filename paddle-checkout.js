@@ -69,7 +69,7 @@
       return Paddle;
     }).catch(function (err) {
       // Falha de carga OU de Initialize nao pode ficar cacheada: sem
-      // limpar, todo clique seguinte reusava a promise rejeitada.
+      // limpar, cada clique seguinte reusava a promise rejeitada.
       loaded = null;
       throw err;
     });

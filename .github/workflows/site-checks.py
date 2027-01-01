@@ -418,8 +418,16 @@ def live_checks(root):
             h = r.headers
         csp = h.get("content-security-policy", "")
         check("CSP presente", bool(csp))
+        # connect-src tem varias origens (Paddle, funil, licencas...):
+        # parsear a diretiva em vez de exigir licencas como 1a origem
+        # (substring exata falhava com a CSP correta no ar).
+        connect_src = ""
+        for directive in csp.split(";"):
+            parts = directive.strip().split()
+            if parts and parts[0] == "connect-src":
+                connect_src = parts[1:]
         check("CSP permite servidor de licencas (connect-src)",
-              "connect-src https://licencas.otimizerfps.com.br" in csp)
+              "https://licencas.otimizerfps.com.br" in connect_src)
         check("CSP bloqueia framing (frame-ancestors none)", "frame-ancestors 'none'" in csp)
         check("CSP sem unsafe-inline", "unsafe-inline" not in csp, csp[:160])
         check("X-Frame-Options DENY", h.get("x-frame-options", "").upper() == "DENY",
@@ -476,8 +484,17 @@ def live_checks(root):
         check("/versao traz build_fd/build_full validos",
               bool(re.fullmatch(r"[0-9a-f]{64}", versao.get("build_fd", "")))
               and bool(re.fullmatch(r"[0-9a-f]{64}", versao.get("build_full", ""))))
-        check("/versao.url e o download completo",
-              versao.get("url") == FULL_URL, versao.get("url", ""))
+        # /versao.url e a URL do auto-update: hoje GitHub (allowlist do
+        # app ainda nao aceita o R2); o download do site e o R2. Os dois
+        # sao espelhos oficiais da MESMA versao e o hash build_full e
+        # conferido contra o R2 abaixo. Aceitar so essas URLs exatas.
+        versao_urls_ok = {
+            FULL_URL,
+            f"https://github.com/ghosttyboy/otimizerfps-site/releases/download/v{SITE_VERSION}/OtimizerFPS.exe",
+            f"https://github.com/ghosttyboy/otimizerfps-downloads/releases/download/v{SITE_VERSION}/OtimizerFPS.exe",
+        }
+        check("/versao.url e o download completo (R2 ou espelho GitHub)",
+              versao.get("url") in versao_urls_ok, versao.get("url", ""))
         check("/versao bate com a versao do index",
               versao.get("versao") == SITE_VERSION,
               f"servidor={versao.get('versao', '')} index={SITE_VERSION}")
