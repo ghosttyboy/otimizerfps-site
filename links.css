@@ -39,3 +39,7 @@
 
 /* Teclado: foco visível (polimento 19/12/2026). */
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid #7dd3fc;outline-offset:3px;border-radius:4px}
+
+/* Grupos da página única de links (01/01/2027). */
+.grupo{margin-top:14px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#7dd3fc;text-align:left}
+.grupo:first-child{margin-top:0}
