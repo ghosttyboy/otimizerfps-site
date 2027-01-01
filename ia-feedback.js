@@ -68,6 +68,15 @@
        de senha/password/chave/token eram pegos). Valor precisa parecer
        segredo pra nao bloquear "chave e vitalicia ou mensal?". */
     if (/\b(senha|password|chave|token|secret|segredo|api[\s_-]?key)\s*(?:[:=]\s*|(?:é|eh|is)\s+)(?=\S*\d)(?=\S*[a-z])\S{6,}/i.test(t)) return true;
+    /* Apelidos de senha em EN ("my pass is ...", "pwd ...", "passwd: ...")
+       passavam: so "password" era rotulo conhecido. Mesmo criterio:
+       valor com cara de segredo (letra+digito, 6+). */
+    if (/\b(pass|pwd|passwd)\s*(?:[:=]\s*|(?:is)\s+|\s+)(?=\S*\d)(?=\S*[a-z])\S{6,}/i.test(t)) return true;
+    /* CVV/CVC e PIN com o numero do lado ("cvv e 123", "pin: 1234",
+       "codigo de seguranca 789") passavam. Sem numero perto nao bloqueia:
+       "onde fica o cvv?" e "pin de 4 digitos" seguem livres. */
+    if (/\b(cvv|cvc|c[oó]digo de seguran[cç]a)\b[^0-9]{0,12}\d{3,4}\b/i.test(t)) return true;
+    if (/\bpin\b[^0-9]{0,12}\d{4,}\b/i.test(t)) return true;
     return false;
   }
 
