@@ -5,7 +5,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://otimizerfps.com.br/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://otimizerfps.com.br/?lang=en" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://otimizerfps.com.br/" />
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -93,6 +93,24 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://otimizerfps.com.br/en/disable-fullscreen-optimizations" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://otimizerfps.com.br/desativar-otimizacoes-tela-inteira" />
     <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://otimizerfps.com.br/1-low-frametime-como-medir</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://otimizerfps.com.br/1-low-frametime-como-medir" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://otimizerfps.com.br/en/1-percent-low-frametime-how-to-measure" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://otimizerfps.com.br/1-low-frametime-como-medir" />
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://otimizerfps.com.br/en/1-percent-low-frametime-how-to-measure</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://otimizerfps.com.br/1-low-frametime-como-medir" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://otimizerfps.com.br/en/1-percent-low-frametime-how-to-measure" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://otimizerfps.com.br/1-low-frametime-como-medir" />
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

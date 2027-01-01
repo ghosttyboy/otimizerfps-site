@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#080B14" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src https://licencas.otimizerfps.com.br https://otimizerfps-funil.ghosttyboyy229.workers.dev 'self' https://cloudflareinsights.com; base-uri 'self'; form-action 'self'" />
+<meta name="referrer" content="no-referrer" />
+<link rel="icon" type="image/png" sizes="64x64" href="/favicon-azul-64.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-azul-192.png" />
+<link rel="icon" type="image/png" sizes="512x512" href="/logo-azul.png" />
+<title>1% Low and frametime: how to measure game stutter | OtimizerFPS</title>
+<meta name="description" content="High average FPS but the game stutters? Understand 1% low and frametime, measure for free in the same scene (3 runs, median) and compare before/after — no fixed-FPS promises." />
+<link rel="canonical" href="https://otimizerfps.com.br/en/1-percent-low-frametime-how-to-measure" />
+<link rel="alternate" hreflang="pt-BR" href="https://otimizerfps.com.br/1-low-frametime-como-medir" />
+<link rel="alternate" hreflang="en" href="https://otimizerfps.com.br/en/1-percent-low-frametime-how-to-measure" />
+<link rel="alternate" hreflang="x-default" href="https://otimizerfps.com.br/1-low-frametime-como-medir" />
+<meta name="robots" content="index, follow" />
+<meta property="og:type" content="article" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:url" content="https://otimizerfps.com.br/en/1-percent-low-frametime-how-to-measure" />
+<meta property="og:title" content="1% Low and frametime: how to measure game stutter | OtimizerFPS" />
+<meta property="og:description" content="High average FPS but the game stutters? Understand 1% low and frametime, measure for free in the same scene (3 runs, median) and compare before/after — no fixed-FPS promises." />
+<meta property="og:image" content="https://otimizerfps.com.br/og-image.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="OtimizerFPS — gaming PC optimizer" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="1% Low and frametime: how to measure game stutter | OtimizerFPS" />
+<meta name="twitter:description" content="High average FPS but the game stutters? Understand 1% low and frametime, measure for free in the same scene (3 runs, median) and compare before/after — no fixed-FPS promises." />
+<meta name="twitter:image" content="https://otimizerfps.com.br/og-image.jpg" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "1% Low and frametime: how to measure game stutter", "description": "High average FPS but the game stutters? Understand 1% low and frametime, measure for free in the same scene (3 runs, median) and compare before/after — no fixed-FPS promises.", "inLanguage": "en", "datePublished": "2027-01-01", "dateModified": "2027-01-01", "author": {"@type": "Organization", "name": "OtimizerFPS"}, "publisher": {"@type": "Organization", "name": "OtimizerFPS"}, "mainEntityOfPage": "https://otimizerfps.com.br/en/1-percent-low-frametime-how-to-measure"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is 1% low?", "acceptedAnswer": {"@type": "Answer", "text": "It is the average of the worst 1% of frames in a capture, expressed in FPS. It exposes the hitches average FPS hides: a game can show 300 average FPS and still stutter if the 1% low is low."}}, {"@type": "Question", "name": "What is a good 1% low?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the game, the monitor and your standards. As a practical reference, the closer the 1% low sits to average FPS, the smoother the game tends to feel. There is no universal good number for every PC."}}, {"@type": "Question", "name": "Do I need PresentMon, or is an overlay enough?", "acceptedAnswer": {"@type": "Answer", "text": "An overlay (Steam, NVIDIA, MSI Afterburner) is enough to keep an eye on it. To compare before/after with confidence, a 60-second capture in the same scene, repeated 3 times, beats watching a number jump around on screen."}}, {"@type": "Question", "name": "High average FPS but the game stutters: why?", "acceptedAnswer": {"@type": "Answer", "text": "Usually irregular frame pacing: some frames take much longer than others. Common causes are a maxed-out CPU, background programs, shader compilation and fullscreen settings. The 1% low and the frametime graph make that visible."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "OtimizerFPS", "item": "https://otimizerfps.com.br/"}, {"@type": "ListItem", "position": 2, "name": "1% Low and frametime", "item": "https://otimizerfps.com.br/en/1-percent-low-frametime-how-to-measure"}]}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/guia.css?v=2812seo2" />
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="OtimizerFPS — guides" href="/feed.xml">
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Skip to content</a>
+<header><a class="logo" href="/?lang=en">OTIMIZER<span>FPS</span></a><nav class="guides" aria-label="Guides"><a href="/en/optimize-pc-for-gaming">Optimize PC</a><a href="/en/reduce-input-lag">Input lag</a><a href="/en/optimize-cs2-valorant">CS2 and Valorant</a><a href="/en/disable-fullscreen-optimizations">Fullscreen</a><a href="/en/1-percent-low-frametime-how-to-measure">1% Low</a><a href="/1-low-frametime-como-medir" hreflang="pt-BR" lang="pt-BR">PT</a></nav></header>
+<main id="conteudo" tabindex="-1">
+<p class="eyebrow">Guide / Measurement and frame pacing</p>
+<h1>1% Low and frametime: how to measure whether your game is stuttering</h1>
+<p class="lead">The counter says 300 FPS, but your aim feels hitches. That happens because average FPS hides the worst frames — and those are the ones you feel. The 1% low and frametime expose those moments. In this guide: how to measure for free, how to compare before/after without fooling yourself, and what the numbers mean, with no fixed-FPS promises.</p>
+<p class="meta">An honest guide, with no fixed-FPS promises. Updated Jan 1, 2027.</p>
+<h2>Direct answer</h2>
+<ul><li><strong>Average FPS is not enough.</strong> It blends fast and slow frames into one number. Two PCs at 300 average FPS can feel completely different.</li><li><strong>1% low</strong> is the average of the worst 1% of frames. The closer it sits to average FPS, the smoother the game tends to feel.</li><li><strong>Frametime</strong> is each frame's time in milliseconds. A flat graph means a steady rhythm; spikes mean hitches, even at high average FPS.</li><li><strong>Measuring right means repeating:</strong> same scene, 60 seconds, 3 runs, compare the median. A single run will fool you.</li></ul>
+<h2>What the numbers mean</h2>
+<table><tr><th>Number</th><th>What it shows</th><th>How to read it</th></tr>
+<tr><td>Average FPS</td><td>Overall speed</td><td>Context, not a verdict</td></tr>
+<tr><td>1% low</td><td>The worst moments</td><td>Close to average = smooth; far = hitches</td></tr>
+<tr><td>0.1% low</td><td>The rare, ugly stutters</td><td>Useful for hunting occasional freezes</td></tr>
+<tr><td>Frametime (ms)</td><td>Frame-by-frame rhythm</td><td>A stable line is the goal; spikes are the problem</td></tr></table>
+<p>A real example, with a caveat: on one PC we measured in CS2, disabling Fullscreen Optimizations per game took the 1% low from 149 to 185, with average FPS already high beforehand. That was one PC, one game — on yours it may change nothing. The point is the method: without measuring 1% low, that gain (and that problem) stayed invisible. Details in the <a href="/en/disable-fullscreen-optimizations">fullscreen guide</a>.</p>
+<h2>Free manual method</h2>
+<ol><li><strong>Pick a repeatable scene:</strong> the game's benchmark, a training map, or the same stretch every time. A real match varies too much to compare a tweak.</li>
+<li><strong>Turn on measurement:</strong> Steam/NVIDIA/MSI Afterburner overlay to watch live, or PresentMon/CapFrameX to capture and compute 1% low and frametime.</li>
+<li><strong>Capture 60 seconds, 3 runs,</strong> changing nothing between them. Note average FPS, 1% low and, if available, 0.1% low for each run.</li>
+<li><strong>Use the median of the 3</strong> (the middle value), not the best run. The best run is luck; the median is your PC.</li>
+<li><strong>Change one thing only</strong> and repeat the 3 runs in the same scene. Median against median — then you can say whether it helped.</li></ol>
+<h3>Mistakes that invalidate the comparison</h3>
+<ul><li>Comparing different scenes, maps or modes.</li><li>Changing driver, tweak and power plan in the same test.</li><li>Measuring while the PC compiles shaders on the game's first launch.</li><li>Trusting a single run, or feel without numbers.</li><li>Comparing your number to a video's without knowing the PC, resolution and method.</li></ul>
+<h2>And in OtimizerFPS?</h2>
+<p>The method above is free and it works. The app removes the friction: the before/after benchmark measures on your PC, presets apply reversible per-game tweaks, and you compare the 1% low with this guide's method — with no fixed-FPS promises. If your problem is click delay, see the <a href="/en/reduce-input-lag">input lag guide</a>; for a specific game, the <a href="/en/optimize-cs2-valorant">CS2 and Valorant guide</a>.</p>
+<h2>Frequently asked questions</h2>
+<details><summary>What is 1% low?</summary><p>It is the average of the worst 1% of frames in a capture, expressed in FPS. It exposes the hitches average FPS hides: a game can show 300 average FPS and still stutter if the 1% low is low.</p></details><details><summary>What is a good 1% low?</summary><p>It depends on the game, the monitor and your standards. As a practical reference, the closer the 1% low sits to average FPS, the smoother the game tends to feel. There is no universal good number for every PC.</p></details><details><summary>Do I need PresentMon, or is an overlay enough?</summary><p>An overlay (Steam, NVIDIA, MSI Afterburner) is enough to keep an eye on it. To compare before/after with confidence, a 60-second capture in the same scene, repeated 3 times, beats watching a number jump around on screen.</p></details><details><summary>High average FPS but the game stutters: why?</summary><p>Usually irregular frame pacing: some frames take much longer than others. Common causes are a maxed-out CPU, background programs, shader compilation and fullscreen settings. The 1% low and the frametime graph make that visible.</p></details>
+<div class="card"><h3>Measure on your PC, not in someone else's video</h3><p>OtimizerFPS brings together 28 Windows gaming optimizations, per-game presets and one-click undo (except the 2 clearly labeled permanent cleanups). Start with the free plan, measure your 1% low, then decide.</p><a class="cta" href="/?lang=en&amp;de=guia-1low#planos">Download free</a></div>
+</main>
+<footer><a href="/?lang=en">Home</a><a href="/privacidade?lang=en">Privacy and Terms</a><a href="/links">Links</a><p>OtimizerFPS — gaming PC optimizer for Windows 10/11.</p><p class="foot-copyright">© 2027 Bernardo Bandeira — OtimizerFPS. All rights reserved.</p></footer>
+<script src="/funil.js?v=2712noite" defer></script>
+</body>
+</html>
