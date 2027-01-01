@@ -43,3 +43,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 /* Grupos da página única de links (01/01/2027). */
 .grupo{margin-top:14px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#7dd3fc;text-align:left}
 .grupo:first-child{margin-top:0}
+
+/* Canais Telegram em destaque (01/01/2027). */
+.links a.destaque{color:#fff;background:linear-gradient(135deg,#229ed9,#1478b8);border:1px solid rgba(125,211,252,.8);box-shadow:0 6px 0 #0b4f78,0 12px 28px rgba(34,158,217,.45);font-size:18px;padding:20px}
+.links a.destaque.geral{background:linear-gradient(135deg,#f59e0b,#d97706);border-color:rgba(252,211,77,.85);box-shadow:0 6px 0 #92400e,0 12px 28px rgba(245,158,11,.4)}
+.links a.destaque small{opacity:.92}
